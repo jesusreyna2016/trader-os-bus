@@ -1,0 +1,260 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-11-29T00:25:29Z",
+ "date": "2026-11-29",
+ "slot": "close",
+ "validUntil": "2026-11-29T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 1,
+  "stale": [],
+  "missing": [
+   "live/shock.json"
+  ],
+  "notes": [
+   "live/news.json y macro.crypto (fondeo, miedo/codicia, DVOL macro, hueco del CME, titulares) siguen sin refrescar desde 2026-11-25T03:15 UTC: ~93h de antiguedad a esta hora, el mismo snapshot congelado que ayer (~69h) y antier. Se usan con cautela, igual que las corridas anteriores; si no se reconecta, cada dia que pasa son mas viejos.",
+   "El calendario de noticias (news.events) viene del mismo snapshot congelado: no se puede confirmar si hay un evento USD de alto impacto hoy. newsRisk se deja en NINGUNA por falta de un evento verificable, con esta advertencia.",
+   "live/shock.json no existe en este bus: sin ventana de shock esta corrida.",
+   "El hueco del CME del snapshot es del martes 2026-11-24 (dato tambien congelado), no del viernes: no aplica como iman esta ventana (regla de martes a viernes).",
+   "live/edge.json: cruce general, no especifico de cripto (gate en shadow, senal cruda scalp en expRnet -0.06). Se usa como referencia blanda; ningun GO en este plan para que el filtro aplique.",
+   "feed, orb, regime y trendcl de ETH y BTC llegaron frescos (snapshot de ~1 min)."
+  ]
+ },
+ "summary": {
+  "es": "ETH y BTC en dia de balance (NOTRADE del propio indicador), -1.08% y -1.04% en 24h, con el checklist de tendencia confirmado corto en diario/4h/1h en las dos monedas. Hay una zona A+ del metodo en VAL/bolsillo dorado en las dos (confluencia 10), pero la conviccion se queda baja por los mismos contextos de siempre (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco CME, sin titular), todos con n de sobra y por debajo del 40% de acierto: WAIT en las dos, nada de GO. news.json sigue congelado desde el 25 de nov (~93h): se usa con cautela. Ayer el mismo tipo de rebote se rompio sin reclamo en las dos monedas (0/2 zonas, 0/8 predicciones de texto).",
+  "en": "ETH and BTC in a balance day (the indicator's own NOTRADE), -1.08% and -1.04% in 24h, with the trend checklist confirmed short on daily/4h/1h in both coins. There is an A+ zone of the method at VAL/golden pocket in both (confluence 10), but conviction stays low from the same recurring contexts (neutral funding, extreme fear, rising DVOL, no CME gap, no fresh headline), all with plenty of sample and below a 40% hit rate: WAIT in both, no GO. news.json is still frozen since Nov 25 (~93h): used with caution. Yesterday the same kind of bounce broke without a reclaim in both coins (0/2 zones, 0/8 text predictions)."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Vigilar el rebote de VAL/bolsillo dorado (1,643.00 a 1,647.40): A+ del metodo pero conviccion baja, no es GO. Si dispara con reclamo limpio sobre 1,645.50, tamano chico (riesgo $50, ~16 ETH) y parcial obligatorio en 1,649.90.",
+   "en": "Watch the VAL/golden pocket bounce (1,643.00 to 1,647.40): A+ of the method but low conviction, not a GO. If it triggers with a clean reclaim above 1,645.50, small size (risk $50, ~16 ETH) and a mandatory partial at 1,649.90."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "ETH con fondeo neutral (+0.0075% cada 8h, dato de ~93h) y OI -0.35% en 24h (casi plano, cierres); cuentas largas 3.11 a 1, sobre el corte de 3 (retail cargado de largos, contrario). BTC con fondeo neutral (+0.0032%) y OI -0.03% (plano); cuentas largas 2.64 a 1, bajo el corte.",
+   "en": "ETH funding is neutral (+0.0075% per 8h, a ~93h-old reading) with OI -0.35% in 24h (near flat, closings); long accounts 3.11 to 1, over the 3-to-1 cutoff (retail crowded long, contrarian). BTC funding is neutral (+0.0032%) with OI -0.03% (flat); long accounts 2.64 to 1, under the cutoff."
+  },
+  "dvol": 66.28,
+  "fearGreed": 13,
+  "cmeGap": null,
+  "ethBtc24hPct": 0.2,
+  "drivers": [],
+  "note": {
+   "es": "Miedo extremo (13) y DVOL macro (66.28) vienen del mismo snapshot sin refrescar desde 2026-11-25T03:15 UTC (~93h): se usan con cautela, igual de viejo que ayer y antier, el pipeline sigue sin reconectar. El DVOL propio de cada moneda en el feed de hoy es mas fiable (ETH 66.34 rango 60, BTC 54.51 rango 61 de 100 en el ultimo ano): ni caro ni barato. Sin hueco del CME hoy (el ultimo dato de ese snapshot es del martes, no viernes, no aplica). Sin titular cripto fresco confirmable (snapshot congelado, los titulares con tag hack son ecos viejos sin relacion con un exchange o protocolo de ETH). Cuentas largas de ETH sobre el corte de 3 a 1: retail cargado de largos, riesgo de barrida si el rebote de hoy falla.",
+   "en": "Extreme fear (13) and macro DVOL (66.28) come from the same snapshot, unrefreshed since 2026-11-25T03:15 UTC (~93h): used with caution, as stale as yesterday and the day before, the pipeline still has not reconnected. Each coin's own DVOL in today's feed is more reliable (ETH 66.34, rank 60; BTC 54.51, rank 61 of 100 over the last year): neither expensive nor cheap. No CME gap today (the latest reading in that snapshot is from Tuesday, not Friday, so it does not apply). No confirmable fresh crypto headline (frozen snapshot, the hack-tagged headlines are old echoes unrelated to an exchange or ETH protocol). ETH long accounts over the 3-to-1 cutoff: retail crowded long, sweep risk if today's bounce fails."
+  }
+ },
+ "personal": {
+  "patternId": "overtrade-chop",
+  "note": {
+   "es": "Dia de balance, ETH en la zona de equilibrio del propio indicador: si entra el rebote de VAL, un solo intento con tamano chico, no encadenes giros en este rango estrecho.",
+   "en": "Balance day, ETH in the indicator's own equilibrium zone: if the VAL bounce triggers, one single attempt at small size, do not chain flips in this tight range."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {
+  "ETHUSDT": {
+   "price": 1645.51,
+   "biasDay": "NEUTRAL",
+   "biasSession": "SHORT",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.08
+   },
+   "regime": "NEUTRAL",
+   "tcl": {
+    "v": -2,
+    "flip": 1652.0
+   },
+   "context": {
+    "es": "Dia de balance (el propio indicador lo marca NOTRADE, precio dentro de su zona de equilibrio), pero el marco de 1h/4h y el sesgo semanal estan alineados a la baja (checklist confirmado corto). Precio en 1,645.51, entre el VAL de ayer (1,643.95) y el POC (1,649.29), justo donde se junta el bolsillo dorado con el VWAP y las EMA20/50; hace ~2.5h ya barrio el minimo de Asia (1,645.50) y cerro de vuelta arriba.",
+    "en": "Balance day (the indicator itself flags NOTRADE, price inside its own equilibrium pocket), but the 1h/4h frame and the weekly bias are aligned to the downside (confirmed short checklist). Price at 1,645.51, between yesterday's VAL (1,643.95) and the POC (1,649.29), right where the golden pocket overlaps the VWAP and the EMA20/50; it already swept the Asia low (1,645.50) ~2.5h ago and closed back above it."
+   },
+   "levels": {
+    "vah": 1658.9,
+    "poc": 1649.29,
+    "val": 1643.95,
+    "pdh": 1672.8,
+    "pdl": 1634.62,
+    "dayOpen": 1647.39,
+    "vwap": 1646.42,
+    "pwh": 1866.89,
+    "pwl": 1538.0
+   },
+   "zones": [
+    {
+     "range": [
+      1643.0,
+      1647.4
+     ],
+     "dir": "LONG",
+     "type": "bounce_val",
+     "confluence": 10,
+     "grade": "A+",
+     "tcl": "contra",
+     "vs24h": "against",
+     "why": {
+      "es": "Rebote en VAL de ayer (1,643.95) con IBL, EMA20, EMA50, VWAP y el swing bajo de 5m todos dentro del rango, mas golden pocket (1,642.79 a 1,649.20): confluencia 10. Es en contra de las 24h (ETH -1.08%) y en contra del checklist de tendencia (confirmado corto en diario, 4h y 1h), eso ultimo solo queda de registro, no cambia el plan.",
+      "en": "Bounce at yesterday's VAL (1,643.95) with the IBL, EMA20, EMA50, VWAP and the 5m swing low all inside the range, plus the golden pocket (1,642.79 to 1,649.20): confluence 10. It is against the 24h move (ETH -1.08%) and against the trend checklist (confirmed short on daily, 4h and 1h), the latter only a passive record, it does not change the plan."
+     },
+     "fvg": [],
+     "play": {
+      "trigger": {
+       "es": "Mecha bajo 1,643.39 (IBL) o 1,643.00 con cierre 5m de vuelta sobre 1,645.50 (ASL/ONL, ya barrido y reclamado hace ~2.5h); o retest directo del bolsillo dorado 1,642.79 a 1,649.20 con rechazo en una vela de 5m.",
+       "en": "Wick below 1,643.39 (IBL) or 1,643.00 with a 5m close back above 1,645.50 (ASL/ONL, already swept and reclaimed ~2.5h ago); or a direct retest of the golden pocket 1,642.79 to 1,649.20 with a 5m rejection candle."
+      },
+      "stop": 1642.5,
+      "tp1": 1649.9,
+      "tp2": 1658.9,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesga $50 maximo: con el stop a ~$3.10 de una entrada cerca de 1,645.60, son unos 16 ETH (~$26,500 nominal), dentro del tope de $50,000.",
+       "en": "Risk $50 max: with the stop ~$3.10 from an entry near 1,645.60, that is about 16 ETH (~$26,500 notional), inside the $50,000 cap."
+      }
+     }
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "Hay una zona A+ del metodo en VAL/bolsillo dorado (confluencia 10, en contra de las 24h), pero la conviccion se queda baja: fondeo neutral, miedo extremo y DVOL subiendo son los mismos contextos que hoy siguen todos por debajo del 40% de acierto con muestra de sobra (fondeo neutral 19/76, miedo extremo 37/156, DVOL subiendo 11/46, sin hueco de CME 31/120, sin titular fresco 8/47, ETH 20/88), asi que no hay GO pese al A+. El R:R de la zona ademas sale ajustado (~1.4), no llega al minimo de 1.5 para GO.",
+     "en": "There is an A+ zone of the method at VAL/golden pocket (confluence 10, against the 24h move), but conviction stays low: neutral funding, extreme fear and rising DVOL are the same contexts that are all still below a 40% hit rate with plenty of sample today (neutral funding 19/76, extreme fear 37/156, rising DVOL 11/46, no CME gap 31/120, no fresh headline 8/47, ETH 20/88), so no GO despite the A+. The zone's R:R also comes out tight (~1.4), short of the 1.5 minimum for GO."
+    }
+   },
+   "counterCase": {
+    "es": "Cuentas largas de ETH ya sobre el corte de 3 a 1 (3.11): retail cargado de largos, riesgo de barrida si el rebote falla y el precio sigue cayendo hacia los 1,625 a 1,615 (extensiones de ayer). El checklist de tendencia confirma corto en diario, 4h y 1h: el rebote es contra-tendencia, no lo persigas si rompe 1,642.50 sin reclamo.",
+    "en": "ETH long accounts are already over the 3-to-1 cutoff (3.11): retail crowded long, sweep risk if the bounce fails and price keeps falling toward 1,625 to 1,615 (yesterday's extensions). The trend checklist confirms short on daily, 4h and 1h: the bounce is counter-trend, do not chase it if it breaks 1,642.50 without a reclaim."
+   },
+   "predictions": [
+    {
+     "id": "ETH-1",
+     "kind": "level",
+     "text": {
+      "es": "ETH cierra al menos un 5m sobre 1,653.71 (centro del rango de ayer) antes de las 08:45 CT.",
+      "en": "ETH closes at least one 5m bar above 1,653.71 (yesterday's range midpoint) before 08:45 CT."
+     },
+     "resolveAt": "2026-11-29T14:45:00Z"
+    },
+    {
+     "id": "ETH-2",
+     "kind": "level",
+     "text": {
+      "es": "ETH no cierra ningun 5m bajo 1,642.50 (invalidacion de la zona) antes de las 08:45 CT.",
+      "en": "ETH does not close any 5m bar below 1,642.50 (zone invalidation) before 08:45 CT."
+     },
+     "resolveAt": "2026-11-29T14:45:00Z"
+    }
+   ]
+  },
+  "BTCUSDT": {
+   "price": 59285.67,
+   "biasDay": "NEUTRAL",
+   "biasSession": "SHORT",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.04
+   },
+   "regime": "NEUTRAL",
+   "tcl": {
+    "v": -2,
+    "flip": 59507.96
+   },
+   "context": {
+    "es": "Dia de balance (NOTRADE del indicador, precio en su propia zona de equilibrio), con el marco de 1h/4h y el sesgo semanal alineados a la baja (checklist confirmado corto). Precio en 59,285.67, entre el VAL de ayer (59,154.21) y el POC (59,364.41), dentro del bolsillo dorado (59,219 a 59,443); hace ~35 min barrio el IBH de hoy y cerro de vuelta abajo.",
+    "en": "Balance day (indicator NOTRADE, price inside its own equilibrium pocket), with the 1h/4h frame and weekly bias aligned to the downside (confirmed short checklist). Price at 59,285.67, between yesterday's VAL (59,154.21) and POC (59,364.41), inside the golden pocket (59,219 to 59,443); it swept today's IBH ~35 min ago and closed back down."
+   },
+   "levels": {
+    "vah": 59754.76,
+    "poc": 59364.41,
+    "val": 59154.21,
+    "pdh": 60266.01,
+    "pdl": 58934.56,
+    "dayOpen": 59373.34,
+    "vwap": 59332.27,
+    "pwh": 65696.16,
+    "pwl": 55130.0
+   },
+   "zones": [
+    {
+     "range": [
+      59150.0,
+      59380.0
+     ],
+     "dir": "LONG",
+     "type": "bounce_val",
+     "confluence": 10,
+     "grade": "A+",
+     "tcl": "contra",
+     "vs24h": "against",
+     "why": {
+      "es": "Rebote en VAL de ayer (59,154.21) con IBL, POC (59,364.41), EMA20, EMA50, VWAP, DO y el swing bajo de 5m todos dentro del rango, mas golden pocket (59,219.49 a 59,443.17): confluencia 10. En contra de las 24h (BTC -1.04%) y en contra del checklist de tendencia (confirmado corto en diario, 4h y 1h), solo de registro.",
+      "en": "Bounce at yesterday's VAL (59,154.21) with the IBL, POC (59,364.41), EMA20, EMA50, VWAP, DO and the 5m swing low all inside the range, plus the golden pocket (59,219.49 to 59,443.17): confluence 10. Against the 24h move (BTC -1.04%) and against the trend checklist (confirmed short on daily, 4h and 1h), passive record only."
+     },
+     "fvg": [],
+     "play": {
+      "trigger": {
+       "es": "Mecha bajo 59,187.66 (IBL) o 59,154.21 (VAL) con cierre 5m de vuelta sobre 59,219.49 (borde del bolsillo dorado); o rechazo directo en el bolsillo dorado 59,219.49 a 59,443.17.",
+       "en": "Wick below 59,187.66 (IBL) or 59,154.21 (VAL) with a 5m close back above 59,219.49 (golden pocket edge); or a direct rejection inside the golden pocket 59,219.49 to 59,443.17."
+      },
+      "stop": 59100.0,
+      "tp1": 59458.01,
+      "tp2": 59754.76,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesga $50 maximo: con el stop a ~$120 de una entrada cerca de 59,220, son unos 0.42 BTC (~$24,700 nominal), dentro del tope de $50,000.",
+       "en": "Risk $50 max: with the stop ~$120 from an entry near 59,220, that is about 0.42 BTC (~$24,700 notional), inside the $50,000 cap."
+      }
+     }
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "Zona A+ del metodo en VAL/bolsillo dorado (confluencia 10, en contra de las 24h), pero conviccion baja: los mismos contextos de hoy (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco CME, sin titular fresco, simbolo BTC) siguen todos bajo 40% de acierto con n de sobra (BTC 17/74=23%). No GO pese al A+; el R:R aqui si sale ~2.0 (OK), la conviccion es lo que bloquea.",
+     "en": "A+ zone of the method at VAL/golden pocket (confluence 10, against the 24h move), but conviction is low: today's same contexts (neutral funding, extreme fear, rising DVOL, no CME gap, no fresh headline, BTC symbol) are all still below 40% with plenty of sample (BTC 17/74=23%). No GO despite the A+; R:R here does come out ~2.0 (OK), conviction is what blocks it."
+    }
+   },
+   "counterCase": {
+    "es": "Cuentas largas de BTC en 2.64 a 1, bajo el corte de 3 (no tan cargado como ETH). Checklist confirma corto en diario, 4h y 1h: si el rebote falla, el ATR diario (2,883) deja espacio hasta 58,600/58,270 (extensiones de ayer).",
+    "en": "BTC long accounts at 2.64 to 1, under the 3-to-1 cutoff (not as crowded as ETH). Checklist confirms short on daily, 4h and 1h: if the bounce fails, the daily ATR (2,883) leaves room down to 58,600/58,270 (yesterday's extensions)."
+   },
+   "predictions": [
+    {
+     "id": "BTC-1",
+     "kind": "level",
+     "text": {
+      "es": "BTC cierra al menos un 5m sobre 59,600.29 (centro del rango de ayer) antes de las 08:45 CT.",
+      "en": "BTC closes at least one 5m bar above 59,600.29 (yesterday's range midpoint) before 08:45 CT."
+     },
+     "resolveAt": "2026-11-29T14:45:00Z"
+    },
+    {
+     "id": "BTC-2",
+     "kind": "level",
+     "text": {
+      "es": "BTC no cierra ningun 5m bajo 59,100.00 (invalidacion de la zona) antes de las 08:45 CT.",
+      "en": "BTC does not close any 5m bar below 59,100.00 (zone invalidation) before 08:45 CT."
+     },
+     "resolveAt": "2026-11-29T14:45:00Z"
+    }
+   ]
+  }
+ },
+ "graded": {
+  "plan": "2026-11-28",
+  "line": {
+   "es": "Ayer (28 nov): sesgo corto acerto en el close (ETH -17.73pts, BTC -658.5pts) pero fallo hacia la ny (ETH +1.1, BTC +145.9, dia24h a FLAT en BTC). El rebote A+ de VAL/bolsillo dorado en las dos monedas (confluencia alta) se rompio sin reclamo en el close (0/2, broken) y ya no tenia nada que tocar en la ny (0/2, untouched): 0/4 zonas. Predicciones de texto 0/8: los dos centros de rango citados no se tocaron por arriba y las dos invalidaciones se rompieron a la baja, en las dos corridas.",
+   "en": "Yesterday (Nov 28): the short bias hit in the close (ETH -17.73pts, BTC -658.5pts) but missed into the ny (ETH +1.1, BTC +145.9, 24h direction FLAT on BTC). The A+ VAL/golden-pocket bounce in both coins (high confluence) broke without a reclaim in the close (0/2, broken) and had nothing left to touch in the ny (0/2, untouched): 0/4 zones. Text predictions 0/8: the two cited range midpoints were never closed above and the two invalidations were both broken to the downside, in both runs."
+  }
+ },
+ "updated": null
+}
