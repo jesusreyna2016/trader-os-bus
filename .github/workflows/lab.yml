@@ -48,7 +48,8 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch --depth=1 origin main && git reset --hard origin/main
             ZONES_DIR=_sa/zones/events python3 lab/stats.py
-            git add live/lab.json state/lab-news.json
+            python3 lab/discovery.py
+            git add live/lab.json state/lab-news.json live/discovery.json state/discovery.json
             if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
             git commit -m "tos: lab $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin HEAD:main && exit 0
