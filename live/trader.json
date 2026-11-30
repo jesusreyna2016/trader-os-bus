@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-11-30",
-  "asOf": "2026-11-30T18:00:45.864Z",
+  "asOf": "2026-11-30T18:15:31.448Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 59,
+  "todayViolations": 62,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 37,
+    "used": 38,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -3072.01,
-    "pnlR": -61.44,
+    "pnl": -3071.56,
+    "pnlR": -61.43,
     "maxLossStreak": 11
   },
   "offZone": {
     "count": 7,
     "pnl": 502.77,
-    "ofTrades": 37
+    "ofTrades": 38
   },
   "cortexCtx": {
-    "n": 33,
+    "n": 34,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "ACCUMULATION": 22,
-      "MANIPULATION": 11
+      "MANIPULATION": 12
     },
     "smtAgainst": 0
   },
@@ -207,6 +207,18 @@
       "at": 1796061158405,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796061218442,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796062476248,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -535,7 +547,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 12,
+      "distZone": 2,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -561,7 +573,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 4,
+      "distZone": 17,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -638,7 +650,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 14,
+      "distZone": 5,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -663,7 +675,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 14,
+      "distZone": 4,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -688,7 +700,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 6,
+      "distZone": 8,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -714,7 +726,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 9,
+      "distZone": 5,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -791,7 +803,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 4,
+      "distZone": 10,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "CHOP",
@@ -1052,7 +1064,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 7,
+      "distZone": 14,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -1130,7 +1142,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 11,
+      "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -1164,9 +1176,7 @@
         "smt": 0,
         "read": "UP "
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7eaxzs0sem7yn6v00g0rh3ps8k65ep",
       "name": "Elite 10K Challenge",
@@ -1174,16 +1184,46 @@
       "side": "long",
       "size": 6,
       "entry": 27123.56450333,
+      "exit": 27125.16559167,
+      "pnl": 0.45,
+      "r": 0.01,
       "openedAt": 1796061218442,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 16,
+      "closedAt": 1796062359336,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 5,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
         "read": "UP "
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7eaxzs0sem7yn6v00g0rh3ps8k65ep",
+      "name": "Elite 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2,
+      "entry": 27111.4,
+      "openedAt": 1796062476248,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 7,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP FVG▼"
       }
     }
   ],
