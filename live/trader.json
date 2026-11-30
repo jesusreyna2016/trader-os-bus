@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-11-30",
-  "asOf": "2026-11-30T07:00:44.724Z",
+  "asOf": "2026-11-30T07:15:35.545Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 25,
+  "todayViolations": 26,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -29,11 +29,12 @@
     "ofTrades": 17
   },
   "cortexCtx": {
-    "n": 12,
+    "n": 13,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "ACCUMULATION": 12
+      "ACCUMULATION": 12,
+      "MANIPULATION": 1
     },
     "smtAgainst": 0
   },
@@ -122,6 +123,12 @@
       "at": 1796020855054,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796022076772,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -448,7 +455,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 2,
+      "distZone": 5,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -474,7 +481,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 13,
+      "distZone": 17,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -551,7 +558,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 3,
+      "distZone": 2,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -561,7 +568,29 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7cb2gtrqhnbxc2mfb2vemv3h8k6pgf",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 3,
+      "entry": 27114.06666667,
+      "openedAt": 1796022076772,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 2,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP "
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-11-29",
