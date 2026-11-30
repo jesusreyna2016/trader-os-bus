@@ -147,27 +147,87 @@ def literals_of(bars, i):
 
 # ================================================================ simulación
 
-def outcome(bars, i, direction, exit_, cost_r):
-    """R neto de entrar al cierre de la vela i. None si no hay ATR o vela siguiente."""
-    a = labstats.num(bars[i].get("atr5"))
-    if not a or i + 1 >= len(bars):
+def simulate(bars, i, direction, exit_, risk, cost_px):
+    """Entrada al cierre de la vela i con stop a `risk` (precio) de distancia.
+    Devuelve (R neto, MAE, MFE) en R de ese stop, o None si no hay vela siguiente.
+    MAE / MFE: lo más que fue en contra / a favor antes de salir (vela de salida incluida)."""
+    if not risk or risk <= 0 or i + 1 >= len(bars):
         return None
     e = bars[i]["c"]
     s = 1 if direction == "long" else -1
-    stop = e - s * a
-    tgt = None if exit_ == "t12" else e + s * a * (1 if exit_ == "1R" else 2)
-    last = e
+    tgt = None if exit_ == "t12" else e + s * risk * (1 if exit_ == "1R" else 2)
+    cost_r = cost_px / risk
+    last, mae, mfe = e, 0.0, 0.0
     for j in range(i + 1, min(i + 1 + HOLD, len(bars))):
         b = bars[j]
         if b["t"] - bars[j - 1]["t"] != BAR:
             break  # hueco (cierre de futuros, falta de data): sale al último cierre
-        hit_stop = (b["l"] <= stop) if s > 0 else (b["h"] >= stop)
-        if hit_stop:
-            return -1.0 - cost_r
+        adv = (e - b["l"]) / risk if s > 0 else (b["h"] - e) / risk
+        fav = (b["h"] - e) / risk if s > 0 else (e - b["l"]) / risk
+        mae, mfe = max(mae, adv), max(mfe, fav)
+        if adv >= 1:
+            return -1.0 - cost_r, min(mae, 1.0), mfe
         if tgt is not None and ((b["h"] >= tgt) if s > 0 else (b["l"] <= tgt)):
-            return (1.0 if exit_ == "1R" else 2.0) - cost_r
+            return (1.0 if exit_ == "1R" else 2.0) - cost_r, mae, mfe
         last = b["c"]
-    return s * (last - e) / a - cost_r
+    return s * (last - e) / risk - cost_r, mae, mfe
+
+
+def outcome(bars, i, direction, exit_, cost_px):
+    """Stop fijo de la búsqueda: 1 ATR5."""
+    return simulate(bars, i, direction, exit_, labstats.num(bars[i].get("atr5")), cost_px)
+
+
+# ---------------------------------------------------------------- etapa 2: stops
+
+# niveles que protegen cada condición de la regla
+LEVEL_FIELDS = {"vwap": ("vwap",), "e200": ("ema200",), "do": ("do",), "pd": ("pdh", "pdl"),
+                "on": ("onh", "onl"), "ib": ("ibh", "ibl"), "va": ("vah", "poc", "val"),
+                "asia": ("asH", "asL"), "ldn": ("loH", "loL"), "ema": ("ema20", "ema50")}
+STOPS = ("0.5atr", "1atr", "1.5atr", "swing3", "swing5", "nivel")
+
+
+def stop_risk(bars, i, direction, kind, conds):
+    """Distancia al stop (precio) de la variante `kind`, o None si no aplica a esta señal.
+    Los stops estructurales solo valen entre 0.2 y 3 ATR5 (más cerca es ruido, más lejos no
+    se opera)."""
+    a = labstats.num(bars[i].get("atr5"))
+    if not a:
+        return None
+    e = bars[i]["c"]
+    s = 1 if direction == "long" else -1
+    if kind.endswith("atr"):
+        return float(kind[:-3]) * a
+    if kind.startswith("swing"):
+        k = int(kind[5:])
+        win = bars[max(0, i - k + 1): i + 1]
+        px = min(b["l"] for b in win) if s > 0 else max(b["h"] for b in win)
+        r = s * (e - px) + 0.1 * a
+    else:  # nivel: el nivel de la regla más cercano del lado que protege, + 0.1 ATR5
+        lv = []
+        for c in conds:
+            for f in LEVEL_FIELDS.get(c.split("=")[0], ()):
+                v = labstats.num(bars[i].get(f))
+                if v is not None and s * (e - v) > 0:
+                    lv.append(s * (e - v))
+        if not lv:
+            return None
+        r = min(lv) + 0.1 * a
+    return r if 0.2 * a <= r <= 3 * a else None
+
+
+def pct(xs, q):
+    if not xs:
+        return None
+    xs = sorted(xs)
+    return round(xs[min(len(xs) - 1, int(q * len(xs)))], 2)
+
+
+def excursion(sims):
+    """MAE de las ganadoras (cuánto aguantan en contra) y MFE de todas (cuánto dan)."""
+    win = [m for r, m, _ in sims if r > 0]
+    return {"maeWin": {"p50": pct(win, .5), "p75": pct(win, .75), "p90": pct(win, .9)},
+            "mfe": {"p50": pct([f for *_, f in sims], .5), "p75": pct([f for *_, f in sims], .75)}}
 
 
 def day_key(t):
@@ -279,6 +339,7 @@ class Universe:
         min_t = dt.datetime.fromisoformat(cfg.get("minDate", "2000-01-01")).replace(tzinfo=NY).timestamp()
         raw = labstats.load_tvbars(cfg)
         self.bars, self.lits, self.res, self.ctrl, self.days = {}, {}, {}, {}, {}
+        self.exc, self.cost = {}, {}
         self.last_t = 0
         self.vocab = defaultdict(set)
         for sym, bars in raw.items():
@@ -288,6 +349,7 @@ class Universe:
             tick = cfg["tick"].get(sym, 0.01)
             bits = defaultdict(int)
             res = {(d, x): [None] * len(bars) for d in DIRS for x in EXITS}
+            exc = {(d, x): {} for d in DIRS for x in EXITS}
             sess = [None] * len(bars)
             for i in range(len(bars)):
                 L = literals_of(bars, i)
@@ -295,11 +357,13 @@ class Universe:
                 for f, v in L.items():
                     bits[f"{f}={v}"] |= 1 << i
                     self.vocab[f].add(v)
-                a = labstats.num(bars[i].get("atr5"))
-                cost = cfg.get("costTicks", 2) * tick / a if a else 0
+                cost = cfg.get("costTicks", 2) * tick
                 for d in DIRS:
                     for x in EXITS:
-                        res[(d, x)][i] = outcome(bars, i, d, x, cost)
+                        o = outcome(bars, i, d, x, cost)
+                        res[(d, x)][i] = o[0] if o else None
+                        if o:
+                            exc[(d, x)][i] = (o[1], o[2])
             # control: R medio de cualquier vela de la misma sesión
             ctrl = {}
             for k, arr in res.items():
@@ -310,6 +374,8 @@ class Universe:
                         acc[sess[i]][1] += 1
                 ctrl[k] = {s: v[0] / v[1] for s, v in acc.items() if v[1]}
             self.bars[sym], self.lits[sym], self.res[sym] = bars, dict(bits), res
+            self.exc[sym] = exc
+            self.cost[sym] = cfg.get("costTicks", 2) * tick
             self.ctrl[sym] = (ctrl, sess)
             self.days[sym] = sorted({day_key(b["t"]) for b in bars})
             self.last_t = max(self.last_t, bars[-1]["t"])
@@ -359,6 +425,49 @@ class Universe:
                     continue
                 out.append((day_key(bars[i]["t"]), r, cx.get(sess[i], 0.0), f"{sym}|{bars[i]['t']}"))
         return out
+
+    def excursions(self, rule, after=None):
+        """MAE / MFE (en R del stop de 1 ATR5) de las operaciones de la regla."""
+        sims = []
+        for sym, idx in self.signals(rule["scope"], rule["conds"]).items():
+            bars, arr, ex = self.bars[sym], self.res[sym][(rule["dir"], rule["exit"])], \
+                self.exc[sym][(rule["dir"], rule["exit"])]
+            for i in idx:
+                if arr[i] is None or i not in ex or (after is not None and bars[i]["t"] <= after):
+                    continue
+                sims.append((arr[i], *ex[i]))
+        return sims
+
+    def stop_variants(self, rule, after):
+        """Etapa 2: la misma regla con cada variante de stop, solo con data forward. El control
+        de cada operación se reescala al R de su stop (control en R de 1 ATR5 x ATR5 / riesgo)."""
+        out = {}
+        for kind in STOPS:
+            tr, sims, skipped = [], [], 0
+            for sym, idx in self.signals(rule["scope"], rule["conds"]).items():
+                bars = self.bars[sym]
+                ctrl, sess = self.ctrl[sym]
+                cx = ctrl[(rule["dir"], rule["exit"])]
+                for i in idx:
+                    if bars[i]["t"] <= after:
+                        continue
+                    risk = stop_risk(bars, i, rule["dir"], kind, rule["conds"])
+                    o = simulate(bars, i, rule["dir"], rule["exit"], risk, self.cost[sym]) if risk else None
+                    if not o:
+                        skipped += 1
+                        continue
+                    a = labstats.num(bars[i].get("atr5"))
+                    tr.append((day_key(bars[i]["t"]), o[0], cx.get(sess[i], 0.0) * a / risk))
+                    sims.append(o)
+            st = summarize(tr)
+            st["skipped"] = skipped
+            st.update(excursion(sims))
+            out[kind] = st
+        ok = {k: v for k, v in out.items() if v["n"] >= JUDGE["minN"] and v.get("lb") is not None}
+        pick = max(ok, key=lambda k: ok[k]["lb"]) if ok else None
+        return {"variants": out, "pick": pick,
+                "nota": "elegir por lb con n >= minN; si el pick cambia de una semana a otra, "
+                        "quedarse con el stop de la búsqueda (1atr)"}
 
     def trades(self, rule, after=None):
         return self.trades_from(self.signals(rule["scope"], rule["conds"]), rule["dir"], rule["exit"], after)
@@ -474,6 +583,7 @@ def mine(U, ledger):
                 break
         if dup:
             continue
+        st = dict(st, **excursion(U.excursions(rule)))
         new.append(register(ledger, rule, U.last_t, "minero", None, st))
         known.add(rid)
         open_keys[rid] = (rule["dir"], keys)
@@ -499,6 +609,7 @@ def judge(U, ledger, today):
         if e["status"] in ("muerta", "retirada"):
             continue
         st = stats_of(U.trades(e["rule"], after=e["registeredAt"]))
+        st.update(excursion(U.excursions(e["rule"], after=e["registeredAt"])))
         e["forward"] = st
         if st["n"] and st["days"] >= JUDGE["minDays"] and st["n"] >= JUDGE["minN"]:
             judged.append(e)
@@ -520,6 +631,8 @@ def judge(U, ledger, today):
             e["status"] = "candidato"  # perdió el edge; sigue en prueba
         elif age >= JUDGE["staleDays"] and prev != "edge":
             e["status"] = "muerta"  # 30 días sin confirmarse
+        if e["status"] == "edge":
+            e["stops"] = U.stop_variants(e["rule"], e["registeredAt"])
         if e["status"] != prev:
             e["history"].append({"date": today, "from": prev, "to": e["status"],
                                  "fwd": {k: f.get(k) for k in ("n", "days", "expR", "lb", "q")}})
@@ -622,7 +735,7 @@ def main():
     def row(e):
         return {"id": e["id"], "regla": describe(e["rule"]), "source": e["source"], "why": e.get("why"),
                 "registeredIso": e["registeredIso"], "status": e["status"],
-                "inSample": e.get("inSample"), "forward": e.get("forward")}
+                "inSample": e.get("inSample"), "forward": e.get("forward"), "stops": e.get("stops")}
 
     act = [e for e in ledger["entries"] if e["status"] in ("candidato", "edge")]
     act.sort(key=lambda e: (e["status"] != "edge", -((e.get("forward") or {}).get("tEdge") or 0)))

@@ -127,6 +127,15 @@ no da ninguna por buena hasta que se sostenga en velas que no existían cuando s
    python3 lab/discovery.py --retire D-xxxxxxxxxx --why "..."
    ```
 
+**Stops.** En la búsqueda todas las reglas usan el mismo stop, 1 ATR5 desde la entrada, para que se puedan
+comparar entre sí y no multiplicar las pruebas. Cada regla guarda su `maeWin` (p50 / p75 / p90 de lo que
+fueron en contra las ganadoras, en R de ese stop) y su `mfe` (lo que dieron a favor). **Etapa 2**: cuando una
+regla llega a `edge`, `stops` la mide solo con data forward con `0.5atr`, `1atr`, `1.5atr`, `swing3` / `swing5`
+(extremo de las últimas 3 / 5 velas + 0.1 ATR5) y `nivel` (el nivel de la regla más cercano del lado que
+protege, p. ej. VWAP o PDL, + 0.1 ATR5); los estructurales solo valen entre 0.2 y 3 ATR5 (`skipped` cuenta
+las señales donde no aplica). `pick` = la de mejor lb con n ≥ 30. Si el pick cambia de una semana a otra, se
+queda el de la búsqueda.
+
 El **control** es entrar en cualquier vela de la misma sesión, símbolo, dirección y salida; la prueba es sobre
 `R − control` (`tEdge`, `p`), no sobre el R crudo, para no premiar una semana que solo subió. Error típico
 agrupado por día. `live/discovery.json`: `edge`, `candidatos` (con `inSample` y `forward`), `cambios7d`,
