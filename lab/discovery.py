@@ -34,7 +34,9 @@ Uso:
   python3 lab/discovery.py --literals      # lista las condiciones válidas
 Python 3.11 stdlib.
 """
+import bisect
 import datetime as dt
+import glob
 import hashlib
 import itertools
 import json
@@ -61,7 +63,7 @@ SCOPES = {"IDX": ("NQ", "ES", "YM"), "CRYPTO": ("ETH", "BTC")}
 
 # filtro del minero (in-sample: solo decide qué se registra, no qué es edge)
 MINE = {"minN": 40, "minDays": 8, "minExpR": 0.05, "maxP": 0.01, "beam": 30,
-        "maxNewPerRun": 8, "maxOpen": 60, "overlap": 0.5}
+        "maxLits": 60, "maxNewPerRun": 8, "maxOpen": 60, "overlap": 0.5}
 # juez (forward, solo velas posteriores al registro)
 JUDGE = {"minN": 30, "minDays": 10, "q": 0.10, "deadDays": 10, "staleDays": 30}
 
@@ -143,6 +145,114 @@ def literals_of(bars, i):
     out["newx"] = ("hod" if hod is not None and b["h"] >= hod else
                    "lod" if lod is not None and b["l"] <= lod else "none")
     return out
+
+
+# ================================================================ otros indicadores
+
+# eventos que cuentan si pasaron en las últimas N velas (incluida la de la señal)
+RECENT = 3
+KL_EV = {"SWEEP": "sweep", "REJECT": "reject", "FAILED_BREAK": "fail", "ACCEPT_UP": "accUp",
+         "ACCEPT_DOWN": "accDn", "RETEST": "retest"}
+REV_EV = {"BUY": "buy", "SELL": "sell", "SWEEP_LONG": "swL", "SWEEP_SHORT": "swS",
+          "MSS_LONG": "mssL", "MSS_SHORT": "mssS"}
+ZN_EV = {"BOS_UP": "bosUp", "BOS_DOWN": "bosDn", "CHOCH_UP": "chochUp", "CHOCH_DOWN": "chochDn",
+         "IFVG_UP": "ifvgUp", "IFVG_DOWN": "ifvgDn", "SWEEP_TURN_UP": "swTurnUp", "SWEEP_TURN_DOWN": "swTurnDn"}
+
+
+def known_at(t_ms):
+    """Segundo en que el evento ya se conoce. Los eventos alineados a la vela (t = apertura)
+    se calculan al cierre de esa vela; los demás (alertas intrabar) en su propio t."""
+    t = int(t_ms // 1000)
+    return t + BAR if t % BAR == 0 else t
+
+
+class Context:
+    """Estado de los otros indicadores en cada vela, sin mirar al futuro: solo eventos que ya
+    se conocían al cierre de la vela de la señal.
+      klReg / klAlign  régimen y alineación de TDL KL (5m), el último
+      klEv             toque de nivel de TDL KL en las últimas 3 velas: sweep / reject / fail / accUp / accDn / retest
+      cisd             CISD de TDL KL (5m / 15m) en las últimas 3 velas: up / dn
+      fvg              TDL KL: toque de FVG / iFVG o iFVG nuevo en las últimas 3 velas, con su dirección
+      rev              señal de TDL REV en las últimas 3 velas: buy / sell / swL / swS / mssL / mssS
+      po3 / po3Dir     fase de TDL PO3 (4H) y su dirección, la última
+      zn / znPlan      estructura de TDL ZN en las últimas 6 velas (bosUp, chochDn, ifvgUp...) y su plan
+      plan             sesgo del plan pre-NY de Trader OS (solo desde las 09:00 ET de ese día)
+      zona             zona de Mi Mesa tocada en las últimas 3 velas: long / short"""
+
+    def __init__(self, cfg):
+        self.st = defaultdict(lambda: defaultdict(list))  # sym -> feature -> [(known, value)]
+        for path in sorted(glob.glob(os.path.join(ROOT, "events", "*.jsonl"))):
+            with open(path, encoding="utf-8") as f:
+                for line in f:
+                    try:
+                        e = json.loads(line)
+                    except ValueError:
+                        continue
+                    d = e.get("data") or {}
+                    t = labstats.num(e.get("t") or d.get("time"))
+                    sym = labstats.norm_sym(e.get("sym") or d.get("ticker"), cfg)
+                    if not t or sym not in cfg["symbols"]:
+                        continue
+                    k = known_at(t)
+                    src, ev, tf = str(e.get("src") or "").lower(), str(e.get("event") or ""), str(e.get("tf") or "")
+                    S = self.st[sym]
+                    if src == "tdl_kl":
+                        if tf == "5" and d.get("regime"):
+                            S["klReg"].append((k, str(d["regime"])))
+                        if tf == "5" and d.get("align"):
+                            S["klAlign"].append((k, str(d["align"])))
+                        if tf == "5" and ev in KL_EV:
+                            S["~klEv"].append((k, KL_EV[ev]))
+                        if ev in ("CISD_UP", "CISD_DOWN") and tf in ("5", "15"):
+                            S["~cisd"].append((k, "up" if ev.endswith("UP") else "dn"))
+                        if ev in ("FVG_TOUCH", "IFVG_TOUCH", "IFVG_NEW"):
+                            dr = "Up" if labstats.num(d.get("dir")) == 1 else "Dn"
+                            S["~fvg"].append((k, {"FVG_TOUCH": "fvg", "IFVG_TOUCH": "ifvg",
+                                                  "IFVG_NEW": "ifvgNew"}[ev] + dr))
+                    elif src == "tdl_rev" and ev in REV_EV:
+                        S["~rev"].append((k, REV_EV[ev]))
+                    elif src == "tdl_po3" and ev == "PHASE_CHANGE" and d.get("phase"):
+                        S["po3"].append((k, str(d["phase"]).lower()))
+                        if d.get("dir"):
+                            S["po3Dir"].append((k, str(d["dir"])))
+                    elif src == "tdl_zn":
+                        if ev in ZN_EV:
+                            S["~~zn"].append((k, ZN_EV[ev]))
+                        if d.get("plan"):
+                            S["znPlan"].append((k, str(d["plan"])))
+        zones, _ = labstats.load_zone_events(cfg)
+        for sym, evs in zones.items():
+            for e in evs:
+                if e.get("ev") == "tocada" and e.get("side") in ("long", "short"):
+                    self.st[sym]["~zona"].append((known_at(e["t"]), e["side"]))
+        for S in self.st.values():
+            for v in S.values():
+                v.sort()
+        self.plans = labstats.load_plans(cfg)
+
+    def at(self, sym, t_close):
+        """{feature: valor} con lo que se sabía al cierre (t_close) de una vela."""
+        out = {}
+        for feat, arr in self.st.get(sym, {}).items():
+            i = bisect.bisect_right(arr, (t_close, "\uffff")) - 1
+            if i < 0:
+                if feat.startswith("~"):
+                    out[feat.lstrip("~")] = "none"
+                continue
+            k, v = arr[i]
+            name = feat.lstrip("~")
+            if feat.startswith("~~"):
+                out[name] = v if t_close - k < 6 * BAR else "none"
+            elif feat.startswith("~"):
+                out[name] = v if t_close - k < RECENT * BAR else "none"
+            elif t_close - k < 4 * 3600 or name in ("po3", "po3Dir"):
+                out[name] = v  # estado: vale mientras no esté viejo (PO3 es de 4H)
+        ny = dt.datetime.fromtimestamp(t_close, NY)
+        if ny.hour >= 9:
+            b = self.plans.get((sym, ny.date().isoformat()))
+            if b:
+                out["plan"] = str(b)
+        return out
 
 
 # ================================================================ simulación
@@ -338,6 +448,7 @@ class Universe:
         self.cfg = cfg
         min_t = dt.datetime.fromisoformat(cfg.get("minDate", "2000-01-01")).replace(tzinfo=NY).timestamp()
         raw = labstats.load_tvbars(cfg)
+        ctx = Context(cfg)
         self.bars, self.lits, self.res, self.ctrl, self.days = {}, {}, {}, {}, {}
         self.exc, self.cost = {}, {}
         self.last_t = 0
@@ -353,6 +464,7 @@ class Universe:
             sess = [None] * len(bars)
             for i in range(len(bars)):
                 L = literals_of(bars, i)
+                L.update(ctx.at(sym, bars[i]["t"] + BAR))
                 sess[i] = L["sess"]
                 for f, v in L.items():
                     bits[f"{f}={v}"] |= 1 << i
@@ -521,7 +633,14 @@ def mine(U, ledger):
                         ok.append(({"scope": scope, "dir": d, "exit": x, "conds": list(conds)}, tr, st))
             return res
 
-        lits = [c for c in vocab if ev((c,)) is not None]
+        # para combinar se usan las MAX_LITS condiciones sueltas más fuertes (en cualquier dirección
+        # y salida): mantiene el costo acotado aunque se agreguen indicadores
+        single = {}
+        for c in vocab:
+            res = ev((c,))
+            if res:
+                single[c] = max(abs(st["tEdge"]) for st in res.values())
+        lits = sorted(sorted(single, key=lambda c: -single[c])[:MINE["maxLits"]])
         pair_t = defaultdict(list)
         for a, b in itertools.combinations(lits, 2):
             if a.split("=")[0] == b.split("=")[0]:

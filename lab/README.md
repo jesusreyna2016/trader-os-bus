@@ -110,7 +110,12 @@ no da ninguna por buena hasta que se sostenga en velas que no existían cuando s
 
 1. **Minero** (una vez cada 20 h, dentro de la Action `lab`): reglas de 1 a 3 condiciones (`vwap`, `ema`,
    `e200`, `htf`, `pd`, `on`, `ib`, `va`, `asia`, `ldn`, `do`, `dpos`, `chop`, `stretch`, `regime`, `smt`,
-   `ibBrk`, `sess`, `mom`, `bar`, `newx`; `--literals` las lista) × largo / corto × salida `1R` / `2R` /
+   `ibBrk`, `sess`, `mom`, `bar`, `newx`, y de los otros indicadores: `klReg` / `klAlign` (TDL KL), `klEv`
+   (sweep, reject, fail, accUp / accDn, retest de TDL KL en las últimas 3 velas), `cisd`, `fvg` (toque de FVG /
+   iFVG o iFVG nuevo), `rev` (señal de TDL REV), `po3` / `po3Dir` (TDL PO3 4H), `zn` / `znPlan` (TDL ZN, últimas
+   6 velas), `plan` (sesgo pre-NY, desde las 09:00 ET) y `zona` (zona de Mi Mesa tocada); `--literals` las
+   lista. Solo cuenta lo que ya se sabía al cierre de la vela de la señal; para combinar se usan las 60
+   condiciones sueltas más fuertes) × largo / corto × salida `1R` / `2R` /
    `t12` (stop 1 ATR5, máx. 12 velas). Por símbolo y en grupo (`IDX` = NQ+ES+YM, `CRYPTO` = ETH+BTC).
    Entrada al cierre de la vela donde la regla se vuelve cierta, enfriamiento de 6 velas.
 2. **Registro** (`state/discovery.json`): lo que pasa el filtro (n ≥ 40, ≥ 8 días, E[R] ≥ 0.05, lb > 0,
