@@ -166,6 +166,37 @@ def known_at(t_ms):
     return t + BAR if t % BAR == 0 else t
 
 
+def load_scalp(cfg):
+    """Señales de Scalp CC (scalp-cc-bus/signals) de 1 a 5 minutos: [(sym, known, 'retestL'...)].
+    En la Action se clona en _scalp/; SCALP_DIR lo sobrescribe."""
+    cands = [os.environ.get("SCALP_DIR"), os.path.join(ROOT, "_scalp", "signals"),
+             os.path.join(os.path.dirname(ROOT), "scalp-cc-bus", "signals"),
+             os.path.join(os.path.dirname(ROOT), "jesusreyna2016", "scalp-cc-bus", "signals")]
+    d = next((c for c in cands if c and os.path.isdir(c)), None)
+    out, seen = [], set()
+    if not d:
+        return out
+    for path in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                r = e.get("raw") or e
+                if (e.get("evt") or r.get("evt")) != "signal" or str(e.get("tf") or r.get("tf")) not in ("1", "2", "3", "5"):
+                    continue
+                sym = labstats.norm_sym(e.get("sym") or r.get("sym"), cfg)
+                ts = labstats.num(e.get("ts") or r.get("ts"))
+                kind, side = str(r.get("kind") or "").lower(), str(r.get("side") or "").upper()
+                uid = e.get("uid") or e.get("sigId") or r.get("sigId")
+                if sym not in cfg["symbols"] or not ts or not kind or side not in ("LONG", "SHORT") or uid in seen:
+                    continue
+                seen.add(uid)
+                out.append((sym, int(ts // 1000), kind + ("L" if side == "LONG" else "S")))
+    return out
+
+
 class Context:
     """Estado de los otros indicadores en cada vela, sin mirar al futuro: solo eventos que ya
     se conocían al cierre de la vela de la señal.
@@ -177,7 +208,8 @@ class Context:
       po3 / po3Dir     fase de TDL PO3 (4H) y su dirección, la última
       zn / znPlan      estructura de TDL ZN en las últimas 6 velas (bosUp, chochDn, ifvgUp...) y su plan
       plan             sesgo del plan pre-NY de Trader OS (solo desde las 09:00 ET de ese día)
-      zona             zona de Mi Mesa tocada en las últimas 3 velas: long / short"""
+      zona             zona de Mi Mesa tocada en las últimas 3 velas: long / short
+      scalp            señal de Scalp CC (1-5 min) en las últimas 3 velas: retestL / ifvgS ..."""
 
     def __init__(self, cfg):
         self.st = defaultdict(lambda: defaultdict(list))  # sym -> feature -> [(known, value)]
@@ -220,6 +252,8 @@ class Context:
                             S["~~zn"].append((k, ZN_EV[ev]))
                         if d.get("plan"):
                             S["znPlan"].append((k, str(d["plan"])))
+        for e in load_scalp(cfg):
+            self.st[e[0]]["~scalp"].append((e[1], e[2]))
         zones, _ = labstats.load_zone_events(cfg)
         for sym, evs in zones.items():
             for e in evs:
