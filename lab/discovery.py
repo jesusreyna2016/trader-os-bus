@@ -38,6 +38,7 @@ import bisect
 import datetime as dt
 import glob
 import hashlib
+import heapq
 import itertools
 import json
 import math
@@ -64,6 +65,9 @@ SCOPES = {"IDX": ("NQ", "ES", "YM"), "CRYPTO": ("ETH", "BTC")}
 # filtro del minero (in-sample: solo decide qué se registra, no qué es edge)
 MINE = {"minN": 40, "minDays": 8, "minExpR": 0.05, "maxP": 0.01, "beam": 30,
         "maxLits": 60, "maxNewPerRun": 8, "maxOpen": 60, "overlap": 0.5}
+# arranque: mientras un grupo tiene menos de MINE["minDays"] días, se registran pocas reglas con un
+# filtro más suave (tier "temprano"). Igual tienen que pasar el mismo juez forward para ser edge.
+EARLY = {"minN": 20, "minDays": 2, "minExpR": 0.1, "maxNewPerRun": 4}
 # juez (forward, solo velas posteriores al registro)
 JUDGE = {"minN": 30, "minDays": 10, "q": 0.10, "deadDays": 10, "staleDays": 30}
 
@@ -440,14 +444,22 @@ def summarize(trades):
             return float("inf")
         return math.sqrt(sum((s - c * m) ** 2 for s, c in vals_by_day) * k / (k - 1)) / n
 
-    se = cl_se(by.values(), mean)
+    # error típico: el mayor entre el agrupado por día y el de operaciones sueltas (con pocos días
+    # el agrupado sale ridículamente chico)
+    def iid_se(vals):
+        if n < 2:
+            return float("inf")
+        m = sum(vals) / n
+        return math.sqrt(sum((v - m) ** 2 for v in vals) / (n - 1) / n)
+
+    se = max(cl_se(by.values(), mean), iid_se([r for _, r, _ in trades]))
     # la prueba es sobre la ventaja frente al control (R - control), no sobre el R crudo:
     # si el mercado subió toda la semana, comprar cualquier cosa da R > 0
     eb = defaultdict(lambda: [0.0, 0])
     for d, r, c in trades:
         eb[d][0] += r - c
         eb[d][1] += 1
-    se_e = cl_se(eb.values(), mean - ctrl)
+    se_e = max(cl_se(eb.values(), mean - ctrl), iid_se([r - c for _, r, c in trades]))
     t = (mean - ctrl) / se_e if se_e and math.isfinite(se_e) else 0.0
     wins = sum(1 for _, r, _ in trades if r > 0)
     gw = sum(r for _, r, _ in trades if r > 0)
@@ -638,23 +650,30 @@ def mine(U, ledger):
     open_rules = {e["id"]: e["rule"]["conds"] for e in open_}
     tests = 0
     ok = []
+    explore = []  # las mejores por tEdge aunque no pasen el filtro (solo para mirar)
 
-    def passes(st):
+    def passes(st, early):
+        if early:
+            return (st["n"] >= EARLY["minN"] and st["days"] >= EARLY["minDays"] and st["expR"] >= EARLY["minExpR"]
+                    and (st["lb"] or 0) > 0 and st["edgeVsCtrl"] > 0)
         return (st["n"] >= MINE["minN"] and st["days"] >= MINE["minDays"] and st["expR"] >= MINE["minExpR"]
                 and (st["lb"] or 0) > 0 and st["edgeVsCtrl"] > 0 and st["p"] <= MINE["maxP"])
 
     for scope in U.scopes():
         syms = U.syms(scope)
         ndays = len({d for s in syms for d in U.days[s]})
-        if ndays < MINE["minDays"]:
+        if ndays < EARLY["minDays"]:
             continue
-        vocab = sorted({c for s in syms for c in U.lits[s]})
+        early = ndays < MINE["minDays"]
+        min_n = EARLY["minN"] if early else MINE["minN"]
+        # "=none" (no hubo evento) no es un patrón: queda fuera del minero
+        vocab = sorted({c for s in syms for c in U.lits[s] if not c.endswith("=none")})
 
         def ev(conds):
             """Mide la regla en las 6 combinaciones dirección x salida. None si n < minN."""
             nonlocal tests
             sig = U.signals(scope, conds)
-            if sum(len(v) for v in sig.values()) < MINE["minN"]:
+            if sum(len(v) for v in sig.values()) < min_n:
                 return None
             res = {}
             for d in DIRS:
@@ -663,8 +682,15 @@ def mine(U, ledger):
                     tr = U.trades_from(sig, d, x)
                     st = stats_of(tr)
                     res[(d, x)] = st
-                    if passes(st):
-                        ok.append(({"scope": scope, "dir": d, "exit": x, "conds": list(conds)}, tr, st))
+                    if st["n"] >= min_n and st["days"] >= 2 and st["edgeVsCtrl"] > 0:
+                        item = (st["tEdge"], tests, {"scope": scope, "dir": d, "exit": x, "conds": list(conds)}, st)
+                        if len(explore) < 40:
+                            heapq.heappush(explore, item)
+                        elif item[0] > explore[0][0]:
+                            heapq.heapreplace(explore, item)
+                    if passes(st, early):
+                        ok.append(({"scope": scope, "dir": d, "exit": x, "conds": list(conds)}, tr,
+                                   dict(st, tier="temprano" if early else "normal")))
             return res
 
         # para combinar se usan las MAX_LITS condiciones sueltas más fuertes (en cualquier dirección
@@ -714,10 +740,12 @@ def mine(U, ledger):
         simple.append(sub or z)
     ok = simple
     room = max(0, MINE["maxOpen"] - len(open_))
-    new = []
+    new, n_early = [], 0
     for rule, tr, st in ok:
         if len(new) >= min(room, MINE["maxNewPerRun"]):
             break
+        if st.get("tier") == "temprano" and n_early >= EARLY["maxNewPerRun"]:
+            continue
         rid = rule_id(rule)
         if rid in known:
             continue
@@ -738,11 +766,19 @@ def mine(U, ledger):
             continue
         st = dict(st, **excursion(U.excursions(rule)))
         new.append(register(ledger, rule, U.last_t, "minero", None, st))
+        n_early += st.get("tier") == "temprano"
         known.add(rid)
         open_keys[rid] = (rule["dir"], keys)
         open_rules[rid] = rule["conds"]
     top = [{"rule": r, **st} for r, _, st in ok[:15]]
-    return new, top, tests
+    # exploración: sin duplicar la misma regla con otra salida
+    seen, expl = set(), []
+    for t_, _, r, st in sorted(explore, reverse=True):
+        k = (r["scope"], r["dir"], tuple(r["conds"]))
+        if k not in seen:
+            seen.add(k)
+            expl.append({"rule": r, **st})
+    return new, (top, expl[:20]), tests
 
 
 def register(ledger, rule, last_t, source, why, insample=None):
@@ -870,13 +906,15 @@ def main():
         sys.exit(f"no existe: {rid}")
 
     judge(U, ledger, today)
-    # el minero corre como mucho una vez cada 20 h (el juez, en cada corrida)
+    # el minero corre cuando entra un día nuevo de data (o cada 20 h); el juez, en cada corrida
     last_mine = ledger.get("lastMine")
-    due = "--mine" in args or not last_mine or (
+    sym_days = sum(len(v) for v in U.days.values())
+    due = "--mine" in args or not last_mine or ledger.get("lastMineSymDays") != sym_days or (
         dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last_mine)).total_seconds() > 20 * 3600
     if due:
         new, top, tests = mine(U, ledger)
         ledger["lastMine"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+        ledger["lastMineSymDays"] = sym_days
         judge(U, ledger, today)  # las nuevas arrancan con forward vacío
     else:
         new, top, tests = [], None, None
@@ -898,10 +936,12 @@ def main():
         "_writer": "lab-discovery", "asOf": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "lastBar": dt.datetime.fromtimestamp(U.last_t, dt.timezone.utc).isoformat(timespec="minutes") if U.last_t else None,
         "data": {s: len(U.days[s]) for s in U.bars},
-        "waiting": {"minDays": MINE["minDays"],
+        "waiting": {"minDays": MINE["minDays"], "earlyMinDays": EARLY["minDays"],
                     "listos": [sc for sc in U.scopes()
-                               if len({d for s in U.syms(sc) for d in U.days[s]}) >= MINE["minDays"]]},
-        "rules": {"mine": MINE, "judge": JUDGE, "exits": EXITS, "hold": HOLD, "cooldown": COOLDOWN},
+                               if len({d for s in U.syms(sc) for d in U.days[s]}) >= MINE["minDays"]],
+                    "temprano": [sc for sc in U.scopes()
+                                 if EARLY["minDays"] <= len({d for s in U.syms(sc) for d in U.days[s]}) < MINE["minDays"]]},
+        "rules": {"mine": MINE, "early": EARLY, "judge": JUDGE, "exits": EXITS, "hold": HOLD, "cooldown": COOLDOWN},
         "lastMine": ledger.get("lastMine"),
         "testsThisRun": tests,
         "counts": dict(counts),
@@ -911,16 +951,21 @@ def main():
         "cambios7d": [{"id": e["id"], "regla": describe(e["rule"]), **e["history"][-1]} for e in recent],
     }
     if top is not None:
+        top, expl = top
         report["topInSample"] = [{"regla": describe(t["rule"]), **{k: v for k, v in t.items() if k != "rule"}}
                                  for t in top]
+        report["exploracion"] = [{"regla": describe(t["rule"]), "rule": t["rule"],
+                                  **{k: v for k, v in t.items() if k != "rule"}} for t in expl]
     else:
         try:
             with open(REPORT, encoding="utf-8") as f:
                 prev = json.load(f)
             report["topInSample"] = prev.get("topInSample", [])
+            report["exploracion"] = prev.get("exploracion", [])
             report["testsThisRun"] = prev.get("testsThisRun")
         except (OSError, ValueError):
             report["topInSample"] = []
+            report["exploracion"] = []
     if dry:
         print(json.dumps({k: report[k] for k in ("data", "waiting", "testsThisRun", "counts")}, indent=1))
         print(f"nuevas: {[describe(e['rule']) for e in new]}")

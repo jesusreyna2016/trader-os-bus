@@ -378,7 +378,7 @@ def features(b, d, sym, date, t_open, ctx):
         f["pdClose"] = "mid" if 0.33 <= cp <= 0.66 else ("favor" if (cp > 0.66) == (d > 0) else "contra")
     f["news"] = ctx["news"].get(str(date), "none")
     mins = (b["t"] - t_open) // 60
-    f["time"] = "0-30" if mins < 30 else "30-60" if mins < 60 else "60-120" if mins < 120 else "120+"
+    f["time"] = ("gx-" + ses_of(b["t"]).lower()) if mins < 0 else "0-30" if mins < 30 else "30-60" if mins < 60 else "60-120" if mins < 120 else "120+"
     f["dow"] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"][date.weekday()]
     f.update(map_feats(b, d))
     return {k: v for k, v in f.items() if v is not None}
@@ -1916,6 +1916,50 @@ def kl_lab(kl_ev, minN):
 
 # ================================================================ main
 
+def globex_families(bars, sym, date, crypto, t_open, t_close, last_t, cfg, cost, kl_at, plans, news, recs):
+    """Familias que miden desde que abre la sesión, no desde las 09:30: futuros desde la apertura
+    de Globex (18:00 ET del día anterior; el domingo 18:00 abre el lunes) hasta las 16:00; crypto
+    todo el día UTC. ORB y IB de la apertura (`GX5m`, `GX15m`, `GX30m`, `GXIB`) y PB.
+    La sesión en curso ya cuenta: lo que sigue abierto (sin stop ni target) o sin llenar se
+    descarta hasta que la sesión termine, así no entra un resultado a medias."""
+    if crypto:
+        t0 = int(dt.datetime(date.year, date.month, date.day, tzinfo=dt.timezone.utc).timestamp())
+        t1 = t0 + 86400
+    else:
+        t0, t1 = at(date, "18:00", -1), t_close   # el lunes: domingo 18:00
+    gx = idx_range(bars, t0, t1)
+    if not gx:
+        return {}
+    live = last_t + BAR < t1
+    if not live and not complete(gx, t0, t1, 0.7):
+        return {}
+    ctx = {"kl": kl_at, "plans": plans, "news": news, "dayOpen": bars[gx[0]]["o"]}
+    mk = lambda k, d: features(bars[k], d, sym, date, t_open, ctx)
+    rep, out = {}, []
+    for w in cfg["orb"]["windows"]:
+        rix, sess = idx_range(bars, t0, t0 + w * 60), [i for i in gx if bars[i]["t"] >= t0 + w * 60]
+        if complete(rix, t0, t0 + w * 60, 1.0) and sess:
+            out += fam_breakout("ORB", bars, sess, rix, cfg["orb"], cost, mk, rep, f"GX{w}m")
+    t_ib = t0 + cfg["ib"]["minutes"] * 60
+    ibx, sess = idx_range(bars, t0, t_ib), [i for i in gx if bars[i]["t"] >= t_ib]
+    if complete(ibx, t0, t_ib) and sess:
+        out += fam_breakout("IBB", bars, sess, ibx, cfg["ib"], cost, mk, rep, "GXIB")
+    out += fam_pullback(bars, gx, cfg, cost, mk)
+    extra = []
+    for r in out:
+        for m, a in (r.pop("alt", None) or {}).items():
+            extra.append({**r, **a, "var": f'{r["var"]}|{m}'})
+    out += extra
+    if live:
+        out = [r for r in out if r.get("res") not in ("eod", "nofill")]
+    for r in out:
+        r.update(sym=sym, date=str(date), session="globex")
+        if "Rpx" in r:
+            r["cr"] = control(bars, gx, r, f'{sym}|{date}|{r["fam"]}|{r["var"]}|{r["ek"]}')
+    recs += out
+    return {k: v for k, v in rep.items()}
+
+
 def main():
     dry = "--dry" in sys.argv
     cfg = load_cfg()
@@ -1948,13 +1992,20 @@ def main():
         cost = cfg["costTicks"] * tick
         crypto = sym in cfg.get("crypto", [])
         vp, vp_daily = profiles_for(bars, sym, crypto, cfg) if vp_cfg else ({}, {})
-        for date in sorted({dt.datetime.fromtimestamp(b["t"], NY).date() for b in bars}):
-            if date < min_date or date.weekday() >= 5:
+        last_t = bars[-1]["t"] if bars else 0
+        # día de trading: futuros desde que abre Globex (18:00 ET del día anterior; el domingo
+        # 18:00 abre el lunes); crypto, día UTC y también fines de semana
+        for date in sorted({trading_day(b["t"], crypto) for b in bars}):
+            if date < min_date or (not crypto and date.weekday() >= 5):
                 continue
             t_open = at(date, cfg["nyOpen"].get(sym, cfg["nyOpen"]["default"]))
             t_close = at(date, cfg["nyClose"].get(sym, cfg["nyClose"]["default"]))
+            gx_rep = globex_families(bars, sym, date, crypto, t_open, t_close, last_t, cfg, cost,
+                                     kl_at, plans, news, recs)
             rth = idx_range(bars, t_open, t_close)
             if not complete(rth, t_open, t_close):
+                if gx_rep:
+                    days[f"{sym}|{date}"] = gx_rep
                 continue
             pre = [i for i, b in enumerate(bars) if b["t"] < t_open]
             pre_b = bars[pre[-1]] if pre else {}
@@ -1982,7 +2033,6 @@ def main():
                          fam_sweep(bars, rth, pre_b, date, t_open, cfg, cost, mk, rep)]
                 recs += [dict(r, sym=sym, date=str(date)) for r in
                          fam_va80(bars, rth, pre_b, cfg, cost, mk, rep)]
-            recs += [dict(r, sym=sym, date=str(date)) for r in fam_pullback(bars, rth, cfg, cost, mk)]
             if vp_cfg and date in vp:
                 own, day_ix = vp[date]
                 profs = {}
@@ -2007,6 +2057,7 @@ def main():
                     recs += [dict(r, sym=sym, date=str(date)) for r in fam_value_edge(pid, P, bars, rth, cfg, cost, mk, rep)]
                 recs += [dict(r, sym=sym, date=str(date)) for r in
                          fam_naked_poc(bars, rth, vp_daily, date, own.get("PW"), cfg, cost, mk, rep)]
+            rep.update(gx_rep)
             days[f"{sym}|{date}"] = rep
             extra = []
             for r in recs[n0:]:
