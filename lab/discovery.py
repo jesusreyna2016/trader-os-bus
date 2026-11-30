@@ -213,7 +213,10 @@ class Context:
       zn / znPlan      estructura de TDL ZN en las últimas 6 velas (bosUp, chochDn, ifvgUp...) y su plan
       plan             sesgo del plan pre-NY de Trader OS (solo desde las 09:00 ET de ese día)
       zona             zona de Mi Mesa tocada en las últimas 3 velas: long / short
-      scalp            señal de Scalp CC (1-5 min) en las últimas 3 velas: retestL / ifvgS ..."""
+      scalp            señal de Scalp CC (1-5 min) en las últimas 3 velas: retestL / ifvgS ...
+      cxConv, cxNews, cxConflict, cxWhip, cxThesis, cxVerdict
+                       contexto del último plan de Trader OS publicado (convicción, riesgo de noticias,
+                       conflicto de marcos, riesgo de latigazo, tesis, veredicto)"""
 
     def __init__(self, cfg):
         self.st = defaultdict(lambda: defaultdict(list))  # sym -> feature -> [(known, value)]
@@ -267,6 +270,54 @@ class Context:
             for v in S.values():
                 v.sort()
         self.plans = labstats.load_plans(cfg)
+        self._load_plan_context(cfg)
+
+    def _load_plan_context(self, cfg):
+        """Contexto del plan de Trader OS (pre-asia / pre-london / pre-ny y crypto), desde la hora en
+        que se publicó (generatedAt): convicción, riesgo de noticias, conflicto de marcos, riesgo de
+        latigazo, tesis y veredicto. Cada uno vale hasta 20 h o hasta el plan siguiente."""
+        paths = glob.glob(os.path.join(ROOT, "plans", "*.json")) + glob.glob(os.path.join(ROOT, "plans", "crypto", "*.json"))
+        for path in paths:
+            try:
+                with open(path, encoding="utf-8") as f:
+                    p = json.load(f)
+            except (OSError, ValueError):
+                continue
+            g = p.get("generatedAt")
+            if not g or not isinstance(p.get("instruments"), dict):
+                continue
+            try:
+                k = int(dt.datetime.fromisoformat(str(g).replace("Z", "+00:00")).timestamp())
+            except ValueError:
+                continue
+            nr = p.get("newsRisk")
+            news = str(nr.get("level")).lower() if isinstance(nr, dict) and nr.get("level") else None
+            for raw, ins in p["instruments"].items():
+                sym = labstats.norm_sym(raw, cfg)
+                if sym not in cfg["symbols"] or not isinstance(ins, dict):
+                    continue
+                S = self.st[sym]
+                if ins.get("conviction"):
+                    S["^cxConv"].append((k, str(ins["conviction"]).lower()))
+                if news:
+                    S["^cxNews"].append((k, news))
+                fc = ins.get("frameConflict")
+                if isinstance(fc, dict) and "on" in fc:
+                    S["^cxConflict"].append((k, "on" if fc["on"] else "off"))
+                wr = ins.get("whipsawRisk")
+                sc = labstats.num(wr.get("score")) if isinstance(wr, dict) else None
+                if sc is not None:
+                    S["^cxWhip"].append((k, "low" if sc < 0.4 else "high" if sc >= 0.55 else "mid"))
+                ta = ins.get("thesisAlign")
+                if isinstance(ta, dict) and ta.get("state"):
+                    S["^cxThesis"].append((k, str(ta["state"]).lower()))
+                vd = ins.get("verdict")
+                if isinstance(vd, dict) and vd.get("signal"):
+                    S["^cxVerdict"].append((k, str(vd["signal"]).lower()))
+        for S in self.st.values():
+            for f, v in S.items():
+                if f.startswith("^"):
+                    v.sort()
 
     def at(self, sym, t_close):
         """{feature: valor} con lo que se sabía al cierre (t_close) de una vela."""
@@ -283,6 +334,9 @@ class Context:
                 out[name] = v if t_close - k < 6 * BAR else "none"
             elif feat.startswith("~"):
                 out[name] = v if t_close - k < RECENT * BAR else "none"
+            elif feat.startswith("^"):
+                if t_close - k < 20 * 3600:
+                    out[feat[1:]] = v  # contexto del plan
             elif t_close - k < 4 * 3600 or name in ("po3", "po3Dir"):
                 out[name] = v  # estado: vale mientras no esté viejo (PO3 es de 4H)
         ny = dt.datetime.fromtimestamp(t_close, NY)

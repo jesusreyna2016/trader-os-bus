@@ -121,7 +121,8 @@ no da ninguna por buena hasta que se sostenga en velas que no existían cuando s
    `ibBrk`, `sess`, `mom`, `bar`, `newx`, y de los otros indicadores: `klReg` / `klAlign` (TDL KL), `klEv`
    (sweep, reject, fail, accUp / accDn, retest de TDL KL en las últimas 3 velas), `cisd`, `fvg` (toque de FVG /
    iFVG o iFVG nuevo), `rev` (señal de TDL REV), `po3` / `po3Dir` (TDL PO3 4H), `zn` / `znPlan` (TDL ZN, últimas
-   6 velas), `plan` (sesgo pre-NY, desde las 09:00 ET) `zona` (zona de Mi Mesa tocada) y `scalp` (señal de Scalp CC de 1 a 5 min: `retestL`, `ifvgS`...); `--literals` las
+   6 velas), `cx*` (contexto del último plan de Trader OS: `cxConv`, `cxNews`, `cxConflict`, `cxWhip`,
+   `cxThesis`, `cxVerdict`, desde su `generatedAt`), `plan` (sesgo pre-NY, desde las 09:00 ET) `zona` (zona de Mi Mesa tocada) y `scalp` (señal de Scalp CC de 1 a 5 min: `retestL`, `ifvgS`...); `--literals` las
    lista. Solo cuenta lo que ya se sabía al cierre de la vela de la señal; para combinar se usan las 60
    condiciones sueltas más fuertes) × largo / corto × salida `1R` / `2R` /
    `t12` (stop 1 ATR5, máx. 12 velas). Por símbolo y en grupo (`IDX` = NQ+ES+YM, `CRYPTO` = ETH+BTC).
@@ -159,6 +160,21 @@ agrupado por día. `live/discovery.json`: `edge`, `candidatos` (con `inSample` y
 `newThisRun`, `topInSample` (lo mejor de la búsqueda, registrado o no) y `waiting.listos` (qué símbolos ya
 tienen los 8 días para buscar). El minero prueba miles de reglas: lo que salga in-sample es solo una
 hipótesis; vale lo que diga `forward`.
+
+## Sombra, avisos, tamaño y tus trades (`shadow.py`)
+
+Lo corre la Action `signals` cada vez que el bus sube velas (~15 min) y la Action `lab` cada hora.
+- **Sombra** (`state/shadow.json`): cada regla `edge` que se cumple en una vela nueva abre una operación en
+  papel (entrada al cierre de la vela, stop `stops.pick` o 1 ATR5, salida de la regla) y se resuelve sola.
+- **Avisos** (`live/alerts.json`): uno al abrir y otro al cerrar. `tos-health` (tradedadlog, cada 15 min)
+  los manda como push una sola vez, junto con el aviso de **TDL Feed caído** (≥ 35 min sin velas con el
+  mercado abierto) y el de "volvió". `lagMin` = demora del aviso frente al cierre de la vela.
+- **Tamaño**: `riskPerTrade` del Coach × 0.5 mientras la regla tenga < 60 operaciones forward o lb < 0.1
+  (× 1 después), con tope `dayStop / maxLossStreak` y lo que queda del día; unidades = riesgo / distancia
+  al stop. Coach en LOCKOUT o día sin presupuesto: 0.
+- **Tus trades** (`state/my-trades.jsonl`): los trades del día del Coach se acumulan y se cruzan con el
+  registro (±2 velas, misma dirección): `myTrades` en `live/discovery.json` da n, R y $ con regla edge, en
+  prueba o fuera de toda regla.
 
 ## Indicadores (`pine/`, gráfico de 5m)
 
