@@ -59,7 +59,7 @@ jobs:
             ZONES_DIR=_sa/zones/events SCALP_DIR=_scalp/signals python3 lab/discovery.py
             ZONES_DIR=_sa/zones/events SCALP_DIR=_scalp/signals python3 lab/shadow.py
             git add live/lab.json state/lab-news.json live/discovery.json state/discovery.json \
-              state/shadow.json live/alerts.json state/my-trades.jsonl
+              state/shadow.json live/alerts.json state/my-trades.jsonl state/lab-registry.json
             if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
             git commit -m "tos: lab $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin HEAD:main && exit 0
