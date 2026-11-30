@@ -1,33 +1,35 @@
 {
   "schema": "crypto-plan-1",
-  "runType": "crypto-close",
-  "builtAt": "2026-11-30T01:20:21Z",
+  "runType": "crypto-ny",
+  "builtAt": "2026-11-30T14:52:27Z",
   "date": "2026-11-30",
-  "slot": "close",
-  "validUntil": "2026-11-30T14:45:00Z",
+  "slot": "ny",
+  "validUntil": "2026-12-01T00:00:00Z",
   "dataHealth": {
-    "snapshotAgeMin": 20,
+    "snapshotAgeMin": 7,
     "stale": [],
     "missing": [
       "live/shock.json"
     ],
     "notes": [
-      "live/news.json y macro.crypto siguen con el snapshot de ayer 06:00 UTC (~19h de antiguedad): fondeo, miedo extremo y DVOL se usan con la misma cautela que las corridas de ayer. Sin titular cripto fresco (el mas nuevo tiene ~27h) con sub-tema hackeo, ETF, regulacion o liquidacion sobre ETH o BTC en las ultimas 12h.",
+      "feed, orb, regime y trendcl de ETH y BTC llegaron frescos (snapshot de ~7 min, 14:45 UTC).",
+      "move24h.py corrio sobre bars/2026-11-30.json con builtAt 14:09 UTC (~43 min mas viejo que el feed en vivo): el precio de move24h.to queda ligeramente por debajo del precio actual del feed; se usa igual, es el metodo oficial.",
+      "vs24h de las dos zonas (ETH y BTC) quedo congelado del close (against) aunque move24h se dio vuelta a SHORT: regla 7, la corrida ligera no re-puntua zonas. lint_plan.py lo marca como WARN (soft) por ser crypto-ny, no ERROR.",
+      "live/news.json y macro.crypto siguen con el snapshot de ayer 06:00 UTC (~33h de antiguedad): fondeo, miedo extremo y DVOL se usan con la misma cautela que en el close. Sin titular cripto fresco (hackeo, ETF, regulacion o liquidacion) sobre ETH o BTC en las ultimas 12h; el titular de WLFI/Trump de esta mañana no califica (no es ETH ni BTC).",
       "live/shock.json sigue sin existir en este bus: sin ventana de shock esta corrida.",
-      "El hueco del CME del viernes 27 de noviembre (1,661.48, -0.61%) sigue bajo el corte de 1.5%: no actua como iman esta ventana.",
-      "feed, orb, regime y trendcl de ETH y BTC llegaron frescos (snapshot de ~20 min).",
-      "grade_plans.py --crypto 2026-11-29 califico las dos corridas de ayer contra bars/2026-11-29.json (disponible); move24h.py corrio limpio para los 7 instrumentos."
+      "El hueco del CME del viernes 27 de noviembre (1,661.48, -0.61%) sigue bajo el corte de 1.5%: no actua como iman.",
+      "Dato de las 07:30 CT: solo PIB m/m de Canada (sin actual aun, no es USD): sin evento que module conviccion hoy."
     ]
   },
   "summary": {
-    "es": "ETH y BTC siguen el impulso de la noche (ETH +1.24% y BTC +1.54% en 24h) pero las dos llegaron a chocar con un techo denso: el VAH de ayer, el maximo del Initial Balance, el maximo de la noche y la zona dorada corta, todo apilado en un rango muy estrecho, con el indicador de regimen recien marcando rango justo ahi. Las dos ya probaron ese techo varias veces sin una sola mecha que lo supere ni un reclamo: rechazo limpio por ahora. Hay una zona A+ del metodo en las dos (reversion en contra de las 24h) pero la conviccion se queda baja: los priores de contexto de hoy (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco de CME, sin titular) llevan todos n de al menos 8 corridas y menos de 40% de acierto, igual que en cada corrida de las ultimas dos semanas. Por eso WAIT en las dos, pese al techo tan limpio. Cuentas largas de ETH y BTC siguen sobre el corte de 3 a 1, mas cargadas que ayer: riesgo de barrida si el rechazo no aguanta.",
-    "en": "ETH and BTC keep riding the overnight push (ETH +1.24% and BTC +1.54% in 24h) but both just ran into a dense ceiling: yesterday's VAH, the Initial Balance high, the overnight high and the short golden pocket, all stacked in a tight band, with the regime indicator just flipping to range right there. Both have already tested that ceiling several times with no wick through it and no reclaim: a clean rejection so far. There is an A+ zone of the method in both (reversion against the 24h move) but conviction stays low: today's context priors (neutral funding, extreme fear, DVOL rising, no CME gap, no headline) all carry at least 8 runs of sample and under 40% hit rate, same as every run of the last two weeks. So WAIT in both, despite how clean the ceiling looks. ETH and BTC long accounts are still over the 3 to 1 cutoff, more crowded than yesterday: sweep risk if the rejection does not hold."
+    "es": "La noche le dio la vuelta al plan del close: ETH y BTC barrieron por encima de sus techos (ETH incluso sobre el PDH de ayer, hasta 1,691.27) invalidando las dos zonas cortas, y luego giraron con fuerza. Las dos cerraron el ciclo de 24h en negativo (ETH -1.59%, BTC -1.6%, ayer ambas positivas) y ahora cotizan por debajo del POC de ayer, sin ninguna zona mapeada del close a tiro: AVOID en las dos hasta el remapeo de la proxima crypto-close (00:15 UTC). NQ y ES abrieron arriba a las 08:30 CT y siguen subiendo: ETH y BTC divergen del Nasdaq en esta caida, lo que resta conviccion al sesgo corto aunque el precio ya lo confirmo. Cuentas largas de ETH y BTC siguen sobre el corte de 3 a 1: con el precio cayendo, el riesgo de barrida ya se esta materializando en vez de ser solo contexto. Sin titular ni dato USD nuevo de peso esta mañana.",
+    "en": "The overnight session flipped the close plan on its head: ETH and BTC swept above their ceilings (ETH even above yesterday's PDH, up to 1,691.27) invalidating both short zones, then reversed hard. Both closed the 24h window negative (ETH -1.59%, BTC -1.6%, both positive yesterday) and now trade below yesterday's POC, with no close zone left in reach: AVOID on both until the next crypto-close (00:15 UTC) remaps zones. NQ and ES opened higher at 08:30 CT and keep climbing: ETH and BTC are diverging from the Nasdaq in this selloff, which trims conviction in the short bias even though price already confirmed it. ETH and BTC long accounts are still over the 3-to-1 cutoff: with price falling, the sweep risk is now playing out instead of staying contextual. No new USD data or headline of weight this morning."
   },
   "focus": {
     "sym": "ETHUSDT",
     "setup": {
-      "es": "ETH probo tres veces el maximo de la noche (1,664.44) sin una sola mecha que lo supere, justo en el VAH de ayer (1,666.30) y el Initial Balance High (1,665.41): techo limpio con mucha confluencia. Pero el contexto de hoy (fondeo neutral, miedo extremo, DVOL subiendo, sin hueco de CME, sin titular) tiene todos esos priores por debajo de 40% de acierto en semanas de muestra: no hay GO, solo vigilancia. Si cierra un 5m sobre 1,667.50 el rechazo se cae, no lo persigas.",
-      "en": "ETH tested the overnight high (1,664.44) three times with no wick through it, right at yesterday's VAH (1,666.30) and the Initial Balance High (1,665.41): a clean, dense ceiling. But today's context (neutral funding, extreme fear, DVOL rising, no CME gap, no headline) has every one of those priors under 40% hit rate over weeks of sample: no GO, just a watch. If it closes a 5m above 1,667.50 the rejection fails, do not chase it."
+      "es": "El setup del close (fade del techo en 1,661 a 1,666.30) se invalido durante la noche: ETH barrio hasta 1,691.27 (sobre el PDH de ayer) antes de girar con fuerza y caer por debajo del POC de ayer (1,653.06), cotizando en 1,648.36. No queda zona mapeada del close a tiro en ninguna de las dos monedas: sin GO, sin WAIT con borde, solo vigilancia hasta que la crypto-close de esta noche (00:15 UTC) remapee niveles con el perfil de hoy ya cerrado.",
+      "en": "The close setup (fade of the 1,661 to 1,666.30 ceiling) invalidated overnight: ETH swept up to 1,691.27 (above yesterday's PDH) before reversing hard and falling back below yesterday's POC (1,653.06), now trading at 1,648.36. Neither coin has a mapped close zone left in reach: no GO, no WAIT with an edge, just a watch until tonight's crypto-close (00:15 UTC) remaps levels off today's finished profile."
     }
   },
   "riskWindow": null,
@@ -46,8 +48,8 @@
     "ethBtc24hPct": -0.01,
     "drivers": [],
     "note": {
-      "es": "Miedo extremo (11). DVOL macro 66.38, subiendo un poco en 24h. El hueco del CME del viernes (1,661.48, -0.61%) queda bajo el corte de 1.5%: no actua como iman. Cuentas largas de ETH y BTC sobre el corte de 3 a 1 en las dos, mas cargadas que en el cierre de ayer: retail cargado de largos, riesgo de barrida si el rechazo del techo aguanta y el precio gira a la baja. Sin titular cripto fresco que cualifique como driver (hackeo, ETF, regulacion o liquidacion) en las ultimas 12h sobre ETH o BTC especificamente; news.json lleva ~19h sin refrescar.",
-      "en": "Extreme fear (11). Macro DVOL 66.38, ticking up over 24h. Friday's CME gap (1,661.48, -0.61%) stays below the 1.5% cutoff: it is not acting as a magnet. ETH and BTC long accounts are both over the 3-to-1 cutoff, more crowded than at yesterday's close: retail crowded long, sweep risk if the ceiling rejection holds and price turns down. No fresh crypto headline qualifies as a driver (hack, ETF, regulation or liquidation) in the last 12h specifically on ETH or BTC; news.json has gone ~19h without refreshing."
+      "es": "Miedo extremo (11). DVOL macro 66.38. El hueco del CME del viernes (1,661.48, -0.61%) sigue bajo el corte de 1.5%: no actua como iman. Cuentas largas de ETH y BTC sobre el corte de 3 a 1 en las dos: con el precio ya cayendo con fuerza desde el barrido de la noche, el riesgo de barrida de largos deja de ser solo contexto. Sin titular cripto fresco que cualifique como driver (hackeo, ETF, regulacion o liquidacion) sobre ETH o BTC especificamente en las ultimas 12h; news.json y macro.crypto llevan ~33h sin refrescar.",
+      "en": "Extreme fear (11). Macro DVOL 66.38. Friday's CME gap (1,661.48, -0.61%) stays below the 1.5% cutoff: not acting as a magnet. ETH and BTC long accounts are both over the 3-to-1 cutoff: with price already falling hard off the overnight sweep, the long-sweep risk stops being just context. No fresh crypto headline qualifies as a driver (hack, ETF, regulation or liquidation) specifically on ETH or BTC in the last 12h; news.json and macro.crypto have gone ~33h without refreshing."
     }
   },
   "personal": {
@@ -63,22 +65,22 @@
   },
   "instruments": {
     "ETHUSDT": {
-      "price": 1662.06,
+      "price": 1648.36,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
       "move24h": {
-        "dir": "LONG",
-        "pct": 1.24
+        "dir": "SHORT",
+        "pct": -1.59
       },
-      "regime": "CHOP",
+      "regime": "BEAR",
       "tcl": {
-        "v": 0,
-        "flip": 1652.65
+        "v": -1,
+        "flip": 1786.71
       },
       "context": {
-        "es": "ETH subio limpio desde el minimo de la noche hasta chocar con un techo muy denso: el VAH de ayer (1,666.30), el Initial Balance High (1,665.41) y el maximo de la noche/Asia (1,664.44), todo dentro de la zona dorada corta (1,651.56 a 1,664.70) y con varios FVG bajistas de 5m, 15m y 1h apilados en el mismo rango. Ya lo probo tres veces sin una sola mecha que lo supere y sin reclamo: rechazo limpio por ahora. El indicador de regimen acaba de pasar a rango con el borde superior de su caja (1,662.20) justo en este nivel. El checklist de tendencia sigue mixto: marco diario y de 4h en corto, el de 1h en largo, veredicto confirmado en cero. BTC prueba un techo con la misma estructura (IBH y maximo de la noche), lo que acompana el rechazo de ETH en vez de contradecirlo.",
-        "en": "ETH rallied clean off the overnight low straight into a very dense ceiling: yesterday's VAH (1,666.30), the Initial Balance High (1,665.41) and the overnight/Asia high (1,664.44), all inside the short golden pocket (1,651.56 to 1,664.70) and stacked with several bearish 5m, 15m and 1h FVGs in the same band. It has already tested it three times with no wick through and no reclaim: a clean rejection so far. The regime indicator just flipped to range with the top of its box (1,662.20) right at this level. The trend checklist stays mixed: the daily and 4h frames are short, the 1h frame is long, confirmed verdict at zero. BTC is testing a ceiling with the same structure (IBH and the overnight high), which backs ETH's rejection rather than contradicting it."
+        "es": "ETH no aguanto el techo: la mecha supero el Initial Balance High (1,665.41), el maximo de la noche (1,664.44) y hasta el PDH de ayer (1,681.43), llegando a 1,691.27 en Asia (sweep de IBH, reclamo a la baja hace ~1h45) antes de girar con fuerza, invalidando la zona corta del close (cerro sobre 1,667.50). Ya cruzo de vuelta el VAH (1,666.30), el day open (1,656.20) y el POC de ayer (1,653.06), cotiza en 1,648.36 entre el EMA20 (1,645.70) y el EMA50 (1,651.65), sin zona mapeada del close a tiro. El regimen paso de rango a BEAR, el checklist de tendencia confirmo corto en 1h y 4h (antes el 1h estaba largo), y el cambio de 24h se dio vuelta a -1.59% (ayer +1.24%). NQ y ES abrieron arriba y siguen subiendo desde las 08:30 CT: ETH diverge del Nasdaq en esta caida, resta conviccion al corto aunque el precio ya lo confirma.",
+        "en": "ETH did not hold the ceiling: the wick topped the Initial Balance High (1,665.41), the overnight high (1,664.44) and even yesterday's PDH (1,681.43), reaching 1,691.27 in Asia (IBH sweep, reclaim back down ~1h45 ago) before reversing hard, invalidating the close's short zone (closed above 1,667.50). It already crossed back through the VAH (1,666.30), day open (1,656.20) and yesterday's POC (1,653.06), trading at 1,648.36 between the EMA20 (1,645.70) and EMA50 (1,651.65), with no mapped close zone in reach. Regime flipped from range to BEAR, the trend checklist confirmed short on 1h and 4h (1h was long before), and the 24h move flipped to -1.59% (yesterday +1.24%). NQ and ES opened higher and keep climbing since 08:30 CT: ETH is diverging from the Nasdaq in this drop, which trims conviction in the short even though price already confirmed it."
       },
       "levels": {
         "vah": 1666.3,
@@ -150,8 +152,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Ya probo el techo tres veces sin mecha. Gatillo: mecha que supere 1,665.41 (IBH) y cierre 5m de vuelta bajo 1,661.13 (swing alto 5m) confirma el rechazo; o, sin nueva mecha, un cierre 5m bajo 1,661.00 tras otra prueba del techo.",
-              "en": "Already tested the ceiling three times with no wick through. Trigger: a wick above 1,665.41 (IBH) with a 5m close back below 1,661.13 (5m swing high) confirms the rejection; or, without a new wick, a 5m close below 1,661.00 after another test of the ceiling."
+              "es": "Invalidado: cerro un 5m sobre 1,667.50 y siguio hasta 1,691.27 (sobre el PDH de ayer) antes de girar. Zona rota, no se persigue; el giro a la baja ya corrio mas alla del tp1 y tp2 originales sin el gatillo de esta zona.",
+              "en": "Invalidated: closed a 5m above 1,667.50 and kept running to 1,691.27 (above yesterday's PDH) before turning. Zone is broken, do not chase it; the downside turn already ran past this zone's original tp1 and tp2 without its own trigger."
             },
             "stop": 1667.5,
             "tp1": 1653.06,
@@ -161,14 +163,15 @@
               "es": "Arriesga $50 maximo: con el stop a ~$3 de una entrada cerca de 1,664.50, son unos 16.7 ETH (~$27,800 nominal), dentro del tope de $50,000.",
               "en": "Risk $50 max: with the stop ~$3 from an entry near 1,664.50, that is about 16.7 ETH (~$27,800 notional), inside the $50,000 cap."
             }
-          }
+          },
+          "broken": true
         }
       ],
       "verdict": {
-        "signal": "WAIT",
+        "signal": "AVOID",
         "reason": {
-          "es": "Zona A+ del metodo en el techo (VAH/IBH/maximo de la noche, confluencia 9, en contra de las 24h) pero la conviccion se queda baja: los priores de hoy (fondeo neutral 21/80=26.3%, miedo extremo 39/160=24.4%, DVOL subiendo 13/50=26%, sin hueco de CME 33/124=26.6%, sin titular 10/51=19.6%, ETH 21/90=23.3%) estan todos con n>=8 y por debajo de 40% de acierto. Sin GO pese al A+; vigilar el gatillo del rechazo, no perseguir si rompe 1,667.50.",
-          "en": "A+ zone of the method at the ceiling (VAH/IBH/overnight high, confluence 9, against the 24h move) but conviction stays low: today's priors (neutral funding 21/80=26.3%, extreme fear 39/160=24.4%, DVOL rising 13/50=26%, no CME gap 33/124=26.6%, no headline 10/51=19.6%, ETH 21/90=23.3%) all carry n>=8 and sit under 40% hit rate. No GO despite the A+; watch for the rejection trigger, do not chase if it breaks 1,667.50."
+          "es": "La zona A+ del close (confluencia 9, fade del VAH/IBH) se invalido durante la noche: el precio cerro sobre la invalidacion (1,667.50) y barrio incluso mas arriba (1,691.27, sobre el PDH de ayer) antes de revertir con fuerza. Ahora cotiza en 1,648.36, por debajo del POC de ayer, sin ninguna zona mapeada del close a tiro: AVOID hasta que la crypto-close de esta noche remapee niveles.",
+          "en": "The close's A+ zone (confluence 9, VAH/IBH fade) invalidated overnight: price closed above the invalidation (1,667.50) and swept even higher (1,691.27, above yesterday's PDH) before reversing hard. It now trades at 1,648.36, below yesterday's POC, with no mapped close zone in reach: AVOID until tonight's crypto-close remaps levels."
         }
       },
       "counterCase": {
@@ -197,22 +200,22 @@
       ]
     },
     "BTCUSDT": {
-      "price": 60189.24,
+      "price": 59422.7,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
       "move24h": {
-        "dir": "LONG",
-        "pct": 1.54
+        "dir": "SHORT",
+        "pct": -1.6
       },
-      "regime": "CHOP",
+      "regime": "NEUTRAL",
       "tcl": {
-        "v": 0,
-        "flip": 59805.01
+        "v": -1,
+        "flip": 63555.37
       },
       "context": {
-        "es": "BTC ya habia barrido el maximo de Londres y el Initial Balance High con reclamo confirmado, y ahora prueba el maximo de la noche (60,239.72) dos veces sin una sola mecha que lo supere y sin reclamo: rechazo limpio en el mismo techo que ETH. El precio queda dentro de la zona dorada corta (59,944.53 a 60,408.72) y de un FVG bajista de 15m (60,169.72 a 60,213.98), con el borde superior de la caja de rango del indicador de regimen (60,169.72) justo debajo. El checklist de tendencia sigue mixto: diario en corto, 4h en cero, 1h en largo.",
-        "en": "BTC already swept the London high and the Initial Balance High with a confirmed reclaim, and is now testing the overnight high (60,239.72) twice with no wick through and no reclaim: a clean rejection at the same kind of ceiling as ETH. Price sits inside the short golden pocket (59,944.53 to 60,408.72) and a 15m bearish FVG (60,169.72 to 60,213.98), with the top of the regime indicator's range box (60,169.72) right below. The trend checklist stays mixed: daily short, 4h at zero, 1h long."
+        "es": "BTC tampoco aguanto: el maximo de la noche llego a 60,652.01, sobre la invalidacion de la zona (60,280), invalidando el fade del close. Ya cruzo de vuelta el VAH (59,858.83) y el POC de ayer (59,483.99), cotiza en 59,422.70 entre el EMA50 (59,398.04) y el EMA200 (59,675.04), por debajo de los dos objetivos originales de la zona (tp1 59,858.83 y tp2 59,483.99), sin zona mapeada del close a tiro. El regimen paso de rango a NEUTRAL, el checklist de tendencia confirmo corto en 1h y 4h (antes el 4h estaba en cero y el 1h largo), y el cambio de 24h se dio vuelta a -1.6% (ayer +1.54%). NQ y ES abrieron arriba y siguen subiendo desde las 08:30 CT: BTC tambien diverge del Nasdaq en esta caida.",
+        "en": "BTC did not hold either: the overnight high reached 60,652.01, above the zone's invalidation (60,280), invalidating the close's fade. It already crossed back through the VAH (59,858.83) and yesterday's POC (59,483.99), trading at 59,422.70 between the EMA50 (59,398.04) and EMA200 (59,675.04), below both of the zone's original targets (tp1 59,858.83 and tp2 59,483.99), with no mapped close zone in reach. Regime flipped from range to NEUTRAL, the trend checklist confirmed short on 1h and 4h (4h was at zero and 1h was long before), and the 24h move flipped to -1.6% (yesterday +1.54%). NQ and ES opened higher and keep climbing since 08:30 CT: BTC is diverging from the Nasdaq in this drop too."
       },
       "levels": {
         "vah": 59858.83,
@@ -271,8 +274,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Ya probo el maximo de la noche dos veces sin mecha. Gatillo: mecha que supere 60,239.72 (maximo de la noche) y cierre 5m de vuelta bajo 60,147.06 (swing alto 5m) confirma el rechazo; o, sin nueva mecha, un cierre 5m bajo 60,169.72 tras otra prueba del techo.",
-              "en": "Already tested the overnight high twice with no wick through. Trigger: a wick above 60,239.72 (overnight high) with a 5m close back below 60,147.06 (5m swing high) confirms the rejection; or, without a new wick, a 5m close below 60,169.72 after another test of the ceiling."
+              "es": "Invalidado: cerro un 5m sobre 60,280 y siguio hasta 60,652.01 (sobre el maximo de la noche) antes de girar. Zona rota, no se persigue; el giro a la baja ya corrio mas alla del tp1 y tp2 originales sin el gatillo de esta zona.",
+              "en": "Invalidated: closed a 5m above 60,280 and kept running to 60,652.01 (above the overnight high) before turning. Zone is broken, do not chase it; the downside turn already ran past this zone's original tp1 and tp2 without its own trigger."
             },
             "stop": 60280.0,
             "tp1": 59858.83,
@@ -282,14 +285,15 @@
               "es": "Arriesga $50 maximo: con el stop a ~$95 de una entrada cerca de 60,185, son unos 0.53 BTC (~$31,700 nominal), dentro del tope de $50,000.",
               "en": "Risk $50 max: with the stop ~$95 from an entry near 60,185, that is about 0.53 BTC (~$31,700 notional), inside the $50,000 cap."
             }
-          }
+          },
+          "broken": true
         }
       ],
       "verdict": {
-        "signal": "WAIT",
+        "signal": "AVOID",
         "reason": {
-          "es": "Zona A+ del metodo en el techo (Initial Balance High/maximo de la noche, confluencia 8, en contra de las 24h) pero la conviccion se queda baja: los mismos priores de hoy (fondeo neutral 21/80=26.3%, miedo extremo 39/160=24.4%, DVOL subiendo 13/50=26%, sin hueco de CME 33/124=26.6%, sin titular 10/51=19.6%, BTC 18/76=23.7%) estan todos con n>=8 y por debajo de 40% de acierto. Sin GO pese al A+.",
-          "en": "A+ zone of the method at the ceiling (Initial Balance High/overnight high, confluence 8, against the 24h move) but conviction stays low: today's same priors (neutral funding 21/80=26.3%, extreme fear 39/160=24.4%, DVOL rising 13/50=26%, no CME gap 33/124=26.6%, no headline 10/51=19.6%, BTC 18/76=23.7%) all carry n>=8 and sit under 40% hit rate. No GO despite the A+."
+          "es": "La zona A+ del close (confluencia 8, ib_fade) se invalido durante la noche: el precio cerro sobre la invalidacion (60,280) y barrio hasta 60,652.01 antes de revertir con fuerza. Ahora cotiza en 59,422.70, por debajo del POC de ayer y de los dos objetivos originales de la zona, sin ninguna zona mapeada del close a tiro: AVOID hasta que la crypto-close de esta noche remapee niveles.",
+          "en": "The close's A+ zone (confluence 8, ib_fade) invalidated overnight: price closed above the invalidation (60,280) and swept to 60,652.01 before reversing hard. It now trades at 59,422.70, below yesterday's POC and below both of the zone's original targets, with no mapped close zone in reach: AVOID until tonight's crypto-close remaps levels."
         }
       },
       "counterCase": {
@@ -325,5 +329,8 @@
       "en": "Yesterday (Nov 29) the session bias missed in both coins (they called short while price turned long overnight); the A+ VAL/golden pocket bounce zone (bounce_val, against the 24h move) broke first within the close window (0/2, broken) but triggered and ran clean through TP1 and TP2 within the light run's window (2/2, worked). Yesterday's four text predictions all hit in both runs (8/8, this bus's convention: counted once per appearance in close and ny)."
     }
   },
-  "updated": null
+  "updated": {
+    "es": "ETH y BTC invalidaron la zona corta del close durante la noche (barrieron por encima de la invalidacion, ETH incluso sobre el PDH de ayer hasta 1,691.27, BTC hasta 60,652.01) y revirtieron con fuerza: las dos se dieron vuelta a negativo en 24h (ETH -1.59%, BTC -1.6%, ayer positivas) y cotizan ya por debajo del POC de ayer, sin zona mapeada a tiro. Verdict pasa de WAIT a AVOID en las dos; zonas marcadas broken, no se borran. NQ y ES abrieron arriba a las 08:30 CT y siguen subiendo: ETH/BTC divergen del Nasdaq en la caida, resta conviccion al sesgo corto aunque el precio ya lo confirmo. Sin dato USD de las 07:30 CT hoy (solo PIB de Canada, sin actual). Sin titular ni macro.crypto nuevo (snapshot ~33h); sin shock.json.",
+    "en": "ETH and BTC invalidated the close's short zone overnight (swept above the invalidation, ETH even above yesterday's PDH to 1,691.27, BTC to 60,652.01) and reversed hard: both flipped negative on the 24h window (ETH -1.59%, BTC -1.6%, both positive yesterday) and already trade below yesterday's POC, with no mapped zone in reach. Verdict moves from WAIT to AVOID on both; zones marked broken, not deleted. NQ and ES opened higher at 08:30 CT and keep climbing: ETH/BTC are diverging from the Nasdaq in the drop, trimming conviction in the short bias even though price already confirmed it. No USD data at 07:30 CT today (only Canada GDP, no actual yet). No new headline or macro.crypto refresh (snapshot ~33h); no shock.json."
+  }
 }
