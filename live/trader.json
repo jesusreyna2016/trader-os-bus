@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-11-30",
-  "asOf": "2026-11-30T05:00:46.271Z",
+  "asOf": "2026-11-30T05:15:33.193Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 10,
+  "todayViolations": 15,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 9,
+    "used": 11,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -716.67,
-    "pnlR": -14.33,
+    "pnl": -1033.02,
+    "pnlR": -20.66,
     "maxLossStreak": 5
   },
   "offZone": {
-    "count": 2,
-    "pnl": -159.48,
-    "ofTrades": 9
+    "count": 3,
+    "pnl": -209.23,
+    "ofTrades": 11
   },
   "cortexCtx": {
-    "n": 5,
+    "n": 8,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "ACCUMULATION": 5
+      "ACCUMULATION": 8
     },
     "smtAgainst": 0
   },
@@ -80,6 +80,30 @@
       "at": 1796011808038,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796013890020,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796015076672,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796015119779,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1796003562017,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -156,8 +180,10 @@
       "r": -0.99,
       "openedAt": 1796003562017,
       "closedAt": 1796003880662,
-      "flags": [],
-      "distZone": 19
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 21
     },
     {
       "acct": "jh7chbwdmasdheekv97mdppbnx8k7sbs",
@@ -248,7 +274,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 16,
+      "distZone": 7,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -273,10 +299,62 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 15,
+      "distZone": 6,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PWH"
+      }
+    },
+    {
+      "acct": "jh7f27ydzc574t76t8a1ye05bh8k79pv",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 8.0745,
+      "entry": 27000.25788265,
+      "exit": 27035.16642725,
+      "pnl": -294.14,
+      "r": -5.88,
+      "openedAt": 1796013890020,
+      "closedAt": 1796015062663,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PWH"
+      }
+    },
+    {
+      "acct": "jh7f27ydzc574t76t8a1ye05bh8k79pv",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 0.5,
+      "entry": 27033.58,
+      "exit": 27076.63906,
+      "pnl": -22.21,
+      "r": -0.44,
+      "openedAt": 1796015076672,
+      "closedAt": 1796015335247,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 14,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
         "loc": null,
         "smt": 0,
         "read": "UP PWH"
@@ -285,16 +363,37 @@
   ],
   "openPositions": [
     {
+      "acct": "jh7chbwdmasdheekv97mdppbnx8k7sbs",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 27038.4,
+      "openedAt": 1796015119779,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 9,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PWH"
+      }
+    },
+    {
       "acct": "jh7f27ydzc574t76t8a1ye05bh8k79pv",
       "name": "Elite 3% DLL 10K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 8.0745,
-      "entry": 27000.25788265,
-      "openedAt": 1796013890020,
+      "size": 0.1,
+      "entry": 27074.1,
+      "openedAt": 1796015441102,
       "hadStop": true,
       "flags": [],
-      "distZone": 9,
+      "distZone": 12,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
