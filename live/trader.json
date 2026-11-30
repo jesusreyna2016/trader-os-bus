@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-11-30",
-  "asOf": "2026-11-30T06:45:33.802Z",
+  "asOf": "2026-11-30T07:00:44.724Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 23,
+  "todayViolations": 25,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 16,
+    "used": 17,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1807.59,
-    "pnlR": -36.15,
+    "pnl": -1765.37,
+    "pnlR": -35.31,
     "maxLossStreak": 6
   },
   "offZone": {
     "count": 6,
     "pnl": -543.35,
-    "ofTrades": 16
+    "ofTrades": 17
   },
   "cortexCtx": {
     "n": 12,
@@ -114,6 +114,12 @@
     {
       "rule": "R1",
       "at": 1796019703278,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796020855054,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -442,7 +448,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 13,
+      "distZone": 2,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -468,7 +474,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 3,
+      "distZone": 13,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -527,9 +533,7 @@
         "smt": 0,
         "read": "UP PWH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cb2gtrqhnbxc2mfb2vemv3h8k6pgf",
       "name": "Elite 3% DLL 25K Challenge",
@@ -537,10 +541,17 @@
       "side": "long",
       "size": 5,
       "entry": 27113.53348646,
+      "exit": 27123.502962,
+      "pnl": 42.22,
+      "r": 0.84,
       "openedAt": 1796020855054,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 15,
+      "closedAt": 1796022006824,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 3,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -550,6 +561,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-11-29",
