@@ -36,6 +36,14 @@ jobs:
           path: _sa
           fetch-depth: 1
           sparse-checkout: zones/events
+      - name: Señales de Scalp CC (solo lectura)
+        if: steps.fresh.outputs.skip != '1'
+        uses: actions/checkout@v4
+        with:
+          repository: jesusreyna2016/scalp-cc-bus
+          path: _scalp
+          fetch-depth: 1
+          sparse-checkout: signals
       - uses: actions/setup-python@v5
         if: steps.fresh.outputs.skip != '1'
         with:
@@ -48,7 +56,8 @@ jobs:
           for i in 1 2 3 4 5; do
             git fetch --depth=1 origin main && git reset --hard origin/main
             ZONES_DIR=_sa/zones/events python3 lab/stats.py
-            git add live/lab.json state/lab-news.json
+            ZONES_DIR=_sa/zones/events SCALP_DIR=_scalp/signals python3 lab/discovery.py
+            git add live/lab.json state/lab-news.json live/discovery.json state/discovery.json
             if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
             git commit -m "tos: lab $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin HEAD:main && exit 0

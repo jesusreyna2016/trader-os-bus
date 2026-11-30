@@ -103,6 +103,51 @@ y `ibVsVA` (IB dentro / fuera / cruzando el VA de ayer), `nth` (1º, 2º o 3º p
   régimen y alineación relativos, y sesión.
 - `parity`: ORB del indicador LAB frente al motor.
 
+## Buscador de patrones (`discovery.py`)
+
+El Lab mide las familias de arriba; el buscador **propone reglas nuevas** con los campos del TDL Feed y
+no da ninguna por buena hasta que se sostenga en velas que no existían cuando se encontró.
+
+1. **Minero** (una vez cada 20 h, dentro de la Action `lab`): reglas de 1 a 3 condiciones (`vwap`, `ema`,
+   `e200`, `htf`, `pd`, `on`, `ib`, `va`, `asia`, `ldn`, `do`, `dpos`, `chop`, `stretch`, `regime`, `smt`,
+   `ibBrk`, `sess`, `mom`, `bar`, `newx`, y de los otros indicadores: `klReg` / `klAlign` (TDL KL), `klEv`
+   (sweep, reject, fail, accUp / accDn, retest de TDL KL en las últimas 3 velas), `cisd`, `fvg` (toque de FVG /
+   iFVG o iFVG nuevo), `rev` (señal de TDL REV), `po3` / `po3Dir` (TDL PO3 4H), `zn` / `znPlan` (TDL ZN, últimas
+   6 velas), `plan` (sesgo pre-NY, desde las 09:00 ET) `zona` (zona de Mi Mesa tocada) y `scalp` (señal de Scalp CC de 1 a 5 min: `retestL`, `ifvgS`...); `--literals` las
+   lista. Solo cuenta lo que ya se sabía al cierre de la vela de la señal; para combinar se usan las 60
+   condiciones sueltas más fuertes) × largo / corto × salida `1R` / `2R` /
+   `t12` (stop 1 ATR5, máx. 12 velas). Por símbolo y en grupo (`IDX` = NQ+ES+YM, `CRYPTO` = ETH+BTC).
+   Entrada al cierre de la vela donde la regla se vuelve cierta, enfriamiento de 6 velas.
+2. **Registro** (`state/discovery.json`): lo que pasa el filtro (n ≥ 40, ≥ 8 días, E[R] ≥ 0.05, lb > 0,
+   ventaja sobre el control con p ≤ 0.01) se congela con `registeredAt`. Si una versión con menos
+   condiciones también pasa, entra esa; si comparte 2 condiciones o la mitad de las señales con una
+   abierta, no entra. Máx. 8 nuevas por corrida y 60 abiertas.
+3. **Juez** (cada corrida): solo cuentan señales **posteriores** al registro. `edge` = ≥ 30 operaciones,
+   ≥ 10 días, lb > 0, ventaja sobre el control y q de Benjamini-Hochberg ≤ 0.10 entre todas las juzgadas.
+   `muerta` = a los 10 días E[R] ≤ 0 o sin ventaja, o 30 días sin confirmarse.
+4. **Agente** (tarea programada de Claude, días hábiles después del cierre): lee `live/discovery.json`,
+   propone reglas con sentido de mercado y retira redundantes:
+   ```
+   python3 lab/discovery.py --propose '{"scope":"NQ","dir":"long","exit":"2R","conds":["vwap=above","sess=nyam"],"why":"..."}'
+   python3 lab/discovery.py --retire D-xxxxxxxxxx --why "..."
+   ```
+
+**Stops.** En la búsqueda todas las reglas usan el mismo stop, 1 ATR5 desde la entrada, para que se puedan
+comparar entre sí y no multiplicar las pruebas. Cada regla guarda su `maeWin` (p50 / p75 / p90 de lo que
+fueron en contra las ganadoras, en R de ese stop) y su `mfe` (lo que dieron a favor). **Etapa 2**: cuando una
+regla llega a `edge`, `stops` la mide solo con data forward con `0.5atr`, `1atr`, `1.5atr`, `swing3` / `swing5`
+(extremo de las últimas 3 / 5 velas + 0.1 ATR5) y `nivel` (el nivel de la regla más cercano del lado que
+protege, p. ej. VWAP o PDL, + 0.1 ATR5); los estructurales solo valen entre 0.2 y 3 ATR5 (`skipped` cuenta
+las señales donde no aplica). `pick` = la de mejor lb con n ≥ 30. Si el pick cambia de una semana a otra, se
+queda el de la búsqueda.
+
+El **control** es entrar en cualquier vela de la misma sesión, símbolo, dirección y salida; la prueba es sobre
+`R − control` (`tEdge`, `p`), no sobre el R crudo, para no premiar una semana que solo subió. Error típico
+agrupado por día. `live/discovery.json`: `edge`, `candidatos` (con `inSample` y `forward`), `cambios7d`,
+`newThisRun`, `topInSample` (lo mejor de la búsqueda, registrado o no) y `waiting.listos` (qué símbolos ya
+tienen los 8 días para buscar). El minero prueba miles de reglas: lo que salga in-sample es solo una
+hipótesis; vale lo que diga `forward`.
+
 ## Indicadores (`pine/`, gráfico de 5m)
 
 Visual y alertas en vivo de cada estrategia. Alerta "Cualquier llamada a la función alert()" →
