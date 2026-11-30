@@ -161,6 +161,18 @@ agrupado por día. `live/discovery.json`: `edge`, `candidatos` (con `inSample` y
 tienen los 8 días para buscar). El minero prueba miles de reglas: lo que salga in-sample es solo una
 hipótesis; vale lo que diga `forward`.
 
+## Registro del Lab
+
+Las 2 mejores variantes y las 2 mejores combinaciones de cada familia (n ≥ minN / comboMinN, lb > 0, ventaja
+sobre el control) se congelan en `state/lab-registry.json` y solo cuentan sus operaciones **posteriores** al
+registro, con el mismo juez que el buscador (n ≥ 30, ≥ 10 días, lb > 0, ventaja, BH q ≤ 0.10; muerta a los 10
+días sin ventaja o a los 30 sin confirmarse). Una entrada abierta por variante. Resumen en `live/lab.json` →
+`registry` (y en `live/discovery.json` → `labRegistry`).
+
+**¿Hace falta 1m?** Las reglas del buscador guardan `ambPct` (% de operaciones con stop y target en la misma
+vela de 5m, contadas como stop) y `need1m` (≥ 15 %); el Lab ya da `ambPct` / `expROpt` por variante. Solo si
+una regla con edge marca `need1m` vale la pena traer velas de 1m.
+
 ## Sombra, avisos, tamaño y tus trades (`shadow.py`)
 
 Lo corre la Action `signals` cada vez que el bus sube velas (~15 min) y la Action `lab` cada hora.

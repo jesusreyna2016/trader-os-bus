@@ -1916,6 +1916,123 @@ def kl_lab(kl_ev, minN):
 
 # ================================================================ main
 
+# ================================================================ registro del Lab
+# Las mejores variantes y combinaciones del Lab se ordenan con todo el pasado (in-sample). Para no
+# confiar en ese ranking, las que salen arriba se congelan aquí con la fecha de registro y solo
+# cuentan las operaciones POSTERIORES, con el mismo juez que el buscador de patrones
+# (lab/discovery.py): n >= 30, >= 10 días, lb > 0, ventaja sobre el control y q de
+# Benjamini-Hochberg <= 0.10. state/lab-registry.json; resumen en live/lab.json -> registry.
+
+REG_PATH = os.path.join(ROOT, "state", "lab-registry.json")
+REG = {"perFam": 2, "maxNewPerRun": 10, "maxOpen": 60, "minN": 30, "minDays": 10, "q": 0.10,
+       "deadDays": 10, "staleDays": 30}
+
+
+def _p_one_sided(t):
+    return 0.5 * math.erfc(t / math.sqrt(2))
+
+
+def _bh(ps):
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    q, best = [1.0] * m, 1.0
+    for rank_ in range(m, 0, -1):
+        i = order[rank_ - 1]
+        best = min(best, ps[i] * m / rank_)
+        q[i] = round(best, 4)
+    return q
+
+
+def lab_registry(lab, recs, bars_by, minN, comboN, dry):
+    import hashlib
+    try:
+        with open(REG_PATH, encoding="utf-8") as f:
+            R = json.load(f)
+    except (OSError, ValueError):
+        R = {"_doc": "Registro del Lab (stats.py): variantes congeladas; solo cuentan operaciones posteriores "
+                     "a registeredAt.", "entries": []}
+    for r in recs:
+        if "et" not in r and r.get("ek") is not None and r.get("sym") in bars_by:
+            b = bars_by[r["sym"]]
+            r["et"] = b[r["ek"]]["t"] if 0 <= r["ek"] < len(b) else None
+    last_t = max((r.get("et") or 0) for r in recs) if recs else 0
+    today = dt.datetime.now(NY).date()
+    rid = lambda fam, var, when: "L-" + hashlib.sha1(json.dumps([fam, var, sorted(when.items())]).encode()).hexdigest()[:10]
+    known = {e["id"] for e in R["entries"]}
+    # una entrada abierta por variante: una combinación que no filtra nada (mismo n) no es otra idea
+    open_fv = {(e["fam"], e["var"]) for e in R["entries"] if e["status"] in ("candidato", "edge")}
+    open_n = sum(e["status"] in ("candidato", "edge") for e in R["entries"])
+    new = []
+
+    def good(st, n_min):
+        return (st.get("n", 0) >= n_min and (st.get("lb") or 0) > 0 and (st.get("edgeVsCtrl") or 0) > 0)
+
+    for fam, L in lab.items():
+        cands = [(v["var"], {}, v) for v in L.get("variants", []) if not v.get("ctrl") and good(v, minN)][:REG["perFam"]]
+        cands += [(c["var"], c["when"], c) for c in L.get("best", []) if good(c, comboN)][:REG["perFam"]]
+        for var, when, st in cands:
+            i = rid(fam, var, when)
+            if i in known or (fam, var) in open_fv or len(new) >= REG["maxNewPerRun"] or \
+                    open_n + len(new) >= REG["maxOpen"]:
+                continue
+            open_fv.add((fam, var))
+            e = {"id": i, "fam": fam, "var": var, "when": when, "registeredAt": int(last_t),
+                 "registeredIso": dt.datetime.fromtimestamp(last_t, dt.timezone.utc).isoformat(timespec="minutes"),
+                 "status": "candidato", "inSample": {k: st.get(k) for k in ("n", "days", "expR", "lb", "edgeVsCtrl")},
+                 "forward": None, "history": []}
+            R["entries"].append(e)
+            new.append(e)
+            known.add(i)
+
+    by_fv = defaultdict(list)
+    for r in recs:
+        by_fv[(r["fam"], r["var"])].append(r)
+    judged = []
+    for e in R["entries"]:
+        if e["status"] in ("muerta", "retirada"):
+            continue
+        rows = [r for r in by_fv.get((e["fam"], e["var"]), [])
+                if (r.get("et") or 0) > e["registeredAt"] and match(r, e["when"])]
+        st = stats(rows)
+        if st.get("se") and st.get("edgeVsCtrl") is not None:
+            st["p"] = round(_p_one_sided(st["edgeVsCtrl"] / st["se"]), 4)
+        e["forward"] = st
+        if st.get("n", 0) >= REG["minN"] and st.get("days", 0) >= REG["minDays"] and "p" in st:
+            judged.append(e)
+    for e, q in zip(judged, _bh([e["forward"]["p"] for e in judged])):
+        e["forward"]["q"] = q
+    for e in R["entries"]:
+        if e["status"] in ("muerta", "retirada"):
+            continue
+        f, prev = e["forward"] or {}, e["status"]
+        age = (today - dt.date.fromisoformat(e["registeredIso"][:10])).days
+        if f.get("q") is not None and f["q"] <= REG["q"] and (f.get("lb") or 0) > 0 and (f.get("edgeVsCtrl") or 0) > 0:
+            e["status"] = "edge"
+        elif f.get("days", 0) >= REG["deadDays"] and ((f.get("expR") or 0) <= 0 or (f.get("edgeVsCtrl") or 0) <= 0):
+            e["status"] = "muerta"
+        elif prev == "edge" and (f.get("lb") or 0) <= 0:
+            e["status"] = "candidato"
+        elif age >= REG["staleDays"] and prev != "edge":
+            e["status"] = "muerta"
+        if e["status"] != prev:
+            e["history"].append({"date": str(today), "from": prev, "to": e["status"],
+                                 "fwd": {k: f.get(k) for k in ("n", "days", "expR", "lb", "q")}})
+    if not dry:
+        with open(REG_PATH, "w", encoding="utf-8") as fh:
+            json.dump(R, fh, indent=1, ensure_ascii=False)
+            fh.write("\n")
+    counts = defaultdict(int)
+    for e in R["entries"]:
+        counts[e["status"]] += 1
+    row = lambda e: {"id": e["id"], "fam": e["fam"], "var": e["var"], "when": e["when"], "status": e["status"],
+                     "registeredIso": e["registeredIso"], "inSample": e["inSample"], "forward": e["forward"]}
+    act = [e for e in R["entries"] if e["status"] in ("edge", "candidato")]
+    act.sort(key=lambda e: (e["status"] != "edge", -((e["forward"] or {}).get("expR") or 0)))
+    return {"rules": REG, "counts": dict(counts), "newThisRun": [row(e) for e in new],
+            "edge": [row(e) for e in act if e["status"] == "edge"],
+            "candidatos": [row(e) for e in act if e["status"] == "candidato"][:40]}
+
+
 def globex_families(bars, sym, date, crypto, t_open, t_close, last_t, cfg, cost, kl_at, plans, news, recs):
     """Familias que miden desde que abre la sesión, no desde las 09:30: futuros desde la apertura
     de Globex (18:00 ET del día anterior; el domingo 18:00 abre el lunes) hasta las 16:00; crypto
@@ -2129,6 +2246,7 @@ def main():
             lab[fam] = {**rank(fr, minN, comboN), "confluence": feature_effect(fr, minN),
                         "walkForward": walk_forward(fr, minN, comboN, wf.get("inSampleFrac", 0.6), wf.get("minDays", 20)),
                         "bySym": {s: stats([r for r in fr if r["sym"] == s]) for s in sorted({r["sym"] for r in fr})}}
+    registry = lab_registry(lab, recs, bars_by, minN, comboN, dry)
     ibr = [r for r in recs if r["fam"] == "IBR"]
     ib_levels = {}
     for name in sorted({r["var"] for r in ibr}, key=lambda x: float(x[2:])):
@@ -2185,6 +2303,7 @@ def main():
                  "trades": sum(1 for r in recs if "r" in r), "source": "tdl_feed (TradingView)",
                  "collection": collection(cfg), "walkForwardMinDays": cfg.get("walkForward", {}).get("minDays", 20)},
         "lab": lab,
+        "registry": registry,
         "va80": va80,
         "volumeProfile": volume_profile,
         "levelMap": {**map_summary(recs, map_events, minN), "scoreTest": map_score_test(bars_by)} if cfg.get("map") else None,

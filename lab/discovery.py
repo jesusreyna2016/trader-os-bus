@@ -351,7 +351,7 @@ class Context:
 
 def simulate(bars, i, direction, exit_, risk, cost_px):
     """Entrada al cierre de la vela i con stop a `risk` (precio) de distancia.
-    Devuelve (R neto, MAE, MFE) en R de ese stop, o None si no hay vela siguiente.
+    Devuelve (R neto, MAE, MFE, ambiguo) en R de ese stop, o None si no hay vela siguiente.
     MAE / MFE: lo más que fue en contra / a favor antes de salir (vela de salida incluida)."""
     if not risk or risk <= 0 or i + 1 >= len(bars):
         return None
@@ -367,12 +367,15 @@ def simulate(bars, i, direction, exit_, risk, cost_px):
         adv = (e - b["l"]) / risk if s > 0 else (b["h"] - e) / risk
         fav = (b["h"] - e) / risk if s > 0 else (e - b["l"]) / risk
         mae, mfe = max(mae, adv), max(mfe, fav)
+        hit_t = tgt is not None and ((b["h"] >= tgt) if s > 0 else (b["l"] <= tgt))
         if adv >= 1:
-            return -1.0 - cost_r, min(mae, 1.0), mfe
-        if tgt is not None and ((b["h"] >= tgt) if s > 0 else (b["l"] <= tgt)):
-            return (1.0 if exit_ == "1R" else 2.0) - cost_r, mae, mfe
+            # stop y target en la misma vela de 5m: se cuenta stop, pero se marca (amb) para saber
+            # si hace falta 1m para resolverlo
+            return -1.0 - cost_r, min(mae, 1.0), mfe, hit_t
+        if hit_t:
+            return (1.0 if exit_ == "1R" else 2.0) - cost_r, mae, mfe, False
         last = b["c"]
-    return s * (last - e) / risk - cost_r, mae, mfe
+    return s * (last - e) / risk - cost_r, mae, mfe, False
 
 
 def outcome(bars, i, direction, exit_, cost_px):
@@ -425,11 +428,19 @@ def pct(xs, q):
     return round(xs[min(len(xs) - 1, int(q * len(xs)))], 2)
 
 
+AMB_1M = 15.0   # % de operaciones con stop y target en la misma vela a partir del cual hace falta 1m
+
+
 def excursion(sims):
-    """MAE de las ganadoras (cuánto aguantan en contra) y MFE de todas (cuánto dan)."""
-    win = [m for r, m, _ in sims if r > 0]
+    """MAE de las ganadoras (cuánto aguantan en contra), MFE de todas (cuánto dan) y % ambiguas
+    (stop y target en la misma vela de 5m, contadas como stop). Si ambPct pasa de AMB_1M, el
+    resultado real puede ser bastante mejor que el medido y conviene resolverlo con velas de 1m."""
+    win = [x[1] for x in sims if x[0] > 0]
+    mfe = [x[2] for x in sims]
+    amb = round(100 * sum(1 for x in sims if len(x) > 3 and x[3]) / len(sims), 1) if sims else None
     return {"maeWin": {"p50": pct(win, .5), "p75": pct(win, .75), "p90": pct(win, .9)},
-            "mfe": {"p50": pct([f for *_, f in sims], .5), "p75": pct([f for *_, f in sims], .75)}}
+            "mfe": {"p50": pct(mfe, .5), "p75": pct(mfe, .75)},
+            "ambPct": amb, "need1m": amb is not None and amb >= AMB_1M}
 
 
 def day_key(t):
@@ -575,7 +586,7 @@ class Universe:
                         o = outcome(bars, i, d, x, cost)
                         res[(d, x)][i] = o[0] if o else None
                         if o:
-                            exc[(d, x)][i] = (o[1], o[2])
+                            exc[(d, x)][i] = (o[1], o[2], o[3])
             # control: R medio de cualquier vela de la misma sesión
             ctrl = {}
             for k, arr in res.items():
@@ -1004,6 +1015,11 @@ def main():
         "candidatos": [row(e) for e in act if e["status"] == "candidato"][:40],
         "cambios7d": [{"id": e["id"], "regla": describe(e["rule"]), **e["history"][-1]} for e in recent],
     }
+    try:
+        with open(os.path.join(ROOT, "live", "lab.json"), encoding="utf-8") as f:
+            report["labRegistry"] = json.load(f).get("registry")
+    except (OSError, ValueError):
+        report["labRegistry"] = None
     if top is not None:
         top, expl = top
         report["topInSample"] = [{"regla": describe(t["rule"]), **{k: v for k, v in t.items() if k != "rule"}}
