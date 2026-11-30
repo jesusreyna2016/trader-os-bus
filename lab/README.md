@@ -35,6 +35,14 @@ Ruta: FEED1 → `tos-ingest` (blob `tvbar:<día>:<SYM>`) → `tos-bus-snapshot` 
 | **NPOC** | POC diario que el precio no ha vuelto a tocar: el de ayer (D1), el más cercano de los 10 días previos (Dn) y el de la semana anterior (W), a ≤ 1 ATR diario en la apertura | al cierre de la 1ª vela | a media distancia · a la misma distancia del otro lado | el POC |
 | **MAP** | evento de TDL Level Map en un nivel de tiempo (DO, PDH / PDL, días previos con nombre, WO, PWH / PWL, MO, PMH / PML, vela de 4H anterior y apertura de la actual): **aceptado** (iFVG, FVG o 2 cierres al otro lado) o **rechazado** (barrida, ruptura fallida, mecha) · a cualquier hora | al cierre de la vela del evento | 0.25 ATR tras el nivel · extremo de 3 velas | 1R · 2R · fin de ventana (4 h) |
 
+**Desde Globex:** ORB, IB y PB también se miden desde la apertura de la sesión, no solo desde las 09:30:
+futuros desde Globex (18:00 ET del día anterior; el domingo 18:00 abre el lunes) hasta las 16:00, crypto todo
+el día UTC y también sábado y domingo. Variantes `GX5m`, `GX15m`, `GX30m` (rango de apertura de Globex) y
+`GXIB` (primera hora de Globex); PB corre en toda la sesión y su `time` dice en qué parte (`gx-asia`,
+`gx-london`, o minutos desde las 09:30). La sesión en curso ya cuenta: lo que sigue abierto o sin llenar se
+descarta hasta que la sesión termine. Las familias que por definición nacen en la apertura de NY (ORB / IB
+de las 09:30, VA80, VAO, VAE, NPOC, SWR / SWC) siguen ancladas a las 09:30.
+
 **Mapa de niveles:** MAP replica el motor de TDL Level Map con las velas del TDL Feed. Cada nivel real tiene dos
 de control a ± 4 ATR que pasan por el mismo motor (`CTRL|...`, fuera del ranking). `levelMap.byEvidence` compara,
 con la variante `lvl|2R`, cada tipo de evento real frente al de control; `byLevelFamily` hace lo mismo por familia de
@@ -118,6 +126,10 @@ no da ninguna por buena hasta que se sostenga en velas que no existían cuando s
    condiciones sueltas más fuertes) × largo / corto × salida `1R` / `2R` /
    `t12` (stop 1 ATR5, máx. 12 velas). Por símbolo y en grupo (`IDX` = NQ+ES+YM, `CRYPTO` = ETH+BTC).
    Entrada al cierre de la vela donde la regla se vuelve cierta, enfriamiento de 6 velas.
+   El minero corre cada vez que entra un día nuevo de data. **Arranque**: mientras un grupo tiene de 2 a 7
+   días, registra hasta 4 reglas por corrida con un filtro más suave (`tier: temprano`: n ≥ 20, E[R] ≥ 0.1,
+   lb > 0, ventaja sobre el control); el juez es el mismo. `exploracion` lista las 20 mejores por `tEdge`
+   aunque no pasen el filtro (solo para mirar). Las condiciones `=none` no se minan.
 2. **Registro** (`state/discovery.json`): lo que pasa el filtro (n ≥ 40, ≥ 8 días, E[R] ≥ 0.05, lb > 0,
    ventaja sobre el control con p ≤ 0.01) se congela con `registeredAt`. Si una versión con menos
    condiciones también pasa, entra esa; si comparte 2 condiciones o la mitad de las señales con una
