@@ -1,15 +1,15 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-11-30T22:46:24+00:00",
- "lastBar": "2026-11-30T22:35+00:00",
+ "asOf": "2026-11-30T23:46:25+00:00",
+ "lastBar": "2026-11-30T23:40+00:00",
  "data": {
-  "BTC": 3,
-  "ETH": 3,
-  "CL": 1,
-  "ES": 1,
-  "GC": 1,
-  "NQ": 1,
-  "YM": 1
+  "BTC": 4,
+  "ETH": 4,
+  "CL": 2,
+  "ES": 2,
+  "GC": 2,
+  "NQ": 2,
+  "YM": 2
  },
  "waiting": {
   "minDays": 8,
@@ -18,6 +18,12 @@
   "temprano": [
    "BTC",
    "ETH",
+   "CL",
+   "ES",
+   "GC",
+   "NQ",
+   "YM",
+   "IDX",
    "CRYPTO"
   ]
  },
@@ -54,13 +60,210 @@
   "hold": 12,
   "cooldown": 6
  },
- "lastMine": "2026-11-30T04:39:53+00:00",
- "testsThisRun": 8742,
+ "lastMine": "2026-11-30T23:46:25+00:00",
+ "testsThisRun": 25524,
  "counts": {
-  "candidato": 7,
+  "candidato": 11,
   "retirada": 1
  },
- "newThisRun": [],
+ "newThisRun": [
+  {
+   "id": "D-e4271dc2b3",
+   "regla": "IDX long 1R si pd=inside",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 26,
+    "days": 2,
+    "win": 80.8,
+    "expR": 0.553,
+    "se": 0.158,
+    "lb": 0.395,
+    "pf": 3.7,
+    "ctrlExpR": -0.085,
+    "edgeVsCtrl": 0.638,
+    "tEdge": 4.07,
+    "p": 0.0766,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.5,
+     "p75": 0.71,
+     "p90": 0.85
+    },
+    "mfe": {
+     "p50": 1.17,
+     "p75": 1.5
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-ee17114cab",
+   "regla": "CRYPTO short 1R si cisd=dn",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 61,
+    "days": 3,
+    "win": 60.7,
+    "expR": 0.208,
+    "se": 0.126,
+    "lb": 0.082,
+    "pf": 1.53,
+    "ctrlExpR": 0.029,
+    "edgeVsCtrl": 0.179,
+    "tEdge": 1.42,
+    "p": 0.1456,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.3,
+     "p75": 0.6,
+     "p90": 0.72
+    },
+    "mfe": {
+     "p50": 1.16,
+     "p75": 1.69
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-2049cbb0af",
+   "regla": "CRYPTO long 2R si klReg=MIXED",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 55,
+    "days": 3,
+    "win": 52.7,
+    "expR": 0.421,
+    "se": 0.194,
+    "lb": 0.228,
+    "pf": 1.89,
+    "ctrlExpR": -0.033,
+    "edgeVsCtrl": 0.454,
+    "tEdge": 2.36,
+    "p": 0.0711,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.42,
+     "p75": 0.56,
+     "p90": 0.84
+    },
+    "mfe": {
+     "p50": 1.21,
+     "p75": 2.62
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-0dbc17ccc4",
+   "regla": "CRYPTO short t12 si dpos=mid",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 76,
+    "days": 4,
+    "win": 34.2,
+    "expR": 0.445,
+    "se": 0.306,
+    "lb": 0.139,
+    "pf": 1.72,
+    "ctrlExpR": 0.119,
+    "edgeVsCtrl": 0.327,
+    "tEdge": 1.1,
+    "p": 0.1764,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.3,
+     "p75": 0.59,
+     "p90": 0.76
+    },
+    "mfe": {
+     "p50": 1.0,
+     "p75": 2.6
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  }
+ ],
  "edge": [],
  "candidatos": [
   {
@@ -157,8 +360,8 @@
     "se": null,
     "lb": null,
     "pf": 2.04,
-    "ctrlExpR": 0.181,
-    "edgeVsCtrl": 0.282,
+    "ctrlExpR": 0.173,
+    "edgeVsCtrl": 0.29,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -213,8 +416,8 @@
     "se": null,
     "lb": null,
     "pf": null,
-    "ctrlExpR": 0.004,
-    "edgeVsCtrl": 0.991,
+    "ctrlExpR": -0.004,
+    "edgeVsCtrl": 0.999,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -369,6 +572,202 @@
     "need1m": false
    },
    "stops": null
+  },
+  {
+   "id": "D-e4271dc2b3",
+   "regla": "IDX long 1R si pd=inside",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 26,
+    "days": 2,
+    "win": 80.8,
+    "expR": 0.553,
+    "se": 0.158,
+    "lb": 0.395,
+    "pf": 3.7,
+    "ctrlExpR": -0.085,
+    "edgeVsCtrl": 0.638,
+    "tEdge": 4.07,
+    "p": 0.0766,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.5,
+     "p75": 0.71,
+     "p90": 0.85
+    },
+    "mfe": {
+     "p50": 1.17,
+     "p75": 1.5
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-ee17114cab",
+   "regla": "CRYPTO short 1R si cisd=dn",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 61,
+    "days": 3,
+    "win": 60.7,
+    "expR": 0.208,
+    "se": 0.126,
+    "lb": 0.082,
+    "pf": 1.53,
+    "ctrlExpR": 0.029,
+    "edgeVsCtrl": 0.179,
+    "tEdge": 1.42,
+    "p": 0.1456,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.3,
+     "p75": 0.6,
+     "p90": 0.72
+    },
+    "mfe": {
+     "p50": 1.16,
+     "p75": 1.69
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-2049cbb0af",
+   "regla": "CRYPTO long 2R si klReg=MIXED",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 55,
+    "days": 3,
+    "win": 52.7,
+    "expR": 0.421,
+    "se": 0.194,
+    "lb": 0.228,
+    "pf": 1.89,
+    "ctrlExpR": -0.033,
+    "edgeVsCtrl": 0.454,
+    "tEdge": 2.36,
+    "p": 0.0711,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.42,
+     "p75": 0.56,
+     "p90": 0.84
+    },
+    "mfe": {
+     "p50": 1.21,
+     "p75": 2.62
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-0dbc17ccc4",
+   "regla": "CRYPTO short t12 si dpos=mid",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-11-30T23:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 76,
+    "days": 4,
+    "win": 34.2,
+    "expR": 0.445,
+    "se": 0.306,
+    "lb": 0.139,
+    "pf": 1.72,
+    "ctrlExpR": 0.119,
+    "edgeVsCtrl": 0.327,
+    "tEdge": 1.1,
+    "p": 0.1764,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.3,
+     "p75": 0.59,
+     "p90": 0.76
+    },
+    "mfe": {
+     "p50": 1.0,
+     "p75": 2.6
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
   }
  ],
  "cambios7d": [
@@ -393,25 +792,61 @@
    "staleDays": 30
   },
   "counts": {
-   "candidato": 38
+   "candidato": 41
   },
   "newThisRun": [
    {
-    "id": "L-de6e061505",
-    "fam": "MAP",
-    "var": "rej|fallida|ext|hold|be1",
+    "id": "L-623f381733",
+    "fam": "ORB",
+    "var": "GX5m|close|mid|3R|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T23:35+00:00",
+    "inSample": {
+     "n": 10,
+     "days": 3,
+     "expR": 0.478,
+     "lb": 0.165,
+     "edgeVsCtrl": 0.4
+    },
+    "forward": {
+     "n": 0
+    }
+   },
+   {
+    "id": "L-39d0ff1fa1",
+    "fam": "ORB",
+    "var": "GX5m|close|edge|3R|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T23:35+00:00",
+    "inSample": {
+     "n": 10,
+     "days": 3,
+     "expR": 0.766,
+     "lb": 0.101,
+     "edgeVsCtrl": 1.351
+    },
+    "forward": {
+     "n": 0
+    }
+   },
+   {
+    "id": "L-e51c9f9fc4",
+    "fam": "ZON",
+    "var": "limit|hold",
     "when": {
-     "chop": "mid",
-     "mapDir": "contra"
+     "side": "long",
+     "zone": "favor"
     },
     "status": "candidato",
-    "registeredIso": "2026-11-30T22:35+00:00",
+    "registeredIso": "2026-11-30T23:35+00:00",
     "inSample": {
-     "n": 25,
+     "n": 21,
      "days": 3,
-     "expR": 1.047,
-     "lb": 1.002,
-     "edgeVsCtrl": 1.374
+     "expR": 0.811,
+     "lb": 0.567,
+     "edgeVsCtrl": 0.941
     },
     "forward": {
      "n": 0
@@ -421,40 +856,40 @@
   "edge": [],
   "candidatos": [
    {
-    "id": "L-0590f48e12",
-    "fam": "ZON",
-    "var": "limit|tp1",
+    "id": "L-365084e653",
+    "fam": "PB",
+    "var": "vwap|limit|atr|2R",
     "when": {
-     "stretch": "low",
-     "stretchVwap": "<1"
+     "ema200": "favor",
+     "time": "gx-asia"
     },
     "status": "candidato",
-    "registeredIso": "2026-11-30T14:45+00:00",
+    "registeredIso": "2026-11-30T06:45+00:00",
     "inSample": {
      "n": 25,
-     "days": 4,
-     "expR": 0.264,
-     "lb": 0.227,
-     "edgeVsCtrl": 0.083
+     "days": 3,
+     "expR": 0.511,
+     "lb": 0.318,
+     "edgeVsCtrl": 0.377
     },
     "forward": {
-     "n": 13,
+     "n": 3,
      "days": 1,
-     "winPct": 69.2,
-     "expR": 0.382,
+     "winPct": 66.7,
+     "expR": 0.927,
      "se": null,
      "lb": 0.0,
-     "pf": 2.6,
-     "sumR": 4.96,
-     "ctrlExpR": 0.115,
-     "edgeVsCtrl": 0.267,
+     "pf": 3.72,
+     "sumR": 2.78,
+     "ctrlExpR": -0.343,
+     "edgeVsCtrl": 1.27,
      "mfe": {
-      "p50": 0.77,
-      "p75": 1.23
+      "p50": 2.09,
+      "p75": 2.11
      },
      "mae": {
-      "p50": 0.19,
-      "p75": 0.58
+      "p50": 0.04,
+      "p75": 1.0
      }
     }
    },
@@ -473,22 +908,22 @@
      "edgeVsCtrl": 0.302
     },
     "forward": {
-     "n": 18,
+     "n": 21,
      "days": 1,
-     "winPct": 55.6,
-     "expR": 0.324,
+     "winPct": 57.1,
+     "expR": 0.403,
      "se": null,
      "lb": 0.0,
-     "pf": 2.21,
-     "sumR": 5.83,
-     "ctrlExpR": 0.128,
-     "edgeVsCtrl": 0.196,
+     "pf": 2.64,
+     "sumR": 8.47,
+     "ctrlExpR": 0.241,
+     "edgeVsCtrl": 0.162,
      "mfe": {
       "p50": 1.3,
-      "p75": 2.1
+      "p75": 2.19
      },
      "mae": {
-      "p50": 0.6,
+      "p50": 0.48,
       "p75": 0.88
      }
     }
@@ -529,6 +964,44 @@
     }
    },
    {
+    "id": "L-0590f48e12",
+    "fam": "ZON",
+    "var": "limit|tp1",
+    "when": {
+     "stretch": "low",
+     "stretchVwap": "<1"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T14:45+00:00",
+    "inSample": {
+     "n": 25,
+     "days": 4,
+     "expR": 0.264,
+     "lb": 0.227,
+     "edgeVsCtrl": 0.083
+    },
+    "forward": {
+     "n": 16,
+     "days": 1,
+     "winPct": 68.8,
+     "expR": 0.25,
+     "se": null,
+     "lb": 0.0,
+     "pf": 1.95,
+     "sumR": 4.0,
+     "ctrlExpR": -0.194,
+     "edgeVsCtrl": 0.444,
+     "mfe": {
+      "p50": 0.76,
+      "p75": 1.23
+     },
+     "mae": {
+      "p50": 0.29,
+      "p75": 1.0
+     }
+    }
+   },
+   {
     "id": "L-61ecfe5c74",
     "fam": "RBO",
     "var": "close|swing|2R",
@@ -554,8 +1027,8 @@
      "lb": 0.0,
      "pf": 1.41,
      "sumR": 3.44,
-     "ctrlExpR": -0.326,
-     "edgeVsCtrl": 0.572,
+     "ctrlExpR": -0.433,
+     "edgeVsCtrl": 0.679,
      "mfe": {
       "p50": 0.41,
       "p75": 2.24
@@ -627,8 +1100,8 @@
      "lb": 0.0,
      "pf": 1.08,
      "sumR": 1.34,
-     "ctrlExpR": -0.035,
-     "edgeVsCtrl": 0.071,
+     "ctrlExpR": 0.019,
+     "edgeVsCtrl": 0.017,
      "mfe": {
       "p50": 0.86,
       "p75": 1.56
@@ -637,27 +1110,6 @@
       "p50": 0.6,
       "p75": 1.0
      }
-    }
-   },
-   {
-    "id": "L-365084e653",
-    "fam": "PB",
-    "var": "vwap|limit|atr|2R",
-    "when": {
-     "ema200": "favor",
-     "time": "gx-asia"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T06:45+00:00",
-    "inSample": {
-     "n": 25,
-     "days": 3,
-     "expR": 0.511,
-     "lb": 0.318,
-     "edgeVsCtrl": 0.377
-    },
-    "forward": {
-     "n": 0
     }
    },
    {
@@ -700,21 +1152,57 @@
     }
    },
    {
-    "id": "L-de6e061505",
-    "fam": "MAP",
-    "var": "rej|fallida|ext|hold|be1",
+    "id": "L-623f381733",
+    "fam": "ORB",
+    "var": "GX5m|close|mid|3R|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T23:35+00:00",
+    "inSample": {
+     "n": 10,
+     "days": 3,
+     "expR": 0.478,
+     "lb": 0.165,
+     "edgeVsCtrl": 0.4
+    },
+    "forward": {
+     "n": 0
+    }
+   },
+   {
+    "id": "L-39d0ff1fa1",
+    "fam": "ORB",
+    "var": "GX5m|close|edge|3R|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T23:35+00:00",
+    "inSample": {
+     "n": 10,
+     "days": 3,
+     "expR": 0.766,
+     "lb": 0.101,
+     "edgeVsCtrl": 1.351
+    },
+    "forward": {
+     "n": 0
+    }
+   },
+   {
+    "id": "L-e51c9f9fc4",
+    "fam": "ZON",
+    "var": "limit|hold",
     "when": {
-     "chop": "mid",
-     "mapDir": "contra"
+     "side": "long",
+     "zone": "favor"
     },
     "status": "candidato",
-    "registeredIso": "2026-11-30T22:35+00:00",
+    "registeredIso": "2026-11-30T23:35+00:00",
     "inSample": {
-     "n": 25,
+     "n": 21,
      "days": 3,
-     "expR": 1.047,
-     "lb": 1.002,
-     "edgeVsCtrl": 1.374
+     "expR": 0.811,
+     "lb": 0.567,
+     "edgeVsCtrl": 0.941
     },
     "forward": {
      "n": 0
@@ -743,8 +1231,8 @@
      "lb": -0.035,
      "pf": 0.94,
      "sumR": -0.14,
-     "ctrlExpR": -0.075,
-     "edgeVsCtrl": 0.057,
+     "ctrlExpR": -0.105,
+     "edgeVsCtrl": 0.087,
      "mfe": {
       "p50": 0.49,
       "p75": 0.94
@@ -778,87 +1266,14 @@
      "lb": -0.039,
      "pf": 0.94,
      "sumR": -0.14,
-     "ctrlExpR": 0.272,
-     "edgeVsCtrl": -0.292,
+     "ctrlExpR": 0.171,
+     "edgeVsCtrl": -0.191,
      "mfe": {
       "p50": 0.43,
       "p75": 0.75
      },
      "mae": {
       "p50": 0.72,
-      "p75": 1.0
-     }
-    }
-   },
-   {
-    "id": "L-0ce2064155",
-    "fam": "MAP",
-    "var": "rej|fallida|ext|2R|half1",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T14:45+00:00",
-    "inSample": {
-     "n": 74,
-     "days": 3,
-     "expR": 0.09,
-     "lb": 0.059,
-     "edgeVsCtrl": 0.227
-    },
-    "forward": {
-     "n": 17,
-     "days": 1,
-     "winPct": 47.1,
-     "expR": -0.021,
-     "se": null,
-     "lb": -0.041,
-     "pf": 0.96,
-     "sumR": -0.35,
-     "ctrlExpR": -0.379,
-     "edgeVsCtrl": 0.358,
-     "mfe": {
-      "p50": 0.55,
-      "p75": 1.64
-     },
-     "mae": {
-      "p50": 0.68,
-      "p75": 1.0
-     }
-    }
-   },
-   {
-    "id": "L-11b84c0537",
-    "fam": "ZON",
-    "var": "limit|1R",
-    "when": {
-     "pdClose": "contra",
-     "rpD": "favor"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T14:45+00:00",
-    "inSample": {
-     "n": 26,
-     "days": 3,
-     "expR": 0.246,
-     "lb": 0.217,
-     "edgeVsCtrl": 0.577
-    },
-    "forward": {
-     "n": 6,
-     "days": 1,
-     "winPct": 50.0,
-     "expR": -0.032,
-     "se": null,
-     "lb": -0.064,
-     "pf": 0.94,
-     "sumR": -0.19,
-     "ctrlExpR": -0.365,
-     "edgeVsCtrl": 0.333,
-     "mfe": {
-      "p50": 1.28,
-      "p75": 1.42
-     },
-     "mae": {
-      "p50": 1.0,
       "p75": 1.0
      }
     }
@@ -899,40 +1314,41 @@
     }
    },
    {
-    "id": "L-5e4bfa9f4a",
-    "fam": "MAP",
-    "var": "rej|fallida|lvl|2R",
-    "when": {},
+    "id": "L-11b84c0537",
+    "fam": "ZON",
+    "var": "limit|1R",
+    "when": {
+     "pdClose": "contra",
+     "rpD": "favor"
+    },
     "status": "candidato",
-    "registeredIso": "2026-11-30T07:40+00:00",
+    "registeredIso": "2026-11-30T14:45+00:00",
     "inSample": {
-     "n": 45,
+     "n": 26,
      "days": 3,
-     "expR": 0.18,
-     "lb": 0.17,
-     "edgeVsCtrl": 0.333
+     "expR": 0.246,
+     "lb": 0.217,
+     "edgeVsCtrl": 0.577
     },
     "forward": {
-     "n": 46,
+     "n": 8,
      "days": 1,
-     "winPct": 32.6,
-     "expR": -0.058,
+     "winPct": 37.5,
+     "expR": -0.073,
      "se": null,
-     "lb": -0.115,
-     "pf": 0.92,
-     "sumR": -2.65,
-     "ctrlExpR": -0.008,
-     "edgeVsCtrl": -0.05,
+     "lb": -0.145,
+     "pf": 0.84,
+     "sumR": -0.58,
+     "ctrlExpR": -0.025,
+     "edgeVsCtrl": -0.048,
      "mfe": {
-      "p50": 0.29,
-      "p75": 2.14
+      "p50": 0.76,
+      "p75": 1.42
      },
      "mae": {
-      "p50": 1.0,
+      "p50": 0.89,
       "p75": 1.0
-     },
-     "ambPct": 4.3,
-     "expROpt": 0.073
+     }
     }
    },
    {
@@ -958,8 +1374,8 @@
      "lb": -0.167,
      "pf": 0.87,
      "sumR": -2.25,
-     "ctrlExpR": -0.343,
-     "edgeVsCtrl": 0.26,
+     "ctrlExpR": -0.306,
+     "edgeVsCtrl": 0.223,
      "mfe": {
       "p50": 0.31,
       "p75": 2.15
@@ -996,8 +1412,8 @@
      "lb": -0.185,
      "pf": 0.87,
      "sumR": -1.48,
-     "ctrlExpR": 0.158,
-     "edgeVsCtrl": -0.25,
+     "ctrlExpR": 0.033,
+     "edgeVsCtrl": -0.125,
      "mfe": {
       "p50": 1.45,
       "p75": 2.05
@@ -1009,40 +1425,112 @@
     }
    },
    {
-    "id": "L-8550b8b767",
+    "id": "L-5e4bfa9f4a",
     "fam": "MAP",
-    "var": "rej|fallida|lvl|2R|be1",
+    "var": "rej|fallida|lvl|2R",
     "when": {},
     "status": "candidato",
-    "registeredIso": "2026-11-30T06:45+00:00",
+    "registeredIso": "2026-11-30T07:40+00:00",
     "inSample": {
-     "n": 40,
+     "n": 45,
      "days": 3,
-     "expR": 0.342,
-     "lb": 0.219,
-     "edgeVsCtrl": 0.625
+     "expR": 0.18,
+     "lb": 0.17,
+     "edgeVsCtrl": 0.333
     },
     "forward": {
-     "n": 51,
+     "n": 50,
      "days": 1,
-     "winPct": 25.5,
-     "expR": -0.161,
+     "winPct": 30.0,
+     "expR": -0.14,
      "se": null,
-     "lb": -0.322,
-     "pf": 0.75,
-     "sumR": -8.22,
-     "ctrlExpR": 0.084,
-     "edgeVsCtrl": -0.245,
+     "lb": -0.281,
+     "pf": 0.8,
+     "sumR": -7.02,
+     "ctrlExpR": 0.146,
+     "edgeVsCtrl": -0.286,
      "mfe": {
-      "p50": 0.29,
-      "p75": 2.07
+      "p50": 0.07,
+      "p75": 2.08
      },
      "mae": {
       "p50": 1.0,
       "p75": 1.0
      },
-     "ambPct": 3.9,
-     "expROpt": -0.063
+     "ambPct": 6.0,
+     "expROpt": 0.04
+    }
+   },
+   {
+    "id": "L-0ce2064155",
+    "fam": "MAP",
+    "var": "rej|fallida|ext|2R|half1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T14:45+00:00",
+    "inSample": {
+     "n": 74,
+     "days": 3,
+     "expR": 0.09,
+     "lb": 0.059,
+     "edgeVsCtrl": 0.227
+    },
+    "forward": {
+     "n": 21,
+     "days": 1,
+     "winPct": 38.1,
+     "expR": -0.147,
+     "se": null,
+     "lb": -0.294,
+     "pf": 0.72,
+     "sumR": -3.09,
+     "ctrlExpR": -0.299,
+     "edgeVsCtrl": 0.152,
+     "mfe": {
+      "p50": 0.26,
+      "p75": 1.58
+     },
+     "mae": {
+      "p50": 0.57,
+      "p75": 1.0
+     },
+     "ambPct": 4.8,
+     "expROpt": -0.004
+    }
+   },
+   {
+    "id": "L-c4a761ed49",
+    "fam": "MAP",
+    "var": "rej|fallida|lvl|hold|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T09:45+00:00",
+    "inSample": {
+     "n": 60,
+     "days": 3,
+     "expR": 0.407,
+     "lb": 0.231,
+     "edgeVsCtrl": 0.868
+    },
+    "forward": {
+     "n": 35,
+     "days": 1,
+     "winPct": 2.9,
+     "expR": -0.154,
+     "se": null,
+     "lb": -0.308,
+     "pf": 0.81,
+     "sumR": -5.39,
+     "ctrlExpR": -0.008,
+     "edgeVsCtrl": -0.146,
+     "mfe": {
+      "p50": 0.0,
+      "p75": 0.91
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     }
     }
    },
    {
@@ -1071,8 +1559,8 @@
      "lb": -0.327,
      "pf": 0.71,
      "sumR": -5.73,
-     "ctrlExpR": -0.308,
-     "edgeVsCtrl": 0.144,
+     "ctrlExpR": -0.321,
+     "edgeVsCtrl": 0.157,
      "mfe": {
       "p50": 0.73,
       "p75": 1.47
@@ -1119,43 +1607,6 @@
     }
    },
    {
-    "id": "L-f701bed33e",
-    "fam": "MAP",
-    "var": "acc|FVG|lvl|2R|be1",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T05:40+00:00",
-    "inSample": {
-     "n": 54,
-     "days": 3,
-     "expR": 0.36,
-     "lb": 0.229,
-     "edgeVsCtrl": 0.255
-    },
-    "forward": {
-     "n": 49,
-     "days": 1,
-     "winPct": 20.4,
-     "expR": -0.183,
-     "se": null,
-     "lb": -0.365,
-     "pf": 0.69,
-     "sumR": -8.95,
-     "ctrlExpR": -0.22,
-     "edgeVsCtrl": 0.037,
-     "mfe": {
-      "p50": 0.59,
-      "p75": 1.53
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     },
-     "ambPct": 2.0,
-     "expROpt": -0.142
-    }
-   },
-   {
     "id": "L-fb793643dc",
     "fam": "RIF",
     "var": "close|rangeOpp|mm",
@@ -1191,43 +1642,6 @@
     }
    },
    {
-    "id": "L-29ac7b1b3b",
-    "fam": "MAP",
-    "var": "rej|fallida|ext|1R",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T08:45+00:00",
-    "inSample": {
-     "n": 55,
-     "days": 3,
-     "expR": 0.285,
-     "lb": 0.186,
-     "edgeVsCtrl": 0.175
-    },
-    "forward": {
-     "n": 36,
-     "days": 1,
-     "winPct": 41.7,
-     "expR": -0.192,
-     "se": null,
-     "lb": -0.385,
-     "pf": 0.66,
-     "sumR": -6.92,
-     "ctrlExpR": -0.215,
-     "edgeVsCtrl": 0.023,
-     "mfe": {
-      "p50": 0.83,
-      "p75": 1.26
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     },
-     "ambPct": 2.8,
-     "expROpt": -0.137
-    }
-   },
-   {
     "id": "L-d7ef916d65",
     "fam": "MAP",
     "var": "acc|FVG|lvl|1R",
@@ -1242,63 +1656,177 @@
      "edgeVsCtrl": 0.412
     },
     "forward": {
-     "n": 50,
+     "n": 52,
      "days": 1,
-     "winPct": 40.0,
-     "expR": -0.199,
+     "winPct": 40.4,
+     "expR": -0.224,
      "se": null,
-     "lb": -0.398,
-     "pf": 0.66,
-     "sumR": -9.95,
-     "ctrlExpR": -0.105,
-     "edgeVsCtrl": -0.094,
+     "lb": -0.447,
+     "pf": 0.64,
+     "sumR": -11.62,
+     "ctrlExpR": -0.043,
+     "edgeVsCtrl": -0.181,
      "mfe": {
       "p50": 0.59,
-      "p75": 1.13
+      "p75": 1.23
      },
      "mae": {
       "p50": 1.0,
       "p75": 1.0
      },
-     "ambPct": 2.0,
-     "expROpt": -0.159
+     "ambPct": 1.9,
+     "expROpt": -0.185
     }
    },
    {
-    "id": "L-2719fd6ecd",
+    "id": "L-f701bed33e",
     "fam": "MAP",
-    "var": "acc|FVG|lvl|2R|half1",
+    "var": "acc|FVG|lvl|2R|be1",
     "when": {},
     "status": "candidato",
-    "registeredIso": "2026-11-30T04:45+00:00",
+    "registeredIso": "2026-11-30T05:40+00:00",
     "inSample": {
-     "n": 53,
-     "days": 2,
-     "expR": 0.332,
-     "lb": 0.28,
-     "edgeVsCtrl": 0.154
+     "n": 54,
+     "days": 3,
+     "expR": 0.36,
+     "lb": 0.229,
+     "edgeVsCtrl": 0.255
     },
     "forward": {
-     "n": 50,
+     "n": 51,
      "days": 1,
-     "winPct": 40.0,
-     "expR": -0.221,
+     "winPct": 19.6,
+     "expR": -0.228,
      "se": null,
-     "lb": -0.443,
+     "lb": -0.456,
      "pf": 0.63,
-     "sumR": -11.07,
-     "ctrlExpR": -0.087,
-     "edgeVsCtrl": -0.134,
+     "sumR": -11.62,
+     "ctrlExpR": -0.231,
+     "edgeVsCtrl": 0.003,
      "mfe": {
       "p50": 0.59,
-      "p75": 1.53
+      "p75": 1.67
      },
      "mae": {
       "p50": 1.0,
       "p75": 1.0
      },
      "ambPct": 2.0,
-     "expROpt": -0.191
+     "expROpt": -0.189
+    }
+   },
+   {
+    "id": "L-8550b8b767",
+    "fam": "MAP",
+    "var": "rej|fallida|lvl|2R|be1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T06:45+00:00",
+    "inSample": {
+     "n": 40,
+     "days": 3,
+     "expR": 0.342,
+     "lb": 0.219,
+     "edgeVsCtrl": 0.625
+    },
+    "forward": {
+     "n": 55,
+     "days": 1,
+     "winPct": 23.6,
+     "expR": -0.229,
+     "se": null,
+     "lb": -0.458,
+     "pf": 0.66,
+     "sumR": -12.59,
+     "ctrlExpR": 0.053,
+     "edgeVsCtrl": -0.282,
+     "mfe": {
+      "p50": 0.07,
+      "p75": 1.76
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     },
+     "ambPct": 5.5,
+     "expROpt": -0.084
+    }
+   },
+   {
+    "id": "L-29ac7b1b3b",
+    "fam": "MAP",
+    "var": "rej|fallida|ext|1R",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T08:45+00:00",
+    "inSample": {
+     "n": 55,
+     "days": 3,
+     "expR": 0.285,
+     "lb": 0.186,
+     "edgeVsCtrl": 0.175
+    },
+    "forward": {
+     "n": 40,
+     "days": 1,
+     "winPct": 37.5,
+     "expR": -0.239,
+     "se": null,
+     "lb": -0.478,
+     "pf": 0.59,
+     "sumR": -9.55,
+     "ctrlExpR": -0.123,
+     "edgeVsCtrl": -0.116,
+     "mfe": {
+      "p50": 0.55,
+      "p75": 1.26
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     },
+     "ambPct": 5.0,
+     "expROpt": -0.139
+    }
+   },
+   {
+    "id": "L-00ca636364",
+    "fam": "MAP",
+    "var": "acc|cierres|ext|1R",
+    "when": {
+     "ema200": "favor",
+     "zone": "mid"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T04:45+00:00",
+    "inSample": {
+     "n": 22,
+     "days": 2,
+     "expR": 0.633,
+     "lb": 0.619,
+     "edgeVsCtrl": 0.409
+    },
+    "forward": {
+     "n": 30,
+     "days": 1,
+     "winPct": 33.3,
+     "expR": -0.243,
+     "se": null,
+     "lb": -0.485,
+     "pf": 0.58,
+     "sumR": -7.28,
+     "ctrlExpR": -0.333,
+     "edgeVsCtrl": 0.09,
+     "mfe": {
+      "p50": 0.59,
+      "p75": 1.19
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     },
+     "ambPct": 3.3,
+     "expROpt": -0.176
     }
    },
    {
@@ -1337,6 +1865,43 @@
     }
    },
    {
+    "id": "L-2719fd6ecd",
+    "fam": "MAP",
+    "var": "acc|FVG|lvl|2R|half1",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T04:45+00:00",
+    "inSample": {
+     "n": 53,
+     "days": 2,
+     "expR": 0.332,
+     "lb": 0.28,
+     "edgeVsCtrl": 0.154
+    },
+    "forward": {
+     "n": 52,
+     "days": 1,
+     "winPct": 40.4,
+     "expR": -0.255,
+     "se": null,
+     "lb": -0.509,
+     "pf": 0.59,
+     "sumR": -13.25,
+     "ctrlExpR": -0.102,
+     "edgeVsCtrl": -0.153,
+     "mfe": {
+      "p50": 0.59,
+      "p75": 1.67
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     },
+     "ambPct": 1.9,
+     "expROpt": -0.226
+    }
+   },
+   {
     "id": "L-7e82e9d517",
     "fam": "RBO",
     "var": "close|swing|3R|half1",
@@ -1359,86 +1924,11 @@
      "lb": -0.515,
      "pf": 0.61,
      "sumR": -7.47,
-     "ctrlExpR": -0.096,
-     "edgeVsCtrl": -0.161,
+     "ctrlExpR": -0.199,
+     "edgeVsCtrl": -0.058,
      "mfe": {
       "p50": 0.31,
       "p75": 2.47
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     }
-    }
-   },
-   {
-    "id": "L-00ca636364",
-    "fam": "MAP",
-    "var": "acc|cierres|ext|1R",
-    "when": {
-     "ema200": "favor",
-     "zone": "mid"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T04:45+00:00",
-    "inSample": {
-     "n": 22,
-     "days": 2,
-     "expR": 0.633,
-     "lb": 0.619,
-     "edgeVsCtrl": 0.409
-    },
-    "forward": {
-     "n": 28,
-     "days": 1,
-     "winPct": 32.1,
-     "expR": -0.283,
-     "se": null,
-     "lb": -0.566,
-     "pf": 0.53,
-     "sumR": -7.92,
-     "ctrlExpR": -0.285,
-     "edgeVsCtrl": 0.002,
-     "mfe": {
-      "p50": 0.59,
-      "p75": 1.19
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     },
-     "ambPct": 3.6,
-     "expROpt": -0.212
-    }
-   },
-   {
-    "id": "L-c4a761ed49",
-    "fam": "MAP",
-    "var": "rej|fallida|lvl|hold|be1",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T09:45+00:00",
-    "inSample": {
-     "n": 60,
-     "days": 3,
-     "expR": 0.407,
-     "lb": 0.231,
-     "edgeVsCtrl": 0.868
-    },
-    "forward": {
-     "n": 31,
-     "days": 1,
-     "winPct": 3.2,
-     "expR": -0.286,
-     "se": null,
-     "lb": -0.573,
-     "pf": 0.62,
-     "sumR": -8.88,
-     "ctrlExpR": 0.121,
-     "edgeVsCtrl": -0.407,
-     "mfe": {
-      "p50": 0.04,
-      "p75": 1.44
      },
      "mae": {
       "p50": 1.0,
@@ -1469,49 +1959,11 @@
      "lb": -0.666,
      "pf": 0.56,
      "sumR": -2.33,
-     "ctrlExpR": -1.018,
-     "edgeVsCtrl": 0.685,
+     "ctrlExpR": -0.875,
+     "edgeVsCtrl": 0.542,
      "mfe": {
       "p50": 0.32,
       "p75": 0.89
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     }
-    }
-   },
-   {
-    "id": "L-577e3557a8",
-    "fam": "ZON",
-    "var": "trigger|1R",
-    "when": {
-     "smt": "none",
-     "vwap": "favor"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T09:45+00:00",
-    "inSample": {
-     "n": 22,
-     "days": 3,
-     "expR": 0.334,
-     "lb": 0.287,
-     "edgeVsCtrl": 0.225
-    },
-    "forward": {
-     "n": 20,
-     "days": 1,
-     "winPct": 30.0,
-     "expR": -0.34,
-     "se": null,
-     "lb": -0.679,
-     "pf": 0.42,
-     "sumR": -6.79,
-     "ctrlExpR": -0.3,
-     "edgeVsCtrl": -0.04,
-     "mfe": {
-      "p50": 0.61,
-      "p75": 0.97
      },
      "mae": {
       "p50": 1.0,
@@ -1537,23 +1989,138 @@
      "edgeVsCtrl": 0.691
     },
     "forward": {
-     "n": 20,
+     "n": 21,
      "days": 1,
-     "winPct": 10.0,
-     "expR": -0.358,
+     "winPct": 14.3,
+     "expR": -0.34,
      "se": null,
-     "lb": -0.716,
-     "pf": 0.27,
-     "sumR": -7.16,
-     "ctrlExpR": 0.112,
-     "edgeVsCtrl": -0.47,
+     "lb": -0.679,
+     "pf": 0.28,
+     "sumR": -7.13,
+     "ctrlExpR": 0.105,
+     "edgeVsCtrl": -0.445,
      "mfe": {
-      "p50": 0.9,
-      "p75": 1.28
+      "p50": 0.86,
+      "p75": 1.11
      },
      "mae": {
-      "p50": 0.98,
+      "p50": 0.95,
       "p75": 1.0
+     }
+    }
+   },
+   {
+    "id": "L-577e3557a8",
+    "fam": "ZON",
+    "var": "trigger|1R",
+    "when": {
+     "smt": "none",
+     "vwap": "favor"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T09:45+00:00",
+    "inSample": {
+     "n": 22,
+     "days": 3,
+     "expR": 0.334,
+     "lb": 0.287,
+     "edgeVsCtrl": 0.225
+    },
+    "forward": {
+     "n": 22,
+     "days": 1,
+     "winPct": 31.8,
+     "expR": -0.353,
+     "se": null,
+     "lb": -0.706,
+     "pf": 0.39,
+     "sumR": -7.77,
+     "ctrlExpR": -0.375,
+     "edgeVsCtrl": 0.022,
+     "mfe": {
+      "p50": 0.61,
+      "p75": 0.86
+     },
+     "mae": {
+      "p50": 1.0,
+      "p75": 1.0
+     }
+    }
+   },
+   {
+    "id": "L-8688f40d18",
+    "fam": "PB",
+    "var": "vwap|limit|atr|hod|be1",
+    "when": {
+     "ema200": "favor",
+     "htf": "favor"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T04:45+00:00",
+    "inSample": {
+     "n": 20,
+     "days": 3,
+     "expR": 0.751,
+     "lb": 0.29,
+     "edgeVsCtrl": 1.077
+    },
+    "forward": {
+     "n": 6,
+     "days": 2,
+     "winPct": 0.0,
+     "expR": -0.505,
+     "se": 0.145,
+     "lb": -0.65,
+     "pf": 0.0,
+     "sumR": -3.03,
+     "ctrlExpR": -0.579,
+     "edgeVsCtrl": 0.074,
+     "mfe": {
+      "p50": 1.45,
+      "p75": 1.66
+     },
+     "mae": {
+      "p50": 0.47,
+      "p75": 1.0
+     },
+     "p": 0.3049
+    }
+   },
+   {
+    "id": "L-de6e061505",
+    "fam": "MAP",
+    "var": "rej|fallida|ext|hold|be1",
+    "when": {
+     "chop": "mid",
+     "mapDir": "contra"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T22:35+00:00",
+    "inSample": {
+     "n": 25,
+     "days": 3,
+     "expR": 1.047,
+     "lb": 1.002,
+     "edgeVsCtrl": 1.374
+    },
+    "forward": {
+     "n": 3,
+     "days": 1,
+     "winPct": 0.0,
+     "expR": -0.511,
+     "se": null,
+     "lb": -1.022,
+     "pf": 0.0,
+     "sumR": -1.53,
+     "ctrlExpR": -1.039,
+     "edgeVsCtrl": 0.528,
+     "mfe": {
+      "p50": 0.22,
+      "p75": 0.22
+     },
+     "mae": {
+      "p50": 0.47,
+      "p75": 0.47
      }
     }
    },
@@ -1575,18 +2142,18 @@
      "edgeVsCtrl": 1.143
     },
     "forward": {
-     "n": 37,
+     "n": 39,
      "days": 1,
-     "winPct": 16.2,
-     "expR": -0.67,
+     "winPct": 20.5,
+     "expR": -0.631,
      "se": null,
-     "lb": -1.339,
+     "lb": -1.262,
      "pf": 0.22,
-     "sumR": -24.77,
-     "ctrlExpR": 0.442,
-     "edgeVsCtrl": -1.112,
+     "sumR": -24.61,
+     "ctrlExpR": 0.342,
+     "edgeVsCtrl": -0.973,
      "mfe": {
-      "p50": 0.76,
+      "p50": 0.69,
       "p75": 1.43
      },
      "mae": {
@@ -1631,44 +2198,6 @@
     }
    },
    {
-    "id": "L-8688f40d18",
-    "fam": "PB",
-    "var": "vwap|limit|atr|hod|be1",
-    "when": {
-     "ema200": "favor",
-     "htf": "favor"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T04:45+00:00",
-    "inSample": {
-     "n": 20,
-     "days": 3,
-     "expR": 0.751,
-     "lb": 0.29,
-     "edgeVsCtrl": 1.077
-    },
-    "forward": {
-     "n": 2,
-     "days": 1,
-     "winPct": 0.0,
-     "expR": -0.723,
-     "se": null,
-     "lb": -1.446,
-     "pf": 0.0,
-     "sumR": -1.45,
-     "ctrlExpR": -1.223,
-     "edgeVsCtrl": 0.5,
-     "mfe": {
-      "p50": 5.29,
-      "p75": 5.29
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     }
-    }
-   },
-   {
     "id": "L-2317827892",
     "fam": "MAP",
     "var": "acc|cierres|lvl|2R",
@@ -1705,746 +2234,709 @@
       "p75": 1.0
      }
     }
-   },
-   {
-    "id": "L-63917c89da",
-    "fam": "PB",
-    "var": "vwap|limit|atr|hod",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T08:45+00:00",
-    "inSample": {
-     "n": 31,
-     "days": 3,
-     "expR": 0.716,
-     "lb": 0.184,
-     "edgeVsCtrl": 0.174
-    },
-    "forward": {
-     "n": 2,
-     "days": 1,
-     "winPct": 0.0,
-     "expR": -1.216,
-     "se": null,
-     "lb": -2.433,
-     "pf": 0.0,
-     "sumR": -2.43,
-     "ctrlExpR": -1.216,
-     "edgeVsCtrl": -0.0,
-     "mfe": {
-      "p50": 13.78,
-      "p75": 13.78
-     },
-     "mae": {
-      "p50": 1.0,
-      "p75": 1.0
-     }
-    }
    }
   ]
  },
  "topInSample": [
   {
-   "regla": "CRYPTO long 1R si vwap=band-",
-   "n": 41,
-   "days": 3,
-   "win": 61.0,
-   "expR": 0.219,
-   "se": 0.15,
-   "lb": 0.068,
-   "pf": 1.59,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.299,
-   "tEdge": 1.98,
-   "p": 0.0928,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO short 2R si vwap=below",
-   "n": 62,
-   "days": 3,
-   "win": 48.4,
-   "expR": 0.385,
-   "se": 0.185,
-   "lb": 0.201,
-   "pf": 1.76,
-   "ctrlExpR": 0.167,
-   "edgeVsCtrl": 0.218,
-   "tEdge": 1.21,
-   "p": 0.1746,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod",
-   "n": 21,
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
    "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
    "tier": "temprano"
   },
   {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod",
-   "n": 21,
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
    "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
    "tier": "temprano"
   },
   {
-   "regla": "CRYPTO long 1R si vwap=band-",
-   "n": 41,
-   "days": 3,
-   "win": 61.0,
-   "expR": 0.219,
-   "se": 0.15,
-   "lb": 0.068,
-   "pf": 1.59,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.299,
-   "tEdge": 1.98,
-   "p": 0.0928,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod",
-   "n": 21,
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
    "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
    "tier": "temprano"
   },
   {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod",
-   "n": 21,
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
    "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
    "tier": "temprano"
   },
   {
-   "regla": "CRYPTO long 1R si stretch=high & vwap=below",
-   "n": 25,
-   "days": 3,
-   "win": 64.0,
-   "expR": 0.242,
-   "se": 0.194,
-   "lb": 0.048,
-   "pf": 1.67,
-   "ctrlExpR": -0.053,
-   "edgeVsCtrl": 0.295,
-   "tEdge": 1.8,
-   "p": 0.1072,
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
    "tier": "temprano"
   },
   {
-   "regla": "CRYPTO long 1R si vwap=band-",
-   "n": 41,
+   "regla": "CRYPTO short 1R si cisd=dn",
+   "n": 61,
    "days": 3,
-   "win": 61.0,
-   "expR": 0.219,
-   "se": 0.15,
-   "lb": 0.068,
-   "pf": 1.59,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.299,
-   "tEdge": 1.98,
-   "p": 0.0928,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO long 2R si klReg=MIXED",
-   "n": 40,
-   "days": 3,
-   "win": 50.0,
-   "expR": 0.318,
-   "se": 0.224,
-   "lb": 0.093,
-   "pf": 1.64,
-   "ctrlExpR": -0.035,
-   "edgeVsCtrl": 0.353,
-   "tEdge": 1.62,
-   "p": 0.1233,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO long 2R si klReg=MIXED",
-   "n": 40,
-   "days": 3,
-   "win": 50.0,
-   "expR": 0.318,
-   "se": 0.224,
-   "lb": 0.093,
-   "pf": 1.64,
-   "ctrlExpR": -0.035,
-   "edgeVsCtrl": 0.353,
-   "tEdge": 1.62,
-   "p": 0.1233,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO long 1R si vwap=band-",
-   "n": 41,
-   "days": 3,
-   "win": 61.0,
-   "expR": 0.219,
-   "se": 0.15,
-   "lb": 0.068,
-   "pf": 1.59,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.299,
-   "tEdge": 1.98,
-   "p": 0.0928,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO long 1R si ib=inside",
-   "n": 28,
-   "days": 3,
-   "win": 71.4,
-   "expR": 0.423,
-   "se": 0.174,
-   "lb": 0.249,
-   "pf": 2.47,
-   "ctrlExpR": -0.001,
-   "edgeVsCtrl": 0.425,
-   "tEdge": 2.43,
-   "p": 0.0679,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO long 1R si ib=inside",
-   "n": 28,
-   "days": 3,
-   "win": 71.4,
-   "expR": 0.423,
-   "se": 0.174,
-   "lb": 0.249,
-   "pf": 2.47,
-   "ctrlExpR": -0.001,
-   "edgeVsCtrl": 0.425,
-   "tEdge": 2.43,
-   "p": 0.0679,
-   "tier": "temprano"
-  },
-  {
-   "regla": "CRYPTO short 1R si bar=bull",
-   "n": 148,
-   "days": 3,
-   "win": 57.4,
-   "expR": 0.154,
+   "win": 60.7,
+   "expR": 0.208,
    "se": 0.126,
-   "lb": 0.028,
-   "pf": 1.37,
-   "ctrlExpR": 0.047,
-   "edgeVsCtrl": 0.106,
-   "tEdge": 0.92,
-   "p": 0.2282,
+   "lb": 0.082,
+   "pf": 1.53,
+   "ctrlExpR": 0.029,
+   "edgeVsCtrl": 0.179,
+   "tEdge": 1.42,
+   "p": 0.1456,
+   "tier": "temprano"
+  },
+  {
+   "regla": "CRYPTO short 1R si cisd=dn",
+   "n": 61,
+   "days": 3,
+   "win": 60.7,
+   "expR": 0.208,
+   "se": 0.126,
+   "lb": 0.082,
+   "pf": 1.53,
+   "ctrlExpR": 0.029,
+   "edgeVsCtrl": 0.179,
+   "tEdge": 1.42,
+   "p": 0.1456,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
+   "tier": "temprano"
+  },
+  {
+   "regla": "CRYPTO long 2R si klReg=MIXED",
+   "n": 55,
+   "days": 3,
+   "win": 52.7,
+   "expR": 0.421,
+   "se": 0.194,
+   "lb": 0.228,
+   "pf": 1.89,
+   "ctrlExpR": -0.033,
+   "edgeVsCtrl": 0.454,
+   "tEdge": 2.36,
+   "p": 0.0711,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
+   "tier": "temprano"
+  },
+  {
+   "regla": "CRYPTO short t12 si dpos=mid",
+   "n": 76,
+   "days": 4,
+   "win": 34.2,
+   "expR": 0.445,
+   "se": 0.306,
+   "lb": 0.139,
+   "pf": 1.72,
+   "ctrlExpR": 0.119,
+   "edgeVsCtrl": 0.327,
+   "tEdge": 1.1,
+   "p": 0.1764,
+   "tier": "temprano"
+  },
+  {
+   "regla": "CRYPTO long 1R si ib=inside",
+   "n": 44,
+   "days": 3,
+   "win": 63.6,
+   "expR": 0.268,
+   "se": 0.198,
+   "lb": 0.07,
+   "pf": 1.73,
+   "ctrlExpR": -0.015,
+   "edgeVsCtrl": 0.283,
+   "tEdge": 1.59,
+   "p": 0.126,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si pd=inside",
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX short t12 si bar=bull & scalp=retestL",
+   "n": 48,
+   "days": 2,
+   "win": 43.8,
+   "expR": 0.312,
+   "se": 0.25,
+   "lb": 0.062,
+   "pf": 1.61,
+   "ctrlExpR": -0.258,
+   "edgeVsCtrl": 0.57,
+   "tEdge": 2.66,
+   "p": 0.1147,
    "tier": "temprano"
   }
  ],
  "exploracion": [
   {
-   "regla": "CRYPTO long 1R si bar=bear & dpos=low & vwap=band-",
+   "regla": "IDX long 1R si chop=mid & pd=inside",
    "rule": {
-    "scope": "CRYPTO",
+    "scope": "IDX",
     "dir": "long",
     "exit": "1R",
     "conds": [
-     "bar=bear",
-     "dpos=low",
-     "vwap=band-"
-    ]
-   },
-   "n": 52,
-   "days": 3,
-   "win": 69.2,
-   "expR": 0.38,
-   "se": 0.129,
-   "lb": 0.25,
-   "pf": 2.23,
-   "ctrlExpR": -0.059,
-   "edgeVsCtrl": 0.438,
-   "tEdge": 3.33,
-   "p": 0.0398
-  },
-  {
-   "regla": "CRYPTO short 1R si asia=inside & stretch=mid & vwap=below",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "stretch=mid",
-     "vwap=below"
-    ]
-   },
-   "n": 36,
-   "days": 3,
-   "win": 75.0,
-   "expR": 0.494,
-   "se": 0.146,
-   "lb": 0.348,
-   "pf": 2.97,
-   "ctrlExpR": 0.007,
-   "edgeVsCtrl": 0.487,
-   "tEdge": 3.28,
-   "p": 0.0408
-  },
-  {
-   "regla": "CRYPTO short 1R si dpos=high & mom=up & newx=hod",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "dpos=high",
-     "mom=up",
-     "newx=hod"
-    ]
-   },
-   "n": 21,
-   "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955
-  },
-  {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "mom=up",
-     "newx=hod"
-    ]
-   },
-   "n": 21,
-   "days": 2,
-   "win": 71.4,
-   "expR": 0.434,
-   "se": 0.188,
-   "lb": 0.246,
-   "pf": 2.76,
-   "ctrlExpR": -0.083,
-   "edgeVsCtrl": 0.517,
-   "tEdge": 3.23,
-   "p": 0.0955
-  },
-  {
-   "regla": "CRYPTO long 1R si bar=bear & vwap=band-",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "bar=bear",
-     "vwap=band-"
-    ]
-   },
-   "n": 59,
-   "days": 3,
-   "win": 66.1,
-   "expR": 0.32,
-   "se": 0.122,
-   "lb": 0.198,
-   "pf": 1.98,
-   "ctrlExpR": -0.064,
-   "edgeVsCtrl": 0.384,
-   "tEdge": 3.12,
-   "p": 0.0447
-  },
-  {
-   "regla": "CRYPTO short 1R si mom=up & newx=hod & vwap=band+",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "mom=up",
-     "newx=hod",
-     "vwap=band+"
-    ]
-   },
-   "n": 20,
-   "days": 2,
-   "win": 70.0,
-   "expR": 0.406,
-   "se": 0.209,
-   "lb": 0.197,
-   "pf": 2.57,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.499,
-   "tEdge": 2.99,
-   "p": 0.1029
-  },
-  {
-   "regla": "CRYPTO short 1R si do=above & mom=up & newx=hod",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "do=above",
-     "mom=up",
-     "newx=hod"
-    ]
-   },
-   "n": 20,
-   "days": 2,
-   "win": 70.0,
-   "expR": 0.406,
-   "se": 0.209,
-   "lb": 0.198,
-   "pf": 2.57,
-   "ctrlExpR": -0.087,
-   "edgeVsCtrl": 0.494,
-   "tEdge": 2.97,
-   "p": 0.1035
-  },
-  {
-   "regla": "CRYPTO long 1R si dpos=low & stretch=high & vwap=below",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "dpos=low",
-     "stretch=high",
-     "vwap=below"
-    ]
-   },
-   "n": 20,
-   "days": 3,
-   "win": 70.0,
-   "expR": 0.353,
-   "se": 0.208,
-   "lb": 0.145,
-   "pf": 2.17,
-   "ctrlExpR": -0.131,
-   "edgeVsCtrl": 0.484,
-   "tEdge": 2.89,
-   "p": 0.051
-  },
-  {
-   "regla": "CRYPTO long 1R si asia=inside & vwap=band-",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "vwap=band-"
-    ]
-   },
-   "n": 43,
-   "days": 3,
-   "win": 67.4,
-   "expR": 0.348,
-   "se": 0.141,
-   "lb": 0.207,
-   "pf": 2.13,
-   "ctrlExpR": -0.05,
-   "edgeVsCtrl": 0.398,
-   "tEdge": 2.84,
-   "p": 0.0523
-  },
-  {
-   "regla": "CRYPTO long 1R si bar=bear & klReg=MIXED & rev=buy",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "bar=bear",
-     "klReg=MIXED",
-     "rev=buy"
-    ]
-   },
-   "n": 24,
-   "days": 3,
-   "win": 70.8,
-   "expR": 0.41,
-   "se": 0.262,
-   "lb": 0.148,
-   "pf": 2.4,
-   "ctrlExpR": -0.103,
-   "edgeVsCtrl": 0.513,
-   "tEdge": 2.83,
-   "p": 0.0528
-  },
-  {
-   "regla": "CRYPTO long 1R si bar=bear & klReg=MIXED & vwap=above",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "bar=bear",
-     "klReg=MIXED",
-     "vwap=above"
-    ]
-   },
-   "n": 21,
-   "days": 2,
-   "win": 76.2,
-   "expR": 0.526,
-   "se": 0.188,
-   "lb": 0.339,
-   "pf": 3.27,
-   "ctrlExpR": -0.038,
-   "edgeVsCtrl": 0.564,
-   "tEdge": 2.8,
-   "p": 0.1093
-  },
-  {
-   "regla": "CRYPTO long 1R si asia=inside & bar=bear & vwap=band-",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "bar=bear",
-     "vwap=band-"
-    ]
-   },
-   "n": 49,
-   "days": 3,
-   "win": 65.3,
-   "expR": 0.304,
-   "se": 0.134,
-   "lb": 0.17,
-   "pf": 1.92,
-   "ctrlExpR": -0.07,
-   "edgeVsCtrl": 0.374,
-   "tEdge": 2.78,
-   "p": 0.0543
-  },
-  {
-   "regla": "CRYPTO long 2R si ib=inside & vwap=band+",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "2R",
-    "conds": [
-     "ib=inside",
-     "vwap=band+"
-    ]
-   },
-   "n": 20,
-   "days": 2,
-   "win": 65.0,
-   "expR": 0.834,
-   "se": 0.318,
-   "lb": 0.516,
-   "pf": 3.37,
-   "ctrlExpR": 0.004,
-   "edgeVsCtrl": 0.831,
-   "tEdge": 2.77,
-   "p": 0.1105
-  },
-  {
-   "regla": "CRYPTO long 1R si asia=inside & ib=inside & vwap=band-",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "ib=inside",
-     "vwap=band-"
-    ]
-   },
-   "n": 42,
-   "days": 3,
-   "win": 66.7,
-   "expR": 0.333,
-   "se": 0.143,
-   "lb": 0.189,
-   "pf": 2.05,
-   "ctrlExpR": -0.057,
-   "edgeVsCtrl": 0.39,
-   "tEdge": 2.72,
-   "p": 0.0564
-  },
-  {
-   "regla": "CRYPTO short 1R si bar=bull & mom=up & newx=hod",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "bar=bull",
-     "mom=up",
-     "newx=hod"
-    ]
-   },
-   "n": 20,
-   "days": 2,
-   "win": 75.0,
-   "expR": 0.506,
-   "se": 0.28,
-   "lb": 0.226,
-   "pf": 3.43,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.599,
-   "tEdge": 2.71,
-   "p": 0.1126
-  },
-  {
-   "regla": "CRYPTO short 1R si bar=bull & klAlign=MIXED & stretch=high",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "bar=bull",
-     "klAlign=MIXED",
-     "stretch=high"
+     "chop=mid",
+     "pd=inside"
     ]
    },
    "n": 35,
-   "days": 3,
-   "win": 71.4,
-   "expR": 0.442,
-   "se": 0.176,
-   "lb": 0.266,
-   "pf": 2.67,
-   "ctrlExpR": 0.081,
-   "edgeVsCtrl": 0.361,
-   "tEdge": 2.69,
-   "p": 0.0574
+   "days": 2,
+   "win": 85.7,
+   "expR": 0.666,
+   "se": 0.114,
+   "lb": 0.553,
+   "pf": 6.33,
+   "ctrlExpR": -0.053,
+   "edgeVsCtrl": 0.72,
+   "tEdge": 6.75,
+   "p": 0.0468
   },
   {
-   "regla": "CRYPTO long 1R si asia=inside & ib=inside",
+   "regla": "IDX long 1R si chop=mid & pd=inside & stretch=low",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "chop=mid",
+     "pd=inside",
+     "stretch=low"
+    ]
+   },
+   "n": 34,
+   "days": 2,
+   "win": 82.4,
+   "expR": 0.585,
+   "se": 0.125,
+   "lb": 0.46,
+   "pf": 4.76,
+   "ctrlExpR": -0.042,
+   "edgeVsCtrl": 0.628,
+   "tEdge": 5.48,
+   "p": 0.0575
+  },
+  {
+   "regla": "IDX long 1R si chop=mid & mom=dn & pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "chop=mid",
+     "mom=dn",
+     "pd=inside"
+    ]
+   },
+   "n": 28,
+   "days": 2,
+   "win": 82.1,
+   "expR": 0.6,
+   "se": 0.139,
+   "lb": 0.461,
+   "pf": 4.81,
+   "ctrlExpR": -0.112,
+   "edgeVsCtrl": 0.711,
+   "tEdge": 5.31,
+   "p": 0.0592
+  },
+  {
+   "regla": "IDX long 1R si dpos=high & e200=above & pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "dpos=high",
+     "e200=above",
+     "pd=inside"
+    ]
+   },
+   "n": 20,
+   "days": 2,
+   "win": 90.0,
+   "expR": 0.679,
+   "se": 0.14,
+   "lb": 0.539,
+   "pf": 7.46,
+   "ctrlExpR": -0.038,
+   "edgeVsCtrl": 0.716,
+   "tEdge": 5.22,
+   "p": 0.0602
+  },
+  {
+   "regla": "IDX long 1R si dpos=high & pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "dpos=high",
+     "pd=inside"
+    ]
+   },
+   "n": 20,
+   "days": 2,
+   "win": 90.0,
+   "expR": 0.679,
+   "se": 0.14,
+   "lb": 0.539,
+   "pf": 7.46,
+   "ctrlExpR": -0.038,
+   "edgeVsCtrl": 0.716,
+   "tEdge": 5.22,
+   "p": 0.0602
+  },
+  {
+   "regla": "CRYPTO short 1R si cisd=dn & mom=dn & vwap=band-",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "cisd=dn",
+     "mom=dn",
+     "vwap=band-"
+    ]
+   },
+   "n": 21,
+   "days": 3,
+   "win": 90.5,
+   "expR": 0.804,
+   "se": 0.153,
+   "lb": 0.651,
+   "pf": 9.39,
+   "ctrlExpR": 0.032,
+   "edgeVsCtrl": 0.773,
+   "tEdge": 5.0,
+   "p": 0.0189
+  },
+  {
+   "regla": "CRYPTO short 1R si cisd=dn & dpos=low & mom=dn",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "cisd=dn",
+     "dpos=low",
+     "mom=dn"
+    ]
+   },
+   "n": 21,
+   "days": 3,
+   "win": 90.5,
+   "expR": 0.804,
+   "se": 0.153,
+   "lb": 0.651,
+   "pf": 9.39,
+   "ctrlExpR": 0.029,
+   "edgeVsCtrl": 0.775,
+   "tEdge": 4.69,
+   "p": 0.0213
+  },
+  {
+   "regla": "IDX long 1R si pd=inside & stretch=low",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "pd=inside",
+     "stretch=low"
+    ]
+   },
+   "n": 34,
+   "days": 2,
+   "win": 79.4,
+   "expR": 0.506,
+   "se": 0.14,
+   "lb": 0.366,
+   "pf": 3.34,
+   "ctrlExpR": -0.075,
+   "edgeVsCtrl": 0.581,
+   "tEdge": 4.51,
+   "p": 0.0694
+  },
+  {
+   "regla": "CRYPTO long 1R si bar=bear & klReg=MIXED & zona=short",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "klReg=MIXED",
+     "zona=short"
+    ]
+   },
+   "n": 24,
+   "days": 3,
+   "win": 79.2,
+   "expR": 0.578,
+   "se": 0.17,
+   "lb": 0.409,
+   "pf": 3.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.644,
+   "tEdge": 4.28,
+   "p": 0.0253
+  },
+  {
+   "regla": "IDX long 1R si dpos=high & pd=inside & stretch=low",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "dpos=high",
+     "pd=inside",
+     "stretch=low"
+    ]
+   },
+   "n": 21,
+   "days": 2,
+   "win": 85.7,
+   "expR": 0.616,
+   "se": 0.157,
+   "lb": 0.459,
+   "pf": 5.11,
+   "ctrlExpR": -0.029,
+   "edgeVsCtrl": 0.646,
+   "tEdge": 4.2,
+   "p": 0.0744
+  },
+  {
+   "regla": "CRYPTO short 2R si dpos=mid & klReg=TREND_DOWN & mom=up",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "dpos=mid",
+     "klReg=TREND_DOWN",
+     "mom=up"
+    ]
+   },
+   "n": 24,
+   "days": 3,
+   "win": 75.0,
+   "expR": 1.191,
+   "se": 0.27,
+   "lb": 0.921,
+   "pf": 5.74,
+   "ctrlExpR": 0.071,
+   "edgeVsCtrl": 1.119,
+   "tEdge": 4.14,
+   "p": 0.0269
+  },
+  {
+   "regla": "CRYPTO long 1R si ib=inside & po3=manipulation & stretch=high",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "ib=inside",
+     "po3=manipulation",
+     "stretch=high"
+    ]
+   },
+   "n": 28,
+   "days": 3,
+   "win": 78.6,
+   "expR": 0.538,
+   "se": 0.158,
+   "lb": 0.381,
+   "pf": 3.5,
+   "ctrlExpR": -0.057,
+   "edgeVsCtrl": 0.595,
+   "tEdge": 4.11,
+   "p": 0.0272
+  },
+  {
+   "regla": "IDX long 1R si pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "pd=inside"
+    ]
+   },
+   "n": 26,
+   "days": 2,
+   "win": 80.8,
+   "expR": 0.553,
+   "se": 0.158,
+   "lb": 0.395,
+   "pf": 3.7,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.638,
+   "tEdge": 4.07,
+   "p": 0.0766
+  },
+  {
+   "regla": "IDX long 1R si chop=mid & e200=above & pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "chop=mid",
+     "e200=above",
+     "pd=inside"
+    ]
+   },
+   "n": 32,
+   "days": 2,
+   "win": 78.1,
+   "expR": 0.514,
+   "se": 0.14,
+   "lb": 0.374,
+   "pf": 3.59,
+   "ctrlExpR": -0.045,
+   "edgeVsCtrl": 0.559,
+   "tEdge": 3.99,
+   "p": 0.0781
+  },
+  {
+   "regla": "IDX short 1R si bar=bull & mom=flat & scalp=retestL",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "bar=bull",
+     "mom=flat",
+     "scalp=retestL"
+    ]
+   },
+   "n": 24,
+   "days": 2,
+   "win": 75.0,
+   "expR": 0.432,
+   "se": 0.157,
+   "lb": 0.275,
+   "pf": 3.22,
+   "ctrlExpR": -0.125,
+   "edgeVsCtrl": 0.558,
+   "tEdge": 3.8,
+   "p": 0.0819
+  },
+  {
+   "regla": "CRYPTO long 1R si asia=inside & po3=manipulation & stretch=high",
    "rule": {
     "scope": "CRYPTO",
     "dir": "long",
     "exit": "1R",
     "conds": [
      "asia=inside",
-     "ib=inside"
+     "po3=manipulation",
+     "stretch=high"
     ]
    },
-   "n": 31,
-   "days": 3,
-   "win": 74.2,
-   "expR": 0.479,
-   "se": 0.16,
-   "lb": 0.319,
-   "pf": 2.85,
-   "ctrlExpR": 0.046,
-   "edgeVsCtrl": 0.433,
-   "tEdge": 2.69,
-   "p": 0.0575
+   "n": 29,
+   "days": 4,
+   "win": 79.3,
+   "expR": 0.554,
+   "se": 0.164,
+   "lb": 0.391,
+   "pf": 3.66,
+   "ctrlExpR": -0.018,
+   "edgeVsCtrl": 0.572,
+   "tEdge": 3.77,
+   "p": 0.0164
   },
   {
-   "regla": "CRYPTO long 1R si ib=inside & mom=up & vwap=band+",
+   "regla": "IDX short t12 si bar=bull & klReg=MIXED & scalp=retestL",
    "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "t12",
     "conds": [
-     "ib=inside",
-     "mom=up",
-     "vwap=band+"
+     "bar=bull",
+     "klReg=MIXED",
+     "scalp=retestL"
     ]
    },
-   "n": 27,
+   "n": 30,
    "days": 2,
-   "win": 77.8,
-   "expR": 0.551,
-   "se": 0.163,
-   "lb": 0.388,
-   "pf": 3.47,
-   "ctrlExpR": 0.129,
-   "edgeVsCtrl": 0.422,
-   "tEdge": 2.68,
-   "p": 0.1138
+   "win": 60.0,
+   "expR": 0.821,
+   "se": 0.332,
+   "lb": 0.488,
+   "pf": 3.1,
+   "ctrlExpR": -0.207,
+   "edgeVsCtrl": 1.028,
+   "tEdge": 3.75,
+   "p": 0.083
   },
   {
-   "regla": "CRYPTO long 2R si bar=bear & dpos=low & smt=bull",
+   "regla": "IDX long 1R si e200=above & pd=inside",
    "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "2R",
-    "conds": [
-     "bar=bear",
-     "dpos=low",
-     "smt=bull"
-    ]
-   },
-   "n": 27,
-   "days": 3,
-   "win": 55.6,
-   "expR": 0.588,
-   "se": 0.28,
-   "lb": 0.308,
-   "pf": 2.36,
-   "ctrlExpR": -0.157,
-   "edgeVsCtrl": 0.745,
-   "tEdge": 2.68,
-   "p": 0.0577
-  },
-  {
-   "regla": "CRYPTO long 1R si bar=bear & ib=inside & vwap=above",
-   "rule": {
-    "scope": "CRYPTO",
+    "scope": "IDX",
     "dir": "long",
     "exit": "1R",
     "conds": [
-     "bar=bear",
-     "ib=inside",
-     "vwap=above"
+     "e200=above",
+     "pd=inside"
     ]
    },
-   "n": 24,
+   "n": 34,
+   "days": 2,
+   "win": 76.5,
+   "expR": 0.471,
+   "se": 0.148,
+   "lb": 0.324,
+   "pf": 2.9,
+   "ctrlExpR": -0.076,
+   "edgeVsCtrl": 0.547,
+   "tEdge": 3.75,
+   "p": 0.083
+  },
+  {
+   "regla": "CRYPTO short 1R si klReg=MIXED & po3Dir=up & stretch=mid",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klReg=MIXED",
+     "po3Dir=up",
+     "stretch=mid"
+    ]
+   },
+   "n": 32,
    "days": 3,
-   "win": 75.0,
-   "expR": 0.485,
-   "se": 0.18,
-   "lb": 0.306,
-   "pf": 2.93,
-   "ctrlExpR": 0.009,
-   "edgeVsCtrl": 0.477,
-   "tEdge": 2.67,
-   "p": 0.0582
+   "win": 78.1,
+   "expR": 0.547,
+   "se": 0.148,
+   "lb": 0.399,
+   "pf": 3.49,
+   "ctrlExpR": -0.01,
+   "edgeVsCtrl": 0.557,
+   "tEdge": 3.72,
+   "p": 0.0327
+  },
+  {
+   "regla": "IDX long 1R si mom=flat & pd=inside",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "mom=flat",
+     "pd=inside"
+    ]
+   },
+   "n": 37,
+   "days": 2,
+   "win": 73.0,
+   "expR": 0.391,
+   "se": 0.142,
+   "lb": 0.249,
+   "pf": 2.51,
+   "ctrlExpR": -0.098,
+   "edgeVsCtrl": 0.489,
+   "tEdge": 3.57,
+   "p": 0.0868
   }
  ],
  "shadow": {
@@ -2459,14 +2951,14 @@
    "pnl": 0
   },
   "en prueba": {
-   "n": 0,
-   "R": 0,
-   "pnl": 0
+   "n": 1,
+   "R": -1.29,
+   "pnl": -64.26
   },
   "ninguna": {
-   "n": 39,
-   "R": -64.75,
-   "pnl": -3238.88
+   "n": 38,
+   "R": -63.46,
+   "pnl": -3174.62
   }
  }
 }
