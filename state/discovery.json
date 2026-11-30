@@ -209,7 +209,7 @@
    "why": null,
    "registeredAt": 1796012400,
    "registeredIso": "2026-11-30T04:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 25,
     "days": 3,
@@ -257,6 +257,134 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-11-30",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-edfb23d2a6 (largo estirado bajo VWAP = reversión desde banda inferior); se queda la versión de 1 condición"
+    }
+   ]
+  },
+  {
+   "id": "D-fbbada770e",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "ibBrk=up",
+     "vwap=above",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "ruptura del IB al alza en NY AM con precio sobre VWAP: continuación de la iniciativa del día (familia ORB/IBB del Lab positiva in-sample)",
+   "registeredAt": 1796074500,
+   "registeredIso": "2026-11-30T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 3,
+    "days": 1,
+    "win": 0.0,
+    "expR": -1.052,
+    "se": null,
+    "lb": null,
+    "pf": 0.0,
+    "ctrlExpR": -0.174,
+    "edgeVsCtrl": -0.878,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-3ae93ca1c0",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "smt=bull",
+     "newx=lod"
+    ]
+   },
+   "source": "agente",
+   "why": "divergencia SMT alcista en un mínimo nuevo del día: barrida de liquidez que un índice hermano no confirma, reversión",
+   "registeredAt": 1796074500,
+   "registeredIso": "2026-11-30T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-cb348f931c",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "vwap=band+",
+     "klEv=reject"
+    ]
+   },
+   "source": "agente",
+   "why": "rechazo de nivel TDL KL con precio en la banda superior del VWAP: fade de extensión, espejo de la regla larga en band-",
+   "registeredAt": 1796074500,
+   "registeredIso": "2026-11-30T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 1,
+    "win": 50.0,
+    "expR": -0.006,
+    "se": null,
+    "lb": null,
+    "pf": 0.99,
+    "ctrlExpR": -0.096,
+    "edgeVsCtrl": 0.089,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-48405ec9f2",
+   "rule": {
+    "scope": "GC",
+    "dir": "long",
+    "exit": "t12",
+    "conds": [
+     "klReg=TREND_DOWN",
+     "stretch=high",
+     "sess=nypm"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis gc-pullback-al-cierre-tras-extension: GC en tendencia bajista y extendido devuelve parte del tramo al cierre",
+   "registeredAt": 1796074500,
+   "registeredIso": "2026-11-30T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 1,
+    "days": 1,
+    "win": 0.0,
+    "expR": -1.053,
+    "se": null,
+    "lb": null,
+    "pf": 0.0,
+    "ctrlExpR": -0.841,
+    "edgeVsCtrl": -0.211,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
    "history": []
   }
  ],
