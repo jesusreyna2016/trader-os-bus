@@ -607,7 +607,7 @@
    "why": null,
    "registeredAt": 1796082000,
    "registeredIso": "2026-11-30T23:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 55,
     "days": 3,
@@ -657,7 +657,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-01",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en régimen KL MIXED, que por definición no tiene dirección"
+    }
+   ]
   },
   {
    "id": "D-0dbc17ccc4",
@@ -673,7 +680,7 @@
    "why": null,
    "registeredAt": 1796082000,
    "registeredIso": "2026-11-30T23:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 76,
     "days": 4,
@@ -723,7 +730,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-01",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto solo por estar a mitad del rango del día, sin dirección"
+    }
+   ]
   },
   {
    "id": "D-4d11df1a0a",
@@ -739,7 +753,7 @@
    "why": null,
    "registeredAt": 1796154900,
    "registeredIso": "2026-12-01T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 42,
     "days": 2,
@@ -789,7 +803,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-01",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-e4271dc2b3 (largo dentro del rango/valor de ayer); el VA está casi siempre dentro del rango previo, se queda pd=inside con más data forward"
+    }
+   ]
   },
   {
    "id": "D-dee6644b7e",
@@ -805,7 +826,7 @@
    "why": null,
    "registeredAt": 1796154900,
    "registeredIso": "2026-12-01T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 37,
     "days": 2,
@@ -846,7 +867,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-01",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo solo por estar bajo la EMA200, sin gatillo ni contexto"
+    }
+   ]
   },
   {
    "id": "D-6470ac84d4",
@@ -862,7 +890,7 @@
    "why": null,
    "registeredAt": 1796154900,
    "registeredIso": "2026-12-01T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 53,
     "days": 2,
@@ -912,7 +940,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-01",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto contra un CISD alcista sin otra condición; su única señal forward es la misma que D-504006ff39"
+    }
+   ]
   },
   {
    "id": "D-504006ff39",
@@ -978,6 +1013,153 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-af460a80c1",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "ibBrk=dn",
+     "vwap=below",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo de D-fbbada770e: ruptura del IB a la baja en NY AM con precio bajo VWAP = iniciativa vendedora del día (ORB/IBB del Lab positivo in-sample)",
+   "registeredAt": 1796160900,
+   "registeredIso": "2026-12-01T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-ffe5307359",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "bar=bear",
+     "chop=mid",
+     "dpos=low"
+    ]
+   },
+   "source": "agente",
+   "why": "compra del retroceso en el tercio bajo del rango del día con vela bajista en régimen ni chop ni tendencia: reversión intradía (exploración E[R] alto in-sample)",
+   "registeredAt": 1796160900,
+   "registeredIso": "2026-12-01T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 21,
+    "days": 2,
+    "win": 81.0,
+    "expR": 1.173,
+    "se": 0.271,
+    "lb": 0.902,
+    "pf": 6.77,
+    "ctrlExpR": -0.02,
+    "edgeVsCtrl": 1.193,
+    "tEdge": 4.37,
+    "p": 0.0716
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-26d2e80417",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "po3=manipulation",
+     "po3Dir=up",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "PO3 4H en fase de manipulación con dirección esperada al alza: la barrida previa se resuelve en expansión alcista en NY AM",
+   "registeredAt": 1796160900,
+   "registeredIso": "2026-12-01T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 2,
+    "win": 0.0,
+    "expR": -1.061,
+    "se": 0.034,
+    "lb": -1.095,
+    "pf": 0.0,
+    "ctrlExpR": -0.115,
+    "edgeVsCtrl": -0.946,
+    "tEdge": -18.38,
+    "p": 0.9827
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-788abdcec9",
+   "rule": {
+    "scope": "NQ",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "sess=asia",
+     "pd=inside",
+     "dpos=high"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-18-nq-rechazo-maximo-resiste-asia: tras rechazar el PDH y volver adentro, la parte alta del rango hace de resistencia en Asia",
+   "registeredAt": 1796160900,
+   "registeredIso": "2026-12-01T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 5,
+    "days": 2,
+    "win": 40.0,
+    "expR": -0.212,
+    "se": 0.489,
+    "lb": -0.701,
+    "pf": 0.65,
+    "ctrlExpR": -0.004,
+    "edgeVsCtrl": -0.208,
+    "tEdge": -0.43,
+    "p": 0.628
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-a806a60d35",
+   "rule": {
+    "scope": "NQ",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "sess=nyam",
+     "ldn=below",
+     "cxNews=ninguna"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-12-nq-same-session-fakeout: ruptura bajista de Londres sin evento de calendario se devuelve en la misma sesión de NY",
+   "registeredAt": 1796160900,
+   "registeredIso": "2026-12-01T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
    "history": []
   }
  ],
