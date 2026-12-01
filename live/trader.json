@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-01",
-  "asOf": "2026-12-01T18:00:45.913Z",
+  "asOf": "2026-12-01T18:15:31.901Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 23,
+  "todayViolations": 24,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,25 +24,25 @@
     "maxLossStreak": 13
   },
   "offZone": {
-    "count": 1,
-    "pnl": -190.02,
+    "count": 2,
+    "pnl": -206.51,
     "ofTrades": 16
   },
   "cortexCtx": {
-    "n": 16,
+    "n": 17,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 14,
+      "MANIPULATION": 15,
       "ACCUMULATION": 1,
       "EXPANSION": 1
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 4,
-    "total": 268,
-    "ok": 4,
+    "scanned": 5,
+    "total": 269,
+    "ok": 5,
     "failed": [],
     "partial": false
   },
@@ -120,8 +120,20 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1796148159625,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1796101313108,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (20 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796137100891,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (20 pts al nivel mas cercano)"
     }
@@ -361,9 +373,10 @@
       "flags": [
         "R1_REVENGE",
         "OVER_MAX_TRADES",
-        "DAY_STOP_HIT"
+        "DAY_STOP_HIT",
+        "NO_ZONE"
       ],
-      "distZone": 15,
+      "distZone": 20,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -493,7 +506,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 3,
+      "distZone": 6,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
@@ -518,7 +531,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 1,
+      "distZone": 11,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -528,7 +541,29 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7ajsbn5zaxwgzh9m0yd8wfkd8k80aw",
+      "name": "Elite 3% DLL 5K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 3,
+      "entry": 27426.43333333,
+      "openedAt": 1796148159625,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 5,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP "
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-11-29",
