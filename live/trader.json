@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-01",
-  "asOf": "2026-12-01T19:30:42.363Z",
+  "asOf": "2026-12-01T19:45:29.962Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 28,
+  "todayViolations": 29,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 19,
+    "used": 20,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2182.72,
-    "pnlR": -43.65,
-    "maxLossStreak": 16
+    "pnl": -2185.35,
+    "pnlR": -43.71,
+    "maxLossStreak": 17
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 19
+    "count": 1,
+    "pnl": -2.63,
+    "ofTrades": 20
   },
   "cortexCtx": {
     "n": 20,
@@ -130,6 +130,12 @@
       "at": 1796151630419,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "zona",
+      "at": 1796153391597,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (22 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -573,7 +579,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 1,
+      "distZone": 10,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -607,9 +613,7 @@
         "smt": 0,
         "read": "UP "
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh79dptz2hkkcpdzveswmy7fdd8k8aqw",
       "name": "Elite 3% DLL 25K Challenge",
@@ -617,10 +621,17 @@
       "side": "short",
       "size": 0.1,
       "entry": 27490.6,
+      "exit": 27515.5,
+      "pnl": -2.63,
+      "r": -0.05,
       "openedAt": 1796153391597,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 9,
+      "closedAt": 1796153999652,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 22,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -630,6 +641,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-11-29",
