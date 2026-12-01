@@ -2,7 +2,7 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-01",
-  "asOf": "2026-12-01T07:45:33.191Z",
+  "asOf": "2026-12-01T08:00:44.066Z",
   "state": "TILT",
   "disciplineStreak": 0,
   "todayViolations": 1,
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 0,
+    "used": 1,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 0,
-    "pnlR": 0,
-    "maxLossStreak": 0
+    "pnl": -190.02,
+    "pnlR": -3.8,
+    "maxLossStreak": 1
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 0
+    "ofTrades": 1
   },
   "cortexCtx": {
-    "n": 1,
+    "n": 2,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 1
+      "MANIPULATION": 1,
+      "ACCUMULATION": 1
     },
     "smtAgainst": 0
   },
@@ -47,13 +48,12 @@
   "openFlags": [
     {
       "rule": "stop",
-      "at": 1796101313108,
+      "at": 1796111969143,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     }
   ],
-  "todayTrades": [],
-  "openPositions": [
+  "todayTrades": [
     {
       "acct": "jh7f27ydzc574t76t8a1ye05bh8k79pv",
       "name": "Elite 3% DLL 10K Challenge",
@@ -61,18 +61,42 @@
       "side": "short",
       "size": 6,
       "entry": 27080.454195,
+      "exit": 27110.6,
+      "pnl": -190.02,
+      "r": -3.8,
       "openedAt": 1796101313108,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 10,
+      "closedAt": 1796111872253,
+      "flags": [],
+      "distZone": 13,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
         "loc": null,
         "smt": 0,
         "read": "UP PDH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7cb2gtrqhnbxc2mfb2vemv3h8k6pgf",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 7.8052,
+      "entry": 27136.02516911,
+      "openedAt": 1796111969143,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "RANGE"
       }
     }
   ],
