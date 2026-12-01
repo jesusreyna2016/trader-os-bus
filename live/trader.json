@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-01",
-  "asOf": "2026-12-01T16:00:59.495Z",
+  "asOf": "2026-12-01T16:15:36.028Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 20,
+  "todayViolations": 22,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 14,
+    "used": 15,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2011,
-    "pnlR": -40.22,
-    "maxLossStreak": 11
+    "pnl": -2029.44,
+    "pnlR": -40.59,
+    "maxLossStreak": 12
   },
   "offZone": {
     "count": 1,
     "pnl": -190.02,
-    "ofTrades": 14
+    "ofTrades": 15
   },
   "cortexCtx": {
-    "n": 14,
+    "n": 15,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "MANIPULATION": 13,
-      "ACCUMULATION": 1
+      "ACCUMULATION": 1,
+      "EXPANSION": 1
     },
     "smtAgainst": 0
   },
@@ -109,6 +110,12 @@
     {
       "rule": "R1",
       "at": 1796140588265,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796140824866,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -356,7 +363,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 16,
+      "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -408,7 +415,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 4,
+      "distZone": 2,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -463,6 +470,32 @@
       "distZone": 6,
       "cortex": {
         "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP "
+      }
+    },
+    {
+      "acct": "jh79dptz2hkkcpdzveswmy7fdd8k8aqw",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 0.5,
+      "entry": 27393.9,
+      "exit": 27429.4,
+      "pnl": -18.44,
+      "r": -0.37,
+      "openedAt": 1796140824866,
+      "closedAt": 1796141200327,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 16,
+      "cortex": {
+        "phase": "EXPANSION",
         "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
