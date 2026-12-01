@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-01",
-  "asOf": "2026-12-01T18:15:31.901Z",
+  "asOf": "2026-12-01T18:30:42.098Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 24,
+  "todayViolations": 23,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,8 +24,8 @@
     "maxLossStreak": 13
   },
   "offZone": {
-    "count": 2,
-    "pnl": -206.51,
+    "count": 4,
+    "pnl": -839.79,
     "ofTrades": 16
   },
   "cortexCtx": {
@@ -120,16 +120,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796148159625,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
       "rule": "zona",
       "at": 1796101313108,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (20 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796135412158,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (22 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796135556276,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (23 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -200,7 +206,7 @@
       "openedAt": 1796133397612,
       "closedAt": 1796135386137,
       "flags": [],
-      "distZone": 2,
+      "distZone": 8,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -221,8 +227,10 @@
       "r": -0.08,
       "openedAt": 1796135412158,
       "closedAt": 1796135499386,
-      "flags": [],
-      "distZone": 12,
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 22,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -244,9 +252,10 @@
       "openedAt": 1796135556276,
       "closedAt": 1796136381786,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 13,
+      "distZone": 23,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -480,7 +489,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 4,
+      "distZone": 6,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -506,7 +515,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 6,
+      "distZone": 14,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
@@ -531,7 +540,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 11,
+      "distZone": 19,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -550,10 +559,8 @@
       "size": 3,
       "entry": 27426.43333333,
       "openedAt": 1796148159625,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
+      "hadStop": true,
+      "flags": [],
       "distZone": 5,
       "cortex": {
         "phase": "MANIPULATION",
