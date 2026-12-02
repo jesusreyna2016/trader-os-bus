@@ -1282,7 +1282,7 @@
    "why": null,
    "registeredAt": 1796169000,
    "registeredIso": "2026-12-01T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 38,
     "days": 3,
@@ -1332,7 +1332,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-02",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-dee6644b7e ya retirada (largo solo por estar bajo la EMA200, ahora con salida t12): sin lógica de mercado"
+    }
+   ]
   },
   {
    "id": "D-ee68802935",
@@ -1348,7 +1355,7 @@
    "why": null,
    "registeredAt": 1796169000,
    "registeredIso": "2026-12-01T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 26,
     "days": 3,
@@ -1398,7 +1405,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-02",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-e4271dc2b3 (largo dentro del valor/rango previo) y que D-4d11df1a0a ya retirada"
+    }
+   ]
   },
   {
    "id": "D-649e5036d0",
@@ -1481,7 +1495,7 @@
    "why": null,
    "registeredAt": 1796169000,
    "registeredIso": "2026-12-01T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 56,
     "days": 3,
@@ -1531,7 +1545,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-02",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto con momentum alcista solo porque KL está MIXED (misma idea que D-2049cbb0af retirada); forward E[R] negativo"
+    }
+   ]
   },
   {
    "id": "D-4f1d9f9caf",
@@ -1547,7 +1568,7 @@
    "why": null,
    "registeredAt": 1796242200,
    "registeredIso": "2026-12-02T20:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 347,
     "days": 5,
@@ -1597,7 +1618,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-02",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto en cualquier vela alcista, sin nivel ni contexto"
+    }
+   ]
   },
   {
    "id": "D-3f4c631e4c",
@@ -1679,7 +1707,7 @@
    "why": null,
    "registeredAt": 1796242200,
    "registeredIso": "2026-12-02T20:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 32,
     "days": 3,
@@ -1720,7 +1748,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-02",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto solo por estar a mitad del rango del día (igual que D-0dbc17ccc4 retirada)"
+    }
+   ]
   },
   {
    "id": "D-685c9c062c",
@@ -1778,6 +1813,150 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-aed7bd897e",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "ibBrk=dn",
+     "fvg=ifvgNewUp"
+    ]
+   },
+   "source": "agente",
+   "why": "ruptura del IB a la baja que se invierte con un iFVG alcista nuevo: ruptura fallida (el Lab ve que el iFVG tras romper rango paga más que la ruptura)",
+   "registeredAt": 1796247600,
+   "registeredIso": "2026-12-02T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-c43f9d3fff",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "ibBrk=up",
+     "fvg=ifvgNewDn"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: ruptura del IB al alza invertida con un iFVG bajista nuevo = ruptura fallida, vuelta al rango",
+   "registeredAt": 1796247600,
+   "registeredIso": "2026-12-02T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 6,
+    "days": 3,
+    "win": 66.7,
+    "expR": 0.282,
+    "se": 0.422,
+    "lb": -0.14,
+    "pf": 1.81,
+    "ctrlExpR": -0.07,
+    "edgeVsCtrl": 0.352,
+    "tEdge": 0.84,
+    "p": 0.2455
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-7606fef289",
+   "rule": {
+    "scope": "NQ",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "sess=nyam",
+     "newx=hod",
+     "klEv=sweep"
+    ]
+   },
+   "source": "agente",
+   "why": "barrida de un nivel TDL KL al marcar máximo nuevo del día en NY AM: toma de liquidez y fade (CRYPTO mom=up & newx=hod va bien forward)",
+   "registeredAt": 1796247600,
+   "registeredIso": "2026-12-02T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 1,
+    "days": 1,
+    "win": 100.0,
+    "expR": 0.991,
+    "se": null,
+    "lb": null,
+    "pf": null,
+    "ctrlExpR": -0.076,
+    "edgeVsCtrl": 1.066,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-dd1c429ac6",
+   "rule": {
+    "scope": "ES",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "plan=SHORT",
+     "smt=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis es-smt-peso-extra: el sesgo de ES contra la SMT NQ/ES falla más; se mide operar a favor de la SMT alcista contra un plan corto",
+   "registeredAt": 1796247600,
+   "registeredIso": "2026-12-02T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 6,
+    "days": 2,
+    "win": 33.3,
+    "expR": -0.307,
+    "se": 0.41,
+    "lb": -0.717,
+    "pf": 0.5,
+    "ctrlExpR": -0.068,
+    "edgeVsCtrl": -0.239,
+    "tEdge": -0.58,
+    "p": 0.6671
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-25b7518e50",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "t12",
+    "conds": [
+     "sess=asia",
+     "regime=AGOTADO",
+     "klReg=TREND_UP"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-16-shock-trend-vence-fade-asia: tras un día AGOTADO en tendencia, Asia continúa en vez de revertir",
+   "registeredAt": 1796247600,
+   "registeredIso": "2026-12-02T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
    "history": []
   }
  ],
