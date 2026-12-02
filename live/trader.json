@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-02",
-  "asOf": "2026-12-02T02:15:38.682Z",
+  "asOf": "2026-12-02T02:30:40.124Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 2,
+  "todayViolations": 3,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 2,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 999.23,
-    "pnlR": 19.98,
-    "maxLossStreak": 1
+    "pnl": 961.55,
+    "pnlR": 19.23,
+    "maxLossStreak": 2
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 2
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 3,
+    "n": 5,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 3
+      "MANIPULATION": 5
     },
     "smtAgainst": 0
   },
@@ -52,8 +52,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1796178007588,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1796177649664,
+      "at": 1796178493220,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     }
@@ -104,6 +110,52 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
+      "name": "Funded 10K",
+      "sym": "NQ",
+      "side": "long",
+      "size": 3,
+      "entry": 27374.7,
+      "exit": 27375.59771,
+      "pnl": -1.41,
+      "r": -0.03,
+      "openedAt": 1796177649664,
+      "closedAt": 1796177979664,
+      "flags": [],
+      "distZone": 18,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN FVG 15m▲"
+      }
+    },
+    {
+      "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
+      "name": "Funded 10K",
+      "sym": "NQ",
+      "side": "long",
+      "size": 3,
+      "entry": 27376.53808,
+      "exit": 27365.81661,
+      "pnl": -36.27,
+      "r": -0.73,
+      "openedAt": 1796178007588,
+      "closedAt": 1796178461612,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 16,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN FVG 15m▲"
+      }
     }
   ],
   "openPositions": [
@@ -113,19 +165,20 @@
       "sym": "NQ",
       "side": "long",
       "size": 3,
-      "entry": 27374.7,
-      "openedAt": 1796177649664,
+      "entry": 27364.36321,
+      "openedAt": 1796178493220,
       "hadStop": false,
       "flags": [
-        "NO_STOP"
+        "NO_STOP",
+        "NO_ZONE"
       ],
-      "distZone": 18,
+      "distZone": 29,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
         "loc": null,
         "smt": 0,
-        "read": "DOWN FVG 15m▲"
+        "read": "DOWN PVAL"
       }
     }
   ],
