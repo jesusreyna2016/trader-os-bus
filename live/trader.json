@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-02",
-  "asOf": "2026-12-02T03:00:41.247Z",
+  "asOf": "2026-12-02T03:15:31.047Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 6,
+  "todayViolations": 5,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,8 +24,8 @@
     "maxLossStreak": 3
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
+    "count": 2,
+    "pnl": 141.21,
     "ofTrades": 6
   },
   "cortexCtx": {
@@ -70,10 +70,16 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796180186598,
+      "rule": "zona",
+      "at": 1796178493220,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada en tierra de nadie (29 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796179774205,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -182,9 +188,10 @@
       "openedAt": 1796178493220,
       "closedAt": 1796179774205,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 18,
+      "distZone": 29,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
@@ -207,9 +214,10 @@
       "closedAt": 1796179955525,
       "flags": [
         "R1_REVENGE",
-        "OVER_MAX_TRADES"
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
       ],
-      "distZone": 0,
+      "distZone": 21,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
@@ -225,14 +233,14 @@
       "name": "Funded 10K",
       "sym": "NQ",
       "side": "short",
-      "size": 1,
-      "entry": 27310.4,
+      "size": 6,
+      "entry": 27298.44907744,
       "openedAt": 1796180186598,
-      "hadStop": false,
+      "hadStop": true,
       "flags": [
-        "NO_STOP"
+        "NO_ZONE"
       ],
-      "distZone": 15,
+      "distZone": 24,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
