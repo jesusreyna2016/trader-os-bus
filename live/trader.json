@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-02",
-  "asOf": "2026-12-02T19:15:43.685Z",
+  "asOf": "2026-12-02T19:30:42.415Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 62,
+  "todayViolations": 64,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 39,
+    "used": 40,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -502.18,
-    "pnlR": -10.04,
-    "maxLossStreak": 11
+    "pnl": -563.24,
+    "pnlR": -11.26,
+    "maxLossStreak": 12
   },
   "offZone": {
     "count": 7,
     "pnl": 287.03,
-    "ofTrades": 39
+    "ofTrades": 40
   },
   "cortexCtx": {
-    "n": 40,
+    "n": 41,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 16,
+      "MANIPULATION": 17,
       "EXPANSION": 4,
       "ACCUMULATION": 20
     },
@@ -212,6 +212,12 @@
     {
       "rule": "R1",
       "at": 1796227896415,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796238421120,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -1223,9 +1229,7 @@
         "smt": 0,
         "read": "UP PPOC"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7d5baz63fapzp780b8414s818kbyew",
       "name": "Elite 3% DLL 10K Challenge",
@@ -1233,9 +1237,16 @@
       "side": "long",
       "size": 2,
       "entry": 27471.048605,
+      "exit": 27441.89164,
+      "pnl": -61.06,
+      "r": -1.22,
       "openedAt": 1796238421120,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1796239374430,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
@@ -1243,6 +1254,27 @@
         "loc": null,
         "smt": 0,
         "read": "RANGE"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7d5baz63fapzp780b8414s818kbyew",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 27441.7,
+      "openedAt": 1796239377596,
+      "hadStop": true,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP FVG▼"
       }
     }
   ],
