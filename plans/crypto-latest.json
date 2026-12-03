@@ -1,13 +1,16 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-close",
- "builtAt": "2026-12-03T00:53:00Z",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-03T14:47:54Z",
  "date": "2026-12-03",
- "slot": "close",
- "validUntil": "2026-12-03T14:45:00Z",
+ "slot": "ny",
+ "validUntil": "2026-12-04T00:00:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 7,
-  "stale": [],
+  "snapshotAgeMin": 2,
+  "stale": [
+   "news",
+   "macro.crypto"
+  ],
   "missing": [],
   "notes": [
    "Corrida manual desde otra sesion: la rutina de la otra cuenta esta sin cuota hasta el sabado.",
@@ -15,7 +18,8 @@
    "El hueco del CME de ETH no aplica: el ultimo cierre es del martes 2026-12-01 (no es viernes) y mide -1.21 %, bajo el corte de 1.5 %.",
    "live/shock.json no existe: sin ventana de shock.",
    "live/news.json con ~7 h de antiguedad (18:00Z): fondeo, OI, miedo y DVOL son lectura reciente, no de los ultimos minutos.",
-   "Las velas de bars/2026-12-02.json terminan a las 23:09Z y vienen de otro exchange: maximos y minimos pueden diferir unos puntos de los del feed."
+   "crypto-ny: live/news.json sigue sin refrescar desde 2026-12-02 18:00Z (~21 h): no hay titular en el bus que explique la caida; macro.crypto (fondeo, OI, miedo, DVOL macro) tambien es de ayer.",
+   "move24h re-corrido a las 14:47Z con bars/2026-12-03.json."
   ]
  },
  "summary": {
@@ -25,18 +29,18 @@
  "focus": {
   "sym": "ETHUSDT",
   "setup": {
-   "es": "Vigilando el rebote de ETH en 1,646.76-1,652.78 (valor de hoy, apertura del dia y VWAP), A+ del metodo con conviccion baja: solo con gatillo de cierre 5m de vuelta sobre el VWAP. Si el rebote sigue sin volver, la venta B en el POC de ayer (1,664.78-1,673.53).",
-   "en": "Watching ETH's bounce at 1,646.76-1,652.78 (today's value, the day's open and VWAP), an A+ of the method with low conviction: only with a 5m close back above the VWAP as the trigger. If the bounce keeps going without a pullback, the B sell at yesterday's POC (1,664.78-1,673.53)."
+   "es": "Sin oportunidad viva: las zonas del close ya se resolvieron en el desplome. Si ETH sostiene el VWAP 1,557.35 tras barrer el minimo de Asia, el siguiente plan (crypto-close de las 18:15 CT) mapeara zonas nuevas; hasta entonces, fuera.",
+   "en": "No live opportunity: the close zones resolved in the crash. If ETH holds the VWAP 1,557.35 after sweeping the Asia low, the next plan (crypto-close at 18:15 CT) will map new zones; until then, stay out."
   }
  },
  "riskWindow": null,
  "cryptoContext": {
-  "risk": "BAJO",
+  "risk": "ALTO",
   "deriv": {
    "es": "ETH con fondeo neutral (+0.0046 % cada 8 h) y OI -4.97 % en 24 h: la caida fue de cierres, no de cortos nuevos, movimiento debil; cuentas largas 3.53 a 1, otra vez sobre el corte de 3. BTC con fondeo neutral (+0.0067 %) y OI -1.92 %; cuentas largas 2.95 a 1, justo bajo el corte.",
    "en": "ETH funding is neutral (+0.0046% per 8h) with OI -4.97% in 24h: the drop came from closing, not fresh shorts, a weak move; long accounts 3.53 to 1, back over the 3 cutoff. BTC funding is neutral (+0.0067%) with OI -1.92%; long accounts 2.95 to 1, just under the cutoff."
   },
-  "dvol": 59.94,
+  "dvol": 70.0,
   "fearGreed": 12,
   "cmeGap": null,
   "ethBtc24hPct": 0.52,
@@ -53,8 +57,8 @@
    }
   ],
   "note": {
-   "es": "Miedo extremo en 12 (igual que ayer). DVOL 59.94, casi plano (-0.47): no ensancha objetivos. Sin hueco de CME (cierre del martes). ETH/BTC +0.52 % en 24 h: ETH algo mas fuerte que BTC, apoya los largos de ETH. Los titulares de hackeo (Bybit via THORChain, polvo de Binance) son ecos de casos viejos, no hackeos nuevos: no activan riesgo ALTO. Las noticias citan la decision de la Fed, pero el calendario no trae FOMC en la ventana.",
-   "en": "Extreme fear at 12 (same as yesterday). DVOL 59.94, nearly flat (-0.47): no widening of targets. No CME gap (Tuesday's close). ETH/BTC +0.52% over 24h: ETH slightly stronger than BTC, supporting ETH longs. The hack headlines (Bybit via THORChain, Binance dust) are echoes of old cases, not new breaches: they do not trigger ALTO risk. Headlines mention the Fed decision, but the calendar shows no FOMC in the window."
+   "es": "Desplome de -11 % (ETH) y -15 % (BTC) en la noche sin titular en el bus (noticias de hace 21 h). El DVOL de ETH subio de 60 a 70 (rango 67 %): volatilidad cara, stops y objetivos anchos, nada de GO en zonas de menos de 0.5 %. Los indices tambien cayeron en Londres (NQ -0.87 % en 24 h) con el oro en maximos: risk-off general. Fondeo, OI y miedo son de ayer.",
+   "en": "A -11% (ETH) and -15% (BTC) overnight crash with no headline in the bus (news is 21h old). ETH DVOL rose from 60 to 70 (67% rank): expensive volatility, wide stops and targets, no GO in zones under 0.5% wide. Indices also fell in London (NQ -0.87% over 24h) with gold at highs: broad risk-off. Funding, OI and fear are from yesterday."
   }
  },
  "personal": {
@@ -70,13 +74,13 @@
  },
  "instruments": {
   "ETHUSDT": {
-   "price": 1657.38,
+   "price": 1569.04,
    "biasDay": "SHORT",
-   "biasSession": "NEUTRAL",
+   "biasSession": "SHORT",
    "conviction": "baja",
    "move24h": {
     "dir": "SHORT",
-    "pct": -0.9
+    "pct": -6.07
    },
    "regime": "BEAR",
    "tcl": {
@@ -84,8 +88,8 @@
     "flip": 1667.65
    },
    "context": {
-    "es": "Justo bajo el VAL de ayer (1,658.33) y sobre el VWAP (1,652.78) y la apertura del dia (1,647.16). En Asia barrio el minimo de ayer (1,637.38) y lo recupero: el rebote ya llego al borde del valor de ayer. Fondo bajista (diario y 4h a la baja, checklist de tendencia corto confirmado, regimen bajista) pero la caida de 24h fue con el OI de ETH bajando 5 % (cierres, no cortos nuevos). Arriba, de 1,664.78 a 1,673.53, se apilan el POC de ayer (1,667.03), la EMA200 de 5m (1,667.06) y un FVG bajista de 1h.",
-    "en": "Just under yesterday's VAL (1,658.33) and above the VWAP (1,652.78) and the day's open (1,647.16). In Asia it swept yesterday's low (1,637.38) and reclaimed it: the bounce has already reached the edge of yesterday's value. Bearish backdrop (daily and 4h down, trend checklist confirmed short, bearish regime) but the 24h drop came with ETH OI falling 5% (closing, not fresh shorts). Above, from 1,664.78 to 1,673.53, yesterday's POC (1,667.03), the 5m EMA200 (1,667.06) and a 1h bearish FVG stack up."
+    "es": "Desplome de la noche: ETH perdio el rebote del valor de hoy (1,646.76-1,652.78, rota) y bajo de 1,670.97 a 1,480.00 en Londres (-11 %, el doble del ADR de 94 puntos), barriendo el PDL 1,637.38 y el PWL 1,603.23. Ahora rebota a 1,569 sobre el VWAP 1,557.35 tras barrer el minimo de Asia (CHoCH alcista en 5m). La venta B en el POC (1,664.78-1,673.53) si funciono: maximo 1,668.63 y luego bajo a sus objetivos.",
+    "en": "Overnight crash: ETH lost today's value bounce (1,646.76-1,652.78, broken) and fell from 1,670.97 to 1,480.00 in London (-11%, twice the 94-point ADR), sweeping the PDL 1,637.38 and the PWL 1,603.23. Now it bounces to 1,569 above the VWAP 1,557.35 after sweeping the Asia low (5m bullish CHoCH). The B sell at the POC (1,664.78-1,673.53) did work: high 1,668.63 and then down to its targets."
    },
    "levels": {
     "vah": 1679.59,
@@ -116,8 +120,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Mecha dentro de 1,646.76-1,652.78 con cierre 5m de vuelta sobre el VWAP 1,652.78; o barrida bajo 1,646.73 (minimo de hoy) y cierre 5m de vuelta dentro.",
-       "en": "A wick into 1,646.76-1,652.78 with a 5m close back above the VWAP 1,652.78; or a sweep below 1,646.73 (today's low) and a 5m close back inside."
+       "es": "ROTA: cierre bajo la invalidacion en la noche. No reactivar.",
+       "en": "BROKEN: closed below the invalidation overnight. Do not reactivate."
       },
       "stop": 1643.4,
       "tp1": 1658.33,
@@ -135,7 +139,8 @@
        "es": "17:00-02:00 CT (sesion Asia, en curso) y Londres hasta las 08:45 CT",
        "en": "17:00-02:00 CT (Asia session, in progress) and London until 08:45 CT"
       }
-     }
+     },
+     "broken": true
     },
     {
      "range": [
@@ -154,8 +159,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Rechazo dentro de 1,664.78-1,673.53 con cierre 5m de vuelta bajo 1,664.78.",
-       "en": "A rejection inside 1,664.78-1,673.53 with a 5m close back under 1,664.78."
+       "es": "YA DISPARO y llego a sus objetivos en la noche: zona agotada, el precio esta muy por debajo.",
+       "en": "ALREADY TRIGGERED and reached its targets overnight: zone spent, price is far below."
       },
       "stop": 1681.0,
       "tp1": 1652.78,
@@ -170,17 +175,17 @@
        "en": "Fast: a 5m close above 1,681.00 (above yesterday's VAH), out."
       },
       "window": {
-       "es": "17:00-02:00 CT (sesion Asia, en curso) y Londres hasta las 08:45 CT",
-       "en": "17:00-02:00 CT (Asia session, in progress) and London until 08:45 CT"
+       "es": "vencida",
+       "en": "expired"
       }
      }
     }
    ],
    "verdict": {
-    "signal": "WAIT",
+    "signal": "AVOID",
     "reason": {
-     "es": "WAIT. Hay A+ del metodo (rebote en el valor de hoy, 1,646.76-1,652.78, contrario a las 24h) pero el precio esta 5 puntos encima y la conviccion es baja: checklist corto en contra y priores de zonas cripto bajo 40 %. Esperar el gatillo en la zona, sin GO.",
-     "en": "WAIT. There is an A+ of the method (a bounce at today's value, 1,646.76-1,652.78, against the 24h move) but price is 5 points above it and conviction is low: the short checklist is against it and crypto zone priors are under 40%. Wait for the trigger at the zone, no GO."
+     "es": "AVOID. Las dos zonas del close ya se resolvieron (el rebote A+ rota, la venta B al objetivo) y el precio esta 80 puntos por debajo de cualquier nivel mapeado, en plena volatilidad de desplome (DVOL de ETH 70, desde 60). Sin zona viva: no operar el rebote a ciegas.",
+     "en": "AVOID. Both close zones are resolved (the A+ bounce broken, the B sell at target) and price is 80 points below any mapped level, in full crash volatility (ETH DVOL 70, from 60). No live zone: don't trade the bounce blind."
     }
    },
    "counterCase": {
@@ -209,22 +214,22 @@
    ]
   },
   "BTCUSDT": {
-   "price": 59246.22,
+   "price": 52815.87,
    "biasDay": "SHORT",
-   "biasSession": "NEUTRAL",
+   "biasSession": "SHORT",
    "conviction": "baja",
    "move24h": {
     "dir": "SHORT",
-    "pct": -1.23
+    "pct": -10.72
    },
    "regime": "BEAR",
    "tcl": {
-    "v": -1,
+    "v": -2,
     "flip": 59587.53
    },
    "context": {
-    "es": "Bajo el VAL de ayer (59,387.64) y sobre el VWAP (59,158.79) y la apertura del dia (58,934.83). En Asia barrio el minimo del Initial Balance (59,224.27) y lo recupero en la ultima vela. Diario y 1h a la baja, checklist de tendencia corto con tamaño reducido, regimen bajista. BTC rezaga a ETH en 24h (ETH/BTC +0.52 %). Encima, de 59,424.53 a 59,641.68, el FVG bajista de 1h cierra el paso hacia el POC de ayer (59,754.58).",
-    "en": "Below yesterday's VAL (59,387.64) and above the VWAP (59,158.79) and the day's open (58,934.83). In Asia it swept the Initial Balance low (59,224.27) and reclaimed it on the last candle. Daily and 1h down, trend checklist short at reduced size, bearish regime. BTC lags ETH over 24h (ETH/BTC +0.52%). Above, from 59,424.53 to 59,641.68, the 1h bearish FVG blocks the way to yesterday's POC (59,754.58)."
+    "es": "Desplome de la noche: BTC perdio el rebote del valor de hoy (58,934.83-59,083.16, rota) y bajo de 59,639.82 a 50,855.00 (-14.7 %, mas de 3 ADR), barriendo el PWL 57,300.38. Ahora 52,816, 2.67 ATR bajo el VWAP 54,255.33. La venta B en el VAL roto (59,424.53-59,641.68) funciono: maximo 59,563.83 y luego a sus objetivos. BTC cae mas que ETH (ETH/BTC a favor de ETH).",
+    "en": "Overnight crash: BTC lost today's value bounce (58,934.83-59,083.16, broken) and fell from 59,639.82 to 50,855.00 (-14.7%, over 3 ADRs), sweeping the PWL 57,300.38. Now 52,816, 2.67 ATR under the VWAP 54,255.33. The B sell at the broken VAL (59,424.53-59,641.68) worked: high 59,563.83 and then to its targets. BTC falls more than ETH (ETH/BTC in ETH's favor)."
    },
    "levels": {
     "vah": 60065.07,
@@ -255,8 +260,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Mecha dentro de 58,934.83-59,083.16 con cierre 5m de vuelta sobre 59,083.16; o barrida bajo 58,934.83 y cierre 5m de vuelta dentro.",
-       "en": "A wick into 58,934.83-59,083.16 with a 5m close back above 59,083.16; or a sweep below 58,934.83 and a 5m close back inside."
+       "es": "ROTA: cierre bajo la invalidacion en la noche. No reactivar.",
+       "en": "BROKEN: closed below the invalidation overnight. Do not reactivate."
       },
       "stop": 58780.0,
       "tp1": 59387.64,
@@ -274,7 +279,8 @@
        "es": "17:00-02:00 CT (sesion Asia, en curso) y Londres hasta las 08:45 CT",
        "en": "17:00-02:00 CT (Asia session, in progress) and London until 08:45 CT"
       }
-     }
+     },
+     "broken": true
     },
     {
      "range": [
@@ -293,8 +299,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Rechazo dentro de 59,424.53-59,641.68 con cierre 5m de vuelta bajo 59,424.53.",
-       "en": "A rejection inside 59,424.53-59,641.68 with a 5m close back under 59,424.53."
+       "es": "YA DISPARO y llego a sus objetivos en la noche: zona agotada, el precio esta muy por debajo.",
+       "en": "ALREADY TRIGGERED and reached its targets overnight: zone spent, price is far below."
       },
       "stop": 59780.0,
       "tp1": 59158.79,
@@ -309,17 +315,17 @@
        "en": "Fast: a 5m close above 59,780.00 (above yesterday's POC), out."
       },
       "window": {
-       "es": "17:00-02:00 CT (sesion Asia, en curso) y Londres hasta las 08:45 CT",
-       "en": "17:00-02:00 CT (Asia session, in progress) and London until 08:45 CT"
+       "es": "vencida",
+       "en": "expired"
       }
      }
     }
    ],
    "verdict": {
-    "signal": "WAIT",
+    "signal": "AVOID",
     "reason": {
-     "es": "WAIT. A+ del metodo en el valor de hoy (58,934.83-59,083.16, rebote contrario a las 24h) pero a 160 puntos del precio y con conviccion baja (checklist en contra, priores bajo 40 %). Sin GO.",
-     "en": "WAIT. An A+ of the method at today's value (58,934.83-59,083.16, a bounce against the 24h move) but 160 points from price and with low conviction (checklist against it, priors under 40%). No GO."
+     "es": "AVOID. Zonas del close resueltas (rebote A+ roto, venta B al objetivo); precio 6,000 puntos bajo lo mapeado y estirado 2.67 ATR bajo el VWAP. Sin zona viva.",
+     "en": "AVOID. Close zones resolved (A+ bounce broken, B sell at target); price 6,000 points below what was mapped and stretched 2.67 ATR under the VWAP. No live zone."
     }
    },
    "counterCase": {
@@ -355,5 +361,8 @@
    "en": "Yesterday (2026-12-02) I graded the close run against the real candles (the NY light update did not run: the other account ran out of quota). ETH's B sell at the golden pocket (1,666.26-1,679.03) worked: it filled at 1,665.45 and reached the VWAP 1,663.86 (r 0.1, a short target). BTC's B buy at its golden pocket (59,744.59-60,119.80) broke. Predictions 2/4: both invalidations closed through (ETH above 1,682.00, max 1,689.30; BTC below 59,690.00, min 59,290.46) and both targets were tagged. Zones 1/2."
   }
  },
- "updated": null
+ "updated": {
+  "es": "Cambio material: desplome de la noche. El rebote A+ de las dos monedas se rompio y la venta B de las dos llego al objetivo. ETH -11 % y BTC -15 % desde el maximo de Asia; NQ y ES cayeron en Londres y abrieron NY a la baja, ETH acompaña al Nasdaq pero con mucha mas fuerza. Veredicto a AVOID en las dos, riesgo ALTO. El ISM de las 09:00 CT llega con el mercado ya en modo risk-off.",
+  "en": "Material change: overnight crash. The A+ bounce on both coins broke and the B sell on both hit its target. ETH -11% and BTC -15% from the Asia high; NQ and ES fell in London and opened NY lower, ETH follows the Nasdaq but far harder. Verdict to AVOID on both, risk ALTO. The 09:00 CT ISM arrives with the market already in risk-off mode."
+ }
 }
