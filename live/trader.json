@@ -2,7 +2,7 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-03",
-  "asOf": "2026-12-03T12:15:30.308Z",
+  "asOf": "2026-12-03T12:30:42.040Z",
   "state": "TILT",
   "disciplineStreak": 0,
   "todayViolations": 30,
@@ -24,8 +24,8 @@
     "maxLossStreak": 10
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
+    "count": 2,
+    "pnl": 19.72,
     "ofTrades": 21
   },
   "cortexCtx": {
@@ -129,6 +129,18 @@
       "at": 1796286473863,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "zona",
+      "at": 1796252510414,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796260038734,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (23 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -144,8 +156,10 @@
       "r": 1.88,
       "openedAt": 1796252510414,
       "closedAt": 1796252695294,
-      "flags": [],
-      "distZone": 4,
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 21,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -191,7 +205,7 @@
       "flags": [
         "R1_REVENGE"
       ],
-      "distZone": 7,
+      "distZone": 1,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -213,9 +227,10 @@
       "openedAt": 1796260038734,
       "closedAt": 1796260176367,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 10,
+      "distZone": 23,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -516,7 +531,7 @@
         "R1_REVENGE",
         "OVER_MAX_TRADES"
       ],
-      "distZone": 1,
+      "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
