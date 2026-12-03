@@ -2145,7 +2145,7 @@
    "why": null,
    "registeredAt": 1796252700,
    "registeredIso": "2026-12-02T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 28,
     "days": 3,
@@ -2195,7 +2195,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-03",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-e4271dc2b3 (largo dentro del rango previo); on=inside sin gatillo ni dirección"
+    }
+   ]
   },
   {
    "id": "D-797c0640c3",
@@ -2211,7 +2218,7 @@
    "why": null,
    "registeredAt": 1796252700,
    "registeredIso": "2026-12-02T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 56,
     "days": 3,
@@ -2261,7 +2268,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-03",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo solo por estar bajo la EMA200 (ya se retiraron las versiones 1R y t12)"
+    }
+   ]
   },
   {
    "id": "D-9399c5ec66",
@@ -2277,7 +2291,7 @@
    "why": null,
    "registeredAt": 1796252700,
    "registeredIso": "2026-12-02T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 49,
     "days": 5,
@@ -2327,7 +2341,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-03",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto solo por estar en chop, que por definición no tiene dirección"
+    }
+   ]
   },
   {
    "id": "D-4fb11afd30",
@@ -2344,7 +2365,7 @@
    "why": null,
    "registeredAt": 1796328300,
    "registeredIso": "2026-12-03T20:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 27,
     "days": 4,
@@ -2394,7 +2415,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-03",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-685c9c062c (corto ES en scalp=retestL); klAlign=MIXED no agrega dirección"
+    }
+   ]
   },
   {
    "id": "D-2a0215fd2d",
@@ -2575,6 +2603,161 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-b80681c2df",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "klAlign=ALIGNED_UP",
+     "mom=dn",
+     "ldn=inside"
+    ]
+   },
+   "source": "agente",
+   "why": "retroceso dentro de una tendencia alineada al alza (TDL KL) sin romper el rango de Londres: comprar el pullback a favor de la estructura",
+   "registeredAt": 1796334000,
+   "registeredIso": "2026-12-03T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 32,
+    "days": 4,
+    "win": 87.5,
+    "expR": 0.684,
+    "se": 0.119,
+    "lb": 0.565,
+    "pf": 6.15,
+    "ctrlExpR": -0.002,
+    "edgeVsCtrl": 0.686,
+    "tEdge": 5.77,
+    "p": 0.0052
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-319849d440",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "mom=dn",
+     "newx=lod"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo de D-cbf413d02f: impulso bajista que marca mínimo nuevo del día = agotamiento/barrida de liquidez, se mide el rebote",
+   "registeredAt": 1796334000,
+   "registeredIso": "2026-12-03T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 56,
+    "days": 6,
+    "win": 42.9,
+    "expR": -0.146,
+    "se": 0.17,
+    "lb": -0.316,
+    "pf": 0.75,
+    "ctrlExpR": -0.074,
+    "edgeVsCtrl": -0.073,
+    "tEdge": -0.41,
+    "p": 0.6492
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-5a1ed1e321",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "vwap=band-",
+     "klEv=reject",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "rechazo de nivel TDL KL con precio en la banda inferior del VWAP en NY AM: reversión a la media, espejo de D-cb348f931c en índices",
+   "registeredAt": 1796334000,
+   "registeredIso": "2026-12-03T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 2,
+    "win": 100.0,
+    "expR": 0.957,
+    "se": 0.015,
+    "lb": 0.941,
+    "pf": null,
+    "ctrlExpR": 0.007,
+    "edgeVsCtrl": 0.95,
+    "tEdge": 61.96,
+    "p": 0.0051
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-62d7b328eb",
+   "rule": {
+    "scope": "YM",
+    "dir": "short",
+    "exit": "t12",
+    "conds": [
+     "pd=above",
+     "stretch=high",
+     "sess=london"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-09-21-ym-giveback-post-reclamo: tras romper fuerte y hacer máximo nuevo, la sesión siguiente devuelve parte del movimiento",
+   "registeredAt": 1796334000,
+   "registeredIso": "2026-12-03T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 4,
+    "days": 2,
+    "win": 50.0,
+    "expR": 0.635,
+    "se": 1.335,
+    "lb": -0.7,
+    "pf": 2.17,
+    "ctrlExpR": -0.108,
+    "edgeVsCtrl": 0.743,
+    "tEdge": 0.56,
+    "p": 0.3383
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-7ebd6b0e46",
+   "rule": {
+    "scope": "CL",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klReg=TREND_DOWN",
+     "klEv=reject",
+     "pd=below"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-04-cl-sin-reclamo-persiste: en CL bajista sin reclamar los mínimos, el rebote técnico falla y se rechaza",
+   "registeredAt": 1796334000,
+   "registeredIso": "2026-12-03T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
    "history": []
   }
  ],
