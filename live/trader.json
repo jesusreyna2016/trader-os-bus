@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-03",
-  "asOf": "2026-12-03T14:30:41.303Z",
-  "state": "TILT",
+  "asOf": "2026-12-03T14:45:31.957Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 37,
+  "todayViolations": 44,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 24,
+    "used": 29,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 3035.99,
-    "pnlR": 60.72,
+    "pnl": 2205.36,
+    "pnlR": 44.11,
     "maxLossStreak": 10
   },
   "offZone": {
     "count": 1,
-    "pnl": -177.94,
-    "ofTrades": 24
+    "pnl": -112.19,
+    "ofTrades": 29
   },
   "cortexCtx": {
-    "n": 26,
+    "n": 29,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "ACCUMULATION": 2,
-      "MANIPULATION": 24
+      "MANIPULATION": 27
     },
     "smtAgainst": 0
   },
@@ -138,27 +138,39 @@
     },
     {
       "rule": "R1",
+      "at": 1796303949486,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796305759483,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
       "at": 1796305991306,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796303674449,
+      "rule": "R1",
+      "at": 1796308368764,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796305759483,
+      "rule": "R1",
+      "at": 1796308657611,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
-      "at": 1796257595780,
+      "at": 1796308657611,
       "sym": "NQ",
-      "note": "entrada en tierra de nadie (19 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -175,7 +187,7 @@
       "openedAt": 1796252510414,
       "closedAt": 1796252695294,
       "flags": [],
-      "distZone": 1,
+      "distZone": 2,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -219,10 +231,9 @@
       "openedAt": 1796257595780,
       "closedAt": 1796259776965,
       "flags": [
-        "R1_REVENGE",
-        "NO_ZONE"
+        "R1_REVENGE"
       ],
-      "distZone": 19,
+      "distZone": 13,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -246,7 +257,7 @@
       "flags": [
         "R1_REVENGE"
       ],
-      "distZone": 15,
+      "distZone": 1,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -270,7 +281,7 @@
       "flags": [
         "R1_REVENGE"
       ],
-      "distZone": 9,
+      "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -547,7 +558,7 @@
         "R1_REVENGE",
         "OVER_MAX_TRADES"
       ],
-      "distZone": 7,
+      "distZone": 5,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -709,6 +720,30 @@
       }
     },
     {
+      "acct": "jh72wfbw95m73kjj6mqn4mtnw98kbmbw",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 27158.4,
+      "exit": 27374.3,
+      "pnl": -217.43,
+      "r": -4.35,
+      "openedAt": 1796303674449,
+      "closedAt": 1796308602384,
+      "flags": [
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN PWH"
+      }
+    },
+    {
       "acct": "jh7453a7bhfxnn82n8tf4jr37s8kchst",
       "name": "Funded 25K",
       "sym": "NQ",
@@ -721,6 +756,7 @@
       "openedAt": 1796303949486,
       "closedAt": 1796305896049,
       "flags": [
+        "R1_REVENGE",
         "OVER_MAX_TRADES"
       ],
       "distZone": 0,
@@ -730,6 +766,31 @@
         "loc": null,
         "smt": 0,
         "read": "DOWN PWH"
+      }
+    },
+    {
+      "acct": "jh72rqsf23athdj335xcmqq0sx8kc4v9",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 27206.7,
+      "exit": 27416.8,
+      "pnl": -211.64,
+      "r": -4.23,
+      "openedAt": 1796305759483,
+      "closedAt": 1796308842967,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN ASL"
       }
     },
     {
@@ -756,52 +817,84 @@
         "smt": 0,
         "read": "DOWN PDL"
       }
-    }
-  ],
-  "openPositions": [
-    {
-      "acct": "jh72wfbw95m73kjj6mqn4mtnw98kbmbw",
-      "name": "Elite 3% DLL 10K Challenge",
-      "sym": "NQ",
-      "side": "short",
-      "size": 1,
-      "entry": 27158.4,
-      "openedAt": 1796303674449,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 0,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": null,
-        "smt": 0,
-        "read": "DOWN PWH"
-      }
     },
     {
-      "acct": "jh72rqsf23athdj335xcmqq0sx8kc4v9",
-      "name": "Elite 3% DLL 10K Challenge",
+      "acct": "jh7453a7bhfxnn82n8tf4jr37s8kchst",
+      "name": "Funded 25K",
       "sym": "NQ",
       "side": "short",
-      "size": 1,
-      "entry": 27206.7,
-      "openedAt": 1796305759483,
-      "hadStop": false,
+      "size": 2,
+      "entry": 27305.4,
+      "exit": 27374.3,
+      "pnl": -140.53,
+      "r": -2.81,
+      "openedAt": 1796308228332,
+      "closedAt": 1796308602802,
       "flags": [
-        "NO_STOP"
+        "OVER_MAX_TRADES"
       ],
-      "distZone": 0,
+      "distZone": 6,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
-        "read": "DOWN ASL"
+        "read": "DOWN NYO"
+      }
+    },
+    {
+      "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
+      "name": "Funded 10K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2,
+      "entry": 27268.14415,
+      "exit": 27341.2,
+      "pnl": -148.84,
+      "r": -2.98,
+      "openedAt": 1796308368764,
+      "closedAt": 1796308512085,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 12,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN NYO"
+      }
+    },
+    {
+      "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
+      "name": "Funded 10K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2,
+      "entry": 27358.6729,
+      "exit": 27413.4,
+      "pnl": -112.19,
+      "r": -2.24,
+      "openedAt": 1796308657611,
+      "closedAt": 1796308841976,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
+      ],
+      "distZone": 21,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PPOC"
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-01",
