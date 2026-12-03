@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-03",
-  "asOf": "2026-12-03T06:45:31.608Z",
-  "state": "TILT",
+  "asOf": "2026-12-03T07:00:42.528Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 16,
+  "todayViolations": 19,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 13,
+    "used": 15,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -303.08,
-    "pnlR": -6.06,
+    "pnl": -578.75,
+    "pnlR": -11.57,
     "maxLossStreak": 10
   },
   "offZone": {
     "count": 1,
     "pnl": -177.94,
-    "ofTrades": 13
+    "ofTrades": 15
   },
   "cortexCtx": {
-    "n": 15,
+    "n": 17,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "ACCUMULATION": 2,
-      "MANIPULATION": 13
+      "MANIPULATION": 15
     },
     "smtAgainst": 0
   },
@@ -91,6 +91,12 @@
     {
       "rule": "R1",
       "at": 1796274228893,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796279643242,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -420,9 +426,7 @@
         "smt": 0,
         "read": "UP "
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
       "name": "Funded 10K",
@@ -430,9 +434,14 @@
       "side": "long",
       "size": 9,
       "entry": 27502.900015,
+      "exit": 27491.18772889,
+      "pnl": -117.78,
+      "r": -2.36,
       "openedAt": 1796279636362,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1796280507829,
+      "flags": [
+        "OVER_MAX_TRADES"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
@@ -449,7 +458,35 @@
       "side": "long",
       "size": 9,
       "entry": 27508.495,
+      "exit": 27492.32715178,
+      "pnl": -157.89,
+      "r": -3.16,
       "openedAt": 1796279643242,
+      "closedAt": 1796280502794,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PDH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
+      "name": "Funded 10K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 9,
+      "entry": 27489.62823525,
+      "openedAt": 1796280507829,
       "hadStop": true,
       "flags": [],
       "distZone": 0,
@@ -458,7 +495,26 @@
         "regime": "MIXED",
         "loc": null,
         "smt": 0,
-        "read": "UP PDH"
+        "read": "RANGE"
+      }
+    },
+    {
+      "acct": "jh7445wn9h85gzg1qn4t3me9bx8katb8",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 9,
+      "entry": 27492.100515,
+      "openedAt": 1796280502794,
+      "hadStop": true,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "RANGE"
       }
     }
   ],
