@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-04",
-  "asOf": "2026-12-04T09:45:27.830Z",
-  "state": "TILT",
+  "asOf": "2026-12-04T10:00:43.222Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 77,
+  "todayViolations": 78,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 48,
+    "used": 49,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 77.72,
-    "pnlR": 1.55,
+    "pnl": 76.14,
+    "pnlR": 1.52,
     "maxLossStreak": 6
   },
   "offZone": {
     "count": 13,
     "pnl": 320.44,
-    "ofTrades": 48
+    "ofTrades": 49
   },
   "cortexCtx": {
-    "n": 50,
+    "n": 51,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "DISTRIBUTION": 1,
       "ACCUMULATION": 12,
       "EXPANSION": 5,
-      "MANIPULATION": 32
+      "MANIPULATION": 33
     },
     "smtAgainst": 0
   },
@@ -242,15 +242,15 @@
     },
     {
       "rule": "R1",
-      "at": 1796376801172,
+      "at": 1796376769635,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796376769635,
+      "rule": "R1",
+      "at": 1796376801172,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -1501,6 +1501,31 @@
       }
     },
     {
+      "acct": "jh7453a7bhfxnn82n8tf4jr37s8kchst",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 8.0533,
+      "entry": 27037.72509034,
+      "exit": 27036.4,
+      "pnl": -1.58,
+      "r": -0.03,
+      "openedAt": 1796376769635,
+      "closedAt": 1796378407376,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 3,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN PDL"
+      }
+    },
+    {
       "acct": "jh7994nb7rz19ax2vc40g5vye18ka1pt",
       "name": "Funded 10K",
       "sym": "NQ",
@@ -1554,10 +1579,8 @@
       "size": 8.0533,
       "entry": 27037.72509034,
       "openedAt": 1796376769635,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
+      "hadStop": true,
+      "flags": [],
       "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
