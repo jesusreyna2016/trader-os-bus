@@ -1,10 +1,10 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-04T22:37:35+00:00",
- "lastBar": "2026-12-04T22:20+00:00",
+ "asOf": "2026-12-04T23:32:28+00:00",
+ "lastBar": "2026-12-04T23:20+00:00",
  "data": {
-  "BTC": 7,
-  "ETH": 7,
+  "BTC": 8,
+  "ETH": 8,
   "CL": 5,
   "ES": 5,
   "GC": 5,
@@ -14,17 +14,18 @@
  "waiting": {
   "minDays": 8,
   "earlyMinDays": 2,
-  "listos": [],
-  "temprano": [
+  "listos": [
    "BTC",
    "ETH",
+   "CRYPTO"
+  ],
+  "temprano": [
    "CL",
    "ES",
    "GC",
    "NQ",
    "YM",
-   "IDX",
-   "CRYPTO"
+   "IDX"
   ]
  },
  "rules": {
@@ -60,13 +61,259 @@
   "hold": 12,
   "cooldown": 6
  },
- "lastMine": "2026-12-04T20:02:41+00:00",
- "testsThisRun": 120030,
+ "lastMine": "2026-12-04T23:32:28+00:00",
+ "testsThisRun": 89766,
  "counts": {
-  "candidato": 40,
+  "candidato": 45,
   "retirada": 15
  },
- "newThisRun": [],
+ "newThisRun": [
+  {
+   "id": "D-e333c4d82e",
+   "regla": "ES short t12 si smt=bear",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 22,
+    "days": 5,
+    "win": 50.0,
+    "expR": 0.692,
+    "se": 0.516,
+    "lb": 0.177,
+    "pf": 2.28,
+    "ctrlExpR": -0.089,
+    "edgeVsCtrl": 0.781,
+    "tEdge": 1.58,
+    "p": 0.0944,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.44,
+     "p75": 0.78,
+     "p90": 0.89
+    },
+    "mfe": {
+     "p50": 1.71,
+     "p75": 2.7
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-3d7566a78a",
+   "regla": "ES long 2R si bar=bear & stretch=low",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 69,
+    "days": 5,
+    "win": 53.6,
+    "expR": 0.346,
+    "se": 0.168,
+    "lb": 0.178,
+    "pf": 1.7,
+    "ctrlExpR": -0.087,
+    "edgeVsCtrl": 0.434,
+    "tEdge": 2.61,
+    "p": 0.0297,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.47,
+     "p75": 0.68,
+     "p90": 0.95
+    },
+    "mfe": {
+     "p50": 1.3,
+     "p75": 2.15
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-ab33b7e0f1",
+   "regla": "IDX short 1R si ldn=above & stretch=high",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 36,
+    "days": 4,
+    "win": 63.9,
+    "expR": 0.284,
+    "se": 0.146,
+    "lb": 0.137,
+    "pf": 1.98,
+    "ctrlExpR": -0.099,
+    "edgeVsCtrl": 0.383,
+    "tEdge": 2.53,
+    "p": 0.0426,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.21,
+     "p75": 0.57,
+     "p90": 0.91
+    },
+    "mfe": {
+     "p50": 1.07,
+     "p75": 1.23
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-14adfdd863",
+   "regla": "GC long 2R si vwap=band+",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 25,
+    "days": 5,
+    "win": 56.0,
+    "expR": 0.544,
+    "se": 0.288,
+    "lb": 0.257,
+    "pf": 2.28,
+    "ctrlExpR": -0.066,
+    "edgeVsCtrl": 0.61,
+    "tEdge": 2.14,
+    "p": 0.0497,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.45,
+     "p75": 0.7,
+     "p90": 0.89
+    },
+    "mfe": {
+     "p50": 1.51,
+     "p75": 2.3
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-af68ff8f14",
+   "regla": "BTC long 1R si bar=bear & klAlign=ALIGNED_DOWN & stretch=high",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 61,
+    "days": 8,
+    "win": 62.3,
+    "expR": 0.253,
+    "se": 0.124,
+    "lb": 0.129,
+    "pf": 1.68,
+    "ctrlExpR": -0.137,
+    "edgeVsCtrl": 0.39,
+    "tEdge": 3.24,
+    "p": 0.0071,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.25,
+     "p75": 0.52,
+     "p90": 0.78
+    },
+    "mfe": {
+     "p50": 1.1,
+     "p75": 1.66
+    },
+    "ambPct": 1.6,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  }
+ ],
  "edge": [],
  "candidatos": [
   {
@@ -269,10 +516,10 @@
     "se": 0.156,
     "lb": 0.192,
     "pf": 2.07,
-    "ctrlExpR": 0.063,
-    "edgeVsCtrl": 0.285,
-    "tEdge": 1.83,
-    "p": 0.0709,
+    "ctrlExpR": 0.061,
+    "edgeVsCtrl": 0.288,
+    "tEdge": 1.84,
+    "p": 0.0697,
     "maeWin": {
      "p50": 0.05,
      "p75": 0.2,
@@ -616,10 +863,10 @@
     "se": 0.228,
     "lb": -0.003,
     "pf": 1.41,
-    "ctrlExpR": 0.169,
-    "edgeVsCtrl": 0.057,
-    "tEdge": 0.25,
-    "p": 0.4082,
+    "ctrlExpR": 0.174,
+    "edgeVsCtrl": 0.051,
+    "tEdge": 0.22,
+    "p": 0.4166,
     "maeWin": {
      "p50": 0.42,
      "p75": 0.64,
@@ -709,10 +956,10 @@
     "se": 0.143,
     "lb": -0.22,
     "pf": 0.85,
-    "ctrlExpR": -0.089,
-    "edgeVsCtrl": 0.012,
-    "tEdge": 0.08,
-    "p": 0.4705,
+    "ctrlExpR": -0.091,
+    "edgeVsCtrl": 0.014,
+    "tEdge": 0.09,
+    "p": 0.4648,
     "maeWin": {
      "p50": 0.43,
      "p75": 0.6,
@@ -1086,15 +1333,15 @@
     "p": 0.6492
    },
    "forward": {
-    "n": 24,
+    "n": 26,
     "days": 1,
-    "win": 41.7,
-    "expR": -0.168,
+    "win": 38.5,
+    "expR": -0.232,
     "se": null,
     "lb": null,
-    "pf": 0.71,
-    "ctrlExpR": -0.149,
-    "edgeVsCtrl": -0.019,
+    "pf": 0.62,
+    "ctrlExpR": -0.158,
+    "edgeVsCtrl": -0.074,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -1103,7 +1350,7 @@
      "p90": 0.86
     },
     "mfe": {
-     "p50": 0.87,
+     "p50": 0.7,
      "p75": 1.27
     },
     "ambPct": 0.0,
@@ -1280,8 +1527,8 @@
     "se": null,
     "lb": null,
     "pf": 1.0,
-    "ctrlExpR": 0.215,
-    "edgeVsCtrl": -0.216,
+    "ctrlExpR": 0.232,
+    "edgeVsCtrl": -0.233,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -1438,15 +1685,15 @@
     "need1m": false
    },
    "forward": {
-    "n": 3,
+    "n": 4,
     "days": 1,
-    "win": 66.7,
-    "expR": 0.331,
+    "win": 50.0,
+    "expR": -0.002,
     "se": null,
     "lb": null,
-    "pf": 1.99,
-    "ctrlExpR": -0.144,
-    "edgeVsCtrl": 0.475,
+    "pf": 1.0,
+    "ctrlExpR": -0.174,
+    "edgeVsCtrl": 0.172,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -1548,12 +1795,12 @@
     "n": 3,
     "days": 1,
     "win": 66.7,
-    "expR": 0.598,
+    "expR": 0.483,
     "se": null,
     "lb": null,
-    "pf": 2.79,
-    "ctrlExpR": 0.451,
-    "edgeVsCtrl": 0.147,
+    "pf": 2.45,
+    "ctrlExpR": 0.521,
+    "edgeVsCtrl": -0.038,
     "tEdge": 0.0,
     "p": 1.0,
     "maeWin": {
@@ -1669,6 +1916,251 @@
    "stops": null
   },
   {
+   "id": "D-e333c4d82e",
+   "regla": "ES short t12 si smt=bear",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 22,
+    "days": 5,
+    "win": 50.0,
+    "expR": 0.692,
+    "se": 0.516,
+    "lb": 0.177,
+    "pf": 2.28,
+    "ctrlExpR": -0.089,
+    "edgeVsCtrl": 0.781,
+    "tEdge": 1.58,
+    "p": 0.0944,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.44,
+     "p75": 0.78,
+     "p90": 0.89
+    },
+    "mfe": {
+     "p50": 1.71,
+     "p75": 2.7
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-3d7566a78a",
+   "regla": "ES long 2R si bar=bear & stretch=low",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 69,
+    "days": 5,
+    "win": 53.6,
+    "expR": 0.346,
+    "se": 0.168,
+    "lb": 0.178,
+    "pf": 1.7,
+    "ctrlExpR": -0.087,
+    "edgeVsCtrl": 0.434,
+    "tEdge": 2.61,
+    "p": 0.0297,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.47,
+     "p75": 0.68,
+     "p90": 0.95
+    },
+    "mfe": {
+     "p50": 1.3,
+     "p75": 2.15
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-ab33b7e0f1",
+   "regla": "IDX short 1R si ldn=above & stretch=high",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 36,
+    "days": 4,
+    "win": 63.9,
+    "expR": 0.284,
+    "se": 0.146,
+    "lb": 0.137,
+    "pf": 1.98,
+    "ctrlExpR": -0.099,
+    "edgeVsCtrl": 0.383,
+    "tEdge": 2.53,
+    "p": 0.0426,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.21,
+     "p75": 0.57,
+     "p90": 0.91
+    },
+    "mfe": {
+     "p50": 1.07,
+     "p75": 1.23
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-14adfdd863",
+   "regla": "GC long 2R si vwap=band+",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 25,
+    "days": 5,
+    "win": 56.0,
+    "expR": 0.544,
+    "se": 0.288,
+    "lb": 0.257,
+    "pf": 2.28,
+    "ctrlExpR": -0.066,
+    "edgeVsCtrl": 0.61,
+    "tEdge": 2.14,
+    "p": 0.0497,
+    "tier": "temprano",
+    "maeWin": {
+     "p50": 0.45,
+     "p75": 0.7,
+     "p90": 0.89
+    },
+    "mfe": {
+     "p50": 1.51,
+     "p75": 2.3
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-af68ff8f14",
+   "regla": "BTC long 1R si bar=bear & klAlign=ALIGNED_DOWN & stretch=high",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-04T23:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 61,
+    "days": 8,
+    "win": 62.3,
+    "expR": 0.253,
+    "se": 0.124,
+    "lb": 0.129,
+    "pf": 1.68,
+    "ctrlExpR": -0.137,
+    "edgeVsCtrl": 0.39,
+    "tEdge": 3.24,
+    "p": 0.0071,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.25,
+     "p75": 0.52,
+     "p90": 0.78
+    },
+    "mfe": {
+     "p50": 1.1,
+     "p75": 1.66
+    },
+    "ambPct": 1.6,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
    "id": "D-685c9c062c",
    "regla": "ES short 1R si ib=above & scalp=retestL",
    "source": "minero",
@@ -1754,10 +2246,10 @@
     "se": 0.578,
     "lb": -0.58,
     "pf": 1.0,
-    "ctrlExpR": 0.131,
-    "edgeVsCtrl": -0.134,
-    "tEdge": -0.23,
-    "p": 0.5726,
+    "ctrlExpR": 0.154,
+    "edgeVsCtrl": -0.156,
+    "tEdge": -0.27,
+    "p": 0.5839,
     "maeWin": {
      "p50": 0.89,
      "p75": 0.89,
@@ -1769,263 +2261,6 @@
     },
     "ambPct": 0.0,
     "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-ee17114cab",
-   "regla": "CRYPTO short 1R si cisd=dn",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-11-30T23:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 61,
-    "days": 3,
-    "win": 60.7,
-    "expR": 0.208,
-    "se": 0.126,
-    "lb": 0.082,
-    "pf": 1.53,
-    "ctrlExpR": 0.029,
-    "edgeVsCtrl": 0.179,
-    "tEdge": 1.42,
-    "p": 0.1456,
-    "tier": "temprano",
-    "maeWin": {
-     "p50": 0.3,
-     "p75": 0.6,
-     "p90": 0.72
-    },
-    "mfe": {
-     "p50": 1.16,
-     "p75": 1.69
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 71,
-    "days": 4,
-    "win": 52.1,
-    "expR": 0.039,
-    "se": 0.156,
-    "lb": -0.116,
-    "pf": 1.08,
-    "ctrlExpR": 0.09,
-    "edgeVsCtrl": -0.051,
-    "tEdge": -0.32,
-    "p": 0.6163,
-    "maeWin": {
-     "p50": 0.33,
-     "p75": 0.6,
-     "p90": 0.72
-    },
-    "mfe": {
-     "p50": 0.99,
-     "p75": 1.35
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-e4271dc2b3",
-   "regla": "IDX long 1R si pd=inside",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-11-30T23:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 26,
-    "days": 2,
-    "win": 80.8,
-    "expR": 0.553,
-    "se": 0.158,
-    "lb": 0.395,
-    "pf": 3.7,
-    "ctrlExpR": -0.085,
-    "edgeVsCtrl": 0.638,
-    "tEdge": 4.07,
-    "p": 0.0766,
-    "tier": "temprano",
-    "maeWin": {
-     "p50": 0.5,
-     "p75": 0.71,
-     "p90": 0.85
-    },
-    "mfe": {
-     "p50": 1.17,
-     "p75": 1.5
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 45,
-    "days": 4,
-    "win": 44.4,
-    "expR": -0.152,
-    "se": 0.151,
-    "lb": -0.303,
-    "pf": 0.74,
-    "ctrlExpR": -0.014,
-    "edgeVsCtrl": -0.138,
-    "tEdge": -0.92,
-    "p": 0.788,
-    "maeWin": {
-     "p50": 0.36,
-     "p75": 0.68,
-     "p90": 0.92
-    },
-    "mfe": {
-     "p50": 0.95,
-     "p75": 1.21
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-fbbada770e",
-   "regla": "IDX long 2R si ibBrk=up & vwap=above & sess=nyam",
-   "source": "agente",
-   "why": "ruptura del IB al alza en NY AM con precio sobre VWAP: continuación de la iniciativa del día (familia ORB/IBB del Lab positiva in-sample)",
-   "registeredIso": "2026-11-30T21:35+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 3,
-    "days": 1,
-    "win": 0.0,
-    "expR": -1.052,
-    "se": null,
-    "lb": null,
-    "pf": 0.0,
-    "ctrlExpR": -0.174,
-    "edgeVsCtrl": -0.878,
-    "tEdge": 0.0,
-    "p": 1.0
-   },
-   "forward": {
-    "n": 11,
-    "days": 4,
-    "win": 18.2,
-    "expR": -0.502,
-    "se": 0.364,
-    "lb": -0.866,
-    "pf": 0.41,
-    "ctrlExpR": 0.179,
-    "edgeVsCtrl": -0.682,
-    "tEdge": -1.81,
-    "p": 0.916,
-    "maeWin": {
-     "p50": 0.67,
-     "p75": 0.67,
-     "p90": 0.67
-    },
-    "mfe": {
-     "p50": 1.09,
-     "p75": 1.73
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-4395d2add0",
-   "regla": "CRYPTO long 2R si cisd=up",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-03T20:05+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 109,
-    "days": 6,
-    "win": 41.3,
-    "expR": 0.155,
-    "se": 0.135,
-    "lb": 0.02,
-    "pf": 1.27,
-    "ctrlExpR": -0.085,
-    "edgeVsCtrl": 0.24,
-    "tEdge": 1.81,
-    "p": 0.0648,
-    "tier": "temprano",
-    "maeWin": {
-     "p50": 0.39,
-     "p75": 0.69,
-     "p90": 0.78
-    },
-    "mfe": {
-     "p50": 1.07,
-     "p75": 2.21
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 20,
-    "days": 2,
-    "win": 10.0,
-    "expR": -0.702,
-    "se": 0.206,
-    "lb": -0.908,
-    "pf": 0.22,
-    "ctrlExpR": -0.149,
-    "edgeVsCtrl": -0.552,
-    "tEdge": -2.71,
-    "p": 0.8875,
-    "maeWin": {
-     "p50": 0.94,
-     "p75": 0.94,
-     "p90": 0.94
-    },
-    "mfe": {
-     "p50": 0.52,
-     "p75": 0.93
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-af460a80c1",
-   "regla": "IDX short 2R si ibBrk=dn & vwap=below & sess=nyam",
-   "source": "agente",
-   "why": "espejo de D-fbbada770e: ruptura del IB a la baja en NY AM con precio bajo VWAP = iniciativa vendedora del día (ORB/IBB del Lab positivo in-sample)",
-   "registeredIso": "2026-12-01T21:35+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 0,
-    "days": 0
-   },
-   "forward": {
-    "n": 6,
-    "days": 2,
-    "win": 0.0,
-    "expR": -1.032,
-    "se": 0.012,
-    "lb": -1.043,
-    "pf": 0.0,
-    "ctrlExpR": -0.202,
-    "edgeVsCtrl": -0.829,
-    "tEdge": -9.52,
-    "p": 0.9667,
-    "maeWin": {
-     "p50": null,
-     "p75": null,
-     "p90": null
-    },
-    "mfe": {
-     "p50": 1.02,
-     "p75": 1.37
-    },
-    "ambPct": 16.7,
-    "need1m": true
    },
    "stops": null
   }
@@ -2386,8 +2621,8 @@
      "lb": -0.091,
      "pf": 1.17,
      "sumR": 2.24,
-     "ctrlExpR": 0.25,
-     "edgeVsCtrl": -0.16,
+     "ctrlExpR": 0.33,
+     "edgeVsCtrl": -0.24,
      "mfe": {
       "p50": 1.2,
       "p75": 2.11
@@ -2397,7 +2632,7 @@
       "p75": 1.0
      },
      "nMore95": 365,
-     "p": 0.813
+     "p": 0.9088
     }
    },
    {
@@ -2441,6 +2676,48 @@
     }
    },
    {
+    "id": "L-f3bcc76d31",
+    "fam": "ZON",
+    "var": "trigger|2R|be1",
+    "when": {
+     "k_pdh": "no",
+     "mapDir": "favor"
+    },
+    "status": "candidato",
+    "registeredIso": "2026-11-30T10:45+00:00",
+    "inSample": {
+     "n": 20,
+     "days": 4,
+     "expR": 0.554,
+     "lb": 0.259,
+     "edgeVsCtrl": 0.691
+    },
+    "forward": {
+     "n": 169,
+     "days": 5,
+     "winPct": 32.0,
+     "expR": 0.071,
+     "se": 0.198,
+     "lb": -0.127,
+     "pf": 1.16,
+     "sumR": 12.03,
+     "ctrlExpR": 0.018,
+     "edgeVsCtrl": 0.053,
+     "mfe": {
+      "p50": 0.97,
+      "p75": 1.92
+     },
+     "mae": {
+      "p50": 0.68,
+      "p75": 1.0
+     },
+     "ambPct": 0.6,
+     "expROpt": 0.089,
+     "nMore95": 4841,
+     "p": 0.3945
+    }
+   },
+   {
     "id": "L-1bf850b7cf",
     "fam": "RBO",
     "var": "close|rangeOpp|2R|be1",
@@ -2463,8 +2740,8 @@
      "lb": -0.038,
      "pf": 1.14,
      "sumR": 12.41,
-     "ctrlExpR": 0.082,
-     "edgeVsCtrl": -0.023,
+     "ctrlExpR": 0.085,
+     "edgeVsCtrl": -0.026,
      "mfe": {
       "p50": 0.75,
       "p75": 1.75
@@ -2474,7 +2751,7 @@
       "p75": 1.0
      },
      "nMore95": 1993,
-     "p": 0.5947
+     "p": 0.6067
     }
    },
    {
@@ -2594,48 +2871,6 @@
     }
    },
    {
-    "id": "L-f3bcc76d31",
-    "fam": "ZON",
-    "var": "trigger|2R|be1",
-    "when": {
-     "k_pdh": "no",
-     "mapDir": "favor"
-    },
-    "status": "candidato",
-    "registeredIso": "2026-11-30T10:45+00:00",
-    "inSample": {
-     "n": 20,
-     "days": 4,
-     "expR": 0.554,
-     "lb": 0.259,
-     "edgeVsCtrl": 0.691
-    },
-    "forward": {
-     "n": 169,
-     "days": 5,
-     "winPct": 32.0,
-     "expR": 0.045,
-     "se": 0.177,
-     "lb": -0.132,
-     "pf": 1.1,
-     "sumR": 7.69,
-     "ctrlExpR": 0.013,
-     "edgeVsCtrl": 0.032,
-     "mfe": {
-      "p50": 0.92,
-      "p75": 1.64
-     },
-     "mae": {
-      "p50": 0.68,
-      "p75": 1.0
-     },
-     "ambPct": 0.6,
-     "expROpt": 0.063,
-     "nMore95": 9688,
-     "p": 0.4283
-    }
-   },
-   {
     "id": "L-a274d75b67",
     "fam": "MAP",
     "var": "acc|cierres|ext|2R",
@@ -2735,8 +2970,8 @@
      "lb": -0.063,
      "pf": 1.07,
      "sumR": 8.72,
-     "ctrlExpR": 0.042,
-     "edgeVsCtrl": -0.007,
+     "ctrlExpR": 0.046,
+     "edgeVsCtrl": -0.011,
      "mfe": {
       "p50": 1.01,
       "p75": 2.05
@@ -2748,7 +2983,7 @@
      "ambPct": 1.2,
      "expROpt": 0.06,
      "nMore95": 7050,
-     "p": 0.5285
+     "p": 0.5447
     }
    },
    {
@@ -2883,23 +3118,23 @@
      "n": 568,
      "days": 5,
      "winPct": 30.5,
-     "expR": 0.023,
+     "expR": 0.025,
      "se": 0.115,
-     "lb": -0.092,
-     "pf": 1.04,
-     "sumR": 13.17,
-     "ctrlExpR": -0.077,
-     "edgeVsCtrl": 0.1,
+     "lb": -0.09,
+     "pf": 1.05,
+     "sumR": 14.14,
+     "ctrlExpR": -0.083,
+     "edgeVsCtrl": 0.108,
      "mfe": {
       "p50": 0.82,
-      "p75": 2.01
+      "p75": 2.02
      },
      "mae": {
       "p50": 0.97,
       "p75": 1.0
      },
-     "nMore95": 53425,
-     "p": 0.1923
+     "nMore95": 46002,
+     "p": 0.1738
     }
    },
    {
@@ -3243,20 +3478,20 @@
      "winPct": 49.4,
      "expR": -0.011,
      "se": 0.092,
-     "lb": -0.104,
+     "lb": -0.103,
      "pf": 0.98,
-     "sumR": -7.0,
-     "ctrlExpR": -0.119,
-     "edgeVsCtrl": 0.108,
+     "sumR": -6.52,
+     "ctrlExpR": -0.118,
+     "edgeVsCtrl": 0.107,
      "mfe": {
       "p50": 0.89,
-      "p75": 2.02
+      "p75": 2.03
      },
      "mae": {
       "p50": 0.92,
       "p75": 1.0
      },
-     "p": 0.1202
+     "p": 0.1224
     }
    },
    {
@@ -3274,7 +3509,7 @@
      "edgeVsCtrl": 0.255
     },
     "forward": {
-     "n": 476,
+     "n": 477,
      "days": 5,
      "winPct": 27.3,
      "expR": -0.032,
@@ -3282,19 +3517,19 @@
      "lb": -0.1,
      "pf": 0.94,
      "sumR": -15.04,
-     "ctrlExpR": -0.013,
-     "edgeVsCtrl": -0.019,
+     "ctrlExpR": -0.011,
+     "edgeVsCtrl": -0.021,
      "mfe": {
       "p50": 0.89,
-      "p75": 1.97
+      "p75": 1.96
      },
      "mae": {
-      "p50": 0.96,
+      "p50": 0.95,
       "p75": 1.0
      },
      "ambPct": 0.4,
      "expROpt": -0.023,
-     "p": 0.61
+     "p": 0.6213
     }
    },
    {
@@ -3359,8 +3594,8 @@
      "lb": -0.067,
      "pf": 0.93,
      "sumR": -8.89,
-     "ctrlExpR": -0.117,
-     "edgeVsCtrl": 0.079,
+     "ctrlExpR": -0.122,
+     "edgeVsCtrl": 0.084,
      "mfe": {
       "p50": 0.92,
       "p75": 1.6
@@ -3369,7 +3604,7 @@
       "p50": 0.92,
       "p75": 1.0
      },
-     "p": 0.0032
+     "p": 0.0019
     }
    },
    {
@@ -3428,16 +3663,16 @@
      "edgeVsCtrl": 0.708
     },
     "forward": {
-     "n": 220,
+     "n": 221,
      "days": 5,
-     "winPct": 35.9,
-     "expR": -0.045,
+     "winPct": 35.7,
+     "expR": -0.046,
      "se": 0.199,
-     "lb": -0.245,
+     "lb": -0.244,
      "pf": 0.93,
-     "sumR": -9.96,
-     "ctrlExpR": 0.043,
-     "edgeVsCtrl": -0.088,
+     "sumR": -10.1,
+     "ctrlExpR": 0.038,
+     "edgeVsCtrl": -0.084,
      "mfe": {
       "p50": 0.89,
       "p75": 2.05
@@ -3446,7 +3681,7 @@
       "p50": 1.0,
       "p75": 1.0
      },
-     "p": 0.6708
+     "p": 0.6635
     }
    },
    {
@@ -3514,8 +3749,8 @@
      "lb": -0.181,
      "pf": 0.89,
      "sumR": -2.67,
-     "ctrlExpR": -0.031,
-     "edgeVsCtrl": -0.021,
+     "ctrlExpR": -0.041,
+     "edgeVsCtrl": -0.011,
      "mfe": {
       "p50": 0.74,
       "p75": 1.54
@@ -3524,7 +3759,45 @@
       "p50": 0.7,
       "p75": 1.0
      },
-     "p": 0.5647
+     "p": 0.534
+    }
+   },
+   {
+    "id": "L-d7ef916d65",
+    "fam": "MAP",
+    "var": "acc|FVG|lvl|1R",
+    "when": {},
+    "status": "candidato",
+    "registeredIso": "2026-11-30T04:45+00:00",
+    "inSample": {
+     "n": 53,
+     "days": 2,
+     "expR": 0.353,
+     "lb": 0.265,
+     "edgeVsCtrl": 0.412
+    },
+    "forward": {
+     "n": 478,
+     "days": 5,
+     "winPct": 49.4,
+     "expR": -0.056,
+     "se": 0.061,
+     "lb": -0.117,
+     "pf": 0.89,
+     "sumR": -26.85,
+     "ctrlExpR": -0.019,
+     "edgeVsCtrl": -0.037,
+     "mfe": {
+      "p50": 0.89,
+      "p75": 1.31
+     },
+     "mae": {
+      "p50": 0.96,
+      "p75": 1.0
+     },
+     "ambPct": 2.7,
+     "expROpt": -0.002,
+     "p": 0.7279
     }
    },
    {
@@ -3564,44 +3837,6 @@
       "p75": 1.0
      },
      "p": 0.5048
-    }
-   },
-   {
-    "id": "L-d7ef916d65",
-    "fam": "MAP",
-    "var": "acc|FVG|lvl|1R",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-11-30T04:45+00:00",
-    "inSample": {
-     "n": 53,
-     "days": 2,
-     "expR": 0.353,
-     "lb": 0.265,
-     "edgeVsCtrl": 0.412
-    },
-    "forward": {
-     "n": 477,
-     "days": 5,
-     "winPct": 49.3,
-     "expR": -0.058,
-     "se": 0.062,
-     "lb": -0.12,
-     "pf": 0.89,
-     "sumR": -27.85,
-     "ctrlExpR": -0.017,
-     "edgeVsCtrl": -0.041,
-     "mfe": {
-      "p50": 0.89,
-      "p75": 1.31
-     },
-     "mae": {
-      "p50": 0.96,
-      "p75": 1.0
-     },
-     "ambPct": 2.7,
-     "expROpt": -0.004,
-     "p": 0.7458
     }
    },
    {
@@ -3684,122 +3919,152 @@
  "topInSample": [
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
-   "tier": "temprano"
-  },
-  {
-   "regla": "IDX long 1R si mom=dn",
-   "n": 361,
-   "days": 5,
-   "win": 59.6,
-   "expR": 0.133,
-   "se": 0.052,
-   "lb": 0.081,
-   "pf": 1.32,
-   "ctrlExpR": -0.057,
-   "edgeVsCtrl": 0.19,
-   "tEdge": 3.73,
-   "p": 0.0101,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
    "tier": "temprano"
   },
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
    "tier": "temprano"
   },
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
    "tier": "temprano"
   },
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
-   "tier": "temprano"
-  },
-  {
-   "regla": "IDX long 1R si mom=dn",
-   "n": 361,
-   "days": 5,
-   "win": 59.6,
-   "expR": 0.133,
-   "se": 0.052,
-   "lb": 0.081,
-   "pf": 1.32,
-   "ctrlExpR": -0.057,
-   "edgeVsCtrl": 0.19,
-   "tEdge": 3.73,
-   "p": 0.0101,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
    "tier": "temprano"
   },
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
    "tier": "temprano"
   },
   {
    "regla": "IDX long 1R si zn=ifvgDn",
-   "n": 49,
+   "n": 50,
    "days": 5,
-   "win": 75.5,
-   "expR": 0.437,
-   "se": 0.125,
-   "lb": 0.311,
-   "pf": 2.69,
-   "ctrlExpR": -0.061,
-   "edgeVsCtrl": 0.498,
-   "tEdge": 3.66,
-   "p": 0.0108,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si zn=ifvgDn",
+   "n": 50,
+   "days": 5,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si zn=ifvgDn",
+   "n": 50,
+   "days": 5,
+   "win": 76.0,
+   "expR": 0.444,
+   "se": 0.121,
+   "lb": 0.324,
+   "pf": 2.76,
+   "ctrlExpR": -0.066,
+   "edgeVsCtrl": 0.51,
+   "tEdge": 3.97,
+   "p": 0.0083,
+   "tier": "temprano"
+  },
+  {
+   "regla": "YM short 1R si klEv=retest",
+   "n": 34,
+   "days": 5,
+   "win": 82.4,
+   "expR": 0.584,
+   "se": 0.126,
+   "lb": 0.458,
+   "pf": 4.59,
+   "ctrlExpR": -0.087,
+   "edgeVsCtrl": 0.671,
+   "tEdge": 5.44,
+   "p": 0.0028,
+   "tier": "temprano"
+  },
+  {
+   "regla": "YM short 1R si klEv=retest",
+   "n": 34,
+   "days": 5,
+   "win": 82.4,
+   "expR": 0.584,
+   "se": 0.126,
+   "lb": 0.458,
+   "pf": 4.59,
+   "ctrlExpR": -0.087,
+   "edgeVsCtrl": 0.671,
+   "tEdge": 5.44,
+   "p": 0.0028,
    "tier": "temprano"
   },
   {
@@ -3812,39 +4077,9 @@
    "lb": 0.143,
    "pf": 1.68,
    "ctrlExpR": -0.08,
-   "edgeVsCtrl": 0.329,
-   "tEdge": 3.18,
-   "p": 0.0167,
-   "tier": "temprano"
-  },
-  {
-   "regla": "YM short 1R si klEv=retest",
-   "n": 34,
-   "days": 5,
-   "win": 79.4,
-   "expR": 0.552,
-   "se": 0.127,
-   "lb": 0.425,
-   "pf": 4.31,
-   "ctrlExpR": -0.097,
-   "edgeVsCtrl": 0.648,
-   "tEdge": 5.19,
-   "p": 0.0033,
-   "tier": "temprano"
-  },
-  {
-   "regla": "IDX long 1R si mom=dn",
-   "n": 361,
-   "days": 5,
-   "win": 59.6,
-   "expR": 0.133,
-   "se": 0.052,
-   "lb": 0.081,
-   "pf": 1.32,
-   "ctrlExpR": -0.057,
-   "edgeVsCtrl": 0.19,
-   "tEdge": 3.73,
-   "p": 0.0101,
+   "edgeVsCtrl": 0.33,
+   "tEdge": 3.19,
+   "p": 0.0166,
    "tier": "temprano"
   },
   {
@@ -3856,55 +4091,55 @@
    "se": 0.161,
    "lb": 0.109,
    "pf": 1.88,
-   "ctrlExpR": -0.067,
-   "edgeVsCtrl": 0.337,
-   "tEdge": 2.27,
-   "p": 0.0428,
+   "ctrlExpR": -0.077,
+   "edgeVsCtrl": 0.346,
+   "tEdge": 2.33,
+   "p": 0.0401,
    "tier": "temprano"
   },
   {
-   "regla": "IDX long t12 si on=inside",
-   "n": 43,
+   "regla": "IDX long 1R si mom=dn",
+   "n": 369,
    "days": 5,
-   "win": 53.5,
-   "expR": 0.209,
-   "se": 0.19,
-   "lb": 0.019,
-   "pf": 1.49,
-   "ctrlExpR": -0.161,
-   "edgeVsCtrl": 0.37,
-   "tEdge": 2.02,
-   "p": 0.057,
+   "win": 59.6,
+   "expR": 0.129,
+   "se": 0.052,
+   "lb": 0.077,
+   "pf": 1.31,
+   "ctrlExpR": -0.065,
+   "edgeVsCtrl": 0.194,
+   "tEdge": 3.8,
+   "p": 0.0095,
+   "tier": "temprano"
+  },
+  {
+   "regla": "IDX long 1R si klAlign=ALIGNED_UP",
+   "n": 52,
+   "days": 5,
+   "win": 59.6,
+   "expR": 0.163,
+   "se": 0.136,
+   "lb": 0.027,
+   "pf": 1.4,
+   "ctrlExpR": -0.047,
+   "edgeVsCtrl": 0.21,
+   "tEdge": 1.59,
+   "p": 0.0938,
    "tier": "temprano"
   },
   {
    "regla": "YM short 1R si klEv=retest",
    "n": 34,
    "days": 5,
-   "win": 79.4,
-   "expR": 0.552,
-   "se": 0.127,
-   "lb": 0.425,
-   "pf": 4.31,
-   "ctrlExpR": -0.097,
-   "edgeVsCtrl": 0.648,
-   "tEdge": 5.19,
-   "p": 0.0033,
-   "tier": "temprano"
-  },
-  {
-   "regla": "YM short 1R si klEv=retest",
-   "n": 34,
-   "days": 5,
-   "win": 79.4,
-   "expR": 0.552,
-   "se": 0.127,
-   "lb": 0.425,
-   "pf": 4.31,
-   "ctrlExpR": -0.097,
-   "edgeVsCtrl": 0.648,
-   "tEdge": 5.19,
-   "p": 0.0033,
+   "win": 82.4,
+   "expR": 0.584,
+   "se": 0.126,
+   "lb": 0.458,
+   "pf": 4.59,
+   "ctrlExpR": -0.087,
+   "edgeVsCtrl": 0.671,
+   "tEdge": 5.44,
+   "p": 0.0028,
    "tier": "temprano"
   }
  ],
@@ -3928,9 +4163,9 @@
    "se": 0.104,
    "lb": 0.633,
    "pf": 8.53,
-   "ctrlExpR": -0.052,
-   "edgeVsCtrl": 0.789,
-   "tEdge": 7.28,
+   "ctrlExpR": -0.06,
+   "edgeVsCtrl": 0.797,
+   "tEdge": 7.43,
    "p": 0.0009
   },
   {
@@ -3952,10 +4187,10 @@
    "se": 0.107,
    "lb": 0.636,
    "pf": 8.36,
-   "ctrlExpR": -0.049,
-   "edgeVsCtrl": 0.792,
-   "tEdge": 7.08,
-   "p": 0.0011
+   "ctrlExpR": -0.057,
+   "edgeVsCtrl": 0.801,
+   "tEdge": 7.22,
+   "p": 0.001
   },
   {
    "regla": "IDX long 1R si e200=above & po3Dir=up & zn=ifvgDn",
@@ -3976,10 +4211,10 @@
    "se": 0.123,
    "lb": 0.619,
    "pf": 9.03,
-   "ctrlExpR": -0.072,
-   "edgeVsCtrl": 0.814,
-   "tEdge": 6.51,
-   "p": 0.0037
+   "ctrlExpR": -0.08,
+   "edgeVsCtrl": 0.823,
+   "tEdge": 6.57,
+   "p": 0.0036
   },
   {
    "regla": "IDX long 1R si bar=bear & do=above & zn=ifvgDn",
@@ -4000,10 +4235,10 @@
    "se": 0.115,
    "lb": 0.593,
    "pf": 7.45,
-   "ctrlExpR": -0.054,
-   "edgeVsCtrl": 0.762,
-   "tEdge": 6.34,
-   "p": 0.004
+   "ctrlExpR": -0.063,
+   "edgeVsCtrl": 0.771,
+   "tEdge": 6.47,
+   "p": 0.0037
   },
   {
    "regla": "IDX long 1R si e200=above & zn=ifvgDn",
@@ -4023,10 +4258,10 @@
    "se": 0.114,
    "lb": 0.568,
    "pf": 6.42,
-   "ctrlExpR": -0.05,
-   "edgeVsCtrl": 0.731,
-   "tEdge": 6.27,
-   "p": 0.0016
+   "ctrlExpR": -0.058,
+   "edgeVsCtrl": 0.739,
+   "tEdge": 6.39,
+   "p": 0.0015
   },
   {
    "regla": "IDX long 1R si mom=dn & po3Dir=up & zn=ifvgDn",
@@ -4047,10 +4282,10 @@
    "se": 0.12,
    "lb": 0.652,
    "pf": 9.91,
-   "ctrlExpR": -0.066,
-   "edgeVsCtrl": 0.839,
-   "tEdge": 6.2,
-   "p": 0.0042
+   "ctrlExpR": -0.075,
+   "edgeVsCtrl": 0.847,
+   "tEdge": 6.38,
+   "p": 0.0039
   },
   {
    "regla": "IDX long 1R si chop=mid & e200=above & zn=ifvgDn",
@@ -4071,10 +4306,10 @@
    "se": 0.119,
    "lb": 0.56,
    "pf": 6.14,
-   "ctrlExpR": -0.049,
-   "edgeVsCtrl": 0.728,
-   "tEdge": 5.9,
-   "p": 0.0021
+   "ctrlExpR": -0.057,
+   "edgeVsCtrl": 0.736,
+   "tEdge": 6.01,
+   "p": 0.0019
   },
   {
    "regla": "IDX long 1R si e200=above & on=inside & zn=ifvgDn",
@@ -4095,10 +4330,33 @@
    "se": 0.12,
    "lb": 0.543,
    "pf": 5.95,
-   "ctrlExpR": -0.062,
-   "edgeVsCtrl": 0.725,
-   "tEdge": 5.84,
-   "p": 0.0021
+   "ctrlExpR": -0.068,
+   "edgeVsCtrl": 0.731,
+   "tEdge": 5.94,
+   "p": 0.002
+  },
+  {
+   "regla": "YM short 1R si klEv=retest & pd=inside",
+   "rule": {
+    "scope": "YM",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klEv=retest",
+     "pd=inside"
+    ]
+   },
+   "n": 26,
+   "days": 5,
+   "win": 84.6,
+   "expR": 0.659,
+   "se": 0.132,
+   "lb": 0.527,
+   "pf": 6.01,
+   "ctrlExpR": -0.089,
+   "edgeVsCtrl": 0.748,
+   "tEdge": 5.81,
+   "p": 0.0022
   },
   {
    "regla": "IDX long 1R si dpos=low & ldn=inside & po3Dir=down",
@@ -4119,9 +4377,9 @@
    "se": 0.111,
    "lb": 0.506,
    "pf": 5.08,
-   "ctrlExpR": 0.012,
-   "edgeVsCtrl": 0.605,
-   "tEdge": 5.68,
+   "ctrlExpR": 0.011,
+   "edgeVsCtrl": 0.606,
+   "tEdge": 5.69,
    "p": 0.0024
   },
   {
@@ -4143,34 +4401,10 @@
    "se": 0.139,
    "lb": 0.551,
    "pf": 7.11,
-   "ctrlExpR": -0.098,
-   "edgeVsCtrl": 0.788,
-   "tEdge": 5.67,
+   "ctrlExpR": -0.086,
+   "edgeVsCtrl": 0.776,
+   "tEdge": 5.69,
    "p": 0.0054
-  },
-  {
-   "regla": "IDX long 1R si klAlign=ALIGNED_UP & ldn=inside & mom=dn",
-   "rule": {
-    "scope": "IDX",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "klAlign=ALIGNED_UP",
-     "ldn=inside",
-     "mom=dn"
-    ]
-   },
-   "n": 40,
-   "days": 5,
-   "win": 82.5,
-   "expR": 0.608,
-   "se": 0.114,
-   "lb": 0.494,
-   "pf": 4.84,
-   "ctrlExpR": -0.02,
-   "edgeVsCtrl": 0.628,
-   "tEdge": 5.59,
-   "p": 0.0025
   },
   {
    "regla": "YM long 1R si chop=mid & ldn=inside & va=inside",
@@ -4191,10 +4425,10 @@
    "se": 0.121,
    "lb": 0.534,
    "pf": 6.37,
-   "ctrlExpR": -0.039,
-   "edgeVsCtrl": 0.694,
-   "tEdge": 5.58,
-   "p": 0.0057
+   "ctrlExpR": -0.047,
+   "edgeVsCtrl": 0.702,
+   "tEdge": 5.64,
+   "p": 0.0055
   },
   {
    "regla": "IDX long 1R si klAlign=ALIGNED_UP & on=inside & po3Dir=down",
@@ -4215,57 +4449,56 @@
    "se": 0.128,
    "lb": 0.607,
    "pf": 8.98,
-   "ctrlExpR": 0.022,
-   "edgeVsCtrl": 0.713,
-   "tEdge": 5.57,
-   "p": 0.0026
+   "ctrlExpR": 0.019,
+   "edgeVsCtrl": 0.715,
+   "tEdge": 5.61,
+   "p": 0.0025
   },
   {
-   "regla": "YM short 1R si klEv=retest & pd=inside",
+   "regla": "IDX long 1R si klAlign=ALIGNED_UP & ldn=inside & mom=dn",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "klAlign=ALIGNED_UP",
+     "ldn=inside",
+     "mom=dn"
+    ]
+   },
+   "n": 40,
+   "days": 5,
+   "win": 82.5,
+   "expR": 0.608,
+   "se": 0.114,
+   "lb": 0.494,
+   "pf": 4.84,
+   "ctrlExpR": -0.023,
+   "edgeVsCtrl": 0.631,
+   "tEdge": 5.61,
+   "p": 0.0025
+  },
+  {
+   "regla": "YM short 1R si klEv=retest",
    "rule": {
     "scope": "YM",
     "dir": "short",
     "exit": "1R",
     "conds": [
-     "klEv=retest",
-     "pd=inside"
+     "klEv=retest"
     ]
    },
-   "n": 26,
+   "n": 34,
    "days": 5,
-   "win": 80.8,
-   "expR": 0.617,
-   "se": 0.135,
-   "lb": 0.482,
-   "pf": 5.51,
-   "ctrlExpR": -0.101,
-   "edgeVsCtrl": 0.718,
+   "win": 82.4,
+   "expR": 0.584,
+   "se": 0.126,
+   "lb": 0.458,
+   "pf": 4.59,
+   "ctrlExpR": -0.087,
+   "edgeVsCtrl": 0.671,
    "tEdge": 5.44,
    "p": 0.0028
-  },
-  {
-   "regla": "YM short 1R si do=above & klEv=retest & pd=inside",
-   "rule": {
-    "scope": "YM",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "do=above",
-     "klEv=retest",
-     "pd=inside"
-    ]
-   },
-   "n": 20,
-   "days": 3,
-   "win": 85.0,
-   "expR": 0.679,
-   "se": 0.146,
-   "lb": 0.533,
-   "pf": 6.73,
-   "ctrlExpR": -0.104,
-   "edgeVsCtrl": 0.783,
-   "tEdge": 5.36,
-   "p": 0.0165
   },
   {
    "regla": "IDX long 1R si chop=mid & po3Dir=up & zn=ifvgDn",
@@ -4286,10 +4519,34 @@
    "se": 0.137,
    "lb": 0.535,
    "pf": 6.14,
-   "ctrlExpR": -0.075,
-   "edgeVsCtrl": 0.747,
-   "tEdge": 5.34,
-   "p": 0.0064
+   "ctrlExpR": -0.083,
+   "edgeVsCtrl": 0.755,
+   "tEdge": 5.38,
+   "p": 0.0063
+  },
+  {
+   "regla": "YM short 1R si do=above & klEv=retest & pd=inside",
+   "rule": {
+    "scope": "YM",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "do=above",
+     "klEv=retest",
+     "pd=inside"
+    ]
+   },
+   "n": 20,
+   "days": 3,
+   "win": 85.0,
+   "expR": 0.679,
+   "se": 0.146,
+   "lb": 0.533,
+   "pf": 6.73,
+   "ctrlExpR": -0.091,
+   "edgeVsCtrl": 0.771,
+   "tEdge": 5.37,
+   "p": 0.0165
   },
   {
    "regla": "IDX long 1R si bar=bear & va=above & zn=ifvgDn",
@@ -4310,10 +4567,10 @@
    "se": 0.139,
    "lb": 0.548,
    "pf": 7.59,
-   "ctrlExpR": -0.055,
-   "edgeVsCtrl": 0.741,
-   "tEdge": 5.28,
-   "p": 0.0066
+   "ctrlExpR": -0.061,
+   "edgeVsCtrl": 0.748,
+   "tEdge": 5.31,
+   "p": 0.0065
   },
   {
    "regla": "YM short 1R si chop=mid & klEv=retest & pd=inside",
@@ -4334,56 +4591,34 @@
    "se": 0.143,
    "lb": 0.492,
    "pf": 5.45,
-   "ctrlExpR": -0.098,
-   "edgeVsCtrl": 0.732,
-   "tEdge": 5.22,
+   "ctrlExpR": -0.087,
+   "edgeVsCtrl": 0.722,
+   "tEdge": 5.23,
    "p": 0.0032
   },
   {
-   "regla": "YM short 1R si klEv=retest",
+   "regla": "YM short 1R si asia=inside & klEv=retest & on=inside",
    "rule": {
     "scope": "YM",
     "dir": "short",
     "exit": "1R",
     "conds": [
-     "klEv=retest"
+     "asia=inside",
+     "klEv=retest",
+     "on=inside"
     ]
    },
-   "n": 34,
+   "n": 23,
    "days": 5,
-   "win": 79.4,
-   "expR": 0.552,
-   "se": 0.127,
-   "lb": 0.425,
-   "pf": 4.31,
-   "ctrlExpR": -0.097,
-   "edgeVsCtrl": 0.648,
-   "tEdge": 5.19,
-   "p": 0.0033
-  },
-  {
-   "regla": "IDX long 1R si mom=dn & po3Dir=down & vwap=band+",
-   "rule": {
-    "scope": "IDX",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "mom=dn",
-     "po3Dir=down",
-     "vwap=band+"
-    ]
-   },
-   "n": 24,
-   "days": 4,
-   "win": 87.5,
-   "expR": 0.666,
-   "se": 0.139,
-   "lb": 0.527,
-   "pf": 5.99,
-   "ctrlExpR": -0.008,
-   "edgeVsCtrl": 0.674,
-   "tEdge": 5.03,
-   "p": 0.0076
+   "win": 87.0,
+   "expR": 0.633,
+   "se": 0.145,
+   "lb": 0.487,
+   "pf": 5.54,
+   "ctrlExpR": -0.085,
+   "edgeVsCtrl": 0.717,
+   "tEdge": 5.14,
+   "p": 0.0034
   }
  ],
  "shadow": {
