@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-04",
-  "asOf": "2026-12-04T04:15:30.704Z",
+  "asOf": "2026-12-04T04:30:38.378Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 21,
+  "todayViolations": 23,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 17,
+    "used": 18,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -576.36,
-    "pnlR": -11.53,
+    "pnl": -561.34,
+    "pnlR": -11.23,
     "maxLossStreak": 6
   },
   "offZone": {
-    "count": 1,
-    "pnl": -257.66,
-    "ofTrades": 17
+    "count": 2,
+    "pnl": -242.64,
+    "ofTrades": 18
   },
   "cortexCtx": {
     "n": 18,
@@ -102,10 +102,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1796353689919,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1796346787749,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (31 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796353689919,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (40 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -519,22 +531,26 @@
         "smt": 0,
         "read": "DOWN PWH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh77g303m2dc59szvtxdq8m74h8kf4rj",
       "name": "Elite 3% DLL 10K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 2.5,
-      "entry": 27158.2572,
+      "size": 3.5,
+      "entry": 27139.19285714,
+      "exit": 27133.47098,
+      "pnl": 15.02,
+      "r": 0.3,
       "openedAt": 1796353689919,
-      "hadStop": true,
+      "closedAt": 1796358223439,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
-      "distZone": 21,
+      "distZone": 40,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_DOWN",
@@ -544,6 +560,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-01",
