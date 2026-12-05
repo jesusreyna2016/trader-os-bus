@@ -1,70 +1,57 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-ny",
- "builtAt": "2026-12-04T14:46:32Z",
- "date": "2026-12-04",
- "slot": "ny",
- "validUntil": "2026-12-05T00:00:00Z",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-05T14:50:45Z",
+ "date": "2026-12-05",
+ "slot": "close",
+ "validUntil": "2026-12-06T00:00:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 2,
+  "snapshotAgeMin": 6,
   "stale": [
    "news",
    "macro.crypto"
   ],
   "missing": [],
   "notes": [
-   "Corrida manual desde otra sesion: la rutina de la otra cuenta esta sin cuota hasta el sabado.",
-   "live/news.json sigue del 2026-12-02 18:00Z (~30 h): fondeo, OI, miedo y titulares no son frescos; DVOL sale del feed (ETH 73.74, BTC 74.9).",
-   "tdl_zn:BTC trae un estado viejo (close 60,711): no se usa.",
-   "Sin hueco de CME que aplique (no es viernes).",
-   "crypto-ny: news.json sigue del 2 dic sin macro.reactions; la reaccion al NFP sale de los feeds de NQ/ES/GC (07:45 y 09:45 NY). move24h re-corrido con bars (velas hasta ~07:00 CT).",
-   "lint WARN x4: vs24h de las zonas queda como en el close (la seccion 7 no re-puntua zonas); move24h nuevo: ETH LONG +2.08, BTC FLAT, medido con velas hasta ~07:00 CT."
+   "Corrida manual: el disparo del crypto-close (00:15Z) llego a esta sesion a las 14:45Z junto con el crypto-ny; se hace una sola corrida completa con datos de ahora, valida hasta las 00:00 UTC (sustituye al refresco crypto-ny del sabado).",
+   "live/news.json sigue del 2026-12-02 18:00Z: fondeo, OI, miedo y titulares no son frescos; DVOL sale del feed (ETH 107.04, BTC 108.8).",
+   "tdl_zn:BTC y tdl_zn:ETH traen estados viejos (dic 1 y dic 3): no se usan.",
+   "bars/ llega hasta 14:09Z; move24h calculado hasta ahi."
   ]
  },
  "summary": {
-  "es": "crypto-ny: ventana del NFP pasada. Las zonas del close se resolvieron en la noche (ETH A+ y las dos de BTC rotas; la venta B de ETH se jugo). El cash de NY vendio la subida del NFP y cripto acompano. AVOID en las dos hasta el proximo close.",
-  "en": "crypto-ny: the NFP window is past. The close zones resolved overnight (ETH's A+ and both BTC zones broken; ETH's B sell played out). NY cash sold the NFP pop and crypto followed. AVOID on both until the next close."
+  "es": "Sabado tras dos dias de desplome: ETH -16 % y BTC -16 % en 24 h; Londres barrio el PDL de ETH (1,243.20) y BTC marco 40,832.87, y los dos rebotaron. Checklist -2 en los dos. ETH: A+ larga en el retest del PDL 1,300.00-1,310.61 (contra el checklist), venta B en 1,341.40-1,360.83. BTC: venta B en el VWAP 43,591.78-43,778.01, A+ larga en 42,591.99-42,813.87. Conviccion baja, WAIT, volatilidad extrema.",
+  "en": "Saturday after two crash days: ETH -16% and BTC -16% over 24h; London swept ETH's PDL (1,243.20) and BTC printed 40,832.87, and both bounced. Checklist -2 on both. ETH: A+ long at the PDL retest 1,300.00-1,310.61 (against the checklist), B sell at 1,341.40-1,360.83. BTC: B sell at VWAP 43,591.78-43,778.01, A+ long at 42,591.99-42,813.87. Low conviction, WAIT, extreme volatility."
  },
  "focus": {
   "sym": "ETHUSDT",
   "setup": {
-   "es": "Sin setup vivo: las zonas del close se resolvieron en la noche. Mirar solo si ETH recupera el POC 1,578.07 con cierre de 1h; si no, esperar el plan del close.",
-   "en": "No live setup: the close zones resolved overnight. Watch only if ETH reclaims the POC 1,578.07 on a 1h close; otherwise wait for the close plan."
+   "es": "Vigilando el retest de ETH en el PDL 1,300.00-1,310.61 (A+ del metodo, conviccion baja): solo con cierre 5m de vuelta sobre 1,310.61; objetivo 1,341.40. Una zona, un intento.",
+   "en": "Watching ETH's PDL retest at 1,300.00-1,310.61 (A+ of the method, low conviction): only with a 5m close back above 1,310.61; target 1,341.40. One zone, one attempt."
   }
  },
  "riskWindow": null,
  "cryptoContext": {
   "risk": "ALTO",
   "deriv": {
-   "es": "Sin lectura fresca de fondeo ni OI (datos del 2 dic). DVOL del feed: ETH 73.74 (rango 76 %), BTC 74.9 (rango 87 %): volatilidad cara tras el desplome.",
-   "en": "No fresh funding or OI read (Dec 2 data). Feed DVOL: ETH 73.74 (76% rank), BTC 74.9 (87% rank): expensive volatility after the crash."
+   "es": "Sin lectura fresca de fondeo ni OI (datos del 2 dic). DVOL del feed: ETH 107.04 (rango 69 %), BTC 108.8 (rango 71 %), desde ~74 el jueves: volatilidad extrema.",
+   "en": "No fresh funding or OI read (Dec 2 data). Feed DVOL: ETH 107.04 (69% rank), BTC 108.8 (71% rank), up from ~74 on Thursday: extreme volatility."
   },
-  "dvol": 73.74,
-  "fearGreed": 12,
+  "dvol": 107.04,
+  "fearGreed": null,
   "cmeGap": null,
-  "ethBtc24hPct": 8.26,
-  "drivers": [
-   {
-    "theme": "fed",
-    "headline": "US NFP Friday 07:30 CT (consensus 92K vs 165K prior)",
-    "source": "forexfactory",
-    "ageH": 30,
-    "note": {
-     "es": "Un dato flojo baja rendimientos y suele ayudar a cripto; uno fuerte, al reves. Llega con la volatilidad cara.",
-     "en": "A weak print lowers yields and tends to help crypto; a strong one, the opposite. It lands with volatility already expensive."
-    }
-   }
-  ],
+  "ethBtc24hPct": 0.07,
+  "drivers": [],
   "note": {
-   "es": "Desplome del jueves (BTC -9.3 %, ETH -1.2 % en 24 h tras recomprar) sin titular en el bus. ETH mucho mas fuerte que BTC. Miedo extremo (12, dato de ayer). Riesgo ALTO por la volatilidad y el NFP.",
-   "en": "Thursday's crash (BTC -9.3%, ETH -1.2% over 24h after the buyback) without a headline in the bus. ETH far stronger than BTC. Extreme fear (12, yesterday's read). Risk HIGH on volatility and NFP."
+   "es": "Tercer dia de caida (BTC de 59,600 a 40,800 desde el jueves) sin titular en el bus: no se sabe el motivo. Fin de semana con liquidez fina y la volatilidad en maximos: mechas largas. Riesgo ALTO.",
+   "en": "Third day down (BTC from 59,600 to 40,800 since Thursday) with no headline in the bus: the cause is unknown. A thin-liquidity weekend with volatility at highs: long wicks. Risk HIGH."
   }
  },
  "personal": {
   "patternId": "revenge-after-sl",
   "note": {
-   "es": "Tras un dia de -9 % en BTC y una A+ parada ayer en ETH, no busques recuperarlo en Asia: una zona, un intento.",
-   "en": "After a -9% day in BTC and an A+ stopped yesterday on ETH, don't try to win it back in Asia: one zone, one attempt."
+   "es": "Esta semana fueron 10 cuentas perdidas persiguiendo perdidas, y el viernes la persecucion salto de NQ a ETH y BTC. Hoy no hace falta operar: si entras, una zona, un intento, y se cierra la plataforma.",
+   "en": "This week 10 accounts were lost chasing losses, and on Friday the chase jumped from NQ to ETH and BTC. There's no need to trade today: if you do, one zone, one attempt, then close the platform."
   },
   "capLine": {
    "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posicion perdedora",
@@ -73,179 +60,77 @@
  },
  "instruments": {
   "ETHUSDT": {
-   "price": 1565.96,
+   "price": 1318.66,
    "biasDay": "SHORT",
    "biasSession": "NEUTRAL",
    "conviction": "baja",
    "move24h": {
-    "dir": "LONG",
-    "pct": 2.08
+    "dir": "SHORT",
+    "pct": -15.95
    },
-   "regime": "NEUTRAL",
+   "regime": "BEAR",
    "tcl": {
-    "v": 0,
-    "flip": 1603.87
+    "v": -2,
+    "flip": 1409.29
    },
    "context": {
-    "es": "En la noche ETH subio al VAH 1,627-1,634 (la venta B se toco y bajo) y luego perdio el PWL: la A+ larga 1,597.89-1,603.68 se rompio con minimo 1,534.68. Ahora 1,565.96, bajo el VWAP 1,573.18 y el POC de ayer 1,578.07, sobre el FVG alcista de 1h 1,554.48-1,562.44.",
-    "en": "Overnight ETH rose to the VAH 1,627-1,634 (the B sell was tagged and dropped) and then lost the PWL: the A+ long 1,597.89-1,603.68 broke with a 1,534.68 low. Now 1,565.96, below VWAP 1,573.18 and yesterday's POC 1,578.07, above the 1h bullish FVG 1,554.48-1,562.44."
+    "es": "Segundo dia de desplome: el viernes UTC ETH cayo de 1,612.74 a 1,326.93 y cerro 1,414.43; Londres de hoy barrio el PDL 1,300.00 hasta 1,243.20 y lo recupero. Ahora 1,318.66, sobre el PDL y la EMA20 de 5m 1,314.17, bajo la EMA50 1,333.12, el VWAP 1,357.59 y la apertura 1,414.43. Perfil de ayer VAH 1,626.42 / POC 1,550.66 / VAL 1,426.40, muy arriba. Checklist corto confirmado (-2) en D, 4h y 1h; rango de hoy 159 % del ADR.",
+    "en": "Second crash day: on Friday UTC ETH fell from 1,612.74 to 1,326.93 and closed 1,414.43; today's London swept the PDL 1,300.00 down to 1,243.20 and reclaimed it. Now 1,318.66, above the PDL and the 5m EMA20 1,314.17, below the EMA50 1,333.12, VWAP 1,357.59 and the 1,414.43 open. Yesterday's profile VAH 1,626.42 / POC 1,550.66 / VAL 1,426.40, far above. Checklist confirmed short (-2) on D, 4h and 1h; today's range is 159% of the ADR."
    },
    "levels": {
-    "vah": 1626.06,
-    "poc": 1578.07,
-    "val": 1524.43,
-    "pdh": 1670.97,
-    "pdl": 1480.0,
-    "dayOpen": 1614.47,
-    "vwap": 1612.65,
+    "vah": 1626.42,
+    "poc": 1550.66,
+    "val": 1426.4,
+    "pdh": 1627.41,
+    "pdl": 1300.0,
+    "dayOpen": 1414.43,
+    "vwap": 1357.59,
     "pwh": 1845.07,
     "pwl": 1603.23
    },
    "zones": [
     {
      "range": [
-      1597.89,
-      1603.68
+      1300.0,
+      1310.61
      ],
      "dir": "LONG",
      "type": "retest_break",
-     "confluence": 6,
+     "confluence": 5,
      "grade": "A+",
-     "tcl": null,
+     "tcl": "contra",
      "vs24h": "against",
      "why": {
-      "es": "Retest del PWL 1,603.23 desde arriba + EMA200 de 5m 1,603.68 + FVG alcista de 1h 1,586.42-1,603.48 + FVG invertido de 15m 1,594.02-1,597.89 + flip del checklist 1,603.87 + contra las 24h (ETH -1.18 %). Continuacion contraria a las 24h: A+ del metodo. Conviccion baja: mis zonas cripto siguen bajo 40 % y hay NFP en la ventana.",
-      "en": "PWL 1,603.23 retest from above + the 5m EMA200 1,603.68 + a 1h bullish FVG 1,586.42-1,603.48 + a 15m inverted FVG 1,594.02-1,597.89 + the checklist flip 1,603.87 + against the 24h move (ETH -1.18%). A continuation against the 24h: A+ of the method. Low conviction: my crypto zones are still under 40% and NFP falls in the window."
+      "es": "Retest desde arriba del PDL 1,300.00 ya recuperado tras el barrido de Londres + FVG alcista de 5m 1,301.39-1,310.61 + maximo del rango de apertura 1,301.39 + FVG alcista de 15m 1,310.00-1,314.00 + contra las 24h (-16 %). Continuacion contraria a las 24h: A+ del metodo, pero contra el checklist -2 y con conviccion baja.",
+      "en": "Retest from above of the PDL 1,300.00, reclaimed after London's sweep + a 5m bullish FVG 1,301.39-1,310.61 + the opening range high 1,301.39 + a 15m bullish FVG 1,310.00-1,314.00 + against the 24h move (-16%). A continuation against the 24h: A+ of the method, but against the -2 checklist and with low conviction."
      },
      "play": {
       "trigger": {
-       "es": "Mecha dentro de 1,597.89-1,603.68 y cierre 5m de vuelta sobre 1,603.68.",
-       "en": "A wick into 1,597.89-1,603.68 and a 5m close back above 1,603.68."
+       "es": "Mecha dentro de 1,300.00-1,310.61 y cierre 5m de vuelta sobre 1,310.61.",
+       "en": "A wick into 1,300.00-1,310.61 and a 5m close back above 1,310.61."
       },
-      "stop": 1590.0,
-      "tp1": 1626.06,
-      "tp2": 1633.92,
+      "stop": 1288.0,
+      "tp1": 1341.4,
+      "tp2": 1357.59,
       "maxNotionalUsd": 50000,
       "qtyNote": {
-       "es": "Arriesgando $50 maximo: entrada cerca de 1,603.00, stop en 1,590.00 (13.00 puntos) = unos 3.846 ETH (~$6,165 nocional).",
-       "en": "Risking $50 max: entry near 1,603.00, stop at 1,590.00 (13.00 points) = about 3.846 ETH (~$6,165 notional)."
+       "es": "Arriesgando $50 maximo: entrada cerca de 1,309.00, stop en 1,288.00 (21.00 puntos) = unos 2.381 ETH (~$3,117 nocional).",
+       "en": "Risking $50 max: entry near 1,309.00, stop at 1,288.00 (21.00 points) = about 2.381 ETH (~$3,117 notional)."
       },
       "ifWrong": {
-       "es": "Rapido: cierre 5m bajo 1,597.89, fuera. Lento: solo mechas, aguanta hasta 1,590.00.",
-       "en": "Fast: a 5m close below 1,597.89, out. Slow: wicks only, hold to 1,590.00."
+       "es": "Rapido: cierre 5m bajo 1,300.00, fuera. Lento: solo mechas, aguanta hasta 1,288.00.",
+       "en": "Fast: a 5m close below 1,300.00, out. Slow: wicks only, hold to 1,288.00."
       },
       "window": {
-       "es": "rota",
-       "en": "broken"
-      }
-     },
-     "broken": true
-    },
-    {
-     "range": [
-      1623.13,
-      1630.21
-     ],
-     "dir": "SHORT",
-     "type": "fade_vah",
-     "confluence": 5,
-     "grade": "B",
-     "tcl": null,
-     "vs24h": "with",
-     "why": {
-      "es": "VAH de ayer 1,626.06 + FVG invertidos bajistas de 1h (1,623.13-1,624.08) y 15m (1,628.65-1,630.21) + techo del bolsillo dorado corto 1,630.10 + TDL ZN vende ahi. Reversion a favor de las 24h: tope B.",
-      "en": "Yesterday's VAH 1,626.06 + bearish inverted FVGs on 1h (1,623.13-1,624.08) and 15m (1,628.65-1,630.21) + the short golden pocket top 1,630.10 + TDL ZN sells there. A reversion with the 24h move: capped at B."
-     },
-     "play": {
-      "trigger": {
-       "es": "Rechazo dentro de 1,623.13-1,630.21 con cierre 5m de vuelta bajo 1,623.13.",
-       "en": "A rejection inside 1,623.13-1,630.21 with a 5m close back under 1,623.13."
-      },
-      "stop": 1637.0,
-      "tp1": 1612.65,
-      "tp2": 1603.5,
-      "maxNotionalUsd": 50000,
-      "qtyNote": {
-       "es": "Arriesgando $50 maximo: entrada cerca de 1,624.00, stop en 1,637.00 (13.00 puntos) = unos 3.846 ETH (~$6,246 nocional).",
-       "en": "Risking $50 max: entry near 1,624.00, stop at 1,637.00 (13.00 points) = about 3.846 ETH (~$6,246 notional)."
-      },
-      "ifWrong": {
-       "es": "Rapido: cierre 5m sobre 1,630.21, fuera. Lento: solo mechas, aguanta hasta 1,637.00.",
-       "en": "Fast: a 5m close above 1,630.21, out. Slow: wicks only, hold to 1,637.00."
-      },
-      "window": {
-       "es": "vencida: la venta se dio en la noche",
-       "en": "expired: the sell played out overnight"
+       "es": "Sabado hasta las 18:00 CT; liquidez fina de fin de semana",
+       "en": "Saturday until 18:00 CT; thin weekend liquidity"
       }
      }
-    }
-   ],
-   "verdict": {
-    "signal": "AVOID",
-    "reason": {
-     "es": "AVOID: las dos zonas del close ya se resolvieron (A+ rota, B jugada) y el precio esta en chop entre el VWAP y el FVG de 1h. Sin zona viva hasta el proximo close.",
-     "en": "AVOID: both close zones already resolved (A+ broken, B played) and price is chopping between VWAP and the 1h FVG. No live zone until the next close."
-    }
-   },
-   "counterCase": {
-    "es": "Bajista: diario a la baja y Cortex lee ▼ al PWL; si cierra bajo 1,597.89, el FVG de 1h se vacia hacia 1,586.42 y el POC de ayer 1,578.07. El rebote de NY pudo ser solo cobertura de cortos.",
-    "en": "Bearish: daily down and Cortex reads ▼ to the PWL; if it closes below 1,597.89, the 1h FVG empties toward 1,586.42 and yesterday's POC 1,578.07. NY's bounce may have been just short covering."
-   },
-   "predictions": [
-    {
-     "id": "ETH-1",
-     "kind": "level",
-     "text": {
-      "es": "ETH no cierra ningun 5m bajo 1,578.07 (POC de ayer) antes de las 08:45 CT.",
-      "en": "ETH does not close any 5m candle below 1,578.07 (yesterday's POC) before 08:45 CT."
-     },
-     "resolveAt": "2026-12-04T14:45:00Z"
     },
     {
-     "id": "ETH-2",
-     "kind": "level",
-     "text": {
-      "es": "ETH toca el VAH de ayer 1,626.06 antes de las 08:45 CT.",
-      "en": "ETH tags yesterday's VAH 1,626.06 before 08:45 CT."
-     },
-     "resolveAt": "2026-12-04T14:45:00Z"
-    }
-   ]
-  },
-  "BTCUSDT": {
-   "price": 51321.09,
-   "biasDay": "SHORT",
-   "biasSession": "SHORT",
-   "conviction": "baja",
-   "move24h": {
-    "dir": "FLAT",
-    "pct": -0.08
-   },
-   "regime": "NEUTRAL",
-   "tcl": {
-    "v": -2,
-    "flip": 54029.76
-   },
-   "context": {
-    "es": "BTC barrio el IBL y cayo a 50,100 (bajo el PDL 50,855): la A+ larga 52,205-52,350 se rompio y la venta B 52,986.74-53,334.60 se paro en el rebote a 53,637.54. Ahora 51,321.09, bajo el VWAP 51,637.72 y el VAL 51,397.76.",
-    "en": "BTC swept the IBL and fell to 50,100 (below the PDL 50,855): the A+ long 52,205-52,350 broke and the B sell 52,986.74-53,334.60 was stopped on the bounce to 53,637.54. Now 51,321.09, below VWAP 51,637.72 and the VAL 51,397.76."
-   },
-   "levels": {
-    "vah": 54599.77,
-    "poc": 52915.96,
-    "val": 51397.76,
-    "pdh": 59639.82,
-    "pdl": 50855.0,
-    "dayOpen": 52853.16,
-    "vwap": 52834.0,
-    "pwh": 64603.12,
-    "pwl": 57300.38
-   },
-   "zones": [
-    {
      "range": [
-      52986.74,
-      53334.6
+      1341.4,
+      1360.83
      ],
      "dir": "SHORT",
      "type": "pullback_cont",
@@ -254,115 +139,211 @@
      "tcl": "favor",
      "vs24h": "with",
      "why": {
-      "es": "Rebote al FVG bajista de 5m 52,986.74-53,097.45 + FVG invertido de 15m 52,998.99-53,334.60 + EMA 20/50 de 5m ~53,146 + sobre el POC 52,915.96 + a favor del checklist. Continuacion a favor de las 24h: tope B, nunca GO.",
-      "en": "A bounce into the 5m bearish FVG 52,986.74-53,097.45 + the 15m inverted FVG 52,998.99-53,334.60 + the 5m EMA 20/50 ~53,146 + above the POC 52,915.96 + with the checklist. A continuation with the 24h move: capped at B, never GO."
+      "es": "FVG bajistas de 5m, 15m y 1h apilados en 1,341.40-1,360.83 + VWAP 1,357.59 + a favor del checklist -2 y del sesgo de ORB. Continuacion a favor de las 24h: tope B, nunca GO.",
+      "en": "Stacked 5m, 15m and 1h bearish FVGs at 1,341.40-1,360.83 + VWAP 1,357.59 + with the -2 checklist and the ORB bias. A continuation with the 24h move: capped at B, never GO."
      },
      "play": {
       "trigger": {
-       "es": "Rechazo dentro de 52,986.74-53,334.60 con cierre 5m de vuelta bajo 52,986.74.",
-       "en": "A rejection inside 52,986.74-53,334.60 with a 5m close back under 52,986.74."
+       "es": "Rechazo dentro de 1,341.40-1,360.83 con cierre 5m de vuelta bajo 1,341.40.",
+       "en": "A rejection inside 1,341.40-1,360.83 with a 5m close back under 1,341.40."
       },
-      "stop": 53500.0,
-      "tp1": 52592.13,
-      "tp2": 52222.0,
+      "stop": 1368.0,
+      "tp1": 1314.17,
+      "tp2": 1300.0,
       "maxNotionalUsd": 50000,
       "qtyNote": {
-       "es": "Arriesgando $50 maximo: entrada cerca de 52,980.00, stop en 53,500.00 (520.00 puntos) = unos 0.096 BTC (~$5,094 nocional).",
-       "en": "Risking $50 max: entry near 52,980.00, stop at 53,500.00 (520.00 points) = about 0.096 BTC (~$5,094 notional)."
+       "es": "Arriesgando $50 maximo: entrada cerca de 1,341.00, stop en 1,368.00 (27.00 puntos) = unos 1.852 ETH (~$2,483 nocional).",
+       "en": "Risking $50 max: entry near 1,341.00, stop at 1,368.00 (27.00 points) = about 1.852 ETH (~$2,483 notional)."
       },
       "ifWrong": {
-       "es": "Rapido: cierre 5m sobre 53,334.60, fuera. Lento: solo mechas, aguanta hasta 53,500.00.",
-       "en": "Fast: a 5m close above 53,334.60, out. Slow: wicks only, hold to 53,500.00."
+       "es": "Rapido: cierre 5m sobre 1,360.83, fuera. Lento: solo mechas, aguanta hasta 1,368.00.",
+       "en": "Fast: a 5m close above 1,360.83, out. Slow: wicks only, hold to 1,368.00."
       },
       "window": {
-       "es": "rota",
-       "en": "broken"
+       "es": "Sabado hasta las 18:00 CT; liquidez fina de fin de semana",
+       "en": "Saturday until 18:00 CT; thin weekend liquidity"
       }
+     }
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "WAIT. Volatilidad extrema (DVOL 107) y fin de semana: A+ larga en el retest del PDL 1,300.00-1,310.61 solo con cierre 5m de vuelta sobre 1,310.61, contra el checklist; la venta B en 1,341.40-1,360.83 va a favor. Una zona, un intento.",
+     "en": "WAIT. Extreme volatility (DVOL 107) and the weekend: A+ long at the PDL retest 1,300.00-1,310.61 only on a 5m close back above 1,310.61, against the checklist; the B sell at 1,341.40-1,360.83 goes with it. One zone, one attempt."
+    }
+   },
+   "counterCase": {
+    "es": "Bajista: el checklist es -2 en todos los marcos y el ADR esta gastado al 159 %; si cierra bajo 1,300.00, el siguiente imán es el minimo de Londres 1,243.20 y la extension 1,218.15.",
+    "en": "Bearish: the checklist is -2 on every frame and the ADR is 159% spent; a close below 1,300.00 points to London's low 1,243.20 and the 1,218.15 extension."
+   },
+   "predictions": [
+    {
+     "id": "ETH-1",
+     "kind": "level",
+     "text": {
+      "es": "ETH no cierra ningun 5m bajo 1,243.20 (minimo de Londres) antes de las 00:00 UTC.",
+      "en": "ETH does not close any 5m candle below 1,243.20 (London's low) before 00:00 UTC."
      },
-     "broken": true
+     "resolveAt": "2026-12-06T00:00:00Z"
+    },
+    {
+     "id": "ETH-2",
+     "kind": "level",
+     "text": {
+      "es": "ETH toca el VWAP 1,357.59 antes de las 00:00 UTC.",
+      "en": "ETH tags VWAP 1,357.59 before 00:00 UTC."
+     },
+     "resolveAt": "2026-12-06T00:00:00Z"
+    }
+   ]
+  },
+  "BTCUSDT": {
+   "price": 43004.79,
+   "biasDay": "SHORT",
+   "biasSession": "SHORT",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -16.02
+   },
+   "regime": "NEUTRAL",
+   "tcl": {
+    "v": -2,
+    "flip": 45051.73
+   },
+   "context": {
+    "es": "BTC siguio cayendo: el viernes UTC de 52,799.04 a 41,825.16 (cerro 45,417.23) y hoy Londres hizo 40,832.87. Ahora 43,004.79, sobre el PDL 42,000.00 y el VAL de hoy 42,948.30, bajo el VWAP 43,707.42 y la apertura 45,500.00. Perfil de ayer VAH 53,156.59 / POC 51,146.47 / VAL 48,179.14. Checklist corto confirmado (-2); SMT bajista frente a ETH.",
+    "en": "BTC kept falling: on Friday UTC from 52,799.04 to 41,825.16 (closed 45,417.23) and today London made 40,832.87. Now 43,004.79, above the PDL 42,000.00 and today's VAL 42,948.30, below VWAP 43,707.42 and the 45,500.00 open. Yesterday's profile VAH 53,156.59 / POC 51,146.47 / VAL 48,179.14. Checklist confirmed short (-2); bearish SMT vs ETH."
+   },
+   "levels": {
+    "vah": 53156.59,
+    "poc": 51146.47,
+    "val": 48179.14,
+    "pdh": 53637.54,
+    "pdl": 42000.0,
+    "dayOpen": 45500.0,
+    "vwap": 43707.42,
+    "pwh": 64603.12,
+    "pwl": 57300.38
+   },
+   "zones": [
+    {
+     "range": [
+      43591.78,
+      43778.01
+     ],
+     "dir": "SHORT",
+     "type": "pullback_cont",
+     "confluence": 5,
+     "grade": "B",
+     "tcl": "favor",
+     "vs24h": "with",
+     "why": {
+      "es": "FVG bajista de 15m 43,591.78-43,778.01 + IBH 43,591.78 + VWAP 43,707.42 (zona del checklist) + a favor del checklist -2 y del sesgo de ORB. Continuacion a favor de las 24h: tope B, nunca GO.",
+      "en": "15m bearish FVG 43,591.78-43,778.01 + IBH 43,591.78 + VWAP 43,707.42 (the checklist zone) + with the -2 checklist and the ORB bias. A continuation with the 24h move: capped at B, never GO."
+     },
+     "play": {
+      "trigger": {
+       "es": "Rechazo dentro de 43,591.78-43,778.01 con cierre 5m de vuelta bajo 43,591.78.",
+       "en": "A rejection inside 43,591.78-43,778.01 with a 5m close back under 43,591.78."
+      },
+      "stop": 44000.0,
+      "tp1": 42948.3,
+      "tp2": 42591.99,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesgando $50 maximo: entrada cerca de 43,595.00, stop en 44,000.00 (405.00 puntos) = unos 0.123 BTC (~$5,382 nocional).",
+       "en": "Risking $50 max: entry near 43,595.00, stop at 44,000.00 (405.00 points) = about 0.123 BTC (~$5,382 notional)."
+      },
+      "ifWrong": {
+       "es": "Rapido: cierre 5m sobre 43,778.01, fuera. Lento: solo mechas, aguanta hasta 44,000.00.",
+       "en": "Fast: a 5m close above 43,778.01, out. Slow: wicks only, hold to 44,000.00."
+      },
+      "window": {
+       "es": "Sabado hasta las 18:00 CT; liquidez fina de fin de semana",
+       "en": "Saturday until 18:00 CT; thin weekend liquidity"
+      }
+     }
     },
     {
      "range": [
-      52205.12,
-      52350.0
+      42591.99,
+      42813.87
      ],
      "dir": "LONG",
-     "type": "ib_fade",
+     "type": "retest_break",
      "confluence": 5,
      "grade": "A+",
      "tcl": "contra",
      "vs24h": "against",
      "why": {
-      "es": "IBL 52,222.00 + base del FVG alcista de 5m 52,205.12-52,592.13 + FVG invertido 52,205.12-52,286.56 + contra las 24h (-9.3 %). Reversion contraria a las 24h: A+ del metodo, pero contra el checklist corto y con conviccion baja.",
-      "en": "IBL 52,222.00 + the base of the 5m bullish FVG 52,205.12-52,592.13 + the inverted FVG 52,205.12-52,286.56 + against the 24h move (-9.3%). A reversion against the 24h: A+ of the method, but against the short checklist and with low conviction."
+      "es": "Retest del maximo del rango de apertura 42,591.99 + FVG alcistas de 5m y 15m 42,591.99-42,813.87 + FVG invertido de 1h 42,665.97-42,911.69 + contra las 24h (-16 %). Continuacion contraria a las 24h: A+ del metodo, contra el checklist y con conviccion baja.",
+      "en": "Retest of the opening range high 42,591.99 + 5m and 15m bullish FVGs 42,591.99-42,813.87 + a 1h inverted FVG 42,665.97-42,911.69 + against the 24h move (-16%). A continuation against the 24h: A+ of the method, against the checklist and with low conviction."
      },
      "play": {
       "trigger": {
-       "es": "Barrido de 52,222.00 y cierre 5m de vuelta sobre 52,350.00.",
-       "en": "A sweep of 52,222.00 and a 5m close back above 52,350.00."
+       "es": "Mecha dentro de 42,591.99-42,813.87 y cierre 5m de vuelta sobre 42,813.87.",
+       "en": "A wick into 42,591.99-42,813.87 and a 5m close back above 42,813.87."
       },
-      "stop": 51880.0,
-      "tp1": 52834.0,
-      "tp2": 53282.32,
+      "stop": 42400.0,
+      "tp1": 43403.77,
+      "tp2": 43707.42,
       "maxNotionalUsd": 50000,
       "qtyNote": {
-       "es": "Arriesgando $50 maximo: entrada cerca de 52,340.00, stop en 51,880.00 (460.00 puntos) = unos 0.109 BTC (~$5,689 nocional).",
-       "en": "Risking $50 max: entry near 52,340.00, stop at 51,880.00 (460.00 points) = about 0.109 BTC (~$5,689 notional)."
+       "es": "Arriesgando $50 maximo: entrada cerca de 42,800.00, stop en 42,400.00 (400.00 puntos) = unos 0.125 BTC (~$5,350 nocional).",
+       "en": "Risking $50 max: entry near 42,800.00, stop at 42,400.00 (400.00 points) = about 0.125 BTC (~$5,350 notional)."
       },
       "ifWrong": {
-       "es": "Rapido: cierre 5m bajo 52,205.12, fuera. Lento: solo mechas, aguanta hasta 51,880.00.",
-       "en": "Fast: a 5m close below 52,205.12, out. Slow: wicks only, hold to 51,880.00."
+       "es": "Rapido: cierre 5m bajo 42,591.99, fuera. Lento: solo mechas, aguanta hasta 42,400.00.",
+       "en": "Fast: a 5m close below 42,591.99, out. Slow: wicks only, hold to 42,400.00."
       },
       "window": {
-       "es": "rota",
-       "en": "broken"
+       "es": "Sabado hasta las 18:00 CT; liquidez fina de fin de semana",
+       "en": "Saturday until 18:00 CT; thin weekend liquidity"
       }
-     },
-     "broken": true
+     }
     }
    ],
    "verdict": {
-    "signal": "AVOID",
+    "signal": "WAIT",
     "reason": {
-     "es": "AVOID: las dos zonas rotas; chop bajo el VWAP con checklist -2. Sin zona viva hasta el proximo close.",
-     "en": "AVOID: both zones broken; chop below VWAP with checklist -2. No live zone until the next close."
+     "es": "WAIT. Sesgo corto con checklist -2 y SMT bajista: vender solo el rebote al VWAP 43,591.78-43,778.01 (B). La A+ larga en 42,591.99-42,813.87 va contra el checklist. DVOL 109: tamaño minimo.",
+     "en": "WAIT. Short bias with checklist -2 and a bearish SMT: sell only the bounce into VWAP 43,591.78-43,778.01 (B). The A+ long at 42,591.99-42,813.87 goes against the checklist. DVOL 109: minimum size."
     }
    },
    "counterCase": {
-    "es": "Alcista: ETH marca SMT alcista frente a BTC y el miedo esta en extremos; un cierre sobre el VWAP 52,834 y el POC 52,915.96 abre el ONH 53,826.83.",
-    "en": "Bullish: ETH shows a bullish SMT vs BTC and fear is extreme; a close above VWAP 52,834 and the POC 52,915.96 opens the ONH 53,826.83."
+    "es": "Alcista: el miedo es extremo y Londres barrio los 41,000 sin seguir; un cierre sobre el VWAP 43,707.42 abre el maximo de Asia 46,147.92.",
+    "en": "Bullish: fear is extreme and London swept 41,000 without follow-through; a close above VWAP 43,707.42 opens Asia's high 46,147.92."
    },
    "predictions": [
     {
      "id": "BTC-1",
      "kind": "level",
      "text": {
-      "es": "BTC no cierra ningun 5m bajo 51,397.76 (VAL de ayer) antes de las 08:45 CT.",
-      "en": "BTC does not close any 5m candle below 51,397.76 (yesterday's VAL) before 08:45 CT."
+      "es": "BTC no cierra ningun 5m bajo 40,832.87 (minimo de hoy) antes de las 00:00 UTC.",
+      "en": "BTC does not close any 5m candle below 40,832.87 (today's low) before 00:00 UTC."
      },
-     "resolveAt": "2026-12-04T14:45:00Z"
+     "resolveAt": "2026-12-06T00:00:00Z"
     },
     {
      "id": "BTC-2",
      "kind": "level",
      "text": {
-      "es": "BTC no supera el ONH 53,826.83 antes de las 08:45 CT.",
-      "en": "BTC does not take out the ONH 53,826.83 before 08:45 CT."
+      "es": "BTC no supera la apertura 45,500.00 antes de las 00:00 UTC.",
+      "en": "BTC does not take out the 45,500.00 open before 00:00 UTC."
      },
-     "resolveAt": "2026-12-04T14:45:00Z"
+     "resolveAt": "2026-12-06T00:00:00Z"
     }
    ]
   }
  },
  "graded": {
-  "plan": "2026-12-03",
+  "plan": "2026-12-04",
   "line": {
-   "es": "Ayer (2026-12-03) califique las dos corridas (close y ny) contra las velas reales. Close: venta B de ETH al objetivo (r 0.46), compra A+ y venta B de BTC al objetivo (r 0.46 y 0.45), compra A+ de ETH rota en el desplome. NY: la compra A+ de ETH se paro; el resto sin tocar. Zonas 3/5. Predicciones 2/4: las dos invalidaciones (ETH 1,637.38, BTC 58,780.00) se cerraron en el desplome y los dos objetivos se tocaron antes. Sesgo de NY corto: fallo en las dos (NY recompro).",
-   "en": "Yesterday (2026-12-03) I graded both runs (close and ny) against the real candles. Close: ETH's B sell to target (r 0.46), BTC's A+ buy and B sell to target (r 0.46 and 0.45), ETH's A+ buy broken in the crash. NY: ETH's A+ buy was stopped; the rest untouched. Zones 3/5. Predictions 2/4: both invalidations (ETH 1,637.38, BTC 58,780.00) closed through in the crash and both targets were tagged before. NY short bias: missed on both (NY bought back)."
+   "es": "Ayer (2026-12-04) califique las dos corridas. Close: venta B de ETH al objetivo (r 0.63); compra A+ de ETH rota, venta B y compra A+ de BTC paradas: zonas 1/4 en el desplome. NY: nada tocado. Predicciones 1/4: solo BTC no supero el ONH; las dos invalidaciones y el VAH de ETH fallaron. Sesgo corto de BTC acertado en las dos corridas.",
+   "en": "Yesterday (2026-12-04) I graded both runs. Close: ETH's B sell to target (r 0.63); ETH's A+ buy broken, BTC's B sell and A+ buy stopped: zones 1/4 in the crash. NY: nothing touched. Predictions 1/4: only BTC staying under the ONH hit; both invalidations and ETH's VAH call missed. BTC short bias right in both runs."
   }
  },
- "updated": {
-  "es": "NFP 07:30 CT: los indices subieron +0.3 % en 15 min, pero el cash de NY abrio y vendio (NQ de 27300 a 27178, ES de 7395 a 7362, bajo su VWAP): la subida de los indices se rechazo en la primera hora; el oro la acepto (3751). ETH y BTC acompanaron la venta (ETH 1,566, BTC 51,321). Las zonas del close se resolvieron antes: ETH A+ rota, ETH B tocada y jugada, BTC A+ y B rotas (BTC barrio hasta 50,100). Conviccion sin cambio (baja); verdict AVOID en las dos.",
-  "en": "NFP 07:30 CT: the indices rose +0.3% in 15 min, but the NY cash open sold it (NQ from 27300 to 27178, ES from 7395 to 7362, below their VWAP): the index pop was rejected in the first hour; gold accepted it (3751). ETH and BTC followed the selloff (ETH 1,566, BTC 51,321). The close zones resolved earlier: ETH A+ broken, ETH B tagged and played, BTC A+ and B broken (BTC swept to 50,100). Conviction unchanged (low); verdict AVOID on both."
- }
+ "updated": null
 }
