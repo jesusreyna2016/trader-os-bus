@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-06",
-  "asOf": "2026-12-06T10:15:35.398Z",
+  "asOf": "2026-12-06T10:30:45.655Z",
   "state": "LOCKOUT",
   "disciplineStreak": 1,
-  "todayViolations": 14,
+  "todayViolations": 16,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 11,
+    "used": 12,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -715.44,
-    "pnlR": -14.31,
-    "maxLossStreak": 5
+    "pnl": -807.06,
+    "pnlR": -16.14,
+    "maxLossStreak": 6
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 11
+    "count": 1,
+    "pnl": -19.89,
+    "ofTrades": 12
   },
   "cortexCtx": {
-    "n": 12,
+    "n": 13,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "MANIPULATION": 2,
-      "ACCUMULATION": 10
+      "ACCUMULATION": 10,
+      "EXPANSION": 1
     },
     "smtAgainst": 0
   },
@@ -81,6 +82,18 @@
       "at": 1796550027763,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796550947741,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "zona",
+      "at": 1796520951703,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (97 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -119,9 +132,10 @@
       "openedAt": 1796520951703,
       "closedAt": 1796522526059,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 31,
+      "distZone": 97,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -349,6 +363,32 @@
         "smt": 0,
         "read": "UP ASH"
       }
+    },
+    {
+      "acct": "jh7a4a9dp1nzaxtbtvnw1m07k18kj9p3",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.283,
+      "entry": 44595.55,
+      "exit": 44892.45547703,
+      "pnl": -91.62,
+      "r": -1.83,
+      "openedAt": 1796550947741,
+      "closedAt": 1796552157974,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PVAH"
+      }
     }
   ],
   "openPositions": [
@@ -357,14 +397,14 @@
       "name": "Elite 3% DLL 10K Challenge",
       "sym": "BTC",
       "side": "short",
-      "size": 0.283,
-      "entry": 44595.55,
-      "openedAt": 1796550947741,
+      "size": 0.08,
+      "entry": 45068.95,
+      "openedAt": 1796552511737,
       "hadStop": true,
       "flags": [],
-      "distZone": 0,
+      "distZone": 4,
       "cortex": {
-        "phase": "ACCUMULATION",
+        "phase": "EXPANSION",
         "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
