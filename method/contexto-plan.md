@@ -999,6 +999,18 @@ probado). Así el filtro se endurece solo cuando la medición madura, sin tocar 
      · Sweeps (`sweep_*`, `liq_reclaim`): tope B hasta que `scorecard.zoneEdge` muestre
        `avgR > 0` con n ≥ 15.
      · Orden de la tabla: primero las A+ del método, luego el resto por score.
+     · **Solo vigilancia (cambio 2026-12-06, aprobado por Jesus):** `golden_zone` (0/11 en
+       `grades/`), `sweep_pdl` (0/10), `liq_reclaim` (1/16) y `bounce_val` en Asia (0/8) van en la
+       tabla como referencia con `play: null`; no son B operable. `lint_plan.py` avisa si llevan play.
+   - **Freno del método (cambio 2026-12-06, aprobado por Jesus, regla dura).** Las A+ de esta
+     regla pagaron +0.41R (n=45) en el backtest, pero fuera de muestra cayeron a −0.12R (n=42)
+     desde el 30 oct y −0.72R (n=22) desde el 14 nov. `update_scorecard.py` publica
+     `scorecard.methodBrake` = media de las últimas 20 A+ calificadas. Con `methodBrake.on`
+     (avgR < 0, n ≥ 15): **ningún GO, tampoco al gatillo, y convicción "baja" en todo**;
+     `verdict` WAIT/AVOID, las A+ siguen en la tabla con su `play` como referencia. Dilo en la
+     primera línea del `summary` ("!! freno del método: A+ últimas 20 = −0.69R"). Se apaga solo
+     cuando la media vuelve a ≥ 0. Mientras esté encendido, el AVOID es la salida que más vale
+     (salva 72 %, 44/61). `lint_plan.py` lo exige.
    - **Convicción: solo dos niveles, "alta" o "baja"** ("media" queda retirada; donde otra
      regla diga "tope media", léelo como "baja"). **"alta"** exige TODO: la zona del `focus` es
      A+ del método (reversión o continuación con `vs24h` against, sin `golden_zone`), sin `frameConflict.on`, sin shock activo,
@@ -1023,6 +1035,8 @@ probado). Así el filtro se endurece solo cuando la medición madura, sin tocar 
      `reversion|against` baja de `avgR` 0 con n ≥ 40, o una celda con tope B pasa a
      `avgR` ≥ +0.25 con n ≥ 25, dilo en `## Dónde fallo` y propón el cambio en
      `proposals`. No cambies la jerarquía por tu cuenta.
+     En cada weekly, evalúa el `refuteWhen` / `confirmWhen` de cada hipótesis `trial-*` contra
+     `grades/` y actualiza su `lastChecked` (al 2026-12-06 seguían en 11-14 / 11-21 sin revisar).
 8f. **El score de confluencia ya no clasifica (medido el 30 oct, regla dura).** Reconstruidos
    los componentes de 254 zonas calificadas con velas reales: el `confluence` del plan predice AL
    REVÉS (≤ 4 = +0.25R en las dos mitades del periodo; 5–6 = −0.33R; ≥ 7 = −0.32R); dos FVG
@@ -1709,6 +1723,9 @@ Claves de sesión en todos los sub-objetos: `asia`, `london`, `ny` (nunca `londr
   dirección/bias coincidió con la dirección NETA realizada de esa sesión. `rate = hits/max(1,
   calls)`, `n = calls`. Solo informativo: desde la regla 8e no pesa en sesgo ni convicción.
 - **`emCalibration`**: `{ "<SYM>|<sesion>": { n, mult, p25, p75, meanErrTk, biasTk, … }, "_lastDate" }`.
+  Desde 2026-12-06 `biasTk`, `meanErrTk` y `errPctAtr` miden contra la base PUBLICADA (con su
+  `mult`); `rawBiasTk` es contra la cruda. Un sesgo positivo moderado es normal (rangos con cola
+  a la derecha: la media queda sobre la mediana); el objetivo de la banda p25–p75 es ~50 % dentro.
   **Ya no se toca a mano**: `python3 method/update_scorecard.py <fecha_ayer>` la reconstruye
   desde `grades/` (últimas 30 sesiones por celda; `mult` = mediana de real / base cruda,
   recortada a 0.7-3.0; claves `asia`/`london`/`ny`) y deriva `scorecard.emErrorTicks`. La base

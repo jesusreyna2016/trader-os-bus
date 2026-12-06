@@ -32,6 +32,8 @@ Usage: python3 method/update_scorecard.py <fecha_ayer>        (pre-asia, after t
    the last 30 graded sessions, ratio = real range / raw base (plan base divided by the mult the
    plan applied). mult = median ratio clipped to 0.7-3.0; meanErrTk/biasTk in ticks of that same
    raw base. The hand-kept cells (including the old "londres" split) are kept under "_hand".
+11. scorecard.methodBrake = rolling avgR of the last 20 graded A+ zones of rule 8e; on (avgR < 0,
+   n >= 15) blocks GO and conviction "alta" (lint_plan.py).
 10. Check: scorecard.predictionScoreLastDate must be <fecha_ayer> (predictions are hand-graded;
    predictionScore froze for two weeks unnoticed), or the review must say
    "sin calificacion de predicciones" with the reason.
@@ -128,7 +130,7 @@ def em_calibration_auto(sc, end):
                 except (TypeError, ValueError):
                     atr = 0.0
                 if raw > 0:
-                    samples.setdefault("%s|%s" % (sym, sess), []).append((f[:10], raw, real, atr))
+                    samples.setdefault("%s|%s" % (sym, sess), []).append((f[:10], raw, real, atr, base))
     if not samples:
         return False
     old = {k: v for k, v in (sc.get("emCalibration") or {}).items() if k != "_hand"}
@@ -136,17 +138,21 @@ def em_calibration_auto(sc, end):
            "_note": "auto from grades/ (real-bar session range vs raw plan base), last %d sessions per cell" % EM_WINDOW}
     for key, v in sorted(samples.items()):
         v = sorted(v)[-EM_WINDOW:]
-        ratios = sorted(r / b for _, b, r, _ in v)
+        ratios = sorted(r / b for _, b, r, _, _ in v)
         tick = EM_TICK.get(key.split("|")[0], 0.01)
-        errs = [(r - b) / tick for _, b, r, _ in v]
-        pct = [abs(r - b) / atr * 100 for _, b, r, atr in v if atr > 0]
+        # error contra la base que el plan PUBLICO (ya con su mult), no la cruda: medido contra la
+        # cruda el error nunca podia cerrar y el weekly leia "el mult no corrige" (2026-12-06).
+        errs = [(r - ab) / tick for _, b, r, _, ab in v]
+        pct = [abs(r - ab) / atr * 100 for _, b, r, atr, ab in v if atr > 0]
+        raw_errs = [(r - b) / tick for _, b, r, _, _ in v]
         n = len(v)
         cal[key] = {"n": n, "mult": round(min(3.0, max(0.7, ratios[n // 2])), 2),
                     "p25": round(ratios[n // 4], 2), "p75": round(ratios[(3 * n) // 4], 2),
                     "meanErrTk": round(sum(abs(e) for e in errs) / n, 1), "biasTk": round(sum(errs) / n, 1),
                     "biasTkSign": "+" if sum(errs) > 0 else "-",
                     "errPctAtr": round(sum(pct) / len(pct), 1) if pct else None,
-                    "errPctAtrN": len(pct), "src": "auto"}
+                    "errPctAtrN": len(pct), "rawBiasTk": round(sum(raw_errs) / n, 1),
+                    "errVs": "applied base (plan base with its mult)", "src": "auto"}
     cal["_lastDate"] = end
     sc["emCalibration"] = cal
     return True
@@ -355,6 +361,41 @@ def zone_edge(sc, end):
                       **{k: {"n": n, "wins": w, "winRate": round(w / n, 3), "avgR": round(r / n, 2)} for k, (n, w, r) in sorted(acc.items())}}
 
 
+BRAKE_N = 20        # ultimas N zonas A+ del metodo calificadas (worked/failed)
+BRAKE_MIN_N = 15
+
+
+def method_brake(sc, end):
+    """Freno del metodo (2026-12-06): las A+ de la 8e pagaron +0.41R (n=45) en el backtest del 30 oct,
+    pero fuera de muestra cayeron a -0.12R (n=42) desde el 30 oct y -0.72R (n=22) desde el 14 nov.
+    Si las ultimas BRAKE_N A+ con gatillo dan avgR < 0, el plan no puede dar GO ni conviccion "alta"
+    (lint_plan.py lo exige) hasta que la media movil vuelva a >= 0."""
+    rows = []
+    for f in sorted(os.listdir("grades")) if os.path.isdir("grades") else []:
+        if not f.endswith(".json") or f[:10] > end:
+            continue
+        try:
+            g = load(os.path.join("grades", f))
+        except ValueError:
+            continue
+        for run in g.get("runs") or []:
+            for sym, gi in (run.get("instruments") or {}).items():
+                for z in gi.get("zones") or []:
+                    if z.get("outcome") not in ("worked", "failed") or z.get("r") is None:
+                        continue
+                    if z.get("vs24h") == "against" and z.get("family") in ("reversion", "continuation") and z.get("type") != "golden_zone":
+                        rows.append((f[:10], run.get("session"), sym, z.get("type"), z["r"]))
+    last = rows[-BRAKE_N:]
+    n = len(last)
+    avg = round(sum(r[-1] for r in last) / n, 2) if n else None
+    on = bool(n >= BRAKE_MIN_N and avg is not None and avg < 0)
+    prev = sc.get("methodBrake") or {}
+    since = prev.get("since") if (prev.get("on") and on) else (end if on else None)
+    sc["methodBrake"] = {"on": on, "since": since, "n": n, "avgR": avg, "window": BRAKE_N,
+                         "from": last[0][0] if last else None, "asOf": end,
+                         "_note": "A+ del metodo (8e) calificadas, media movil de las ultimas %d. on = sin GO ni conviccion alta." % BRAKE_N}
+
+
 def apply_auto_grades(sc, end):
     """Real-bar grades win over hand grades for the metrics a script can decide."""
     try:
@@ -430,6 +471,7 @@ def main():
     auto = os.path.exists("grades/%s.json" % end)
     if not check_only:
         apply_auto_grades(sc, end)
+        method_brake(sc, end)
         hit_counters(sc, end)
         context_score(sc, end)
         zone_edge(sc, end)
