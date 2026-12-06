@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-06",
-  "asOf": "2026-12-06T10:45:34.634Z",
+  "asOf": "2026-12-06T11:00:48.769Z",
   "state": "LOCKOUT",
   "disciplineStreak": 1,
-  "todayViolations": 16,
+  "todayViolations": 18,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 12,
+    "used": 13,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -807.06,
-    "pnlR": -16.14,
-    "maxLossStreak": 6
+    "pnl": -831.19,
+    "pnlR": -16.62,
+    "maxLossStreak": 7
   },
   "offZone": {
-    "count": 1,
-    "pnl": -19.89,
-    "ofTrades": 12
+    "count": 2,
+    "pnl": -44.02,
+    "ofTrades": 13
   },
   "cortexCtx": {
-    "n": 13,
+    "n": 14,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "MANIPULATION": 2,
       "ACCUMULATION": 10,
-      "EXPANSION": 1
+      "EXPANSION": 2
     },
     "smtAgainst": 0
   },
@@ -90,10 +90,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1796552511737,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1796520951703,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (97 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1796552511737,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (81 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -384,6 +396,33 @@
       "distZone": 0,
       "cortex": {
         "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PVAH"
+      }
+    },
+    {
+      "acct": "jh7a4a9dp1nzaxtbtvnw1m07k18kj9p3",
+      "name": "Elite 3% DLL 10K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.16,
+      "entry": 44926.175,
+      "exit": 45050,
+      "pnl": -24.13,
+      "r": -0.48,
+      "openedAt": 1796552511737,
+      "closedAt": 1796554846253,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 81,
+      "cortex": {
+        "phase": "EXPANSION",
         "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
