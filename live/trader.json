@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-07",
-  "asOf": "2026-12-06T23:00:50.538Z",
-  "state": "OK",
+  "asOf": "2026-12-06T23:15:33.082Z",
+  "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 0,
+  "todayViolations": 1,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 3,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 1214.64,
-    "pnlR": 24.29,
-    "maxLossStreak": 0
+    "pnl": 1190.12,
+    "pnlR": 23.8,
+    "maxLossStreak": 1
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 1
+    "ofTrades": 3
   },
   "cortexCtx": {
-    "n": 2,
+    "n": 4,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "ACCUMULATION": 2
+      "ACCUMULATION": 2,
+      "MANIPULATION": 2
     },
     "smtAgainst": 0
   },
@@ -44,7 +45,14 @@
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
+  "openFlags": [
+    {
+      "rule": "R1",
+      "at": 1796598072794,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    }
+  ],
   "todayTrades": [
     {
       "acct": "jh7eapprfv8p3aq3sz75fpkghs8kk353",
@@ -67,26 +75,72 @@
         "smt": 0,
         "read": "UP ONH"
       }
+    },
+    {
+      "acct": "jh7eapprfv8p3aq3sz75fpkghs8kk353",
+      "name": "Direct 10K Funded",
+      "sym": "NQ",
+      "side": "long",
+      "size": 1,
+      "entry": 26956.3671,
+      "exit": 26912.6,
+      "pnl": -45.11,
+      "r": -0.9,
+      "openedAt": 1796598041740,
+      "closedAt": 1796598072794,
+      "flags": [],
+      "distZone": 1,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN PDL"
+      }
+    },
+    {
+      "acct": "jh7eapprfv8p3aq3sz75fpkghs8kk353",
+      "name": "Direct 10K Funded",
+      "sym": "NQ",
+      "side": "short",
+      "size": 4,
+      "entry": 26912.06009512,
+      "exit": 26905.5665613,
+      "pnl": 20.59,
+      "r": 0.41,
+      "openedAt": 1796598072794,
+      "closedAt": 1796598123335,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 1,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN PDL"
+      }
     }
   ],
   "openPositions": [
     {
       "acct": "jh7eapprfv8p3aq3sz75fpkghs8kk353",
       "name": "Direct 10K Funded",
-      "sym": "BTC",
-      "side": "short",
-      "size": 1.5,
-      "entry": 46688.08333333,
-      "openedAt": 1796592172200,
+      "sym": "NQ",
+      "side": "long",
+      "size": 10,
+      "entry": 26929.62646036,
+      "openedAt": 1796598295588,
       "hadStop": true,
       "flags": [],
-      "distZone": 2,
+      "distZone": 4,
       "cortex": {
         "phase": "ACCUMULATION",
-        "regime": "TREND_UP",
+        "regime": "MIXED",
         "loc": null,
         "smt": 0,
-        "read": "UP ONH"
+        "read": "UP PVAH"
       }
     }
   ],
