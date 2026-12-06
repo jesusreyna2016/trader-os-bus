@@ -1,56 +1,67 @@
-# Review semanal - 2026-W48 (23-29 nov)
+# Review semanal - 2026-W49 (30 nov - 6 dic)
 
 ## Marcador de disciplina
 
-**0 de 7 días limpios (0%).** Los siete días de la semana cerraron con veredicto ROTO en
-la review diaria: lunes 23, martes 24, miércoles 25, jueves 26, viernes 27, sábado 28 y
-domingo 29. No hubo un solo día de proceso limpio, verde o rojo.
+**0 de 6 días con dato limpio (0%).** `live/trader.json` no registró nada el lunes 30
+(brecha de dato, no hay evidencia de que no se operara, solo que no quedó registro), así
+que el marcador real cubre martes 1 a domingo 6, los seis días con dato, y los seis
+cerraron ROTO.
 
-- Violaciones por regla (suma de la semana, a partir de lo marcado día a día; lunes 23
-  queda parcialmente incompleto porque ese día `live/trader.json` no registró trades pese
-  a 50 nudges del coach en vivo, así que el total real es "al menos" este número):
-  - **R1 (revancha / reentrada sin pausa): al menos 76 casos** repartidos en los 7 días,
-    sin excepción.
-  - **DAY_STOP_HIT / cuentas perdidas al tocar el stop del día: al menos 9 cuentas** caídas
-    en la semana (3 el martes, 1 el miércoles, 1 el jueves, 2 el domingo, más las que se
-    perdieron el lunes y viernes sin conteo exacto).
-  - **NO_STOP: al menos 8 entradas** sin stop colocado (confirmado lunes, sábado y domingo;
-    otros días lo mencionan sin número exacto, brecha de dato).
-  - **Tope de 5 trades/día superado 4 de 7 días** (martes 25, miércoles 17, jueves 25,
-    viernes 19 operaciones).
-- **maxLossStreak** más alto de la semana: 10 (jueves 26).
-- **pnlR con dato confiable: al menos -213R** (martes -83.23R, miércoles +52.15R, jueves
-  -36.51R, viernes -33.08R, sábado +2.03R, domingo -114.51R). Lunes queda fuera de esta
-  suma por la brecha de dato de ese día (al menos -$1,280 adicionales en pérdidas sueltas).
+- **R1 (revancha / reentrada sin pausa): al menos 138 casos** en la semana (martes 15 de
+  23 trades marcados R1_REVENGE; miércoles 26 re-entradas a <15 min de una pérdida; jueves
+  30; viernes 55; sábado 0, el único día sin persecución; domingo 12 marcados exactos).
+- **Salto de cuenta/símbolo para evadir el day-stop: al menos 13 incidentes nuevos** esta
+  semana (martes 2 cuentas, miércoles 2, jueves 3, viernes 5 cuentas y primer salto de
+  símbolo NQ→ETH→BTC, domingo 4 cuentas), sobre un acumulado que ya venía con tendencia al
+  alza.
+- **NO_STOP: al menos 27 entradas** sin stop colocado (martes al menos 1, miércoles 22,
+  sábado 1, domingo 3; jueves lo menciona sin número exacto, brecha de dato).
+- **Tope de 5 trades/día superado 5 de 6 días** (martes 23, miércoles 41, jueves 40,
+  viernes 88, domingo 20; el único día dentro del tope fue el sábado, con 1 trade).
+- **maxLossStreak** más alto de la semana: 18 (martes y jueves).
+- **pnlR con dato disponible: al menos -68.74R** (martes -48.4R, miércoles -11.8R, jueves
+  +32R, viernes -11.7R, sábado -4.21R, domingo -24.63R). Lunes queda fuera por la brecha de
+  dato.
+
+Comparado con la semana previa (2026-W48: 0% de días limpios, -213R, 76 casos de R1): el
+marcador de días limpios se mantiene igual de mal (0%), pero el conteo de R1 casi se
+duplica (76 → al menos 138) y el salto de cuenta pasa de ser un patrón ocasional a aparecer
+en 5 de los 6 días con dato.
 
 ## Patrón recurrente
 
-El mismo patrón, todos los días, con una variante que se repitió y empeoró: al perder una
-cuenta o tocar el stop del día, **en vez de parar, saltar a otra cuenta (y a veces a otro
-símbolo, NQ a ETH) para seguir persiguiendo la misma pérdida**. Esto apareció martes,
-miércoles, jueves y viernes de forma explícita, y el domingo se repitió con tres cuentas
-operando ETH en paralelo. El acuerdo de "cerrar la plataforma el resto del día" se escribió
-y se rompió cinco días seguidos, la mayoría dentro de la primera hora de haberlo firmado.
+El mismo de hace dos semanas, sin variación: al perder una cuenta o tocar el stop del día,
+**saltar a otra cuenta (y en viernes, a otro símbolo) para seguir persiguiendo la misma
+pérdida**, en vez de parar. El acuerdo firmado el domingo pasado ("perder cuenta bloquea
+TODA la plataforma 24h") se escribió explícitamente y se rompió los cinco días en que fue
+puesto a prueba (martes, miércoles, jueves, y hoy domingo; viernes también). El único día
+sin esta fuga, el sábado, tuvo una fuga distinta y más simple: entrar sin stop fuera de
+horario, sin revancha de por medio. Eso dice algo importante: cuando no hay persecución, el
+hábito de "sin stop" sigue ahí solo, suelto.
 
 ## ¿Mejora o empeora?
 
-**Empeora, y con el dato en contra, no por sensación.** La semana previa (2026-W47) tuvo
-50% de días limpios (aunque con solo 2 días de muestra) y -208.97R. Esta semana: 0% de días
-limpios sobre 7 días completos de muestra, y un mínimo de -213R solo contando los días con
-dato completo. El leak de revancha post-SL pasa de "=" (2 incidentes registrados la semana
-pasada) a una tendencia clara de alza: ocurrió literalmente todos los días, varias veces
-por día. El acuerdo de la semana pasada (pausa dura tras SL, ninguna entrada sin stop) no
-se cumplió ni un solo día.
+**Empeora, con el dato en contra, no por sensación.** El % de días limpios sigue en 0%,
+igual que la semana pasada, pero el volumen de R1 casi se duplicó (76 a al menos 138) y el
+salto de cuenta, que la semana pasada se mencionaba como fuga secundaria, esta semana
+apareció en 5 de 6 días con dato. El único punto a favor real: el sábado fue el primer día
+en semanas sin una sola re-entrada de venganza, pero domingo volvió a la peor forma de la
+semana (12 R1 en una sola sesión, 4 cuentas tocadas). No es una mejora sostenida, es un
+respiro de un día. El acuerdo de la semana pasada no se cumplió ni un día; se marca como
+roto.
 
 ## Ajuste propuesto (1)
 
-El acuerdo de "cerrar el resto del día" no funciona porque deja la puerta abierta a
-"mañana sigo": se rompe en horas. Se sube de nivel: **perder una cuenta o tocar el stop del
-día bloquea TODA la plataforma (todas las cuentas) por 24 horas corridas desde ese momento,
-sin excepción y sin reabrir antes aunque sea otro símbolo o otra cuenta nueva.** Es el mismo
-acuerdo de fondo, pero con un candado de tiempo real en vez de uno que termina a medianoche.
+Escribir otra vez "cerrar la plataforma al tocar el day-stop" no va a funcionar: ya se
+escribió, dos veces, y se rompió siempre de la misma forma, abriendo una cuenta nueva. El
+problema no es la regla, es que la vía de escape (otra cuenta disponible) siempre está
+ahí. Se cambia el candado de la promesa a la plataforma misma: **una sola cuenta abierta a
+la vez en toda la sesión.** Mientras una cuenta esté en day-stop o bloqueada, no se abre
+ninguna otra hasta que termine el bloqueo de 24 horas. Si la tentación es "pruebo en otra
+cuenta", ya no hay otra cuenta disponible que probar.
 
 ## Nota aparte, hoy
 
-Hay una posición abierta sin stop en este momento (domingo, Elite 3% DLL 10K). Eso se
-resuelve ya, antes de que empiece la semana que viene.
+Sigue abierta una posición de BTC corto (Direct 10K, con stop) al momento de escribir
+esta review, en la quinta cuenta tocada del domingo. Resolverla con el plan en la mano, no
+con el impulso de seguir operando.
