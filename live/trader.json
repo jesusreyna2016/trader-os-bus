@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-06",
-  "asOf": "2026-12-06T03:15:24.726Z",
+  "asOf": "2026-12-06T03:30:38.573Z",
   "state": "LOCKOUT",
   "disciplineStreak": 1,
-  "todayViolations": 2,
+  "todayViolations": 3,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,24 +24,24 @@
     "maxLossStreak": 3
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
+    "count": 1,
+    "pnl": -19.89,
     "ofTrades": 3
   },
   "cortexCtx": {
-    "n": 3,
+    "n": 4,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "MANIPULATION": 2,
-      "ACCUMULATION": 1
+      "ACCUMULATION": 2
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 1,
-    "total": 289,
-    "ok": 1,
+    "scanned": 2,
+    "total": 290,
+    "ok": 2,
     "failed": [],
     "partial": false
   },
@@ -57,6 +57,18 @@
       "at": 1796522717712,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796527375652,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1796520951703,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (97 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -73,7 +85,7 @@
       "openedAt": 1796519810612,
       "closedAt": 1796520951703,
       "flags": [],
-      "distZone": 12,
+      "distZone": 1,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "CHOP",
@@ -95,9 +107,10 @@
       "openedAt": 1796520951703,
       "closedAt": 1796522526059,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 18,
+      "distZone": 97,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -121,7 +134,7 @@
       "flags": [
         "R1_REVENGE"
       ],
-      "distZone": 21,
+      "distZone": 8,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -131,7 +144,29 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh776s82rwhkrmtxvfeqrmvpg58kk6j3",
+      "name": "Direct 10K Funded",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.044,
+      "entry": 44335.6,
+      "openedAt": 1796527375652,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PPOC"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-05",
