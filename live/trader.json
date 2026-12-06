@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-06",
-  "asOf": "2026-12-06T02:00:43.644Z",
-  "state": "OK",
+  "asOf": "2026-12-06T02:15:29.671Z",
+  "state": "TILT",
   "disciplineStreak": 1,
-  "todayViolations": 0,
+  "todayViolations": 2,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 2,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -10.71,
-    "pnlR": -0.21,
-    "maxLossStreak": 1
+    "pnl": -30.6,
+    "pnlR": -0.61,
+    "maxLossStreak": 2
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 1
+    "ofTrades": 2
   },
   "cortexCtx": {
-    "n": 2,
+    "n": 3,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 2
+      "MANIPULATION": 2,
+      "ACCUMULATION": 1
     },
     "smtAgainst": 0
   },
@@ -44,7 +45,20 @@
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
+  "openFlags": [
+    {
+      "rule": "R1",
+      "at": 1796520951703,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796522717712,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    }
+  ],
   "todayTrades": [
     {
       "acct": "jh70aae101v7hf8dgwj555dhts8kjb4c",
@@ -67,6 +81,30 @@
         "smt": 0,
         "read": "UP PPOC"
       }
+    },
+    {
+      "acct": "jh70aae101v7hf8dgwj555dhts8kjb4c",
+      "name": "Direct 2.5K Funded",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.27,
+      "entry": 43495.21733334,
+      "exit": 43542.21888888,
+      "pnl": -19.89,
+      "r": -0.4,
+      "openedAt": 1796520951703,
+      "closedAt": 1796522526059,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 46,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PPOC"
+      }
     }
   ],
   "openPositions": [
@@ -75,14 +113,16 @@
       "name": "Direct 2.5K Funded",
       "sym": "BTC",
       "side": "short",
-      "size": 0.27,
-      "entry": 43495.21733334,
-      "openedAt": 1796520951703,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 31,
+      "size": 0.24,
+      "entry": 43613.24720833,
+      "openedAt": 1796522717712,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 21,
       "cortex": {
-        "phase": "MANIPULATION",
+        "phase": "ACCUMULATION",
         "regime": "MIXED",
         "loc": null,
         "smt": 0,
