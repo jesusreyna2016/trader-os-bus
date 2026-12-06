@@ -65,6 +65,23 @@ def load_caps():
     return {k: v for k, v in caps.items() if not (isinstance(v, dict) and v.get("value") is False)}
 
 
+# scorecard.methodBrake (2026-12-06, update_scorecard.py): media movil de las A+ de la 8e < 0
+# -> sin GO y sin conviccion "alta" mientras siga encendido.
+BRAKE_CHANGE = "2026-12-06"
+# tipos que nunca pagaron en grades/ (al 2026-12-04): solo vigilancia, sin play.
+WATCH_ONLY = {"golden_zone": "0/11", "sweep_pdl": "0/10", "liq_reclaim": "1/16"}
+WATCH_ONLY_SESSION = {("bounce_val", "asia"): "0/8"}
+
+
+def load_brake():
+    import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state", "contexto-state.json")
+    try:
+        return ((json.load(open(path, encoding="utf-8")).get("scorecard") or {}).get("methodBrake") or {})
+    except (OSError, ValueError):
+        return {}
+
+
 def err(sym, zone, msg):
     out.append(("ERROR", f"ERROR {sym}/{zone}: {msg}"))
 
@@ -239,6 +256,9 @@ def lint_futures(plan):
     caps = load_caps() if str(plan.get("date", "")) >= CAP_CHANGE else {}
     tags = " ".join((plan.get("calendarContext") or {}).get("tags") or []).lower()
     major_day = any(t in tags for t in MAJOR_TAGS)
+    new_rules = str(plan.get("date", "")) >= BRAKE_CHANGE
+    brake = load_brake() if new_rules else {}
+    brake_on = bool(brake.get("on"))
     for sym, ins in (plan.get("instruments") or {}).items():
         if not isinstance(ins, dict):
             err(sym, "-", "instrument is not an object")
@@ -305,6 +325,15 @@ def lint_futures(plan):
             csym, _, cond = key.partition("|")
             if csym == sym and cond == "calendar=major" and major_day and conv == "alta":
                 err(sym, "-", f'conviction "alta" but overrides.convictionCap["{key}"] caps it at "baja" (8e 2026-11-21)')
+        if brake_on and (sig == "GO" or conv == "alta"):
+            err(sym, "-", f'scorecard.methodBrake on (A+ ultimas {brake.get("n")}: {brake.get("avgR")}R): sin GO ni conviccion "alta" (8e 2026-12-06)')
+        for zi, zz in enumerate(ins.get("zones") or []):
+            if not new_rules:
+                break
+            tt = zz.get("type")
+            why = WATCH_ONLY.get(tt) or WATCH_ONLY_SESSION.get((tt, plan.get("session")))
+            if why and zz.get("play"):
+                warn(sym, zlabel(zz, zi), f"{tt} es solo vigilancia ({why} en grades/): play debe ser null (8e 2026-12-06)")
         if sig == "GO":
             # GO al gatillo (8e, 2026-11-21): Asia/NY, zones[0] A+ of the method, verdict.mode "gatillo",
             # not under an overrides.convictionCap; every other GO check below still applies
