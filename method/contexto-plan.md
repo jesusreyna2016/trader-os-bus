@@ -1744,6 +1744,9 @@ Claves de sesión en todos los sub-objetos: `asia`, `london`, `ny` (nunca `londr
   `models` ("`level_first` NQ 41 % n=17: no fío del orden de toque en Asia") y sé más cauto
   con ese tipo de afirmación. Si `brier > 0.30` → tus probabilidades están mal calibradas,
   acércalas a 0.5. Las `direction` indecisas no entran aquí.
+  Al fusionar, pon `scorecard.predictionScoreLastDate = "<fecha_ayer>"` (lo exige
+  `update_scorecard.py --check`); si no se pudo calificar, escribe "sin calificacion de predicciones: <motivo>"
+  en `reviews/contexto/<fecha_ayer>.md`.
 - **`verdictScore`**: `{ "<SYM>|<sesion>": { go:{n,hits,rate}, avoid:{n,saves,overcautious,rate} } }`.
   Es el agente calificando su SALIDA principal (GO/WAIT/AVOID), no sus entradas.
   `go.rate = hits/max(1,n)`; `avoid.rate = saves/max(1,n)`. Aplicación:

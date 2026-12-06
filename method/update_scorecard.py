@@ -6,6 +6,7 @@ Usage: python3 method/update_scorecard.py <fecha_ayer>        (pre-asia, after t
 
 1. scorecard.execution.ALL is rebuilt from scratch from live/journal.json byDay
    (rolling 45 calendar days ending at <fecha_ayer>), never incremented by hand.
+   (journal: tos-bus-snapshot mirrors it from session-analyst-bus every 15 min since 2026-12-06.)
    Before this script it was hand-merged and stayed frozen at days:14 for a week.
 2. scorecard.emErrorTicks is derived from scorecard.emCalibration (n-weighted meanErrTk per
    symbol), so the two can never disagree again.
@@ -31,6 +32,9 @@ Usage: python3 method/update_scorecard.py <fecha_ayer>        (pre-asia, after t
    the last 30 graded sessions, ratio = real range / raw base (plan base divided by the mult the
    plan applied). mult = median ratio clipped to 0.7-3.0; meanErrTk/biasTk in ticks of that same
    raw base. The hand-kept cells (including the old "londres" split) are kept under "_hand".
+10. Check: scorecard.predictionScoreLastDate must be <fecha_ayer> (predictions are hand-graded;
+   predictionScore froze for two weeks unnoticed), or the review must say
+   "sin calificacion de predicciones" with the reason.
 8. scorecard.zoneEdge = every graded futures zone in grades/*.json up to <fecha_ayer> pooled by
    family x vs24h, type x vs24h and family x session: n (worked + failed), wins, winRate,
    avgR. Rule 8e reads it to keep or retire the zone hierarchy it set on 2026-10-30.
@@ -412,6 +416,16 @@ def main():
             rv = ""
         if "sin muestra em" not in rv:
             errs.append('emCalibration._lastDate=%s, expected %s: add the EM samples of %s to emCalibration (section "Calibracion") and set _lastDate, or write "sin muestra EM: <motivo>" in reviews/contexto/%s.md' % (cal.get("_lastDate"), end, end, end))
+
+    # predictionScore se fusiona a mano (las predicciones son texto libre). Se quedo congelado
+    # (n=2670, 57.5% dos semanas seguidas sin que nadie lo notara): ahora exige su sello.
+    if sc.get("predictionScoreLastDate") != end:
+        try:
+            rv = io.open("reviews/contexto/%s.md" % end, encoding="utf-8").read().lower()
+        except FileNotFoundError:
+            rv = ""
+        if "sin calificacion de predicciones" not in rv and "sin calificación de predicciones" not in rv:
+            errs.append('scorecard.predictionScoreLastDate=%s, expected %s: grade the predictions of the plans of %s, merge them into scorecard.predictionScore and set scorecard.predictionScoreLastDate="%s", or write "sin calificacion de predicciones: <motivo>" in reviews/contexto/%s.md' % (sc.get("predictionScoreLastDate"), end, end, end, end))
 
     auto = os.path.exists("grades/%s.json" % end)
     if not check_only:

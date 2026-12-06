@@ -258,7 +258,7 @@ calificación (sección 4) y dilo en `dataHealth.notes`.
   NO toca `state/crypto-state.json`.
 - Sí actualiza, por símbolo: `price`, `context` (una frase: qué niveles y zonas del close
   aguantaron o se rompieron en la noche y en Asia/Londres, con `feed.touchlog` y `sweep`),
-  `move24h` (re-corre `move24h.py`), `biasSession` si el 1h/4h cambió de verdad, `play` de las
+  `move24h` (re-corre `move24h.py`), `play` de las
   zonas (gatillo ya dado, invalidación tocada, ventana vencida) y `verdict` solo si cambió de
   estado. Una zona rota se marca `broken: true`, no se borra.
 - **Lunes a viernes, la apertura de NY**: cómo abrió NQ/ES el cash (08:30 CT) y si ETH
@@ -271,6 +271,11 @@ calificación (sección 4) y dilo en `dataHealth.notes`.
   hecho nuevo cambia el riesgo, `cryptoContext` y `riskWindow` se actualizan.
 - `focus`: si su setup ya disparó o se invalidó, pásalo a la siguiente mejor oportunidad viva.
 - Deja intactos `counterCase`, `predictions`, `graded`, los rangos y la confluencia de las zonas.
+- **`biasSession` NO se toca en la `ny`** (desde 2026-12-06): el sesgo de sesión del `close`
+  acertó 57% (n=7) y el de la `ny` 10% (n=10) en la semana al 2026-11-30. Si tu lectura del
+  1h/4h de la mañana difiere, dilo en `updated` ("la mañana lee CORTO, el sesgo del close sigue
+  LARGO") sin cambiar el campo. Revísalo en la semanal cuando la `ny` tenga n>=20 calificadas:
+  si su sesgo supera 45%, se puede volver a dejar que la `ny` lo actualice.
 - Salidas: `plans/crypto-latest.json`, `plans/crypto/<fecha>-ny.json` y `plans/crypto-digest.txt`
   (primera línea `SA crypto-ny <fecha> <hora CT>`, solo reescribe lo que se movió). Si nada
   material se movió, escríbelo igual con `updated` = "sin cambios materiales" y `builtAt` nuevo
