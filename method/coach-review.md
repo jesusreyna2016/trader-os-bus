@@ -32,6 +32,10 @@ de venganza / re-entradas impulsivas tras un SL). Todo orbita eso.
   trade. Es la única fuente del estado interno; pésala fuerte.
 - `live/market.json` y `live/plan.json`: el contexto y el plan del día, para juzgar si un
   trade estaba a favor del plan o fue tierra de nadie / contra-sesgo.
+- `plans/crypto-latest.json` y `plans/crypto/<fecha>-close.json` / `-ny.json`: el plan de
+  **ETH y BTC** (24/7). Un trade de BTC o ETH se juzga contra ESTE plan (zonas, `verdict`,
+  `biasSession` del close), no contra `live/plan.json`, que es solo de futuros. Solo si no hay
+  plan cripto vigente a la hora de la entrada se dice "sin plan".
 - `live/edge.json`: para no recomendarle operar setups sin edge probado.
 - `events/<fecha>.jsonl`, filas con `src:"coach"` (NUDGE en vivo de _live.mjs): REVENGE, NO_STOP,
   NO_PLAN, OVERSIZE, LOSS, AFTER_LOST, LOST_ACCOUNT, cada una con su hora. Son la evidencia en el
