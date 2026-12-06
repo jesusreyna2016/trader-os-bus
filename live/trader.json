@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-06",
-  "asOf": "2026-12-06T04:00:39.497Z",
-  "state": "LOCKOUT",
+  "asOf": "2026-12-06T04:15:28.982Z",
+  "state": "TILT",
   "disciplineStreak": 1,
-  "todayViolations": 2,
+  "todayViolations": 3,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 3,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -103.09,
+    "pnl": -103.08,
     "pnlR": -2.06,
     "maxLossStreak": 3
   },
   "offZone": {
     "count": 1,
     "pnl": -19.89,
-    "ofTrades": 3
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 4,
+    "n": 5,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "MANIPULATION": 2,
-      "ACCUMULATION": 2
+      "ACCUMULATION": 3
     },
     "smtAgainst": 0
   },
@@ -57,6 +57,12 @@
       "at": 1796522717712,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796529855529,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -136,6 +142,28 @@
         "smt": 0,
         "read": "UP PPOC"
       }
+    },
+    {
+      "acct": "jh776s82rwhkrmtxvfeqrmvpg58kk6j3",
+      "name": "Direct 10K Funded",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.266,
+      "entry": 44315.11090226,
+      "exit": 44288.5,
+      "pnl": 0.01,
+      "r": 0,
+      "openedAt": 1796527375652,
+      "closedAt": 1796529764796,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PPOC"
+      }
     }
   ],
   "openPositions": [
@@ -144,11 +172,13 @@
       "name": "Direct 10K Funded",
       "sym": "BTC",
       "side": "short",
-      "size": 0.266,
-      "entry": 44315.11090226,
-      "openedAt": 1796527375652,
-      "hadStop": true,
-      "flags": [],
+      "size": 0.449,
+      "entry": 44198.25,
+      "openedAt": 1796529855529,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "ACCUMULATION",
