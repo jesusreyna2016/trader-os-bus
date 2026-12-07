@@ -4062,7 +4062,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 25,
     "days": 5,
@@ -4103,7 +4103,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-dee6644b7e y D-797c0640c3 ya retiradas (largo solo por estar bajo la EMA200), ahora en ES 2R"
+    }
+   ]
   },
   {
    "id": "D-305d75764e",
@@ -4252,7 +4259,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 155,
     "days": 5,
@@ -4302,7 +4309,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en YM solo porque el momentum está plano, sin gatillo ni contexto"
+    }
+   ]
   },
   {
    "id": "D-1cdf011645",
@@ -4387,7 +4401,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 29,
     "days": 4,
@@ -4428,7 +4442,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-ab33b7e0f1 (corto en IDX por encima del máximo de Londres, extendido); se queda esa"
+    }
+   ]
   },
   {
    "id": "D-cf7eae1364",
@@ -4512,7 +4533,7 @@
    "why": null,
    "registeredAt": 1796511900,
    "registeredIso": "2026-12-05T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 176,
     "days": 5,
@@ -4562,7 +4583,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto en NQ solo porque la vela fue alcista (misma idea que D-4f1d9f9caf retirada)"
+    }
+   ]
   },
   {
    "id": "D-27f12fc3fe",
@@ -4578,7 +4606,7 @@
    "why": null,
    "registeredAt": 1796511900,
    "registeredIso": "2026-12-05T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 54,
     "days": 5,
@@ -4628,7 +4656,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-07",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en GC con KL MIXED, que no tiene dirección (misma idea que D-2049cbb0af retirada)"
+    }
+   ]
   },
   {
    "id": "D-d30a5a3f9f",
@@ -5024,6 +5059,102 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-67601d63aa",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "klEv=accUp",
+     "vwap=above"
+    ]
+   },
+   "source": "agente",
+   "why": "aceptación sobre un nivel TDL KL con precio sobre VWAP: continuación alcista (familia MAP aceptación con cierres, la más fuerte del Lab)",
+   "registeredAt": 1796628000,
+   "registeredIso": "2026-12-07T07:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 30,
+    "days": 5,
+    "win": 33.3,
+    "expR": -0.249,
+    "se": 0.304,
+    "lb": -0.553,
+    "pf": 0.64,
+    "ctrlExpR": 0.001,
+    "edgeVsCtrl": -0.25,
+    "tEdge": -0.86,
+    "p": 0.7805
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-03308f583b",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "klEv=retest",
+     "klAlign=ALIGNED_UP"
+    ]
+   },
+   "source": "agente",
+   "why": "retest de nivel TDL KL dentro de una tendencia alineada al alza: entrada de continuación en el retroceso (contraparte larga de D-504006ff39)",
+   "registeredAt": 1796628000,
+   "registeredIso": "2026-12-07T07:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 11,
+    "days": 5,
+    "win": 27.3,
+    "expR": -0.495,
+    "se": 0.378,
+    "lb": -0.873,
+    "pf": 0.35,
+    "ctrlExpR": 0.018,
+    "edgeVsCtrl": -0.513,
+    "tEdge": -1.56,
+    "p": 0.9028
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-768365ffe5",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "on=below",
+     "klEv=sweep"
+    ]
+   },
+   "source": "agente",
+   "why": "barrida bajo el rango overnight que toma liquidez de un nivel TDL KL: reversión al rango (familia SWR onl del Lab)",
+   "registeredAt": 1796628000,
+   "registeredIso": "2026-12-07T07:20+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 1,
+    "win": 50.0,
+    "expR": 0.212,
+    "se": null,
+    "lb": null,
+    "pf": 8.0,
+    "ctrlExpR": -0.252,
+    "edgeVsCtrl": 0.464,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
    "history": []
   }
  ],
