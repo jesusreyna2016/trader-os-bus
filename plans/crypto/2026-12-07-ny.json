@@ -1,0 +1,375 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-07T14:52:00Z",
+ "date": "2026-12-07",
+ "slot": "ny",
+ "validUntil": "2026-12-08T00:00:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 441,
+  "stale": [],
+  "missing": [
+   "feed:ETH (muerta, sin actualizar desde las 07:30 UTC, unas 7h20)",
+   "feed:BTC (muerta, sin actualizar desde las 07:30 UTC, unas 7h20)",
+   "orb:ETH",
+   "orb:BTC",
+   "regime:ETH (muerta)",
+   "regime:BTC (muerta)",
+   "trendcl:ETH (muerta)",
+   "trendcl:BTC (muerta)"
+  ],
+  "notes": [
+   "CRITICO: todo el snapshot del bus (live/feeds.json, live/news.json, bars/2026-12-07.json) esta congelado desde ~2026-12-07T07:09-07:30 UTC, unas 7h20 antes de esta corrida: el cron de snapshot/velas de Netlify no ha vuelto a escribir. La corrida pre-ny de futuros (14:04 UTC) ya lo marco con asterisco (ok:false) por el mismo motivo: es un problema del bus completo, no solo de cripto.",
+   "por eso NO hay visibilidad de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT, ni de nada de Asia tardia o Londres de esta mañana: el update de abajo usa el ultimo dato real disponible (snapshot de las 07:30 UTC) contra el close de las 00:24 UTC, y lo marca claro donde se corta.",
+   "move24h.py corrio sobre bars/2026-12-07.json, tambien congelado desde las 07:09 UTC: su cierre es el ultimo real de esa hora, no el precio actual.",
+   "sin live/shock.json: no existe en el bus, sin ventana de shock adicional que aplicar.",
+   "semana que entra: FOMC miercoles 9 dic (declaracion 13:00 CT, conferencia 13:30 CT) y CPI jueves 10 dic (07:30 CT): no cargar tamano de swing esas noches (nota heredada del close)."
+  ]
+ },
+ "summary": {
+  "es": "Lunes, corrida ligera de NY (08:45 CT). El bus entero esta congelado desde ~07:30 UTC (unas 7h20, el cron de snapshot y velas no volvio a escribir): sin visibilidad de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT. Con el ultimo dato real disponible, el squeeze del fin de semana siguio corriendo fuerte toda la noche: ETH marco un maximo de 1,499.84 (ultimo precio 1,491.44) y BTC 48,468.28 (ultimo precio 48,221.38), los dos rompiendo limpio las resistencias A+ que vigilaba el close (ETH 1,443.00-1,457.00, BTC 47,310-47,360) sin el cierre de rechazo que pedia el disparo: las dos zonas cortas quedan invalidadas. El fondeo sigue cargado de cortos en las dos monedas y BTC se unio con fuerza (paso de neutral a -1.23% por 8h); el miedo extremo no se movio (6/100) a pesar del rally, una combinacion rara que puede dejar cuerda para que el squeeze siga. El aviso de la Fundacion Ethereum sobre la criptografia de los validadores (BN254) sigue sin confirmarse como hackeo; el titular mas reciente (07:26 UTC) dice que el mercado ya lo esta absorbiendo. Sin zona A+ nueva a la vista por el apagon de datos: WAIT en las dos, vigilando que vuelva el feed antes de armar algo nuevo.",
+  "en": "Monday, light NY run (08:45 CT). The whole bus has been frozen since ~07:30 UTC (about 7h20, the snapshot and candle cron has not written since): no visibility into the NY open (08:30 CT) or the 07:30 CT data. With the last real data available, the weekend squeeze kept running hard all night: ETH hit a high of 1,499.84 (last price 1,491.44) and BTC 48,468.28 (last price 48,221.38), both cleanly breaking the A+ resistances the close was watching (ETH 1,443.00-1,457.00, BTC 47,310-47,360) without the rejection close the trigger required: both short zones are now invalidated. Funding stays shorts-crowded on both coins and BTC joined hard (went from neutral to -1.23% per 8h); extreme fear did not move (6/100) despite the rally, an unusual combination that can leave room for the squeeze to keep running. The Ethereum Foundation's validator cryptography warning (BN254) still has not been confirmed as a hack; the most recent headline (07:26 UTC) says the market is already absorbing it. No new A+ zone in sight because of the data blackout: WAIT on both, watching for the feed to come back before building anything new."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin zona A+ viva en este momento: la de ETH (1,443.00-1,457.00) se invalido de camino al maximo del dia (1,499.84) y la de BTC igual (47,310-47,360 de camino a 48,468.28). Sin dato fresco desde las 07:30 UTC no se puede identificar la siguiente zona real. ETH sigue de foco por ser el instrumento principal del metodo: vigila que vuelva el feed antes de armar cualquier plan nuevo, nada de perseguir el rally desde aqui.",
+   "en": "No live A+ zone right now: ETH's (1,443.00-1,457.00) was invalidated on the way to the day's high (1,499.84), and BTC's the same (47,310-47,360 on the way to 48,468.28). With no fresh data since 07:30 UTC, the next real zone cannot be identified. ETH stays the focus as the method's main instrument: watch for the feed to come back before building anything new, no chasing the rally from here."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "ALTO",
+  "deriv": {
+   "es": "Fondeo sigue cargado de cortos en ETH (-0.31% por 8h, sin cambio) y ahora tambien en BTC (-1.23% por 8h, paso de neutral/+0.08% en el close: el squeeze se unio con fuerza). El OI sigue subiendo en las dos (ETH +6.9%, BTC +9.62% en 24h, dinero nuevo, no solo cierre de cortos). Cuentas largas/cortas algo menos cargadas de largos que en el close (ETH 2.4, BTC 2.22) pero siguen arriba de 2: material de barrida en contra si el rebote se corta.",
+   "en": "Funding stays shorts-crowded on ETH (-0.31% per 8h, unchanged) and is now shorts-crowded on BTC too (-1.23% per 8h, up from neutral/+0.08% at the close: the squeeze joined hard). OI keeps rising on both (ETH +6.9%, BTC +9.62% in 24h, new money, not just short covering). Long/short accounts are a touch less long-crowded than at the close (ETH 2.4, BTC 2.22) but still above 2: sweep-the-other-way material if the bounce stalls."
+  },
+  "dvol": 83.94,
+  "fearGreed": 6,
+  "cmeGap": {
+   "price": 1537.0,
+   "gapPct": -3.11
+  },
+  "ethBtc24hPct": 0.29,
+  "drivers": [
+   {
+    "theme": "eth",
+    "headline": "Bitcoin rebounds past $48,000 as AI labs calm encryption panic, but choppy trading ahead",
+    "source": "news aggregator",
+    "ageH": 7,
+    "note": {
+     "es": "El aviso de la Fundacion Ethereum sobre la criptografia de los validadores (BN254, de ayer) sigue sin confirmarse como hackeo ni fondos robados. El titular mas reciente (07:26 UTC) dice que el mercado ya lo esta absorbiendo con calma mientras el precio sigue subiendo: resta algo menos de conviccion que ayer a un largo de ETH, pero sigue siendo un riesgo propio de ETH a vigilar hasta que se sepa mas.",
+     "en": "The Ethereum Foundation's validator cryptography warning (BN254, from yesterday) still has not been confirmed as a hack or stolen funds. The most recent headline (07:26 UTC) says the market is calmly absorbing it while price keeps rising: it shaves a bit less conviction off an ETH long than yesterday, but it remains an ETH-specific risk to watch until more is known."
+    }
+   }
+  ],
+  "note": {
+   "es": "El squeeze del fin de semana siguio corriendo fuerte toda la noche en las dos monedas, rompiendo las resistencias que vigilaba el close sin pausar. El miedo extremo (6/100) no se movio nada a pesar de la subida: raro, deja cuerda para que el squeeze siga si no se corta. El hueco del CME del jueves (1,537.00 en ETH) se redujo de -6.8% a -3.11% y sigue actuando como iman hacia arriba, nunca como gatillo. Riesgo ALTO por el tamano del movimiento, el fondeo ahora cargado de cortos en las dos monedas, y porque el bus esta a ciegas desde las 07:30 UTC (no se ve si algo cambio en las ultimas 7h20).",
+   "en": "The weekend squeeze kept running hard all night on both coins, breaking through the resistances the close was watching without pausing. Extreme fear (6/100) did not move at all despite the rally: unusual, and it leaves room for the squeeze to keep running if it does not stall. Thursday's CME gap (1,537.00 on ETH) narrowed from -6.8% to -3.11% and keeps acting as an upside magnet, never a trigger. Risk HIGH from the size of the move, funding now shorts-crowded on both coins, and because the bus has been blind since 07:30 UTC (no visibility into whether anything changed in the last 7h20)."
+  }
+ },
+ "personal": {
+  "patternId": "se-me-escapa",
+  "note": {
+   "es": "El patron se repitio mas fuerte durante la noche: las dos zonas que vigilaba se rompieron sin dar una entrada real y el precio sigue corriendo lejos. Cuando el precio se aleja rapido sin pausar, esa es señal de esperar la siguiente zona, no de perseguir esta.",
+   "en": "The pattern repeated harder overnight: both zones being watched broke without giving a real entry, and price keeps running away. When price keeps moving away fast without pausing, that is a signal to wait for the next zone, not to chase this one."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {
+  "ETHUSDT": {
+   "price": 1491.44,
+   "biasDay": "NEUTRAL",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "LONG",
+    "pct": 7.35
+   },
+   "regime": "NEUTRAL",
+   "tcl": {
+    "v": 0,
+    "flip": 1421.49
+   },
+   "context": {
+    "es": "Durante la noche y camino a Asia/Londres, ETH rompio limpio la resistencia que vigilaba el close (1,443.00-1,457.00, el area de POC+IBH+VAH de ayer) sin el cierre de rechazo que pedia el disparo, siguio hasta un maximo de 1,499.84 (justo bajo un hueco de precio de 4h que ahora es resistencia nueva, 1,499.84-1,529.51) y el ultimo dato real (07:30 UTC) lo deja en 1,491.44, por encima de la EMA20 (1,489.90), la EMA50 (1,481.28) y el VWAP del dia (1,464.90). La zona corta de la tabla queda invalidada. El minimo del dia (1,416.83) roza por abajo la zona larga de continuacion (1,417.00-1,426.00) antes del despegue, dentro de lo esperado. Sin dato nuevo desde las 07:30 UTC (unas 7h20): no se puede ver que paso despues en Asia tardia, Londres ni en la apertura de NY de las 08:30 CT.",
+    "en": "Overnight and through Asia/London, ETH cleanly broke the resistance the close was watching (1,443.00-1,457.00, yesterday's POC+IBH+VAH area) without the rejection close the trigger required, ran to a high of 1,499.84 (right under a 4h price gap that is now fresh resistance, 1,499.84-1,529.51), and the last real data point (07:30 UTC) leaves it at 1,491.44, above the 20 EMA (1,489.90), the 50 EMA (1,481.28) and the day's VWAP (1,464.90). The short zone on the table is now invalidated. The day's low (1,416.83) just clips the lower edge of the long continuation zone (1,417.00-1,426.00) before the rally took off, in line with what was expected. No new data since 07:30 UTC (about 7h20): what happened next through late Asia, London or the 08:30 CT NY open cannot be seen."
+   },
+   "levels": {
+    "vah": 1455.7,
+    "poc": 1444.71,
+    "val": 1397.08,
+    "pdh": 1464.74,
+    "pdl": 1327.04,
+    "dayOpen": 1431.97,
+    "vwap": 1464.9,
+    "pwh": 1726.0,
+    "pwl": 1243.2
+   },
+   "zones": [
+    {
+     "range": [
+      1443.0,
+      1457.0
+     ],
+     "dir": "SHORT",
+     "type": "fade_vah",
+     "confluence": 7,
+     "grade": "A+",
+     "tcl": null,
+     "vs24h": "against",
+     "why": {
+      "es": "El POC de ayer 1,444.71 casi exacto con el maximo del balance inicial de hoy (IBH) 1,444.28, mas el VAH de ayer 1,455.70, mas un hueco de precio (FVG) bajista de 1h justo en 1,441.53-1,448.89: cuatro niveles reales apilados. Contraria a las 24h (+7.1%): A+ del metodo, confluencia 7. El checklist de tendencia no tiene veredicto confirmado ahora mismo (cuenta cero). La conviccion se queda baja por los priores de contexto de abajo.",
+      "en": "Yesterday's POC 1,444.71 lines up almost exactly with today's initial-balance high (IBH) 1,444.28, plus yesterday's VAH 1,455.70, plus a bearish price gap (FVG) on the 1h right at 1,441.53-1,448.89: four real levels stacked together. Against the 24h move (+7.1%): a method A+, confluence 7. The trend checklist has no confirmed verdict right now (reads zero). Conviction stays low from the context priors below."
+     },
+     "play": {
+      "trigger": {
+       "es": "Mecha hacia 1,443.00-1,457.00 y cierre 5m de vuelta bajo 1,443.00; evita entrar en el primer toque, espera el cierre de rechazo.",
+       "en": "A wick into 1,443.00-1,457.00 and a 5m close back below 1,443.00; do not enter on the first touch, wait for the rejection close."
+      },
+      "stop": 1460.0,
+      "tp1": 1420.0,
+      "tp2": 1397.0,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesgando $50 maximo: entrada cerca de 1,443.00, stop en 1,460.00 (17 puntos) = unos 2.94 ETH (~$4,244 nocional).",
+       "en": "Risking $50 max: entry near 1,443.00, stop at 1,460.00 (17 points) = about 2.94 ETH (~$4,244 notional)."
+      },
+      "ifWrong": {
+       "es": "Rapido: cierre 5m sobre 1,457.00, fuera. Lento: solo mechas, aguanta hasta 1,460.00.",
+       "en": "Fast: a 5m close above 1,457.00, out. Slow: wicks only, hold to 1,460.00."
+      },
+      "window": {
+       "es": "Ventana vencida (era valida hasta esta corrida); zona ROTA: el precio rompio sin el cierre de rechazo y siguio a un maximo de 1,499.84, por encima del stop 1,460.00. Ya no aplica.",
+       "en": "Window expired (was valid until this run); zone BROKEN: price broke without the rejection close and ran to a high of 1,499.84, above the 1,460.00 stop. No longer applies."
+      }
+     },
+     "broken": true
+    },
+    {
+     "range": [
+      1417.0,
+      1426.0
+     ],
+     "dir": "LONG",
+     "type": "pullback_cont",
+     "confluence": -1,
+     "grade": "B",
+     "tcl": null,
+     "vs24h": "with",
+     "why": {
+      "es": "Minimo del balance inicial de hoy (IBL) 1,418.90 dentro del rango. A favor de las 24h (+7.1%): continuacion, tope B, nunca GO. Lejos del precio actual (1,435.01): solo si el rebote se toma una pausa real primero.",
+      "en": "Today's initial-balance low (IBL) 1,418.90 sits inside the range. With the 24h move (+7.1%): a continuation, capped at B, never GO. Far from the current price (1,435.01): only relevant if the rally takes a real pause first."
+     },
+     "play": {
+      "trigger": {
+       "es": "Mecha hacia 1,417.00-1,426.00 y cierre 5m de vuelta sobre 1,426.00; evita entrar en el primer toque, espera el cierre de reclamo.",
+       "en": "A wick into 1,417.00-1,426.00 and a 5m close back above 1,426.00; do not enter on the first touch, wait for the reclaim close."
+      },
+      "stop": 1413.0,
+      "tp1": 1437.5,
+      "tp2": 1455.7,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesgando $50 maximo: entrada cerca de 1,426.00, stop en 1,413.00 (13 puntos) = unos 3.85 ETH (~$5,485 nocional).",
+       "en": "Risking $50 max: entry near 1,426.00, stop at 1,413.00 (13 points) = about 3.85 ETH (~$5,485 notional)."
+      },
+      "ifWrong": {
+       "es": "Rapido: cierre 5m bajo 1,417.00, fuera. Lento: solo mechas, aguanta hasta 1,413.00.",
+       "en": "Fast: a 5m close below 1,417.00, out. Slow: wicks only, hold to 1,413.00."
+      },
+      "window": {
+       "es": "Ventana vencida (era valida hasta esta corrida). La zona rozo el minimo del dia (1,416.83) antes del despegue, pero el rally no dio pausa para una entrada real; queda solo como referencia si hay retroceso.",
+       "en": "Window expired (was valid until this run). The zone was grazed by the day's low (1,416.83) before the rally took off, but the rally gave no pause for a real entry; it stays only as reference if there is a pullback."
+      }
+     }
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "La A+ de 1,443.00-1,457.00 quedo invalidada durante la noche: el precio rompio sin el cierre de rechazo y siguio a un maximo de 1,499.84. Sin una zona A+ nueva a la vista (el feed cripto esta muerto desde las 07:30 UTC, unas 7h20, sin orb tampoco), la conviccion se queda baja y el veredicto sigue WAIT: no hay borde fiable para operar ahora mismo, solo vigilar que vuelva el feed.",
+     "en": "The A+ at 1,443.00-1,457.00 was invalidated overnight: price broke without the rejection close and ran to a high of 1,499.84. With no new A+ zone in sight (the crypto feed has been dead since 07:30 UTC, about 7h20, with no orb either), conviction stays low and the verdict remains WAIT: no reliable edge to trade right now, just watch for the feed to come back."
+    }
+   },
+   "counterCase": {
+    "es": "El rally puede seguir directo hasta el VAH/PDH sin pausar (fondeo cargado de cortos + OI subiendo = short squeeze con gasolina real, no solo cierres), dejando la zona de 1,443-1,457 atras sin tocarla. El aviso de la Fundacion Ethereum sobre la criptografia de los validadores tambien puede pesar mas de lo esperado si se confirma algo peor, lo que le quitaria piso al rebote.",
+    "en": "The rally could keep running straight to the VAH/PDH without pausing (shorts-crowded funding plus rising OI means a short squeeze with real fuel, not just short covering), leaving the 1,443-1,457 zone untouched. The Ethereum Foundation's cryptography warning on validators could also weigh more than expected if something worse gets confirmed, pulling the floor out from under the bounce."
+   },
+   "predictions": [
+    {
+     "id": "ETH-1",
+     "kind": "level",
+     "text": {
+      "es": "ETH no cierra ningun 5m bajo 1,418.90 (minimo del balance inicial de hoy) antes de las 08:45 CT.",
+      "en": "ETH does not close any 5m candle below 1,418.90 (today's initial-balance low) before 08:45 CT."
+     },
+     "resolveAt": "2026-12-07T14:45:00Z"
+    },
+    {
+     "id": "ETH-2",
+     "kind": "range",
+     "text": {
+      "es": "ETH toca la zona 1,443.00-1,457.00 (POC+IBH+VAH de ayer) antes de las 08:45 CT.",
+      "en": "ETH tags the 1,443.00-1,457.00 zone (yesterday's POC+IBH+VAH) before 08:45 CT."
+     },
+     "resolveAt": "2026-12-07T14:45:00Z"
+    }
+   ]
+  },
+  "BTCUSDT": {
+   "price": 48221.38,
+   "biasDay": "NEUTRAL",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "LONG",
+    "pct": 10.15
+   },
+   "regime": "BULL",
+   "tcl": {
+    "v": 0,
+    "flip": 45705.05
+   },
+   "context": {
+    "es": "BTC tambien rompio limpio su resistencia (47,310-47,360, PDH+VAH de ayer mas el hueco de precio de 1h/4h) sin el cierre de rechazo que pedia el disparo, siguio hasta un maximo de 48,468.28 y el ultimo dato real (07:30 UTC) lo deja en 48,221.38, por encima de la EMA20 (48,053.02) y la EMA50 (47,713.03). La zona corta de la tabla queda invalidada. La zona larga de continuacion (45,700-45,765) nunca se toco: el minimo del dia (45,867.57) se quedo mas de 100 puntos por encima, el rebote no dio ninguna pausa. Sin dato nuevo desde las 07:30 UTC (unas 7h20): tampoco se puede ver la apertura de NY en BTC.",
+    "en": "BTC also cleanly broke its resistance (47,310-47,360, yesterday's PDH+VAH plus the 1h/4h price gap) without the rejection close the trigger required, ran to a high of 48,468.28, and the last real data point (07:30 UTC) leaves it at 48,221.38, above the 20 EMA (48,053.02) and the 50 EMA (47,713.03). The short zone on the table is now invalidated. The long continuation zone (45,700-45,765) was never touched: the day's low (45,867.57) stayed more than 100 points above it, the bounce gave no pause at all. No new data since 07:30 UTC (about 7h20): the NY open cannot be seen in BTC either."
+   },
+   "levels": {
+    "vah": 47351.39,
+    "poc": 46612.74,
+    "val": 44319.03,
+    "pdh": 47314.31,
+    "pdl": 42938.99,
+    "dayOpen": 46428.48,
+    "vwap": 47356.0,
+    "pwh": 61500.0,
+    "pwl": 40832.87
+   },
+   "zones": [
+    {
+     "range": [
+      47310.0,
+      47360.0
+     ],
+     "dir": "SHORT",
+     "type": "fade_vah",
+     "confluence": 6,
+     "grade": "A+",
+     "tcl": null,
+     "vs24h": "against",
+     "why": {
+      "es": "El PDH de ayer 47,314.31 casi pegado al VAH de ayer 47,351.39, con un hueco de precio (FVG) bajista de 1h Y de 4h empezando justo en 47,314.31: dos niveles reales mas un hueco del marco mayor. Contraria a las 24h (+7.54%): A+ del metodo, confluencia 6. El checklist de tendencia no tiene veredicto confirmado ahora mismo. Conviccion baja por los priores de contexto de abajo.",
+      "en": "Yesterday's PDH 47,314.31 sits almost on top of yesterday's VAH 47,351.39, with a bearish price gap (FVG) on both the 1h AND the 4h starting right at 47,314.31: two real levels plus a higher-timeframe gap. Against the 24h move (+7.54%): a method A+, confluence 6. The trend checklist has no confirmed verdict right now. Low conviction from the context priors below."
+     },
+     "play": {
+      "trigger": {
+       "es": "Mecha hacia 47,310-47,360 y cierre 5m de vuelta bajo 47,310; evita entrar en el primer toque, espera el cierre de rechazo.",
+       "en": "A wick into 47,310-47,360 and a 5m close back below 47,310; do not enter on the first touch, wait for the rejection close."
+      },
+      "stop": 47420.0,
+      "tp1": 46826.65,
+      "tp2": 46357.09,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesgando $50 maximo: entrada cerca de 47,310, stop en 47,420 (110 puntos) = unos 0.4545 BTC (~$21,505 nocional).",
+       "en": "Risking $50 max: entry near 47,310, stop at 47,420 (110 points) = about 0.4545 BTC (~$21,505 notional)."
+      },
+      "ifWrong": {
+       "es": "Rapido: cierre 5m sobre 47,360, fuera. Lento: solo mechas, aguanta hasta 47,420.",
+       "en": "Fast: a 5m close above 47,360, out. Slow: wicks only, hold to 47,420."
+      },
+      "window": {
+       "es": "Ventana vencida (era valida hasta esta corrida); zona ROTA: el precio rompio sin el cierre de rechazo y siguio a un maximo de 48,468.28, por encima del stop 47,420. Ya no aplica.",
+       "en": "Window expired (was valid until this run); zone BROKEN: price broke without the rejection close and ran to a high of 48,468.28, above the 47,420 stop. No longer applies."
+      }
+     },
+     "broken": true
+    },
+    {
+     "range": [
+      45700.0,
+      45765.0
+     ],
+     "dir": "LONG",
+     "type": "pullback_cont",
+     "confluence": -1,
+     "grade": "B",
+     "tcl": null,
+     "vs24h": "with",
+     "why": {
+      "es": "Minimo del balance inicial de hoy (IBL) 45,760.00 dentro del rango. A favor de las 24h (+7.54%): continuacion, tope B, nunca GO. Lejos del precio actual (46,578.47): solo si el rebote se toma una pausa real primero.",
+      "en": "Today's initial-balance low (IBL) 45,760.00 sits inside the range. With the 24h move (+7.54%): a continuation, capped at B, never GO. Far from the current price (46,578.47): only relevant if the rally takes a real pause first."
+     },
+     "play": {
+      "trigger": {
+       "es": "Mecha hacia 45,700-45,765 y cierre 5m de vuelta sobre 45,765; evita entrar en el primer toque, espera el cierre de reclamo.",
+       "en": "A wick into 45,700-45,765 and a 5m close back above 45,765; do not enter on the first touch, wait for the reclaim close."
+      },
+      "stop": 45600.0,
+      "tp1": 46357.09,
+      "tp2": 46612.74,
+      "maxNotionalUsd": 50000,
+      "qtyNote": {
+       "es": "Arriesgando $50 maximo: entrada cerca de 45,765, stop en 45,600 (165 puntos) = unos 0.303 BTC (~$13,868 nocional).",
+       "en": "Risking $50 max: entry near 45,765, stop at 45,600 (165 points) = about 0.303 BTC (~$13,868 notional)."
+      },
+      "ifWrong": {
+       "es": "Rapido: cierre 5m bajo 45,700, fuera. Lento: solo mechas, aguanta hasta 45,600.",
+       "en": "Fast: a 5m close below 45,700, out. Slow: wicks only, hold to 45,600."
+      },
+      "window": {
+       "es": "Ventana vencida (era valida hasta esta corrida). Nunca se toco: el minimo del dia se quedo por encima de la zona; queda solo como referencia si hay retroceso.",
+       "en": "Window expired (was valid until this run). Never touched: the day's low stayed above the zone; it stays only as reference if there is a pullback."
+      }
+     }
+    }
+   ],
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "La A+ de 47,310-47,360 tambien quedo invalidada: el precio rompio sin el cierre de rechazo y siguio a un maximo de 48,468.28. Igual que en ETH, sin zona A+ nueva a la vista y con el feed cripto muerto desde las 07:30 UTC, la conviccion se queda baja y el veredicto sigue WAIT.",
+     "en": "The A+ at 47,310-47,360 was also invalidated: price broke without the rejection close and ran to a high of 48,468.28. Same as ETH, with no new A+ zone in sight and the crypto feed dead since 07:30 UTC, conviction stays low and the verdict remains WAIT."
+    }
+   },
+   "counterCase": {
+    "es": "El rally puede seguir directo hasta el VAH/PDH sin pausar (fondeo neutral con OI subiendo tambien en BTC = gasolina real), dejando la zona de 47,310-47,360 atras sin tocarla. BTC viene mas fuerte que ETH ahora mismo (ETH/BTC -0.21% en 24h): si eso se profundiza, BTC puede liderar el siguiente tramo mientras ETH se queda atras.",
+    "en": "The rally could keep running straight to the VAH/PDH without pausing (neutral funding with OI also rising on BTC means real fuel), leaving the 47,310-47,360 zone untouched. BTC is running stronger than ETH right now (ETH/BTC -0.21% over 24h): if that deepens, BTC could lead the next leg while ETH lags behind."
+   },
+   "predictions": [
+    {
+     "id": "BTC-1",
+     "kind": "level",
+     "text": {
+      "es": "BTC no cierra ningun 5m bajo 45,760.00 (minimo del balance inicial de hoy) antes de las 08:45 CT.",
+      "en": "BTC does not close any 5m candle below 45,760.00 (today's initial-balance low) before 08:45 CT."
+     },
+     "resolveAt": "2026-12-07T14:45:00Z"
+    },
+    {
+     "id": "BTC-2",
+     "kind": "range",
+     "text": {
+      "es": "BTC toca la zona 47,310-47,360 (PDH+VAH de ayer) antes de las 08:45 CT.",
+      "en": "BTC tags the 47,310-47,360 zone (yesterday's PDH+VAH) before 08:45 CT."
+     },
+     "resolveAt": "2026-12-07T14:45:00Z"
+    }
+   ]
+  }
+ },
+ "graded": {
+  "plan": "2026-12-06",
+  "line": {
+   "es": "Ayer (2026-12-06) califique las dos corridas (close y ny). Zonas 1/8: la A+ de rebote en VAL/bolsillo dorado no se toco en ninguna de las dos corridas (el precio nunca bajo tanto); la venta B de ETH (liq_reclaim) funciono, 0.97R; la venta B de BTC (golden_zone) fallo, -1R. Predicciones de texto 2/4: los dos minimos de balance inicial resistieron (2/2 acierto), pero ningun golden pocket se toco (0/2, el precio nunca bajo ahi). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 26/106=24.5%, BTCUSDT 20/91=22.0%, fondeo cargado de cortos 18/90=20.0%, miedo extremo 45/183=24.6%, hueco de CME por debajo 4/34=11.8%, sin titular 13/72=18.1%.",
+   "en": "Yesterday (2026-12-06) I graded both runs (close and ny). Zones 1/8: the A+ bounce at VAL/golden pocket was never touched in either run (price never dropped that far); ETH's B sell (liq_reclaim) worked, 0.97R; BTC's B sell (golden_zone) failed, -1R. Text predictions 2/4: both initial-balance lows held (2/2 right), but no golden pocket ever got tagged (0/2, price never dropped that low). Priors still under 40% with plenty of sample: ETHUSDT 26/106=24.5%, BTCUSDT 20/91=22.0%, shorts-crowded funding 18/90=20.0%, extreme fear 45/183=24.6%, CME gap below 4/34=11.8%, no headline 13/72=18.1%."
+  }
+ },
+ "updated": {
+  "es": "El bus esta congelado desde ~07:30 UTC (unas 7h20): sin visibilidad de la apertura de NY ni del dato de las 07:30 CT. Hasta donde se ve, ETH y BTC siguieron corriendo fuerte toda la noche y rompieron limpio las dos resistencias A+ del close sin el cierre de rechazo que pedian (ETH hasta 1,499.84, ahora 1,491.44; BTC hasta 48,468.28, ahora 48,221.38): las dos zonas cortas quedan rotas. Las zonas largas B quedan atras (la de ETH se rozo en el minimo del dia antes del despegue, la de BTC nunca se toco). El fondeo se carga de cortos tambien en BTC (de neutral a -1.23% por 8h) y el miedo extremo no se mueve (6/100) a pesar del rally. Sin zona A+ nueva que armar por el apagon de datos: WAIT se mantiene en las dos, vigilando que vuelva el feed.",
+  "en": "The bus has been frozen since ~07:30 UTC (about 7h20): no visibility into the NY open or the 07:30 CT data. As far as can be seen, ETH and BTC kept running hard all night and cleanly broke both the close's A+ resistances without the rejection close they required (ETH up to 1,499.84, now 1,491.44; BTC up to 48,468.28, now 48,221.38): both short zones are now broken. The long B zones were left behind (ETH's was grazed at the day's low before the rally took off, BTC's was never touched). Funding turned shorts-crowded on BTC too (from neutral to -1.23% per 8h) and extreme fear has not moved (6/100) despite the rally. No new A+ zone to build because of the data blackout: WAIT stays on both, watching for the feed to come back."
+ }
+}
