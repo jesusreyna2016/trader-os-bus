@@ -1,0 +1,82 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-08T00:23:57Z",
+ "date": "2026-12-08",
+ "slot": "close",
+ "validUntil": "2026-12-08T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 1013,
+  "stale": [],
+  "missing": [
+   "feed:ETH (muerta, sin actualizar desde 2026-12-07T07:30 UTC, ~16h53)",
+   "feed:BTC (muerta, misma hora)",
+   "orb:ETH (muerta, misma hora)",
+   "orb:BTC (muerta, misma hora)",
+   "regime:ETH (muerta)",
+   "regime:BTC (muerta)",
+   "trendcl:ETH (muerta)",
+   "trendcl:BTC (muerta)",
+   "news.json / macro.crypto (mismo apagon, congelado desde 2026-12-07T07:30 UTC)",
+   "bars/2026-12-07.json (incompleto, corta en ~07:09 UTC; bars/2026-12-08.json todavia no existe)",
+   "live/shock.json (no existe en el bus)"
+  ],
+  "notes": [
+   "CRITICO, regla dura de crypto.md seccion 1: feed Y orb de ETH y BTC llevan ~16h53 muertos (el corte de 90 min se paso hace rato), asi que los dos simbolos van omitidos. Es el MISMO apagon de todo el bus que ya marcaron con asterisco pre-london, pre-ny, crypto-ny (14:52 UTC ayer) y pre-asia de futuros (23:34 UTC ayer): el cron de snapshot/velas de Netlify no ha vuelto a escribir desde 2026-12-07T07:09-07:30 UTC.",
+   "esta es la corrida PESADA (crypto-close): normalmente recalcula sesgo y zonas nuevas sobre el perfil de ayer (martes 2026-12-07) ya cerrado. Ese perfil nunca se cerro en el feed (se congelo a mitad del dia de ayer, con 'ayer' todavia apuntando a 2026-12-06): no hay base real para construir zonas de HOY sin fabricar niveles. Por eso instruments sale {} en vez de inventar un mapa sobre datos de hace casi un dia completo (crypto.md seccion 1: feed y orb muertos en los dos simbolos).",
+   "la calificacion de 2026-12-07 (abajo, graded) SI se pudo hacer en parte: bars/2026-12-07.json cubre 00:00-07:09 UTC, suficiente para resolver la corrida close (grade_plans.py) y parte de las predicciones de texto; la corrida ny (ventana desde las 14:52 UTC) no tiene ninguna vela real y queda sin resolver.",
+   "move24h.py corrio sobre bars/, pero tambien esta medido solo hasta el mismo corte congelado (~07:09 UTC de ayer): ETH +7.35%, BTC +10.15% no son el movimiento real de las ultimas 24h desde ahora, son el ultimo dato real conocido. No se uso para zonas porque no hay instrumentos esta corrida.",
+   "sin live/shock.json en el bus: no aplica ventana de shock adicional.",
+   "semana que entra: FOMC miercoles 9 dic (declaracion 13:00 CT / 19:00 UTC) y CPI jueves 10 dic (07:30 CT): no cargar tamano de swing esas noches en cuanto vuelva el feed (nota heredada de la corrida del lunes).",
+   "revisar el cron de snapshot/velas del bus: lleva de 2026-12-07T07:09 UTC a 2026-12-08T00:24 UTC sin escribir, van 5 corridas seguidas (pre-london, pre-ny, crypto-ny, pre-asia de futuros y esta crypto-close) sin verificar nada en vivo."
+  ]
+ },
+ "summary": {
+  "es": "Sin feed cripto esta corrida. El bus entero sigue congelado desde ayer 2026-12-07T07:30 UTC (~16h53 y contando), la misma caida que ya venian marcando pre-london, pre-ny, crypto-ny y la pre-asia de futuros: feed, orb, regime, trendcl, noticias/macro y velas (bars) de ETH y BTC sin un solo tick nuevo. Con feed y orb muertos en los dos simbolos (regla dura de crypto.md), este plan va con instruments vacio en vez de fabricar niveles sobre un perfil de ayer que nunca cerro en el feed. Lo unico que si se pudo hacer es calificar parte de ayer (2026-12-07) con las velas reales que hay hasta las 07:09 UTC: vease 'graded' abajo. Con el ultimo dato visto (antes del apagon) el squeeze del fin de semana seguia corriendo fuerte en las dos monedas, fondeo cargado de cortos, miedo extremo sin moverse (6/100): si el feed vuelve, no hay que perseguir ese movimiento ya corrido, hay que esperar la zona real nueva.",
+  "en": "No crypto feed this run. The whole bus has been frozen since yesterday 2026-12-07T07:30 UTC (~16h53 and counting), the same outage already flagged by pre-london, pre-ny, crypto-ny and the futures pre-asia: feed, orb, regime, trendcl, news/macro and candles (bars) for ETH and BTC haven't ticked once since. With feed and orb both dead on both symbols (crypto.md hard rule), this plan ships with an empty instruments object instead of fabricating levels on a prior-day profile that never actually closed in the feed. The one thing that could still be done was grading part of yesterday (2026-12-07) with the real candles available through 07:09 UTC: see 'graded' below. On the last data seen (before the blackout) the weekend squeeze was still running hard on both coins, shorts-crowded funding, extreme fear stuck at 6/100: if the feed comes back, don't chase that move that already ran, wait for the next real zone."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin datos para plantear ningun setup: feed, orb, noticias/macro y velas siguen congelados desde ayer por la mañana. ETH queda como foco por defecto (instrumento principal del metodo) solo para cuando vuelva el feed; no hay nada que vigilar en la pantalla ahora mismo.",
+   "en": "No data to build any setup from: feed, orb, news/macro and candles are still frozen since yesterday morning. ETH stays the default focus (the method's main instrument) only for whenever the feed comes back; there is nothing to watch on the screen right now."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "ALTO",
+  "deriv": {
+   "es": "Ultimo dato real (congelado desde ayer ~07:30 UTC, no verificado desde entonces): fondeo cargado de cortos en ETH (-0.31% por 8h) y BTC se habia unido durante la noche (-1.23% por 8h, venia de neutral). OI subiendo fuerte en los dos (ETH +6.9%, BTC +9.62% en 24h del dato viejo). Cuentas largas/cortas todavia sobre el corte de 3 a 1 en ambas monedas segun esa misma lectura vieja.",
+   "en": "Last real data point (frozen since ~07:30 UTC yesterday, unverified since): shorts-crowded funding on ETH (-0.31% per 8h) and BTC had joined overnight (-1.23% per 8h, up from neutral). OI rising hard on both (ETH +6.9%, BTC +9.62% in 24h per the old read). Long/short accounts were still above the 3-to-1 cut on both coins per that same old read."
+  },
+  "dvol": 83.94,
+  "fearGreed": 6,
+  "cmeGap": null,
+  "ethBtc24hPct": 0.29,
+  "drivers": [],
+  "note": {
+   "es": "Todo lo de arriba es el ultimo dato real visto antes del apagon (~16h53), no una lectura fresca: no se puede confirmar si el fondeo, el miedo/codicia o el OI siguen igual ahora. El hueco del CME no aplica esta corrida (de martes a viernes la regla no lo activa, y el apagon tampoco deja verificarlo). Riesgo ALTO declarado por la ceguera total del bus, no por un dato nuevo.",
+   "en": "Everything above is the last real data seen before the blackout (~16h53), not a fresh read: there is no way to confirm whether funding, fear/greed or OI are still the same now. The CME gap does not apply this run (the rule only activates Friday night through Monday, and the blackout blocks checking it anyway). Risk is marked HIGH because of the bus's total blindness, not because of a new data point."
+  }
+ },
+ "personal": {
+  "patternId": "overtrade-chop",
+  "note": {
+   "es": "Sin feed desde hace ~17h: cuando vuelva, no hay vacio que llenar con mas trades o mas tamano de golpe para 'compensar' la espera. La zona real decide, no el tiempo acumulado sin operar.",
+   "en": "No feed for ~17h: when it comes back, there is no gap to fill with extra trades or extra size to 'make up' for the wait. The real zone decides, not the time spent without trading."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-07",
+  "line": {
+   "es": "Ayer (2026-12-07) solo se pudo calificar la corrida close con velas reales (00:00-07:09 UTC, el apagon empezo ahi mismo); la ny (desde las 14:52 UTC) no tiene ninguna vela real y queda sin resolver. Zonas del close 1/4 decisivas: la venta A+ de BTC (fade_vah, PDH+VAH+FVG) funciono 2.09R; la venta A+ de ETH (fade_vah, POC+IBH+VAH) y la compra B de ETH (pullback_cont) rompieron las dos; la compra B de BTC nunca se toco. Predicciones de texto (cuenta por aparicion en close y ny, 4 cada una): el minimo de balance inicial de ETH (1,418.90) SI se cerro por debajo antes del squeeze (miss x2); las dos zonas citadas (ETH 1,443-1,457, BTC 47,310-47,360) si se tocaron (hit x2 cada una); el minimo de balance inicial de BTC (45,760) nunca se vio romperse en las velas disponibles pero la ventana completa no se puede verificar entera (unresolved x2). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 26/108=24.1%, BTCUSDT 21/92=22.8%, fondeo cargado de cortos 19/93=20.4%, miedo extremo 46/186=24.7%, DVOL bajando 9/55=16.4%, hueco de CME por debajo 5/37=13.5%, sin titular 14/75=18.7%.",
+   "en": "Yesterday (2026-12-07) only the close run could be graded with real candles (00:00-07:09 UTC, the blackout started right there); the ny run (from 14:52 UTC on) has no real candles at all and stays unresolved. Close zones 1/4 decisive: BTC's A+ sell (fade_vah, PDH+VAH+FVG) worked 2.09R; ETH's A+ sell (fade_vah, POC+IBH+VAH) and ETH's B buy (pullback_cont) both broke; BTC's B buy was never touched. Text predictions (counted per appearance in close and ny, 4 each): ETH's initial-balance low (1,418.90) DID close below before the squeeze (miss x2); both zones cited (ETH 1,443-1,457, BTC 47,310-47,360) did get tagged (hit x2 each); BTC's initial-balance low (45,760) was never seen broken in the available candles but the full window can't be fully verified (unresolved x2). Priors still under 40% with plenty of sample: ETHUSDT 26/108=24.1%, BTCUSDT 21/92=22.8%, shorts-crowded funding 19/93=20.4%, extreme fear 46/186=24.7%, DVOL falling 9/55=16.4%, CME gap below 5/37=13.5%, no headline 14/75=18.7%."
+  }
+ },
+ "updated": null
+}
