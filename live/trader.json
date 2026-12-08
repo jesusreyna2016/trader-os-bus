@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-08",
-  "asOf": "2026-12-08T14:01:06.170Z",
+  "asOf": "2026-12-08T14:15:38.656Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 21,
+  "todayViolations": 23,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 12,
+    "used": 13,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1235.52,
-    "pnlR": -24.71,
+    "pnl": -1121.78,
+    "pnlR": -22.44,
     "maxLossStreak": 6
   },
   "offZone": {
     "count": 1,
     "pnl": -28.71,
-    "ofTrades": 12
+    "ofTrades": 13
   },
   "cortexCtx": {
     "n": 11,
@@ -102,10 +102,16 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1796732706091,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1796720501135,
       "sym": "NQ",
-      "note": "entrada en tierra de nadie (20 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (19 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -233,7 +239,7 @@
         "DAY_STOP_HIT",
         "NO_ZONE"
       ],
-      "distZone": 20,
+      "distZone": 19,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "CHOP",
@@ -397,9 +403,7 @@
         "smt": 0,
         "read": "UP PWL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73y51zcg19w8ze5p1effgw0x8kq32e",
       "name": "Elite 3% DLL 10K Challenge",
@@ -407,9 +411,16 @@
       "side": "short",
       "size": 13.0391,
       "entry": 26573.45087468,
+      "exit": 26563.32253299,
+      "pnl": 113.74,
+      "r": 2.27,
       "openedAt": 1796732706091,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1796739038077,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
@@ -420,6 +431,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-07",
