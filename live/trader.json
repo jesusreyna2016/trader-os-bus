@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-08",
-  "asOf": "2026-12-08T14:45:37.792Z",
+  "asOf": "2026-12-08T15:00:50.433Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 34,
+  "todayViolations": 36,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 19,
+    "used": 20,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1362.41,
-    "pnlR": -27.25,
+    "pnl": -1369.44,
+    "pnlR": -27.39,
     "maxLossStreak": 6
   },
   "offZone": {
     "count": 2,
     "pnl": -116.11,
-    "ofTrades": 19
+    "ofTrades": 20
   },
   "cortexCtx": {
     "n": 18,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 14,
+      "MANIPULATION": 13,
       "ACCUMULATION": 3,
-      "EXPANSION": 1
+      "EXPANSION": 2
     },
     "smtAgainst": 0
   },
@@ -132,10 +132,16 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1796741348118,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1796720501135,
       "sym": "NQ",
-      "note": "entrada en tierra de nadie (19 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (25 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -269,7 +275,7 @@
         "DAY_STOP_HIT",
         "NO_ZONE"
       ],
-      "distZone": 19,
+      "distZone": 25,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "CHOP",
@@ -615,29 +621,35 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73y51zcg19w8ze5p1effgw0x8kq32e",
       "name": "Elite 3% DLL 10K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 1,
-      "entry": 26642.8,
-      "openedAt": 1796740942155,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 0,
+      "size": 0.2,
+      "entry": 26676,
+      "exit": 26709.81175,
+      "pnl": -7.03,
+      "r": -0.14,
+      "openedAt": 1796741348118,
+      "closedAt": 1796741373737,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 17,
       "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
-        "read": "RANGE"
+        "read": "UP WO"
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-07",
