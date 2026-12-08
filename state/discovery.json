@@ -3213,7 +3213,7 @@
    "why": null,
    "registeredAt": 1796413800,
    "registeredIso": "2026-12-04T19:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 28,
     "days": 5,
@@ -3263,7 +3263,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-08",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto solo por estar sobre el rango de Asia con KL MIXED, que no tiene dirección"
+    }
+   ]
   },
   {
    "id": "D-3da428ccfc",
@@ -3353,7 +3360,7 @@
    "why": null,
    "registeredAt": 1796413800,
    "registeredIso": "2026-12-04T19:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 66,
     "days": 5,
@@ -3403,7 +3410,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-08",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-6470ac84d4 retirada (corto contra un CISD alcista); dpos=high no agrega gatillo de fallo, forward E[R] ~0"
+    }
+   ]
   },
   {
    "id": "D-636cea4fec",
@@ -4041,7 +4055,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 69,
     "days": 8,
@@ -4091,7 +4105,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-08",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto 2R tras una barrida de nivel KL sin lado definido y con momentum plano, sin dirección"
+    }
+   ]
   },
   {
    "id": "D-a865d73d07",
@@ -4928,7 +4949,7 @@
    "why": null,
    "registeredAt": 1796511900,
    "registeredIso": "2026-12-05T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 78,
     "days": 8,
@@ -4978,7 +4999,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-08",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-ee17114cab (corto en CRYPTO tras CISD bajista); se queda la de cisd=dn, como con D-3da428ccfc"
+    }
+   ]
   },
   {
    "id": "D-131f9a5166",
@@ -5404,6 +5432,136 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-b08f44d57b",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "on=above",
+     "klEv=sweep"
+    ]
+   },
+   "source": "agente",
+   "why": "barrida sobre el rango overnight que toma liquidez de un nivel TDL KL: reversión al rango (espejo de D-768365ffe5; familia SWR del Lab, onl|extreme 2R)",
+   "registeredAt": 1796765700,
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 8,
+    "days": 4,
+    "win": 87.5,
+    "expR": 1.155,
+    "se": 0.514,
+    "lb": 0.641,
+    "pf": 9.73,
+    "ctrlExpR": -0.167,
+    "edgeVsCtrl": 1.322,
+    "tEdge": 2.66,
+    "p": 0.038
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-d46adc9f51",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "ibBrk=up",
+     "klEv=retest"
+    ]
+   },
+   "source": "agente",
+   "why": "ruptura del IB al alza y retest de nivel TDL KL: continuación tras el retest (familia IBB del Lab, IB|retest|edge|1R)",
+   "registeredAt": 1796765700,
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 41,
+    "days": 6,
+    "win": 36.6,
+    "expR": -0.32,
+    "se": 0.149,
+    "lb": -0.468,
+    "pf": 0.51,
+    "ctrlExpR": -0.019,
+    "edgeVsCtrl": -0.301,
+    "tEdge": -1.99,
+    "p": 0.9484
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-fbe2911e77",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "t12",
+    "conds": [
+     "stretch=high",
+     "vwap=band+",
+     "htf=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis stretch5-pullback-no-llega: con estiramiento alto el pullback de continuación no llega; se mide seguir la tendencia sin esperar retroceso",
+   "registeredAt": 1796765700,
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 69,
+    "days": 5,
+    "win": 21.7,
+    "expR": -0.336,
+    "se": 0.177,
+    "lb": -0.512,
+    "pf": 0.57,
+    "ctrlExpR": -0.046,
+    "edgeVsCtrl": -0.29,
+    "tEdge": -1.64,
+    "p": 0.9123
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-76ea529a51",
+   "rule": {
+    "scope": "NQ",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "klEv=accUp",
+     "htf=bull",
+     "sess=asia"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-09-nq-es-giro-confirma-o-fakea: giro confirmado con aceptación sostenida continúa en la sesión siguiente en vez de fakear",
+   "registeredAt": 1796765700,
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 8,
+    "days": 3,
+    "win": 50.0,
+    "expR": 0.238,
+    "se": 0.492,
+    "lb": -0.254,
+    "pf": 1.47,
+    "ctrlExpR": -0.092,
+    "edgeVsCtrl": 0.33,
+    "tEdge": 0.67,
+    "p": 0.2858
+   },
+   "forward": null,
    "history": []
   }
  ],
