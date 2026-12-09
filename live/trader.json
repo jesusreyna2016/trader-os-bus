@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-09",
-  "asOf": "2026-12-09T01:30:45.167Z",
+  "asOf": "2026-12-09T01:45:36.103Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 3,
+  "todayViolations": 5,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 5,
+    "used": 6,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 365.58,
-    "pnlR": 7.31,
-    "maxLossStreak": 3
+    "pnl": 360.36,
+    "pnlR": 7.21,
+    "maxLossStreak": 4
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 5
+    "ofTrades": 6
   },
   "cortexCtx": {
     "n": 6,
@@ -57,6 +57,12 @@
       "at": 1796779471912,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796779654214,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
     }
   ],
   "todayTrades": [
@@ -75,7 +81,7 @@
       "flags": [
         "NO_STOP"
       ],
-      "distZone": 1,
+      "distZone": 3,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_DOWN",
@@ -97,7 +103,7 @@
       "openedAt": 1796777388413,
       "closedAt": 1796778762730,
       "flags": [],
-      "distZone": 6,
+      "distZone": 13,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -175,9 +181,7 @@
         "smt": 0,
         "read": "DOWN PDL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh72mpyxkw0zf73wegx7nc0med8ksqyt",
       "name": "Funded 10K",
@@ -185,9 +189,15 @@
       "side": "short",
       "size": 0.3,
       "entry": 26555.2,
+      "exit": 26571.11566666,
+      "pnl": -5.22,
+      "r": -0.1,
       "openedAt": 1796779654214,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1796780016393,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
@@ -198,6 +208,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-08",
