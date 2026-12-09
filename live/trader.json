@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-09",
-  "asOf": "2026-12-09T12:30:44.941Z",
+  "asOf": "2026-12-09T12:45:33.273Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 13,
+  "todayViolations": 15,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 10,
+    "used": 11,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 263.89,
-    "pnlR": 5.28,
+    "pnl": 273.86,
+    "pnlR": 5.48,
     "maxLossStreak": 5
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 10
+    "ofTrades": 11
   },
   "cortexCtx": {
     "n": 11,
@@ -67,6 +67,12 @@
     {
       "rule": "R1",
       "at": 1796807899066,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1796814177485,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     }
@@ -278,7 +284,7 @@
         "OVER_MAX_TRADES",
         "NO_STOP"
       ],
-      "distZone": 3,
+      "distZone": 7,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -312,9 +318,7 @@
         "smt": 0,
         "read": "DOWN PDL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh72mpyxkw0zf73wegx7nc0med8ksqyt",
       "name": "Funded 10K",
@@ -322,10 +326,16 @@
       "side": "short",
       "size": 5,
       "entry": 26466.447358,
+      "exit": 26462.8,
+      "pnl": 9.97,
+      "r": 0.2,
       "openedAt": 1796814177485,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 9,
+      "closedAt": 1796819719409,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 1,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -335,6 +345,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-08",
