@@ -521,7 +521,7 @@
    "why": null,
    "registeredAt": 1796082000,
    "registeredIso": "2026-11-30T23:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 26,
     "days": 2,
@@ -571,7 +571,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo solo por estar dentro del rango de ayer, sin nivel ni gatillo"
+    }
+   ]
   },
   {
    "id": "D-ee17114cab",
@@ -2626,7 +2633,7 @@
    "why": null,
    "registeredAt": 1796328300,
    "registeredIso": "2026-12-03T20:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 39,
     "days": 4,
@@ -2676,7 +2683,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica propia: largo solo por EMA alcista, filtro de tendencia genérico sin entrada"
+    }
+   ]
   },
   {
    "id": "D-b80681c2df",
@@ -2749,7 +2763,7 @@
    "why": "espejo de D-cbf413d02f: impulso bajista que marca mínimo nuevo del día = agotamiento/barrida de liquidez, se mide el rebote",
    "registeredAt": 1796334000,
    "registeredIso": "2026-12-03T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 56,
     "days": 6,
@@ -2787,7 +2801,14 @@
     "ambPct": 2.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en cripto solo por impulso bajista que marca mínimo nuevo (atrapar el cuchillo); IS y forward negativos"
+    }
+   ]
   },
   {
    "id": "D-5a1ed1e321",
@@ -3602,7 +3623,7 @@
    "why": null,
    "registeredAt": 1796426400,
    "registeredIso": "2026-12-04T23:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 69,
     "days": 5,
@@ -3652,7 +3673,14 @@
     "ambPct": 3.7,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-ffe5307359 (comprar la vela bajista del retroceso)"
+    }
+   ]
   },
   {
    "id": "D-ab33b7e0f1",
@@ -5060,7 +5088,7 @@
    "why": null,
    "registeredAt": 1796511900,
    "registeredIso": "2026-12-05T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 219,
     "days": 8,
@@ -5110,7 +5138,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-09",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-e43ed75b1d (corto en vela alcista que retesta desde abajo un nivel perdido); forward negativo"
+    }
+   ]
   },
   {
    "id": "D-d374ee5ed7",
@@ -5789,6 +5824,96 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-639c68adff",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "sess=nypm",
+     "newx=hod",
+     "stretch=high"
+    ]
+   },
+   "source": "agente",
+   "why": "agotamiento de la tarde: máximo nuevo del día en NY PM con el precio muy estirado tiende a devolver parte del tramo",
+   "registeredAt": 1796852100,
+   "registeredIso": "2026-12-09T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 12,
+    "days": 4,
+    "win": 58.3,
+    "expR": 0.11,
+    "se": 0.315,
+    "lb": -0.205,
+    "pf": 1.25,
+    "ctrlExpR": -0.114,
+    "edgeVsCtrl": 0.224,
+    "tEdge": 0.7,
+    "p": 0.2677
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-81820f14e4",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "sess=nyam",
+     "on=below",
+     "rev=buy"
+    ]
+   },
+   "source": "agente",
+   "why": "barrida del mínimo overnight en NY AM confirmada por señal de compra de TDL REV: giro tras tomar liquidez",
+   "registeredAt": 1796852100,
+   "registeredIso": "2026-12-09T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 0,
+    "days": 0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-d01fc909e2",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "cisd=dn",
+     "htf=bear",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "CISD bajista a favor del marco mayor bajista en NY AM: continuación con confirmación de cambio de entrega",
+   "registeredAt": 1796852100,
+   "registeredIso": "2026-12-09T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 14,
+    "days": 4,
+    "win": 42.9,
+    "expR": 0.111,
+    "se": 0.707,
+    "lb": -0.596,
+    "pf": 1.19,
+    "ctrlExpR": -0.109,
+    "edgeVsCtrl": 0.22,
+    "tEdge": 0.31,
+    "p": 0.3885
+   },
+   "forward": null,
    "history": []
   }
  ],
