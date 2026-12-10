@@ -4271,7 +4271,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 21,
     "days": 5,
@@ -4321,7 +4321,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-10",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-a7966a4239 ya retirada (largo t12 solo por estar dentro del rango overnight, sin gatillo)"
+    }
+   ]
   },
   {
    "id": "D-c7a4facb9c",
@@ -4338,7 +4345,7 @@
    "why": null,
    "registeredAt": 1796502000,
    "registeredIso": "2026-12-05T20:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 60,
     "days": 8,
@@ -4388,7 +4395,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-10",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-1cdf011645 (largo cripto con Asia inside y PO3); versión más floja de la misma tesis"
+    }
+   ]
   },
   {
    "id": "D-f191a52077",
@@ -4892,7 +4906,7 @@
    "why": null,
    "registeredAt": 1796511900,
    "registeredIso": "2026-12-05T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 32,
     "days": 5,
@@ -4942,7 +4956,14 @@
     "ambPct": 7.1,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-10",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto con KL MIXED justo cuando ZN marca un iFVG alcista; va contra su propia señal sin nivel ni gatillo"
+    }
+   ]
   },
   {
    "id": "D-718781f1a7",
@@ -5177,7 +5198,7 @@
    "why": null,
    "registeredAt": 1796587500,
    "registeredIso": "2026-12-06T20:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 40,
     "days": 8,
@@ -5227,7 +5248,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-10",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-1cdf011645 (largo cripto dentro del rango de ayer según fase PO3); e200 no aporta gatillo"
+    }
+   ]
   },
   {
    "id": "D-67601d63aa",
@@ -5739,7 +5767,7 @@
    "why": null,
    "registeredAt": 1796845800,
    "registeredIso": "2026-12-09T19:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 64,
     "days": 10,
@@ -5789,7 +5817,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-10",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto en cripto con vela alcista en mínimo nuevo del día; señales cruzadas sin nivel"
+    }
+   ]
   },
   {
    "id": "D-e43ed75b1d",
@@ -6199,6 +6234,135 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-693306b092",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "chop=trend",
+     "newx=lod"
+    ]
+   },
+   "source": "agente",
+   "why": "continuación en tendencia: mínimo nuevo del día con régimen trend; la ruptura del LOD sigue (exploración: asia=inside & chop=trend & newx=lod, E[R] 0.61 in-sample, n 42)",
+   "registeredAt": 1796938500,
+   "registeredIso": "2026-12-10T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 53,
+    "days": 6,
+    "win": 69.8,
+    "expR": 0.341,
+    "se": 0.123,
+    "lb": 0.218,
+    "pf": 2.15,
+    "ctrlExpR": -0.048,
+    "edgeVsCtrl": 0.389,
+    "tEdge": 3.21,
+    "p": 0.0119
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-f5286086f7",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "chop=trend",
+     "newx=hod"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: máximo nuevo del día con régimen trend; continuación de la ruptura del HOD",
+   "registeredAt": 1796938500,
+   "registeredIso": "2026-12-10T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 45,
+    "days": 9,
+    "win": 42.2,
+    "expR": -0.22,
+    "se": 0.145,
+    "lb": -0.365,
+    "pf": 0.63,
+    "ctrlExpR": -0.07,
+    "edgeVsCtrl": -0.149,
+    "tEdge": -1.04,
+    "p": 0.8355
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-d40a9fe668",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "sess=nyam",
+     "on=above",
+     "rev=sell"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo de D-81820f14e4: barrida del máximo overnight en NY AM confirmada por señal de venta de TDL REV: reversión de la toma de liquidez",
+   "registeredAt": 1796938500,
+   "registeredIso": "2026-12-10T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 1,
+    "win": 50.0,
+    "expR": -0.13,
+    "se": null,
+    "lb": null,
+    "pf": 0.76,
+    "ctrlExpR": -0.041,
+    "edgeVsCtrl": -0.09,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-5d26909e1a",
+   "rule": {
+    "scope": "GC",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "plan=SHORT",
+     "klEv=reject"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-11-10-gc-mecha-en-invalidacion-decide: la mecha en el nivel que se recupera no rompe la tesis; se mide ir con el plan corto tras rechazo de nivel KL",
+   "registeredAt": 1796938500,
+   "registeredIso": "2026-12-10T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 1,
+    "days": 1,
+    "win": 0.0,
+    "expR": -1.051,
+    "se": null,
+    "lb": null,
+    "pf": 0.0,
+    "ctrlExpR": 0.135,
+    "edgeVsCtrl": -1.187,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
    "history": []
   }
  ],
