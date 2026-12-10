@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-10",
-  "asOf": "2026-12-10T15:30:45.311Z",
+  "asOf": "2026-12-10T15:45:35.833Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 9,
+  "todayViolations": 12,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 7,
+    "used": 8,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -681.29,
-    "pnlR": -13.63,
+    "pnl": -586.76,
+    "pnlR": -11.74,
     "maxLossStreak": 2
   },
   "offZone": {
     "count": 2,
     "pnl": -309.92,
-    "ofTrades": 7
+    "ofTrades": 8
   },
   "cortexCtx": {
-    "n": 8,
+    "n": 9,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 8
+      "MANIPULATION": 8,
+      "EXPANSION": 1
     },
     "smtAgainst": 0
   },
@@ -70,8 +71,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1796916265357,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1796917218823,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -262,9 +269,7 @@
         "smt": 0,
         "read": "DOWN LNL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh74xswb3jkpdrdr408jxac9zd8ktzj9",
       "name": "Select 10K Challenge",
@@ -272,10 +277,16 @@
       "side": "short",
       "size": 4,
       "entry": 26490.5,
+      "exit": 26465.3784375,
+      "pnl": 94.53,
+      "r": 1.89,
       "openedAt": 1796916265357,
-      "hadStop": false,
+      "closedAt": 1796917218823,
       "flags": [
-        "NO_STOP"
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
       ],
       "distZone": 0,
       "cortex": {
@@ -284,6 +295,29 @@
         "loc": null,
         "smt": 0,
         "read": "RANGE"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh74xswb3jkpdrdr408jxac9zd8ktzj9",
+      "name": "Select 10K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 4,
+      "entry": 26466.243025,
+      "openedAt": 1796917218823,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 4,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": null,
+        "smt": 0,
+        "read": "DOWN LNL"
       }
     }
   ],
