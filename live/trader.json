@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-10",
-  "asOf": "2026-12-10T17:00:46.923Z",
-  "state": "TILT",
+  "asOf": "2026-12-10T17:15:36.336Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 18,
+  "todayViolations": 20,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 12,
+    "used": 13,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 149.08,
-    "pnlR": 2.98,
-    "maxLossStreak": 2
+    "pnl": 77.7,
+    "pnlR": 1.55,
+    "maxLossStreak": 3
   },
   "offZone": {
     "count": 3,
     "pnl": -392.56,
-    "ofTrades": 12
+    "ofTrades": 13
   },
   "cortexCtx": {
     "n": 13,
@@ -83,10 +83,10 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1796921442857,
+      "rule": "R1",
+      "at": 1796921909139,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -372,7 +372,8 @@
       "openedAt": 1796921442857,
       "closedAt": 1796921583674,
       "flags": [
-        "OVER_MAX_TRADES"
+        "OVER_MAX_TRADES",
+        "NO_STOP"
       ],
       "distZone": 13,
       "cortex": {
@@ -408,31 +409,34 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh75zt4x3jrnrsx31rtkg1k2y58ktpxc",
       "name": "Funded 10K",
       "sym": "NQ",
       "side": "short",
-      "size": 3.0406,
-      "entry": 26259.83189503,
-      "openedAt": 1796921442857,
-      "hadStop": false,
+      "size": 2,
+      "entry": 26302.925,
+      "exit": 26337.3,
+      "pnl": -71.38,
+      "r": -1.43,
+      "openedAt": 1796921909139,
+      "closedAt": 1796922089083,
       "flags": [
-        "NO_STOP"
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
       ],
-      "distZone": 13,
+      "distZone": 7,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
         "loc": null,
         "smt": 0,
-        "read": "DOWN "
+        "read": "RANGE"
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-09",
