@@ -1,0 +1,286 @@
+{
+  "schema": "crypto-plan-1",
+  "runType": "crypto-close",
+  "builtAt": "2026-12-10T00:27:37Z",
+  "date": "2026-12-10",
+  "slot": "close",
+  "validUntil": "2026-12-10T14:45:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 12,
+    "stale": [],
+    "missing": [
+      "live/shock.json (no existe en el bus, no aplica ventana de shock)"
+    ],
+    "notes": [
+      "CPI de EE.UU. manana 07:30 CT (13:30 UTC) cae DENTRO de la ventana de esta corrida (validUntil 14:45 UTC): newsRisk ALTA y riskWindow 13:15-14:00 UTC, nada de GO en esa ventana.",
+      "FOMC de ayer (19:00 UTC, declaracion y conferencia) ya se resolvio y el mercado lo absorbio (ether y bitcoin devolvieron parte de la subida): no abre una ventana de riesgo nueva, solo contexto de fondo.",
+      "Hueco del CME no aplica esta corrida: cmeCloseDate es martes 2026-12-08 (gapPct 4.84%), la regla solo corre de viernes noche a lunes; hoy es miercoles a jueves UTC.",
+      "live/edge.json no trae segmentos propios de cripto (solo setups de scalp de futuros 1m-29m, fase shadow): el cruce opcional de la seccion 2c no aplica hoy, se deja fuera del veredicto.",
+      "Conviccion baja en los dos simbolos por multiples priores de state/crypto-state.json con n>=8 y worked/n<0.4 que coinciden con el contexto de hoy: ETHUSDT 27/110=24.5%, BTCUSDT 22/94=23.4%, fondeo cargado de cortos de ETH (la clave de fondeo es siempre de ETH) 19/93=20.4%, miedo extremo 48/190=25.3%, DVOL bajando 11/57=19.3%, sin hueco de CME 42/155=27.1%, checklist de tendencia en contra 11/60=18.3%.",
+      "El sesgo diario del indicador (orb.biasDir) viene corto en los dos simbolos, pero el marco de 1h/4h y el checklist de tendencia confirman largo reducido, y las ultimas 24h reales son +5% en los dos: lectura mixta, no es un sesgo limpio hoy."
+    ]
+  },
+  "summary": {
+    "es": "ETH (1,505.58) y BTC (50,183.73) abren el dia cripto metidos otra vez en su propia zona de equilibrio (NOTRADE del indicador en los dos), tras subir con fuerza en las ultimas 24h (ETH +5.18%, BTC +5.81%) tapado de fondeo negativo (cortos cargados en los dos) e interes abierto subiendo: el squeeze de cortos sigue vivo, con compra nueva real detras, no solo cierres. El sesgo diario del indicador de respaldo lee corto en los dos, pero el checklist de tendencia confirma largo reducido con el marco de 1h y 4h alineados al alza: lectura mixta, no hay sesgo limpio. La unica zona con algo de confluencia en los dos (el techo denso de VAH mas el maximo de ayer, confluencia 5) queda en B, por debajo del piso de 6 que exige una A+ del metodo, y ademas va en contra del checklist de tendencia confirmado (ese lado paga solo 18.3%, n=60). Miedo extremo (5/100) y DVOL alto pero bajando en los dos. Sin GO en ninguna de las dos: la conviccion queda baja porque la mayoria de los contextos de hoy (miedo extremo, DVOL bajando, fondeo cargado de cortos, checklist en contra, y el historial propio de cada moneda) vienen fallando por debajo de 40% de acierto con muestra de sobra. El CPI de EE.UU. de manana 07:30 CT si cae dentro de esta ventana: nada de tamano de swing entre 13:15 y 14:00 UTC.",
+    "en": "ETH ($1,505.58) and BTC ($50,183.73) open the crypto day sitting inside their own equilibrium zone again (the indicator reads NOTRADE on both), after a strong 24h rally (ETH +5.18%, BTC +5.81%) covered by negative funding (shorts crowded on both) and rising open interest: the short squeeze is still alive, backed by real new buying, not just closes. The backbone indicator's daily bias reads short on both, but the trend checklist confirms long at reduced size with the 1h and 4h frames aligned higher: a mixed read, no clean bias today. The only zone with real confluence on either coin (the dense VAH ceiling plus yesterday's high, confluence 5) stays graded B, short of the 6-point floor a method A+ needs, and on top of that it runs against the confirmed trend checklist (that losing side only pays 18.3%, n=60). Extreme fear (5/100) and high-but-falling DVOL on both. No GO on either coin: conviction stays low because most of today's contexts (extreme fear, falling DVOL, shorts-crowded funding, the checklist's losing side, and each coin's own track record) have been missing below a 40% hit rate with plenty of sample. Tomorrow's US CPI (7:30am CT) does fall inside this window: no swing size between 13:15 and 14:00 UTC."
+  },
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "Vigilar el techo denso en 1,537.99-1,541.74 (VAH de ayer + maximo de ayer) para una venta: solo gatillo con barrida de 1,541.74 y cierre 5m de vuelta bajo 1,537.99. Grado B (confluencia 5, debajo del piso de 6, y en contra del checklist que paga 18.3%), asi que es vigilancia tactica, no una reversion de tendencia; el fondeo de cortos cargados mas el interes abierto subiendo deja riesgo real de que rompa en vez de rechazar.",
+      "en": "Watch the dense ceiling at $1,537.99-$1,541.74 (yesterday's VAH plus yesterday's high) for a short: only on a trigger, a sweep of $1,541.74 with a 5m close back below $1,537.99. Graded B (confluence 5, short of the 6-point floor, and against a checklist that pays 18.3%), so it's tactical watch-only, not a trend reversal; crowded-short funding plus rising open interest leaves real risk it breaks instead of rejecting."
+    }
+  },
+  "riskWindow": {
+    "from": "2026-12-10T13:15:00Z",
+    "to": "2026-12-10T14:00:00Z",
+    "why": {
+      "es": "CPI de EE.UU. (datos m/m y a/a) manana 07:30 CT / 13:30 UTC: evento de alto impacto en USD dentro de la ventana de esta corrida. Nada de GO entre 13:15 y 14:00 UTC.",
+      "en": "US CPI (m/m and y/y) tomorrow 7:30am CT / 13:30 UTC: high-impact USD event inside this run's window. No GO between 13:15 and 14:00 UTC."
+    }
+  },
+  "cryptoContext": {
+    "risk": "MEDIO",
+    "deriv": {
+      "es": "Fondeo de ETH cargado de cortos (-0.0048% por 8h) con interes abierto subiendo (+4.17% en 24h): el repunte trae compra nueva, no solo cierres de cortos. Fondeo de BTC igual, cargado de cortos (-0.0041% por 8h) con interes abierto subiendo aun mas (+6.28% en 24h). Cuentas largas/cortas sin sobrecarga en ninguna de las dos: ETH 2.22 a 1, BTC 1.47 a 1 (los dos por debajo del corte de 3 a 1).",
+      "en": "ETH funding is shorts-crowded (-0.0048% per 8h) with open interest rising (+4.17% in 24h): the rally is bringing new buying, not just short covering. BTC funding is the same, shorts-crowded (-0.0041% per 8h) with open interest rising even more (+6.28% in 24h). Long/short accounts aren't crowded on either: ETH 2.22 to 1, BTC 1.47 to 1 (both under the 3-to-1 cut)."
+    },
+    "dvol": 73.53,
+    "fearGreed": 5,
+    "cmeGap": null,
+    "ethBtc24hPct": -0.69,
+    "drivers": [
+      {
+        "theme": "fed",
+        "headline": "Bitcoin, ether walk back gains as Fed raises rates despite Trump demands for cuts",
+        "source": "The Block",
+        "ageH": 3.9,
+        "note": {
+          "es": "la Fed subio tasas ayer y cripto devolvio parte de la subida: hecho ya absorbido por el precio, no abre riesgo nuevo por si solo.",
+          "en": "the Fed raised rates yesterday and crypto gave back part of the rally: a fact already absorbed by price, doesn't open new risk on its own."
+        }
+      },
+      {
+        "theme": "regulation",
+        "headline": "Lummis says US regulators could use stalled CLARITY Act as regulatory blueprint",
+        "source": "Cointelegraph",
+        "ageH": 3.3,
+        "note": {
+          "es": "propuesta politica (aun no es ley), contexto de fondo regulatorio, no mueve precio por si sola.",
+          "en": "a policy proposal (not law yet), regulatory background context, doesn't move price on its own."
+        }
+      }
+    ],
+    "note": {
+      "es": "Riesgo MEDIO: CPI de EE.UU. manana 07:30 CT si cae dentro de esta ventana (riskWindow arriba), miedo extremo (5/100) y DVOL todavia alto (73.53) aunque bajando 6.5% en 24h, sin un shock fresco que fuerce ALTO. Hueco de CME no aplica (cierre de martes, la regla solo corre de viernes noche a lunes).",
+      "en": "Risk MEDIUM: tomorrow's US CPI does fall inside this window (riskWindow above), extreme fear (5/100) and DVOL still high (73.53) though down 6.5% in 24h, with no fresh shock forcing HIGH. CME gap doesn't apply (Tuesday's close, the rule only runs Friday night through Monday)."
+    }
+  },
+  "personal": {
+    "patternId": "se-me-escapa",
+    "note": {
+      "es": "ETH y BTC ya subieron 5%+ en 24h sin una zona real a tiro: no perseguir el movimiento que ya paso, esperar el gatillo del techo B o quedarse fuera.",
+      "en": "ETH and BTC already rallied 5%+ in 24h without a real zone in reach: don't chase the move that already happened, wait for the B-grade ceiling's trigger or stay out."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {
+    "ETHUSDT": {
+      "price": 1505.58,
+      "biasDay": "SHORT",
+      "biasSession": "LONG",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "LONG",
+        "pct": 5.18
+      },
+      "regime": "NEUTRAL",
+      "tcl": {
+        "v": 1,
+        "flip": 1486.0
+      },
+      "context": {
+        "es": "Precio dentro de su propia zona de equilibrio (1,446.32-1,510.60 del indicador) y dentro del bolsillo dorado corto (1,488.61-1,511.97), practicamente sobre el POC de ayer (1,510.68) y el VWAP (1,506.73). Checklist de tendencia confirmado largo reducido con 1h y 4h alcistas, pero el indicador de respaldo lee el dia corto: lectura mixta. Ya subio 5.18% en 24h con interes abierto subiendo (compra nueva real), asi que el techo de VAH/maximo de ayer (1,537.99-1,541.74) es la zona a vigilar, no una continuacion ciega.",
+        "en": "Price sits inside its own equilibrium zone ($1,446.32-$1,510.60 per the indicator) and inside the short golden pocket ($1,488.61-$1,511.97), basically on top of yesterday's POC ($1,510.68) and the VWAP ($1,506.73). Trend checklist confirmed long at reduced size with the 1h and 4h bullish, but the backbone indicator reads the day short: a mixed read. It already rallied 5.18% in 24h with open interest rising (real new buying), so the VAH/yesterday's-high ceiling ($1,537.99-$1,541.74) is the zone to watch, not a blind continuation."
+      },
+      "levels": {
+        "vah": 1537.99,
+        "poc": 1510.68,
+        "val": 1446.24,
+        "pdh": 1541.74,
+        "pdl": 1402.65,
+        "dayOpen": 1510.13,
+        "vwap": 1506.73,
+        "pwh": 1726.0,
+        "pwl": 1243.2
+      },
+      "zones": [
+        {
+          "range": [
+            1537.99,
+            1541.74
+          ],
+          "dir": "SHORT",
+          "type": "fade_vah",
+          "confluence": 5,
+          "grade": "B",
+          "tcl": "contra",
+          "vs24h": "against",
+          "why": {
+            "es": "VAH de ayer (1,537.99) mas maximo de ayer (1,541.74, practicamente el mismo nivel) mas contexto de sesion de Asia (fade de extremos) mas en contra de las ultimas 24h (score 5). Grado B, no A+: el score (5) no llega al piso de 6 que exige el metodo para A+, y ademas va en contra del checklist de tendencia confirmado largo (ese lado paga 18.3%, n=60).",
+            "en": "Yesterday's VAH ($1,537.99) plus yesterday's high ($1,541.74, essentially the same level) plus the Asia-session context (fade the extremes) plus against the last 24h (score 5). Grade B, not A+: the score (5) falls short of the method's 6-point floor for A+, and on top of that it runs against the confirmed long trend checklist (that losing side pays 18.3%, n=60)."
+          },
+          "play": {
+            "trigger": {
+              "es": "Barrida de 1,541.74 (maximo de ayer) y cierre 5m de vuelta bajo 1,537.99 (VAH de ayer).",
+              "en": "Sweep of $1,541.74 (yesterday's high) with a 5m close back below $1,537.99 (yesterday's VAH)."
+            },
+            "stop": 1545.5,
+            "tp1": 1528.5,
+            "tp2": 1510.68,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "riesgo $50 maximo, stop a ~$8.50: ~5.9 ETH (~$9.0k nocional), dentro del tope de $50k.",
+              "en": "max $50 risk, ~$8.50 stop: ~5.9 ETH (~$9.0k notional), inside the $50k cap."
+            }
+          }
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "WAIT: la unica zona con algo de confluencia (techo 1,537.99-1,541.74) queda en B, no en A+ (score 5, debajo del piso de 6) y ademas va en contra del checklist de tendencia confirmado largo (18.3%, n=60). Conviccion baja: ETHUSDT propio (27/110=24.5%), fondeo cargado de cortos (19/93=20.4%), miedo extremo (48/190=25.3%) y DVOL bajando (11/57=19.3%) vienen fallando por debajo de 40% con muestra de sobra. Precio todavia sin tocar el borde.",
+          "en": "WAIT: the only zone with real confluence (the $1,537.99-$1,541.74 ceiling) grades B, not A+ (score 5, short of the 6-point floor) and also runs against the confirmed long trend checklist (18.3%, n=60). Conviction low: ETH's own track record (27/110=24.5%), shorts-crowded funding (19/93=20.4%), extreme fear (48/190=25.3%) and falling DVOL (11/57=19.3%) have been missing below a 40% hit rate with plenty of sample. Price hasn't tagged the edge yet."
+        }
+      },
+      "counterCase": {
+        "es": "Fondeo cargado de cortos mas interes abierto subiendo con el precio es la receta de un squeeze: si rompe limpio sobre 1,541.74 con el interes abierto siguiendo al alza, el techo se cancela y sigue el squeeze, no el rechazo. El bono de +1 por fondeo cargado de cortos (regla 1b) no aplica aqui porque esta zona es corta, no un rebote largo con barrida. Miedo extremo (5/100) sin caida fresca (igual que ayer): no es panico nuevo, es el mismo extremo de dias.",
+        "en": "Shorts-crowded funding plus rising open interest while price climbs is the recipe for a squeeze: a clean break above $1,541.74 with open interest still rising cancels the ceiling and keeps the squeeze running instead of a rejection. The +1 shorts-crowded bonus (rule 1b) doesn't apply here since this zone is short, not a long bounce off a sweep. Extreme fear (5/100) with no fresh drop (same as yesterday): not a new panic, the same multi-day extreme."
+      },
+      "predictions": [
+        {
+          "id": "ETH-1",
+          "kind": "level",
+          "text": {
+            "es": "ETH toca 1,537.99-1,541.74 antes de cerrar una vela de 5m bajo 1,477.48 (minimo del balance inicial de hoy)",
+            "en": "ETH tags $1,537.99-$1,541.74 before a 5m close below $1,477.48 (today's initial-balance low)"
+          },
+          "resolveAt": "2026-12-10T14:45:00Z"
+        },
+        {
+          "id": "ETH-2",
+          "kind": "range",
+          "text": {
+            "es": "el dia cripto cierra dentro de 1,402.65-1,541.74 (entre el minimo y el maximo de ayer)",
+            "en": "the crypto day closes inside $1,402.65-$1,541.74 (between yesterday's low and high)"
+          },
+          "resolveAt": "2026-12-10T14:45:00Z"
+        }
+      ]
+    },
+    "BTCUSDT": {
+      "price": 50183.73,
+      "biasDay": "SHORT",
+      "biasSession": "LONG",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "LONG",
+        "pct": 5.81
+      },
+      "regime": "NEUTRAL",
+      "tcl": {
+        "v": 1,
+        "flip": 49569.78
+      },
+      "context": {
+        "es": "Precio dentro de su propia zona de equilibrio (49,641.54-51,059.71 del indicador), por debajo del bolsillo dorado corto (49,469.25-50,186.55) que casi toca. Checklist de tendencia confirmado largo reducido con 1h y 4h alcistas, pero el indicador de respaldo lee el dia corto: lectura mixta, igual que ETH. Ya subio 5.81% en 24h con interes abierto subiendo (+6.28%, compra nueva real), asi que el techo de VAH/maximo de ayer (51,059.79-51,100.24) es la zona a vigilar.",
+        "en": "Price sits inside its own equilibrium zone ($49,641.54-$51,059.71 per the indicator), just below the short golden pocket ($49,469.25-$50,186.55) it's nearly tagging. Trend checklist confirmed long at reduced size with the 1h and 4h bullish, but the backbone indicator reads the day short: a mixed read, same as ETH. It already rallied 5.81% in 24h with open interest rising (+6.28%, real new buying), so the VAH/yesterday's-high ceiling ($51,059.79-$51,100.24) is the zone to watch."
+      },
+      "levels": {
+        "vah": 51059.79,
+        "poc": 49641.46,
+        "val": 48707.44,
+        "pdh": 51100.24,
+        "pdl": 46830.64,
+        "dayOpen": 50431.94,
+        "vwap": 50230.54,
+        "pwh": 61500.0,
+        "pwl": 40832.87
+      },
+      "zones": [
+        {
+          "range": [
+            51059.79,
+            51100.24
+          ],
+          "dir": "SHORT",
+          "type": "fade_vah",
+          "confluence": 5,
+          "grade": "B",
+          "tcl": "contra",
+          "vs24h": "against",
+          "why": {
+            "es": "VAH de ayer (51,059.79) mas maximo de ayer (51,100.24, practicamente el mismo nivel) mas contexto de sesion de Asia (fade de extremos) mas en contra de las ultimas 24h (score 5). Grado B, no A+: el score (5) no llega al piso de 6, y ademas va en contra del checklist de tendencia confirmado largo (18.3%, n=60).",
+            "en": "Yesterday's VAH ($51,059.79) plus yesterday's high ($51,100.24, essentially the same level) plus the Asia-session context (fade the extremes) plus against the last 24h (score 5). Grade B, not A+: the score (5) falls short of the 6-point floor, and it also runs against the confirmed long trend checklist (18.3%, n=60)."
+          },
+          "play": {
+            "trigger": {
+              "es": "Barrida de 51,100.24 (maximo de ayer) y cierre 5m de vuelta bajo 51,059.79 (VAH de ayer).",
+              "en": "Sweep of $51,100.24 (yesterday's high) with a 5m close back below $51,059.79 (yesterday's VAH)."
+            },
+            "stop": 51190.0,
+            "tp1": 50928.0,
+            "tp2": 49641.46,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "riesgo $50 maximo, stop a ~$131: ~0.38 BTC (~$19.5k nocional), dentro del tope de $50k.",
+              "en": "max $50 risk, ~$131 stop: ~0.38 BTC (~$19.5k notional), inside the $50k cap."
+            }
+          }
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "WAIT: la unica zona con algo de confluencia (techo 51,059.79-51,100.24) queda en B, no en A+ (score 5, debajo del piso de 6) y ademas va en contra del checklist de tendencia confirmado largo (18.3%, n=60). Conviccion baja: BTCUSDT propio (22/94=23.4%), fondeo cargado de cortos (19/93=20.4%), miedo extremo (48/190=25.3%) y DVOL bajando (11/57=19.3%) vienen fallando por debajo de 40% con muestra de sobra. Precio todavia a 40 puntos sin tocar el borde.",
+          "en": "WAIT: the only zone with real confluence (the $51,059.79-$51,100.24 ceiling) grades B, not A+ (score 5, short of the 6-point floor) and also runs against the confirmed long trend checklist (18.3%, n=60). Conviction low: BTC's own track record (22/94=23.4%), shorts-crowded funding (19/93=20.4%), extreme fear (48/190=25.3%) and falling DVOL (11/57=19.3%) have been missing below a 40% hit rate with plenty of sample. Price is still 40 points short of tagging the edge."
+        }
+      },
+      "counterCase": {
+        "es": "Fondeo cargado de cortos mas interes abierto subiendo (+6.28%) con el precio es la receta de un squeeze: si rompe limpio sobre 51,100.24 con el interes abierto siguiendo al alza, el techo se cancela y sigue el squeeze. El bono de +1 por fondeo cargado de cortos (regla 1b) no aplica aqui porque esta zona es corta. BTC viene un poco mas debil que ETH en 24h (cruce ETH/BTC -0.69%, por debajo del -1% que restaria conviccion de verdad a ETH).",
+        "en": "Shorts-crowded funding plus rising open interest (+6.28%) while price climbs is the recipe for a squeeze: a clean break above $51,100.24 with open interest still rising cancels the ceiling and keeps the squeeze running. The +1 shorts-crowded bonus (rule 1b) doesn't apply here since this zone is short. BTC is running a touch stronger than ETH on the 24h (ETH/BTC cross -0.69%, short of the -1% that would really dent ETH's conviction)."
+      },
+      "predictions": [
+        {
+          "id": "BTC-1",
+          "kind": "level",
+          "text": {
+            "es": "BTC toca 51,059.79-51,100.24 antes de cerrar una vela de 5m bajo 49,557.65 (minimo del balance inicial de hoy)",
+            "en": "BTC tags $51,059.79-$51,100.24 before a 5m close below $49,557.65 (today's initial-balance low)"
+          },
+          "resolveAt": "2026-12-10T14:45:00Z"
+        },
+        {
+          "id": "BTC-2",
+          "kind": "direction",
+          "text": {
+            "es": "el interes abierto de BTC sigue subiendo mientras el precio no cierra una vela de 5m bajo el VWAP 50,230.54 (el repunte con comprador nuevo se mantiene)",
+            "en": "BTC open interest keeps rising while price holds a 5m close above the VWAP $50,230.54 (the rally with new buying holds up)"
+          },
+          "resolveAt": "2026-12-10T14:45:00Z"
+        }
+      ]
+    }
+  },
+  "graded": {
+    "plan": "2026-12-09",
+    "line": {
+      "es": "2026-12-09 (close y ny): zonas 2/2 decididas (la venta B de ETH en bolsillo dorado/apertura funciono 0.78R; la venta B de BTC en bolsillo dorado funciono 0.08R; las dos repeticiones de la ny nunca se tocaron). Predicciones de texto 4/8 (contadas por cada aparicion en close y ny): los dos toques de zona citados (ETH-1, BTC-1) acertaron antes de romper su piso; los dos cierres de rango citados (ETH-2) y la lectura de interes abierto cayendo sin romper 47,744.93 (BTC-2) fallaron, las dos monedas terminaron el dia muy por encima de lo previsto (+5% en 24h). El sesgo SHORT de ETH de la corrida del close fallo (+79.88pts), el de la ny acerto (-13.32pts).",
+      "en": "2026-12-09 (close and ny): zones 2/2 decided (ETH's B-grade sell at the golden pocket/day open worked 0.78R; BTC's B-grade sell at the golden pocket worked 0.08R; both ny repeats never got touched). Text predictions 4/8 (counted per appearance in close and ny): both cited zone touches (ETH-1, BTC-1) hit before breaking their floor; both the cited closing range (ETH-2) and the open-interest-falling-without-breaking-$47,744.93 read (BTC-2) missed, as both coins ended the day well above what was expected (+5% in 24h). The close run's ETH SHORT bias call missed (+79.88pts), the ny run's hit (-13.32pts)."
+    }
+  },
+  "updated": null
+}
