@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-11",
-  "asOf": "2026-12-11T14:30:44.157Z",
-  "state": "OK",
+  "asOf": "2026-12-11T14:45:36.405Z",
+  "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 0,
+  "todayViolations": 1,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 2,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -105.29,
-    "pnlR": -2.11,
-    "maxLossStreak": 1
+    "pnl": -294.39,
+    "pnlR": -5.89,
+    "maxLossStreak": 2
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 1
+    "ofTrades": 2
   },
   "cortexCtx": {
     "n": 2,
@@ -44,7 +44,14 @@
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
+  "openFlags": [
+    {
+      "rule": "R1",
+      "at": 1796999437337,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    }
+  ],
   "todayTrades": [
     {
       "acct": "jh70n372mf7h3cptpbgzhnkp7s8kw3a1",
@@ -67,29 +74,33 @@
         "smt": 0,
         "read": "UP PPOC"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh70n372mf7h3cptpbgzhnkp7s8kw3a1",
       "name": "Select 10K Challenge",
       "sym": "NQ",
-      "side": "short",
-      "size": 3,
-      "entry": 26035.41811667,
-      "openedAt": 1796999318297,
-      "hadStop": true,
-      "flags": [],
+      "side": "long",
+      "size": 4,
+      "entry": 26072.2716025,
+      "exit": 26026.3,
+      "pnl": -189.1,
+      "r": -3.78,
+      "openedAt": 1796999437337,
+      "closedAt": 1796999543004,
+      "flags": [
+        "R1_REVENGE"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
         "loc": null,
         "smt": 0,
-        "read": "UP PPOC"
+        "read": "RANGE"
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-10",
