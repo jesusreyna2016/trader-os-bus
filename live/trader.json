@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-13",
-  "asOf": "2026-12-13T18:15:38.698Z",
+  "asOf": "2026-12-13T18:30:55.308Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 10,
+  "todayViolations": 12,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 8,
+    "used": 9,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1323.56,
-    "pnlR": -26.47,
+    "pnl": -2919.69,
+    "pnlR": -58.39,
     "maxLossStreak": 4
   },
   "offZone": {
-    "count": 2,
-    "pnl": -559.83,
-    "ofTrades": 8
+    "count": 1,
+    "pnl": -338.84,
+    "ofTrades": 9
   },
   "cortexCtx": {
     "n": 9,
@@ -71,16 +71,10 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1797182507961,
       "sym": "BTC",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "zona",
-      "at": 1797132094941,
-      "sym": "BTC",
-      "note": "entrada en tierra de nadie (85 pts al nivel mas cercano)"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -151,10 +145,9 @@
       "openedAt": 1797132094941,
       "closedAt": 1797132717434,
       "flags": [
-        "DAY_STOP_HIT",
-        "NO_ZONE"
+        "DAY_STOP_HIT"
       ],
-      "distZone": 85,
+      "distZone": 65,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -290,9 +283,7 @@
         "smt": 0,
         "read": "DOWN DO"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7efjp7k08mj2xfta8qc47fv18m0hxv",
       "name": "Select 50K Challenge",
@@ -300,10 +291,16 @@
       "side": "short",
       "size": 5,
       "entry": 47788.862,
+      "exit": 48098.2,
+      "pnl": -1596.13,
+      "r": -31.92,
       "openedAt": 1797182507961,
-      "hadStop": false,
+      "closedAt": 1797186207388,
       "flags": [
-        "NO_STOP"
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
       ],
       "distZone": 0,
       "cortex": {
@@ -315,6 +312,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-10",
