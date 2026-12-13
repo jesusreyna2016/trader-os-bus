@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-13",
-  "asOf": "2026-12-13T04:30:48.602Z",
+  "asOf": "2026-12-13T04:45:37.128Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 2,
+  "todayViolations": 4,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,31 +16,31 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 3,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -692.64,
-    "pnlR": -13.85,
-    "maxLossStreak": 3
+    "pnl": -727.91,
+    "pnlR": -14.56,
+    "maxLossStreak": 4
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 3
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 4,
+    "n": 5,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
-      "MANIPULATION": 4
+      "MANIPULATION": 5
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 1,
-    "total": 312,
-    "ok": 1,
+    "scanned": 2,
+    "total": 313,
+    "ok": 2,
     "failed": [],
     "partial": false
   },
@@ -50,6 +50,18 @@
       "at": 1797129435025,
       "sym": "ETH",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797133038631,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797136484142,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
     }
   ],
   "todayTrades": [
@@ -124,9 +136,7 @@
         "smt": 0,
         "read": "UP PDH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh74s0wth0b3gec552v5c1msvx8ky8fc",
       "name": "Elite 3% DLL 25K Challenge",
@@ -134,9 +144,15 @@
       "side": "short",
       "size": 1,
       "entry": 48003.1351,
+      "exit": 48009,
+      "pnl": -35.27,
+      "r": -0.71,
       "openedAt": 1797133038631,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1797136359711,
+      "flags": [
+        "R1_REVENGE",
+        "DAY_STOP_HIT"
+      ],
       "distZone": 3,
       "cortex": {
         "phase": "MANIPULATION",
@@ -144,6 +160,29 @@
         "loc": null,
         "smt": 0,
         "read": "UP PDH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7efjp7k08mj2xfta8qc47fv18m0hxv",
+      "name": "Select 50K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 1,
+      "entry": 47990.45,
+      "openedAt": 1797136484142,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": null,
+        "smt": 0,
+        "read": "RANGE"
       }
     }
   ],
