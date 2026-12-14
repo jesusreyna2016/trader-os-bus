@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-14",
-  "asOf": "2026-12-14T19:31:06.285Z",
+  "asOf": "2026-12-14T19:45:42.002Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 72,
+  "todayViolations": 76,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 44,
+    "used": 47,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 1207.01,
-    "pnlR": 24.14,
+    "pnl": 1054.81,
+    "pnlR": 21.1,
     "maxLossStreak": 7
   },
   "offZone": {
-    "count": 5,
-    "pnl": 130.48,
-    "ofTrades": 44
+    "count": 6,
+    "pnl": 69.25,
+    "ofTrades": 47
   },
   "cortexCtx": {
-    "n": 44,
-    "atLevel": 6,
-    "noMansLand": 14,
+    "n": 46,
+    "atLevel": 7,
+    "noMansLand": 15,
     "byPhase": {
       "DISTRIBUTION": 2,
-      "ACCUMULATION": 6,
+      "ACCUMULATION": 7,
       "MANIPULATION": 23,
-      "EXPANSION": 13
+      "EXPANSION": 14
     },
     "smtAgainst": 1
   },
@@ -211,6 +211,12 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1797277077583,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1797268767098,
       "sym": "NQ",
@@ -239,6 +245,12 @@
       "at": 1797272454147,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (44 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797276843529,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (19 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -656,7 +668,7 @@
       "flags": [
         "OVER_MAX_TRADES"
       ],
-      "distZone": 17,
+      "distZone": 6,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -680,7 +692,7 @@
       "flags": [
         "OVER_MAX_TRADES"
       ],
-      "distZone": 0,
+      "distZone": 8,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -1023,7 +1035,7 @@
         "R1_REVENGE",
         "OVER_MAX_TRADES"
       ],
-      "distZone": 15,
+      "distZone": 10,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -1100,7 +1112,7 @@
         "OVER_MAX_TRADES",
         "NO_STOP"
       ],
-      "distZone": 5,
+      "distZone": 7,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -1336,9 +1348,7 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cje9pbjet2ehwrege3xb8w98m2fvm",
       "name": "Elite 3% DLL 25K Challenge",
@@ -1346,10 +1356,15 @@
       "side": "short",
       "size": 3,
       "entry": 26230.16666667,
+      "exit": 26202.3,
+      "pnl": 79.18,
+      "r": 1.58,
       "openedAt": 1797273627349,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 7,
+      "closedAt": 1797276843529,
+      "flags": [
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 9,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -1357,8 +1372,59 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh7cje9pbjet2ehwrege3xb8w98m2fvm",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 3,
+      "entry": 26202.3,
+      "exit": 26183.2,
+      "pnl": -61.23,
+      "r": -1.22,
+      "openedAt": 1797276843529,
+      "closedAt": 1797277077583,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
+      ],
+      "distZone": 19,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PVAL"
+      }
+    },
+    {
+      "acct": "jh7cje9pbjet2ehwrege3xb8w98m2fvm",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 5,
+      "entry": 26182.883158,
+      "exit": 26215.603488,
+      "pnl": -170.15,
+      "r": -3.4,
+      "openedAt": 1797277077583,
+      "closedAt": 1797277294858,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 5,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_DOWN",
+        "loc": "FVG▲",
+        "smt": 0,
+        "read": "DOWN PVAL"
+      }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-10",
