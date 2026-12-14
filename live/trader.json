@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-14",
-  "asOf": "2026-12-14T16:15:41.104Z",
+  "asOf": "2026-12-14T16:30:54.119Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 35,
+  "todayViolations": 38,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 24,
+    "used": 25,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 566.64,
-    "pnlR": 11.33,
+    "pnl": 1520.34,
+    "pnlR": 30.41,
     "maxLossStreak": 7
   },
   "offZone": {
     "count": 3,
     "pnl": 361.55,
-    "ofTrades": 24
+    "ofTrades": 25
   },
   "cortexCtx": {
-    "n": 24,
-    "atLevel": 0,
+    "n": 25,
+    "atLevel": 1,
     "noMansLand": 0,
     "byPhase": {
       "DISTRIBUTION": 1,
       "ACCUMULATION": 5,
-      "MANIPULATION": 12,
+      "MANIPULATION": 13,
       "EXPANSION": 6
     },
     "smtAgainst": 0
@@ -119,6 +119,18 @@
       "at": 1797258738099,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797260606132,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797265302174,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -735,6 +747,31 @@
         "smt": 0,
         "read": "UP PWH"
       }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 22.2223,
+      "entry": 26559.85589736,
+      "exit": 26515.56029888,
+      "pnl": 953.7,
+      "r": 19.07,
+      "openedAt": 1797260606132,
+      "closedAt": 1797264967513,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PWH"
+      }
     }
   ],
   "openPositions": [
@@ -743,18 +780,20 @@
       "name": "Funded 25K",
       "sym": "NQ",
       "side": "short",
-      "size": 22.2223,
-      "entry": 26559.85589736,
-      "openedAt": 1797260606132,
-      "hadStop": true,
-      "flags": [],
+      "size": 4,
+      "entry": 26520.3764825,
+      "openedAt": 1797265302174,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
-        "phase": "EXPANSION",
-        "regime": "TREND_UP",
-        "loc": null,
-        "smt": 0,
-        "read": "UP PWH"
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "LNH",
+        "smt": -1,
+        "read": "RANGE"
       }
     }
   ],
