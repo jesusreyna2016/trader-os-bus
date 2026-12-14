@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-14",
-  "asOf": "2026-12-14T15:01:12.071Z",
+  "asOf": "2026-12-14T15:15:41.476Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 34,
+  "todayViolations": 36,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 23,
+    "used": 24,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 571.99,
-    "pnlR": 11.44,
+    "pnl": 566.64,
+    "pnlR": 11.33,
     "maxLossStreak": 7
   },
   "offZone": {
-    "count": 2,
-    "pnl": 366.9,
-    "ofTrades": 23
+    "count": 3,
+    "pnl": 361.55,
+    "ofTrades": 24
   },
   "cortexCtx": {
-    "n": 23,
+    "n": 24,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "DISTRIBUTION": 1,
       "ACCUMULATION": 5,
       "MANIPULATION": 12,
-      "EXPANSION": 5
+      "EXPANSION": 6
     },
     "smtAgainst": 0
   },
@@ -121,6 +121,12 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1797260606132,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1797244104924,
       "sym": "NQ",
@@ -131,6 +137,12 @@
       "at": 1797244387493,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797259574550,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (52 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -704,6 +716,31 @@
         "smt": 0,
         "read": "UP PDH"
       }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 7,
+      "entry": 26664.51178715,
+      "exit": 26663.94283092,
+      "pnl": -5.35,
+      "r": -0.11,
+      "openedAt": 1797259574550,
+      "closedAt": 1797260588411,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
+      ],
+      "distZone": 52,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PWH"
+      }
     }
   ],
   "openPositions": [
@@ -713,13 +750,14 @@
       "sym": "NQ",
       "side": "short",
       "size": 7,
-      "entry": 26664.51178715,
-      "openedAt": 1797259574550,
-      "hadStop": true,
+      "entry": 26655.00809683,
+      "openedAt": 1797260606132,
+      "hadStop": false,
       "flags": [
+        "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 52,
+      "distZone": 53,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
