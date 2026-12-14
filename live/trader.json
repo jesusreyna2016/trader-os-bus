@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-14",
-  "asOf": "2026-12-14T06:46:00.465Z",
+  "asOf": "2026-12-14T07:00:56.319Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 18,
+  "todayViolations": 20,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 12,
+    "used": 13,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2019.66,
-    "pnlR": -40.39,
+    "pnl": -2088.53,
+    "pnlR": -41.77,
     "maxLossStreak": 6
   },
   "offZone": {
-    "count": 1,
-    "pnl": -157.9,
-    "ofTrades": 12
+    "count": 0,
+    "pnl": 0,
+    "ofTrades": 13
   },
   "cortexCtx": {
-    "n": 12,
+    "n": 13,
     "atLevel": 0,
     "noMansLand": 0,
     "byPhase": {
       "DISTRIBUTION": 1,
-      "ACCUMULATION": 6,
-      "MANIPULATION": 5
+      "ACCUMULATION": 5,
+      "MANIPULATION": 5,
+      "EXPANSION": 2
     },
     "smtAgainst": 0
   },
@@ -96,16 +97,16 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1797228940342,
+      "rule": "R1",
+      "at": 1797230751835,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "zona",
-      "at": 1797215006980,
+      "rule": "stop",
+      "at": 1797230855711,
       "sym": "NQ",
-      "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
+      "note": "posicion abierta sin stop"
     }
   ],
   "todayTrades": [
@@ -191,7 +192,7 @@
         "R1_REVENGE",
         "DAY_STOP_HIT"
       ],
-      "distZone": 7,
+      "distZone": 13,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -216,7 +217,7 @@
         "R1_REVENGE",
         "DAY_STOP_HIT"
       ],
-      "distZone": 8,
+      "distZone": 14,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -293,7 +294,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 7,
+      "distZone": 2,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -318,7 +319,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 0,
+      "distZone": 1,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
@@ -342,10 +343,9 @@
       "flags": [
         "R1_REVENGE",
         "OVER_MAX_TRADES",
-        "DAY_STOP_HIT",
-        "NO_ZONE"
+        "DAY_STOP_HIT"
       ],
-      "distZone": 21,
+      "distZone": 12,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -370,7 +370,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 9,
+      "distZone": 15,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -397,7 +397,7 @@
         "NO_STOP",
         "DAY_STOP_HIT"
       ],
-      "distZone": 1,
+      "distZone": 0,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -405,28 +405,54 @@
         "smt": 0,
         "read": "DOWN FVG▲"
       }
+    },
+    {
+      "acct": "jh73g3sv1v2s6nvnbgrjbks7s98m36qm",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 14.1516,
+      "entry": 26465.2840336,
+      "exit": 26461.74067809,
+      "pnl": -68.87,
+      "r": -1.38,
+      "openedAt": 1797230751835,
+      "closedAt": 1797230855711,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 2,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
+        "loc": null,
+        "smt": 0,
+        "read": "UP PDH"
+      }
     }
   ],
   "openPositions": [
     {
-      "acct": "jh76ed2k1aswm5vtjm96xv8sr98m0nj7",
+      "acct": "jh73g3sv1v2s6nvnbgrjbks7s98m36qm",
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 5,
-      "entry": 26418.85,
-      "openedAt": 1797228940342,
+      "size": 14.1516,
+      "entry": 26460.60627703,
+      "openedAt": 1797230855711,
       "hadStop": false,
       "flags": [
         "NO_STOP"
       ],
-      "distZone": 1,
+      "distZone": 2,
       "cortex": {
-        "phase": "ACCUMULATION",
-        "regime": "MIXED",
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
         "loc": null,
         "smt": 0,
-        "read": "DOWN FVG▲"
+        "read": "UP PDH"
       }
     }
   ],
