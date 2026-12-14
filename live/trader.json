@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-14T23:45:43.742Z",
+  "asOf": "2026-12-14T23:45:53.983Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 5,
+  "todayViolations": 7,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 4,
+    "used": 5,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 85.2,
-    "pnlR": 1.7,
-    "maxLossStreak": 1
+    "pnl": -71.58,
+    "pnlR": -1.43,
+    "maxLossStreak": 2
   },
   "offZone": {
     "count": 2,
     "pnl": -404.13,
-    "ofTrades": 4
+    "ofTrades": 5
   },
   "cortexCtx": {
-    "n": 6,
-    "atLevel": 4,
+    "n": 7,
+    "atLevel": 5,
     "noMansLand": 2,
     "byPhase": {
       "MANIPULATION": 4,
       "EXPANSION": 1,
-      "ACCUMULATION": 1
+      "ACCUMULATION": 2
     },
     "smtAgainst": 0
   },
@@ -58,6 +58,18 @@
       "at": 1797290154308,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797291301522,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797290648485,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -172,6 +184,30 @@
         "smt": 0,
         "read": "UP FVG 1H▼"
       }
+    },
+    {
+      "acct": "jh7c9e529k8v56gtz169x9c5xh8m239j",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 6,
+      "entry": 26084.705,
+      "exit": 26109.36658166,
+      "pnl": -156.78,
+      "r": -3.14,
+      "openedAt": 1797291301522,
+      "closedAt": 1797291949208,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "FVG▼",
+        "smt": 0,
+        "read": "RANGE"
+      }
     }
   ],
   "openPositions": [
@@ -202,8 +238,10 @@
       "size": 17,
       "entry": 26100.83736,
       "openedAt": 1797290648485,
-      "hadStop": true,
-      "flags": [],
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
