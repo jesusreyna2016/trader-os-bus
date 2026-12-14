@@ -1890,7 +1890,7 @@
    "why": null,
    "registeredAt": 1796169000,
    "registeredIso": "2026-12-01T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 23,
     "days": 3,
@@ -1940,7 +1940,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-14",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo solo por un iFVG bajista de TDL ZN; forward plano (n 90, E[R] 0.00)"
+    }
+   ]
   },
   {
    "id": "D-d671ab90cd",
@@ -2234,7 +2241,7 @@
    "why": null,
    "registeredAt": 1796242200,
    "registeredIso": "2026-12-02T20:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 29,
     "days": 3,
@@ -2284,7 +2291,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-14",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto justo cuando Scalp CC da retest largo sobre el IB, va contra la propia señal; forward negativo"
+    }
+   ]
   },
   {
    "id": "D-aed7bd897e",
@@ -6916,7 +6930,7 @@
    "why": null,
    "registeredAt": 1796946900,
    "registeredIso": "2026-12-10T23:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 60,
     "days": 12,
@@ -6966,7 +6980,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-14",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-6a3a22e793 (ETH corto tras barrida de nivel TDL KL); se queda la de mejor forward"
+    }
+   ]
   },
   {
    "id": "D-7c572757c6",
@@ -7190,7 +7211,7 @@
    "why": null,
    "registeredAt": 1797033000,
    "registeredIso": "2026-12-11T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 94,
     "days": 13,
@@ -7240,7 +7261,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-14",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en cripto en mínimo nuevo con SMT alcista, contra la divergencia; forward plano"
+    }
+   ]
   },
   {
    "id": "D-2805197769",
@@ -7375,6 +7403,170 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-e079e8145c",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "mom=up",
+     "pd=above",
+     "po3Dir=up"
+    ]
+   },
+   "source": "agente",
+   "why": "continuación: cripto acepta sobre el máximo de ayer con impulso y PO3 4H esperando alza; la ruptura del PDH sigue en vez de fallar",
+   "registeredAt": 1797284400,
+   "registeredIso": "2026-12-14T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 120,
+    "days": 9,
+    "win": 65.8,
+    "expR": 0.318,
+    "se": 0.085,
+    "lb": 0.232,
+    "pf": 1.97,
+    "ctrlExpR": -0.02,
+    "edgeVsCtrl": 0.338,
+    "tEdge": 4.02,
+    "p": 0.0019
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-2dd8483dec",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "asia=inside",
+     "chop=trend",
+     "newx=lod"
+    ]
+   },
+   "source": "agente",
+   "why": "día de tendencia: mínimo nuevo del día en régimen de tendencia sin haber barrido Asia antes; continuación de la caída",
+   "registeredAt": 1797284400,
+   "registeredIso": "2026-12-14T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 45,
+    "days": 8,
+    "win": 77.8,
+    "expR": 0.496,
+    "se": 0.12,
+    "lb": 0.376,
+    "pf": 3.33,
+    "ctrlExpR": -0.011,
+    "edgeVsCtrl": 0.507,
+    "tEdge": 4.17,
+    "p": 0.0021
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-8072a4545f",
+   "rule": {
+    "scope": "BTC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "po3=manipulation",
+     "vwap=below"
+    ]
+   },
+   "source": "agente",
+   "why": "PO3 4H en manipulación con BTC ya bajo el VWAP: la subida falsa se resolvió y el precio acepta abajo; distribución a la baja",
+   "registeredAt": 1797284400,
+   "registeredIso": "2026-12-14T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 64,
+    "days": 15,
+    "win": 65.6,
+    "expR": 0.311,
+    "se": 0.12,
+    "lb": 0.191,
+    "pf": 1.9,
+    "ctrlExpR": -0.011,
+    "edgeVsCtrl": 0.321,
+    "tEdge": 2.66,
+    "p": 0.0093
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-3916ef445b",
+   "rule": {
+    "scope": "NQ",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "ema=bull",
+     "klEv=retest",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-12-14-nq-es-giro-post-cpi: giro de fondo sostenido sobre EMA; se mide comprar el retest de nivel TDL KL en NY AM con EMA alcista",
+   "registeredAt": 1797284400,
+   "registeredIso": "2026-12-14T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 8,
+    "days": 5,
+    "win": 37.5,
+    "expR": 0.115,
+    "se": 0.659,
+    "lb": -0.543,
+    "pf": 1.18,
+    "ctrlExpR": 0.102,
+    "edgeVsCtrl": 0.013,
+    "tEdge": 0.02,
+    "p": 0.4925
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-bb543db9a1",
+   "rule": {
+    "scope": "YM",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "sess=asia",
+     "va=below",
+     "bar=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-12-14-ym-poc-reversion-repite-fallo: el rebote de Asia bajo el valor (hacia el POC) en YM falla; se mide vender la vela alcista bajo el VA en Asia",
+   "registeredAt": 1797284400,
+   "registeredIso": "2026-12-14T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 35,
+    "days": 5,
+    "win": 45.7,
+    "expR": -0.148,
+    "se": 0.169,
+    "lb": -0.317,
+    "pf": 0.74,
+    "ctrlExpR": -0.034,
+    "edgeVsCtrl": -0.114,
+    "tEdge": -0.68,
+    "p": 0.7317
+   },
+   "forward": null,
    "history": []
   }
  ],
