@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-14T23:01:05.089Z",
-  "state": "OK",
+  "asOf": "2026-12-14T23:15:39.731Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 0,
+  "todayViolations": 1,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 0,
+    "used": 1,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 0,
-    "pnlR": 0,
-    "maxLossStreak": 0
+    "pnl": -514.2,
+    "pnlR": -10.28,
+    "maxLossStreak": 1
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 0
+    "count": 1,
+    "pnl": -514.2,
+    "ofTrades": 1
   },
   "cortexCtx": {
-    "n": 1,
-    "atLevel": 1,
+    "n": 2,
+    "atLevel": 2,
     "noMansLand": 0,
     "byPhase": {
-      "EXPANSION": 1
+      "MANIPULATION": 2
     },
     "smtAgainst": 0
   },
@@ -44,26 +44,68 @@
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
-  "todayTrades": [],
+  "openFlags": [
+    {
+      "rule": "stop",
+      "at": 1797289341088,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1797289341088,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (42 pts al nivel mas cercano)"
+    }
+  ],
+  "todayTrades": [
+    {
+      "acct": "jh784w24t7r0q506r54jxgq6jx8m31vq",
+      "name": "Select 100K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 11,
+      "entry": 26029.61385273,
+      "exit": 26075.05706181,
+      "pnl": -514.2,
+      "r": -10.28,
+      "openedAt": 1797289341088,
+      "closedAt": 1797289555865,
+      "flags": [
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 42,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "DO",
+        "smt": -1,
+        "read": "RANGE"
+      }
+    }
+  ],
   "openPositions": [
     {
       "acct": "jh784w24t7r0q506r54jxgq6jx8m31vq",
       "name": "Select 100K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 20,
-      "entry": 26045.4531355,
-      "openedAt": 1797281912492,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 0,
+      "size": 8,
+      "entry": 26020.5665475,
+      "openedAt": 1797289341088,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 33,
       "cortex": {
-        "phase": "EXPANSION",
-        "regime": "TREND_DOWN",
-        "loc": "EQL",
-        "smt": 0,
-        "read": "DOWN PDL"
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "DO",
+        "smt": -1,
+        "read": "RANGE"
       }
     }
   ],
