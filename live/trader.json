@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-14",
-  "asOf": "2026-12-14T17:01:05.513Z",
-  "state": "TILT",
+  "asOf": "2026-12-14T17:15:41.363Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 46,
+  "todayViolations": 53,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,29 +16,29 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 31,
+    "used": 34,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 2481.3,
-    "pnlR": 49.63,
+    "pnl": 1805.45,
+    "pnlR": 36.11,
     "maxLossStreak": 7
   },
   "offZone": {
     "count": 3,
     "pnl": 361.55,
-    "ofTrades": 31
+    "ofTrades": 34
   },
   "cortexCtx": {
-    "n": 31,
-    "atLevel": 4,
+    "n": 34,
+    "atLevel": 7,
     "noMansLand": 3,
     "byPhase": {
       "DISTRIBUTION": 1,
       "ACCUMULATION": 5,
       "MANIPULATION": 16,
-      "EXPANSION": 9
+      "EXPANSION": 12
     },
-    "smtAgainst": 0
+    "smtAgainst": 2
   },
   "dataHealth": {
     "scanned": 4,
@@ -143,6 +143,30 @@
       "at": 1797267231508,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797267264468,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797268217770,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797268351753,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797268217770,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -931,9 +955,7 @@
         "smt": 0,
         "read": "DOWN PVAL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
       "name": "Funded 25K",
@@ -941,9 +963,15 @@
       "side": "long",
       "size": 5,
       "entry": 26262.6,
+      "exit": 26238.1,
+      "pnl": -129.06,
+      "r": -2.58,
       "openedAt": 1797267264468,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1797268217770,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
       "distZone": 15,
       "cortex": {
         "phase": "EXPANSION",
@@ -951,6 +979,79 @@
         "loc": "",
         "smt": 0,
         "read": "DOWN ONL"
+      }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 13.1576,
+      "entry": 26236.44781268,
+      "exit": 26249.11371754,
+      "pnl": -183.92,
+      "r": -3.68,
+      "openedAt": 1797268217770,
+      "closedAt": 1797268351753,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 5,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "LNL",
+        "smt": 1,
+        "read": "DOWN PVAL"
+      }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "long",
+      "size": 13.1576,
+      "entry": 26250.14621511,
+      "exit": 26223.87896273,
+      "pnl": -362.87,
+      "r": -7.26,
+      "openedAt": 1797268351753,
+      "closedAt": 1797268454661,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 3,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "LNL",
+        "smt": 1,
+        "read": "DOWN PVAL"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 13.1576,
+      "entry": 26236.44781268,
+      "openedAt": 1797268217770,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 5,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "LNL",
+        "smt": 1,
+        "read": "DOWN PVAL"
       }
     }
   ],
