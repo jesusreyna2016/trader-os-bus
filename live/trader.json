@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-14T23:31:08.425Z",
+  "asOf": "2026-12-14T23:45:43.742Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 4,
+  "todayViolations": 5,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 2,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 9.66,
-    "pnlR": 0.19,
+    "pnl": 85.2,
+    "pnlR": 1.7,
     "maxLossStreak": 1
   },
   "offZone": {
-    "count": 1,
-    "pnl": -514.2,
-    "ofTrades": 2
+    "count": 2,
+    "pnl": -404.13,
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 4,
-    "atLevel": 3,
-    "noMansLand": 1,
+    "n": 6,
+    "atLevel": 4,
+    "noMansLand": 2,
     "byPhase": {
-      "MANIPULATION": 3,
-      "EXPANSION": 1
+      "MANIPULATION": 4,
+      "EXPANSION": 1,
+      "ACCUMULATION": 1
     },
     "smtAgainst": 0
   },
@@ -53,16 +54,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1797290648485,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "rule": "R1",
+      "at": 1797290154308,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
       "at": 1797289341088,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (42 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797290154308,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (258 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -116,9 +123,7 @@
         "smt": 0,
         "read": "UP FVG 1H▼"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7c9e529k8v56gtz169x9c5xh8m239j",
       "name": "Elite 3% DLL 25K Challenge",
@@ -126,9 +131,13 @@
       "side": "long",
       "size": 0.474,
       "entry": 45342.8,
+      "exit": 45602.3,
+      "pnl": 110.07,
+      "r": 2.2,
       "openedAt": 1797290154308,
-      "hadStop": true,
+      "closedAt": 1797291139457,
       "flags": [
+        "R1_REVENGE",
         "NO_ZONE"
       ],
       "distZone": 258,
@@ -147,11 +156,54 @@
       "side": "short",
       "size": 17,
       "entry": 26100.83736,
+      "exit": 26101.40036882,
+      "pnl": -34.53,
+      "r": -0.69,
       "openedAt": 1797290648485,
-      "hadStop": false,
+      "closedAt": 1797291908119,
       "flags": [
         "NO_STOP"
       ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "UP FVG 1H▼"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7c9e529k8v56gtz169x9c5xh8m239j",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 6,
+      "entry": 26084.705,
+      "openedAt": 1797291301522,
+      "hadStop": true,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "FVG▼",
+        "smt": 0,
+        "read": "RANGE"
+      }
+    },
+    {
+      "acct": "jh784w24t7r0q506r54jxgq6jx8m31vq",
+      "name": "Select 100K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 17,
+      "entry": 26100.83736,
+      "openedAt": 1797290648485,
+      "hadStop": true,
+      "flags": [],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
