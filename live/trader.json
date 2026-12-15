@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T22:31:04.337Z",
+  "asOf": "2026-12-15T22:45:39.558Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 65,
+  "todayViolations": 67,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 34,
+    "used": 35,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 2658.73,
-    "pnlR": 53.17,
+    "pnl": 2256.59,
+    "pnlR": 45.13,
     "maxLossStreak": 8
   },
   "offZone": {
     "count": 15,
     "pnl": -534.15,
-    "ofTrades": 34
+    "ofTrades": 35
   },
   "cortexCtx": {
-    "n": 35,
-    "atLevel": 15,
+    "n": 36,
+    "atLevel": 16,
     "noMansLand": 20,
     "byPhase": {
       "MANIPULATION": 21,
       "EXPANSION": 1,
-      "ACCUMULATION": 13
+      "ACCUMULATION": 14
     },
     "smtAgainst": 3
   },
@@ -146,6 +146,12 @@
     {
       "rule": "R1",
       "at": 1797372929792,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797373141617,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -1118,9 +1124,7 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73c78xyfmaf104y60c9b963h8m44y0",
       "name": "Funded 25K",
@@ -1128,9 +1132,15 @@
       "side": "long",
       "size": 4,
       "entry": 45241.4865,
+      "exit": 45168.639125,
+      "pnl": -402.14,
+      "r": -8.04,
       "openedAt": 1797373141617,
-      "hadStop": true,
-      "flags": [],
+      "closedAt": 1797373990068,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "ACCUMULATION",
@@ -1141,10 +1151,31 @@
       }
     }
   ],
+  "openPositions": [
+    {
+      "acct": "jh73c78xyfmaf104y60c9b963h8m44y0",
+      "name": "Funded 25K",
+      "sym": "BTC",
+      "side": "short",
+      "size": 3,
+      "entry": 45119.67563334,
+      "openedAt": 1797374005286,
+      "hadStop": true,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "PDL",
+        "smt": 0,
+        "read": "RANGE"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
-    "date": "2026-12-14",
-    "path": "reviews/2026-12-14.md",
-    "headline": "No es por el P&L (-563.61 / -11.27R), es por el proceso: 49 trades contra un tope de 5,"
+    "date": "2026-12-15",
+    "path": "reviews/2026-12-15.md",
+    "headline": "34 trades contra un tope de 5 (29 marcados OVER_MAX_TRADES), con el día cerrando en"
   }
 }
