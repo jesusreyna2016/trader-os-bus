@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T02:45:41.905Z",
+  "asOf": "2026-12-15T03:00:57.949Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 24,
+  "todayViolations": 26,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 13,
+    "used": 14,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2961.78,
-    "pnlR": -59.24,
-    "maxLossStreak": 6
+    "pnl": -2992.58,
+    "pnlR": -59.85,
+    "maxLossStreak": 7
   },
   "offZone": {
-    "count": 4,
-    "pnl": -2270.33,
-    "ofTrades": 13
+    "count": 6,
+    "pnl": -2191.06,
+    "ofTrades": 14
   },
   "cortexCtx": {
     "n": 14,
@@ -96,10 +96,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1797302554830,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "zona",
       "at": 1797289341088,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (42 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797290154308,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (115 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -116,6 +128,12 @@
     {
       "rule": "zona",
       "at": 1797301239581,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (35 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797302554830,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (35 pts al nivel mas cercano)"
     }
@@ -185,9 +203,10 @@
       "openedAt": 1797290154308,
       "closedAt": 1797291139457,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_ZONE"
       ],
-      "distZone": 59,
+      "distZone": 115,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -453,9 +472,7 @@
         "smt": 1,
         "read": "DOWN PDL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cje9pbjet2ehwrege3xb8w98m2fvm",
       "name": "Elite 3% DLL 25K Challenge",
@@ -463,9 +480,15 @@
       "side": "short",
       "size": 1,
       "entry": 26045.5,
+      "exit": 26075,
+      "pnl": -30.8,
+      "r": -0.62,
       "openedAt": 1797302554830,
-      "hadStop": true,
+      "closedAt": 1797302858921,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
       "distZone": 35,
@@ -478,6 +501,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-14",
