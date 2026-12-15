@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-15T23:15:39.440Z",
+  "asOf": "2026-12-15T23:30:51.473Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 1,
+  "todayViolations": 2,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 0,
+    "used": 1,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 0,
-    "pnlR": 0,
+    "pnl": 2092.17,
+    "pnlR": 41.84,
     "maxLossStreak": 0
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 0
+    "ofTrades": 1
   },
   "cortexCtx": {
-    "n": 2,
+    "n": 3,
     "atLevel": 2,
-    "noMansLand": 0,
+    "noMansLand": 1,
     "byPhase": {
-      "ACCUMULATION": 2
+      "ACCUMULATION": 2,
+      "EXPANSION": 1
     },
     "smtAgainst": 0
   },
@@ -50,9 +51,38 @@
       "at": 1797375399917,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "stop",
+      "at": 1797376889291,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
     }
   ],
-  "todayTrades": [],
+  "todayTrades": [
+    {
+      "acct": "jh73c78xyfmaf104y60c9b963h8m44y0",
+      "name": "Funded 25K",
+      "sym": "BTC",
+      "side": "short",
+      "size": 4,
+      "entry": 45090.631725,
+      "exit": 44540.7,
+      "pnl": 2092.17,
+      "r": 41.84,
+      "openedAt": 1797374005286,
+      "closedAt": 1797376744939,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "PDL",
+        "smt": 0,
+        "read": "RANGE"
+      }
+    }
+  ],
   "openPositions": [
     {
       "acct": "jh7c9e529k8v56gtz169x9c5xh8m239j",
@@ -80,18 +110,20 @@
       "name": "Funded 25K",
       "sym": "BTC",
       "side": "short",
-      "size": 4,
-      "entry": 45090.631725,
-      "openedAt": 1797374005286,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 0,
+      "size": 1.1,
+      "entry": 44380.16909091,
+      "openedAt": 1797376889291,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 39,
       "cortex": {
-        "phase": "ACCUMULATION",
-        "regime": "MIXED",
-        "loc": "PDL",
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "",
         "smt": 0,
-        "read": "RANGE"
+        "read": "DOWN LNL"
       }
     }
   ],
