@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T00:30:54.047Z",
+  "asOf": "2026-12-15T00:45:43.382Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 7,
+  "todayViolations": 8,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -30,8 +30,8 @@
   },
   "cortexCtx": {
     "n": 7,
-    "atLevel": 4,
-    "noMansLand": 3,
+    "atLevel": 5,
+    "noMansLand": 2,
     "byPhase": {
       "MANIPULATION": 3,
       "EXPANSION": 1,
@@ -64,6 +64,12 @@
       "at": 1797291301522,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797294765729,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -236,15 +242,17 @@
       "sym": "NQ",
       "side": "short",
       "size": 20,
-      "entry": 26082.459488,
-      "openedAt": 1797293317208,
-      "hadStop": true,
-      "flags": [],
+      "entry": 26132.7138505,
+      "openedAt": 1797294765729,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
-        "loc": "",
+        "loc": "EQH",
         "smt": 0,
         "read": "RANGE"
       }
