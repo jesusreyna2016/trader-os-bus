@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T02:15:41.993Z",
+  "asOf": "2026-12-15T02:30:51.239Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 20,
+  "todayViolations": 22,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,33 +16,33 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 11,
+    "used": 12,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2557.18,
-    "pnlR": -51.14,
-    "maxLossStreak": 4
+    "pnl": -2766.77,
+    "pnlR": -55.34,
+    "maxLossStreak": 5
   },
   "offZone": {
     "count": 4,
     "pnl": -1965.25,
-    "ofTrades": 11
+    "ofTrades": 12
   },
   "cortexCtx": {
-    "n": 11,
+    "n": 13,
     "atLevel": 7,
-    "noMansLand": 4,
+    "noMansLand": 6,
     "byPhase": {
       "MANIPULATION": 5,
       "EXPANSION": 1,
-      "ACCUMULATION": 5
+      "ACCUMULATION": 7
     },
-    "smtAgainst": 0
+    "smtAgainst": 2
   },
   "dataHealth": {
-    "scanned": 4,
-    "total": 320,
-    "ok": 4,
+    "scanned": 5,
+    "total": 321,
+    "ok": 5,
     "failed": [],
     "partial": false
   },
@@ -90,6 +90,12 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1797301239581,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1797289341088,
       "sym": "NQ",
@@ -99,7 +105,7 @@
       "rule": "zona",
       "at": 1797290154308,
       "sym": "BTC",
-      "note": "entrada en tierra de nadie (141 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (90 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -182,7 +188,7 @@
         "R1_REVENGE",
         "NO_ZONE"
       ],
-      "distZone": 141,
+      "distZone": 90,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -395,9 +401,57 @@
         "smt": 0,
         "read": "DOWN PDL"
       }
+    },
+    {
+      "acct": "jh77gqkgj4e51mhdrwx9x2kkrs8m46em",
+      "name": "Direct 10K Funded",
+      "sym": "NQ",
+      "side": "short",
+      "size": 6,
+      "entry": 25974.605535,
+      "exit": 26008.23815666,
+      "pnl": -209.59,
+      "r": -4.19,
+      "openedAt": 1797300674676,
+      "closedAt": 1797301181910,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 13,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 1,
+        "read": "DOWN PDL"
+      }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh77gqkgj4e51mhdrwx9x2kkrs8m46em",
+      "name": "Direct 10K Funded",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2,
+      "entry": 26016.3,
+      "openedAt": 1797301239581,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 29,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 1,
+        "read": "DOWN PDL"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-14",
