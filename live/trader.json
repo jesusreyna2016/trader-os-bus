@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T13:45:52.442Z",
+  "asOf": "2026-12-15T14:00:56.364Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 32,
+  "todayViolations": 34,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 17,
+    "used": 18,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -3006.28,
-    "pnlR": -60.13,
+    "pnl": -3070.97,
+    "pnlR": -61.42,
     "maxLossStreak": 8
   },
   "offZone": {
     "count": 5,
     "pnl": -2301.13,
-    "ofTrades": 17
+    "ofTrades": 18
   },
   "cortexCtx": {
-    "n": 17,
-    "atLevel": 7,
+    "n": 19,
+    "atLevel": 9,
     "noMansLand": 10,
     "byPhase": {
-      "MANIPULATION": 8,
+      "MANIPULATION": 10,
       "EXPANSION": 1,
       "ACCUMULATION": 8
     },
@@ -112,6 +112,12 @@
       "at": 1797324260200,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797342580137,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -582,9 +588,56 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 34,
+      "entry": 26202.62617647,
+      "exit": 26203.21875088,
+      "pnl": -64.69,
+      "r": -1.29,
+      "openedAt": 1797342580137,
+      "closedAt": 1797343171820,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG▲",
+        "smt": -1,
+        "read": "UP PVAL"
+      }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 34,
+      "entry": 26202.62617647,
+      "openedAt": 1797342580137,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG▲",
+        "smt": -1,
+        "read": "UP PVAL"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-14",
