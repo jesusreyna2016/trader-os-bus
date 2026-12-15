@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-15",
-  "asOf": "2026-12-15T22:01:04.266Z",
-  "state": "TILT",
+  "asOf": "2026-12-15T22:15:40.038Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 58,
+  "todayViolations": 62,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 30,
+    "used": 32,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 3515.28,
-    "pnlR": 70.31,
+    "pnl": 2979.05,
+    "pnlR": 59.58,
     "maxLossStreak": 8
   },
   "offZone": {
-    "count": 12,
-    "pnl": 130.27,
-    "ofTrades": 30
+    "count": 14,
+    "pnl": -405.96,
+    "ofTrades": 32
   },
   "cortexCtx": {
-    "n": 32,
+    "n": 34,
     "atLevel": 13,
-    "noMansLand": 19,
+    "noMansLand": 21,
     "byPhase": {
-      "MANIPULATION": 21,
+      "MANIPULATION": 22,
       "EXPANSION": 1,
-      "ACCUMULATION": 10
+      "ACCUMULATION": 11
     },
     "smtAgainst": 3
   },
@@ -132,8 +132,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1797371878554,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1797371048368,
+      "at": 1797371878554,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -181,6 +187,12 @@
     },
     {
       "rule": "zona",
+      "at": 1797362133099,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (23 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
       "at": 1797362467695,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (31 pts al nivel mas cercano)"
@@ -214,6 +226,12 @@
       "at": 1797371048368,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (103 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797371878554,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (124 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -787,6 +805,33 @@
       }
     },
     {
+      "acct": "jh7c9e529k8v56gtz169x9c5xh8m239j",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 25964.2,
+      "exit": 25809.7,
+      "pnl": 152.72,
+      "r": 3.05,
+      "openedAt": 1797362133099,
+      "closedAt": 1797372892154,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 23,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PDL"
+      }
+    },
+    {
       "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
       "name": "Funded 25K",
       "sym": "NQ",
@@ -989,6 +1034,32 @@
         "smt": 0,
         "read": "DOWN PWL"
       }
+    },
+    {
+      "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 23,
+      "entry": 25783.4357087,
+      "exit": 25812.1,
+      "pnl": -688.95,
+      "r": -13.78,
+      "openedAt": 1797371878554,
+      "closedAt": 1797372905978,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
+      ],
+      "distZone": 124,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PWL"
+      }
     }
   ],
   "openPositions": [
@@ -996,16 +1067,16 @@
       "acct": "jh7fk1m4eje5w43h8gqz26wa198m2yee",
       "name": "Funded 25K",
       "sym": "NQ",
-      "side": "long",
+      "side": "short",
       "size": 23,
-      "entry": 25804.35260739,
-      "openedAt": 1797371048368,
+      "entry": 25783.4357087,
+      "openedAt": 1797371878554,
       "hadStop": false,
       "flags": [
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 103,
+      "distZone": 124,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_DOWN",
