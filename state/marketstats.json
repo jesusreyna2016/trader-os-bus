@@ -1,0 +1,273 @@
+{
+ "_doc": "Registro de las estadísticas de mercado del Lab. Ver lab/README.md.",
+ "registeredAt": "2026-12-15T19:30+00:00",
+ "entries": {
+  "MS-extremo-apertura": {
+   "name": "Hora del extremo",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "El máximo o el mínimo de la sesión de NY (09:30-16:00 ET) se marca en los primeros 30 min. Control: el mismo día, una ventana de 30 min elegida al azar entre las otras 12.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 50,
+      "pct": 62.0,
+      "days": 10
+     },
+     "control": {
+      "n": 50,
+      "pct": 12.0,
+      "days": 10
+     },
+     "diff": 50.0,
+     "z": 6.05
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-gap-chico": {
+   "name": "Gap chico se llena",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "Apertura de NY a menos de 0.15 ATR diario del cierre previo (pdc del Feed): el precio vuelve a pdc el mismo día. Control: el precio llega a la misma distancia del otro lado de la apertura.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 22,
+      "pct": 90.9,
+      "days": 9
+     },
+     "control": {
+      "n": 22,
+      "pct": 77.3,
+      "days": 9
+     },
+     "diff": 13.6,
+     "z": 1.26
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-fvg-1h-ancho": {
+   "name": "FVG de 1h ancho",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "FVG de 1h de al menos 1 ATR5 de ancho, vigente 24 h. Primer toque: se aleja el ancho o 1 ATR5 (lo que sea mayor) antes de un cierre de 5m del otro lado. Control: hueco espejo del mismo ancho al otro lado del cierre que lo formó, en dirección contraria.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 94,
+      "pct": 68.1,
+      "days": 13
+     },
+     "control": {
+      "n": 102,
+      "pct": 63.7,
+      "days": 14
+     },
+     "diff": 4.4,
+     "z": 0.65
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-ruptura-tarde": {
+   "name": "Ruptura de la tarde",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "Primer toque del mínimo del IB, del mínimo de Londres o del DO después de las 12:00 ET (11:00 CT) y antes de las 15:30 ET: el precio sigue 1 ATR5 en la dirección de llegada antes de volver 1 ATR5. Control: el nivel espejado alrededor de la apertura de las 12:00 ET.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 48,
+      "pct": 66.7,
+      "days": 10
+     },
+     "control": {
+      "n": 53,
+      "pct": 52.8,
+      "days": 9
+     },
+     "diff": 13.9,
+     "z": 1.44
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-senales": {
+   "name": "Señales de tus indicadores",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "Cada señal con dirección de TDL KL, REV, ZN, 4H y PO3: entrada en la apertura de la vela siguiente, gana si va 1 ATR5 a favor antes que 1 ATR5 en contra. Control: la misma prueba en la misma dirección desde otra vela del mismo día. Destacada: el cruce del weekly open de TDL KL.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 14135,
+      "pct": 49.5,
+      "days": 19
+     },
+     "control": {
+      "n": 14110,
+      "pct": 49.2,
+      "days": 18
+     },
+     "diff": 0.3,
+     "z": 0.5
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-mecha-racimo": {
+   "name": "Mecha en racimo de niveles",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real<control",
+   "how": "Primer cruce de un nivel del Feed en velas de 5m y 15m que deja solo mecha (cierra del lado de llegada) cuando hay 2 o más niveles a menos de 0.5 ATR5, o el nivel está a menos de 0.5 ATR5 del VAH, POC o VAL previos: el rebote gana 1 ATR5 antes de perder 1 ATR5. Se espera que falle más que en el nivel espejo con la misma condición.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 168,
+      "pct": 53.6,
+      "days": 10
+     },
+     "control": {
+      "n": 137,
+      "pct": 52.6,
+      "days": 10
+     },
+     "diff": 1.0,
+     "z": 0.17
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  },
+  "MS-vuelve-nypm": {
+   "name": "Ruptura que vuelve en NY PM",
+   "registeredAt": "2026-12-15T19:30+00:00",
+   "status": "midiendo",
+   "history": [],
+   "expected": "real>control",
+   "how": "Primer cruce de un nivel del Feed desde las 12:00 ET (11:00 CT): vela de 15m que cierra al otro lado y la siguiente cierra de vuelta: el precio sigue 1 ATR5 hacia el lado del regreso antes de ir 1 ATR5 en contra. Control: el nivel espejado alrededor de la apertura de las 12:00 ET.",
+   "summary": {
+    "antes": {
+     "real": {
+      "n": 22,
+      "pct": 59.1,
+      "days": 7
+     },
+     "control": {
+      "n": 30,
+      "pct": 33.3,
+      "days": 8
+     },
+     "diff": 25.8,
+     "z": 1.9
+    },
+    "despues": {
+     "real": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "control": {
+      "n": 0,
+      "pct": null,
+      "days": 0
+     },
+     "diff": null,
+     "z": null
+    }
+   }
+  }
+ },
+ "updatedAt": "2026-12-15T19:14+00:00"
+}

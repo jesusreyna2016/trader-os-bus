@@ -169,6 +169,34 @@ registro, con el mismo juez que el buscador (n ≥ 30, ≥ 10 días, lb > 0, ven
 días sin ventaja o a los 30 sin confirmarse). Una entrada abierta por variante. Resumen en `live/lab.json` →
 `registry` (y en `live/discovery.json` → `labRegistry`).
 
+## Estadísticas de mercado (`marketstats.py`)
+
+Siete estadísticas registradas el 2026-12-15 después del estudio de niveles, FVG, escenarios y confluencias.
+No son operaciones: son frecuencias, cada una frente a su control, con las velas del TDL Feed y los eventos de
+tus indicadores. Corre dentro de la Action `lab` después de `shadow.py`; si falla, el resto del Lab se publica igual.
+
+| id | Qué mide | Control | Se espera |
+|---|---|---|---|
+| `MS-extremo-apertura` | máximo o mínimo de NY (09:30-16:00 ET) en los primeros 30 min | otra ventana de 30 min del mismo día, al azar | real > control |
+| `MS-gap-chico` | apertura a menos de 0.15 ATR diario de `pdc` que vuelve a `pdc` el mismo día | la misma distancia del otro lado | real > control |
+| `MS-fvg-1h-ancho` | FVG de 1h de al menos 1 ATR5: en el primer toque se aleja el ancho (o 1 ATR5) antes de cerrar al otro lado | hueco espejo del mismo ancho | real > control |
+| `MS-ruptura-tarde` | primer toque de `ibl`, `loL` o `do` entre 12:00 y 15:30 ET que sigue 1 ATR5 en la dirección de llegada | nivel espejo alrededor de la apertura de las 12:00 ET | real > control |
+| `MS-senales` | cada señal con dirección de TDL KL, REV, ZN, 4H y PO3, entrada en la vela siguiente, 1 ATR5 a favor antes que en contra | la misma prueba desde otra vela del mismo día | real > control |
+| `MS-mecha-racimo` | primer cruce que deja solo mecha (5m y 15m) con 2+ niveles a menos de 0.5 ATR5 o pegado a VAH / POC / VAL: el rebote gana | nivel espejo con la misma condición | real < control |
+| `MS-vuelve-nypm` | primer cruce desde las 12:00 ET: vela de 15m cierra al otro lado y la siguiente vuelve; sigue hacia el regreso | nivel espejo alrededor de la apertura de las 12:00 ET | real > control |
+
+Niveles: campos del Feed (`do`, `tdo`, `pdh`, `pdl`, `pdc`, `onh`, `onl`, `asH`, `asL`, `loH`, `loL` desde las
+09:30 ET; `ibh`, `ibl` desde las 10:30 ET), con el valor que trae la vela de inicio. "Gana" = 1 ATR5 a favor antes
+que 1 ATR5 en contra en 24 velas (2 h); si las dos cosas pasan en la misma vela, cuenta en contra. ATR5 = rango
+medio de las 14 velas previas.
+
+**Juez:** `antes` = días hasta el de registro (inclusive), solo de referencia; `despues` = días posteriores.
+`se_sostiene` con n ≥ 30 real y control, ≥ 10 días y z ≥ 1.64 en la dirección esperada; `no_se_sostiene` si
+z ≤ -1 desde los 10 días o si a los 30 días no llegó; si no, `midiendo`. El z no agrupa por día, así que es
+optimista: tómalo como guía. `MS-senales` trae además la tabla por señal (`signals`) y destaca el cruce del weekly
+open de TDL KL (`highlight`). Salida: `live/lab.json` → `marketStats` y `state/marketstats.json` (historia de cada
+cambio de estado).
+
 **¿Hace falta 1m?** Las reglas del buscador guardan `ambPct` (% de operaciones con stop y target en la misma
 vela de 5m, contadas como stop) y `need1m` (≥ 15 %); el Lab ya da `ambPct` / `expROpt` por variante. Solo si
 una regla con edge marca `need1m` vale la pena traer velas de 1m.

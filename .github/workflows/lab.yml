@@ -58,8 +58,10 @@ jobs:
             ZONES_DIR=_sa/zones/events python3 lab/stats.py
             ZONES_DIR=_sa/zones/events SCALP_DIR=_scalp/signals python3 lab/discovery.py
             ZONES_DIR=_sa/zones/events SCALP_DIR=_scalp/signals python3 lab/shadow.py
+            python3 lab/marketstats.py || echo "marketstats fallo; el resto del Lab se publica igual"
             git add live/lab.json state/lab-news.json live/discovery.json state/discovery.json \
-              state/shadow.json live/alerts.json state/my-trades.jsonl state/lab-registry.json
+              state/shadow.json live/alerts.json state/my-trades.jsonl state/lab-registry.json \
+              state/marketstats.json
             if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
             git commit -m "tos: lab $(date -u +%Y-%m-%dT%H:%MZ)"
             git push origin HEAD:main && exit 0
