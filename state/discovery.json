@@ -2604,7 +2604,7 @@
    "why": "barrida de un nivel TDL KL al marcar máximo nuevo del día en NY AM: toma de liquidez y fade (CRYPTO mom=up & newx=hod va bien forward)",
    "registeredAt": 1796247600,
    "registeredIso": "2026-12-02T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 1,
     "days": 1,
@@ -2642,7 +2642,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-15",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-aaf19c2559 (fade en NY AM de la barrida de un nivel TDL KL arriba); NQ es parte de IDX"
+    }
+   ]
   },
   {
    "id": "D-dd1c429ac6",
@@ -7489,7 +7496,7 @@
    "why": null,
    "registeredAt": 1797033000,
    "registeredIso": "2026-12-11T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 88,
     "days": 14,
@@ -7539,7 +7546,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-15",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto en BTC contra una divergencia SMT alcista con KL MIXED, que no tiene dirección (igual que D-7192df8d74 retirada)"
+    }
+   ]
   },
   {
    "id": "D-4b143c14bd",
@@ -7671,7 +7685,7 @@
    "why": "día de tendencia: mínimo nuevo del día en régimen de tendencia sin haber barrido Asia antes; continuación de la caída",
    "registeredAt": 1797284400,
    "registeredIso": "2026-12-14T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 45,
     "days": 8,
@@ -7709,7 +7723,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-15",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-693306b092 (corto IDX en mínimo nuevo con régimen trend); es un subconjunto con asia=inside"
+    }
+   ]
   },
   {
    "id": "D-8072a4545f",
@@ -7875,7 +7896,7 @@
    "why": null,
    "registeredAt": 1797365400,
    "registeredIso": "2026-12-15T20:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 71,
     "days": 16,
@@ -7916,6 +7937,110 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-12-15",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-2805197769 (corto en BTC contra SMT alcista con KL MIXED) y sin lógica: va contra la divergencia, como D-7192df8d74 ya retirada"
+    }
+   ]
+  },
+  {
+   "id": "D-c654fab4ce",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klEv=retest",
+     "ema=bear"
+    ]
+   },
+   "source": "agente",
+   "why": "retest de nivel TDL KL con EMAs bajistas: continuación tras el retest; réplica en cripto de D-504006ff39 (IDX) con filtro de tendencia",
+   "registeredAt": 1797370800,
+   "registeredIso": "2026-12-15T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 113,
+    "days": 16,
+    "win": 61.9,
+    "expR": 0.232,
+    "se": 0.151,
+    "lb": 0.081,
+    "pf": 1.61,
+    "ctrlExpR": 0.026,
+    "edgeVsCtrl": 0.207,
+    "tEdge": 1.38,
+    "p": 0.0936
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-22ecd14238",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "klEv=accDn",
+     "vwap=below"
+    ]
+   },
+   "source": "agente",
+   "why": "aceptación bajo un nivel TDL KL con precio bajo VWAP: continuación bajista, espejo de D-67601d63aa (familia MAP aceptación del Lab)",
+   "registeredAt": 1797370800,
+   "registeredIso": "2026-12-15T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 42,
+    "days": 8,
+    "win": 40.5,
+    "expR": 0.123,
+    "se": 0.254,
+    "lb": -0.13,
+    "pf": 1.21,
+    "ctrlExpR": -0.056,
+    "edgeVsCtrl": 0.18,
+    "tEdge": 0.69,
+    "p": 0.2563
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-5d9235d2d7",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "sess=nyam",
+     "htf=bear",
+     "klEv=reject"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis tcl-ny-contra-15m: en NY el toque de nivel a favor del marco mayor paga y en contra pierde; se mide el corto con htf bajista (aproxima el Trend Checklist 15m)",
+   "registeredAt": 1797370800,
+   "registeredIso": "2026-12-15T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 13,
+    "days": 6,
+    "win": 46.2,
+    "expR": -0.095,
+    "se": 0.307,
+    "lb": -0.402,
+    "pf": 0.82,
+    "ctrlExpR": -0.057,
+    "edgeVsCtrl": -0.038,
+    "tEdge": -0.13,
+    "p": 0.5474
+   },
+   "forward": null,
    "history": []
   }
  ],
