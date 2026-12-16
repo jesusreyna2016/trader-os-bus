@@ -1,61 +1,58 @@
 {
  "date": "2026-12-16",
- "session": "asia",
- "runType": "pre-asia",
- "generatedAt": "2026-12-15T17:32:00-06:00",
+ "session": "london",
+ "runType": "pre-london",
+ "generatedAt": "2026-12-16T01:38:33-06:00",
  "schema": "sa-plan-2",
- "cleanest": "ES",
- "reviewYesterday": "2026-12-15",
+ "cleanest": "GC",
  "focus": {
-  "sym": "ES",
-  "verdict": "GO",
-  "window": "17:30-21:30 CT",
+  "sym": "GC",
+  "verdict": "WAIT",
+  "window": "01:30-07:15 CT",
   "setup": {
-   "es": "A+ rebote VAL/PDL 6957.5-6966 (perfil+pivote+barrida con reclamo+sesion), confluencia 8",
-   "en": "A+ VAL/PDL bounce 6957.5-6966 (profile+pivot+sweep with reclaim+session), confluence 8"
+   "es": "A+ rebote VAL/EMA20/EMA50/IBL 3698-3705.5 tras barrida de IBL con reclamo, confluencia 8",
+   "en": "A+ VAL/EMA20/EMA50/IBL bounce 3698-3705.5 after an IBL sweep with reclaim, confluence 8"
   },
   "trigger": {
-   "es": "cierre 5m de vuelta sobre 6960 tras cualquier mecha bajo 6957.5 (PDL); o reclamo inmediato sobre VAL 6965.57 si no vuelve a bajar",
-   "en": "5m close back above 6960 after any wick below 6957.5 (PDL); or an immediate reclaim above VAL 6965.57 if it doesn't dip again"
+   "es": "cierre 5m de vuelta sobre 3700 tras la barrida del IBL (hace 2 velas); o reclamo inmediato sobre el VAL 3701.95",
+   "en": "5m close back above 3700 after the IBL sweep (2 candles ago); or an immediate reclaim above VAL 3701.95"
   },
   "invalid": {
-   "es": "cierre 5m bajo 6954 (3.5pts bajo el PDL)",
-   "en": "5m close below 6954 (3.5pts under the PDL)"
+   "es": "cierre 5m bajo 3690 (ONL)",
+   "en": "5m close below 3690 (ONL)"
   },
   "note": {
-   "es": "la barrida de PDL ya reclamo una vez hoy; si entras y te saca el stop, el mercado vuelve ~1 de cada 3 veces, no persigas de vuelta",
-   "en": "the PDL sweep already reclaimed once today; if you're stopped out, the market comes back ~1 in 3 times, don't chase it back"
+   "es": "el giro a largo de ayer ya murio y el fondo vuelve a ser corto; esto es un rebote tactico A+, falta el gatillo de reclamo, no lo anticipes entrando antes de que cierre sobre la zona",
+   "en": "yesterday's long turn is already dead and the background is short again; this is a tactical A+ bounce, the reclaim trigger is still missing, don't front-run it by entering before it closes above the zone"
   }
  },
- "alarm": null,
  "summary": {
   "es": [
-   "Datos frescos (feed ~13min, snapshot OK); noche marcada por un titular de Trump sobre el tumbo del mercado (16:44 CT) y VIX +3.2% rompiendo el maximo de ayer (+16% en 5 dias): tono risk-off real, no shock sin explicar.",
-   "Los 5 instrumentos cierran el dia con una reversion violenta en NY: NQ/ES/YM se desplomaron desde maximos de Londres, GC giro a largo con ruptura, CL sigue su racha bajista de 8 sesiones.",
-   "Asia por regla por defecto pide fade LARGO en NQ/ES/YM/CL (contra el -1.2% a -1.9% de 24h) y fade CORTO en GC (contra el +1.2%). Solo ES llega a GO: confluencia 8 (>=7) salta el freno del edge crudo, que hoy pierde net (expRnet -0.06, fase shadow).",
-   "NQ y GC tienen zona A+ real a tiro pero se quedan en WAIT: confluencia 6 (<7), no alcanza a saltar el freno del edge. GC ademas choca con su propia tesis (giro a largo de hoy, dia 1): conviccion baja.",
-   "YM: zona A+ real (rebote VAL/PDL), pero confluencia 6 (<7) tampoco salta el freno del edge: igual que NQ/GC/CL, se queda en WAIT.",
-   "CL: zona A+ real (rebote VAL/PDL 75.57-75.70) pero confluencia 5, se queda en WAIT por el mismo freno del edge.",
-   "Recordatorio de cuenta: limite diario $1000, 3 stops seguidos y se acaba el dia; con el stop de ES/CL en full si cabe 1 contrato, el resto necesita micros."
+   "Datos frescos (feed/orb ~13-23min, snapshot OK); noche de reversion violenta confirmada: los 5 instrumentos recuperaron gran parte del desplome de NY pero quedan estirados 2-7 ATR del VWAP, dentro de sus propios rangos de balance.",
+   "Ningun instrumento llega a GO: NQ e YM tienen conflicto de marcos abierto (fondo bajista vs sesion/regimen que lee alcista) y whipsaw alto (0.55-0.70); ES, GC y CL no tienen conflicto pero tampoco zona A+ a tiro salvo GC.",
+   "GC es el mas limpio: el giro a largo de ayer murio esta noche (cierres repetidos bajo su propia invalidacion, 3718) y el fondo vuelve a ser corto justo cuando el precio esta en una A+ real (VAL/EMA20/EMA50/IBL 3698-3705.5, confluencia 8). Falta el gatillo de reclamo: WAIT, no GO todavia.",
+   "NQ/ES/YM/CL: unico setup a tiro es un corto de referencia en el techo de la noche (ONH/ASH respetado 5-6 veces sin mecha), tipo B (oferta), con RR exagerado en NQ/YM/CL (RR_SOSPECHOSO) por lo caro del stop frente al objetivo: ninguno es foco, no persigas el rebote ya hecho.",
+   "Riesgo fuera del grafico sigue alto: VIX 25.4 (+3.2%, rompe el maximo de ayer) aunque todavia en contango, DXY firme (pesa sobre GC), headlines de Trump/Xi y del plunge de petroleo siguen frescos. CPI de UK (GBP) ya paso a la 01:00 CT; Retail Sales de EEUU cae a las 07:30 CT, ya fuera de esta sesion.",
+   "Recordatorio de cuenta: limite diario $1000, 3 stops seguidos y se acaba el dia. El stop de la zona A+ de GC en full sale $800 (no cabe ni 1 contrato dentro del limite, solo micros si tu broker los ofrece); el resto de zonas de referencia caben 1-3 contratos full."
   ],
   "en": [
-   "Fresh data (feed ~13min, snapshot OK); the night is marked by a Trump headline about the market tumble (16:44 CT) and VIX +3.2% breaking yesterday's high (+16% over 5 days): real risk-off tone, not an unexplained shock.",
-   "All 5 instruments close the day with a violent NY reversal: NQ/ES/YM collapsed from London highs, GC turned long on a breakout, CL continues its 8-session losing streak.",
-   "Asia's default rule calls for a LONG fade in NQ/ES/YM/CL (against the -1.2% to -1.9% 24h move) and a SHORT fade in GC (against the +1.2%). Only ES reaches GO: confluence 8 (>=7) clears the raw-edge brake, which currently loses net (expRnet -0.06, shadow phase).",
-   "NQ and GC have a real A+ zone at hand but stay at WAIT: confluence 6 (<7) doesn't clear the edge brake. GC also clashes with its own thesis (today's long turn, day 1): low conviction.",
-   "YM: a real A+ zone (VAL/PDL bounce), but confluence 6 (<7) doesn't clear the edge brake either: like NQ/GC/CL, it stays WAIT.",
-   "CL: a real A+ zone (VAL/PDL bounce 75.57-75.70) but confluence 5, stays WAIT under the same edge brake.",
-   "Account reminder: $1000 daily limit, 3 stops in a row and the day is done; with ES/CL's stop, 1 full contract fits, the rest need micros."
+   "Fresh data (feed/orb ~13-23min, snapshot OK); a violent overnight reversal confirmed: all 5 instruments reclaimed most of NY's plunge but sit stretched 2-7 ATR from VWAP, inside their own balance ranges.",
+   "No instrument reaches GO: NQ and YM have an open frame conflict (bearish background vs a session/regime reading bullish) and high whipsaw (0.55-0.70); ES, GC and CL have no conflict but no A+ zone in reach either, except GC.",
+   "GC is the cleanest: yesterday's long turn died tonight (repeated closes below its own invalidation, 3718) and the background is short again right as price sits at a real A+ (VAL/EMA20/EMA50/IBL 3698-3705.5, confluence 8). The reclaim trigger is still missing: WAIT, not a GO yet.",
+   "NQ/ES/YM/CL: the only setup in reach is a reference short at the night's ceiling (ONH/ASH respected 5-6 times with no wick), type B (supply), with an exaggerated RR on NQ/YM/CL (RR_SOSPECHOSO) given how cheap the stop is versus the target: none is the focus, don't chase a bounce that already happened.",
+   "Off-chart risk stays high: VIX 25.4 (+3.2%, through yesterday's high) though still in contango, DXY firm (weighs on GC), Trump/Xi and oil-plunge headlines still fresh. UK CPI (GBP) already passed at 01:00 CT; US Retail Sales drops at 07:30 CT, already outside this session.",
+   "Account reminder: $1000 daily limit, 3 stops in a row and the day is done. The full-size stop on GC's A+ zone runs $800 (not even 1 contract fits inside the limit, micros only if your broker offers them); the other reference zones fit 1-3 full contracts."
   ]
  },
+ "alarm": null,
  "dataHealth": {
   "snapshot": "OK",
-  "builtAtAgeMin": 16,
+  "builtAtAgeMin": 23,
   "stale": [],
   "missing": [],
   "notes": {
-   "es": "feed/orb/regime frescos (~13-20min); trendcl ya no se usa (retirado 2026-11-14); lint: 1 aviso (GO de ES con edge crudo negativo en fase shadow, no bloquea)",
-   "en": "feed/orb/regime fresh (~13-20min); trendcl is no longer used (retired 2026-11-14); lint: 1 warning (ES GO with negative raw edge in shadow phase, doesn't block)"
+   "es": "feed/orb frescos (~13-23min); regime fresco; trendcl ya no se usa (retirado 2026-11-14); noTradeZone recortado en ES/YM/CL al borde del corto de referencia (regla de consistencia, seccion 6); lint: ver advertencias de RR_SOSPECHOSO en zonas B, no bloquean",
+   "en": "feed/orb fresh (~13-23min); regime fresh; trendcl no longer used (retired 2026-11-14); noTradeZone trimmed in ES/YM/CL to the reference short's edge (consistency rule, section 6); lint: see RR_SOSPECHOSO warnings on B zones, they don't block"
   }
  },
  "calendarContext": {
@@ -63,24 +60,17 @@
    "vix-expiry"
   ],
   "note": {
-   "es": "vencimiento del VIX manana miercoles 16; PPI y Retail Sales de EEUU a las 07:30 CT en Londres de manana, no esta noche",
-   "en": "VIX expiry tomorrow Wednesday the 16th; US PPI and Retail Sales at 07:30 CT during tomorrow's London session, not tonight"
+   "es": "vencimiento del VIX hoy miercoles; Retail Sales/Core Retail Sales de EEUU a las 07:30 CT, justo tras el cierre de esta sesion de Londres (relevante para pre-NY); EIA oficial de petroleo 09:30 CT tambien fuera de esta sesion",
+   "en": "VIX expiry today, Wednesday; US Retail Sales/Core Retail Sales at 07:30 CT, right after this London session closes (relevant for pre-NY); the official oil EIA at 09:30 CT also falls outside this session"
   }
  },
  "newsRisk": {
-  "level": "MEDIA",
-  "session": "asia",
-  "events": [
-   {
-    "title": "UK CPI y/y",
-    "ct": "01:00",
-    "impact": "high",
-    "handsOff": "00:45-01:10"
-   }
-  ],
+  "level": "NINGUNA",
+  "session": "london",
+  "events": [],
   "note": {
-   "es": "CPI de Reino Unido (GBP) a la 01:00 CT cerca del cierre de Asia: alto impacto pero no USD, no sube el riesgo de los indices/CL mas alla de MEDIA",
-   "en": "UK CPI (GBP) at 01:00 CT near the Asia close: high impact but not USD, doesn't push index/CL risk above MEDIUM"
+   "es": "CPI de Reino Unido (GBP, alto impacto) ya se publico a la 01:00 CT, 2.1% y/y vs 2.0% previo; nada mas de alto impacto cae dentro de lo que resta de Londres (01:30-07:15 CT)",
+   "en": "UK CPI (GBP, high impact) already printed at 01:00 CT, 2.1% y/y vs 2.0% prior; nothing else high-impact falls within the rest of London (01:30-07:15 CT)"
   }
  },
  "macroContext": {
@@ -88,27 +78,45 @@
   "drivers": [
    {
     "theme": "trump",
-    "headline": "Trump blames election results after stock markets tumble into negative territory for 2026",
-    "source": "headlines feed",
-    "ageH": 0.7,
+    "headline": "Trump says 'Putin wants to make a deal,' but Zelenskyy likely does not, as EU urges Moscow to end war",
+    "source": "CNBC",
+    "ageH": 2.1,
     "affects": [
+     "NQ",
+     "ES",
+     "YM",
+     "GC"
+    ],
+    "dir": "mixto",
+    "note": {
+     "es": "titular geopolitico de hace 2h, sin movimiento claro asociado todavia",
+     "en": "geopolitical headline from 2h ago, with no clear associated move yet"
+    }
+   },
+   {
+    "theme": "oil",
+    "headline": "Dow, S&P 500, Nasdaq Futures Climb Overnight After Steep Market Loss On Oil Plunge",
+    "source": "TradingView",
+    "ageH": 11,
+    "affects": [
+     "CL",
      "NQ",
      "ES",
      "YM"
     ],
-    "dir": "risk-off",
+    "dir": "risk-off seguido de rebote",
     "note": {
-     "es": "titular de hace 41min, precio ya cayendo con fuerza en la misma direccion: riesgo ALTO para la sesion",
-     "en": "headline from 41min ago, price already falling hard in the same direction: HIGH risk for the session"
+     "es": "el plunge de petroleo de ayer disparo la venta que ahora se esta revirtiendo con fuerza; la noche fue literalmente capitulacion seguida de rebote violento",
+     "en": "yesterday's oil plunge triggered the sell-off that is now reversing hard; the night was literally capitulation followed by a violent bounce"
     }
    }
   ],
   "earnings": [],
   "crossAsset": {
-   "tone": "risk-off",
+   "tone": "mixto",
    "notes": {
-    "es": "VIX 25.4 (+3.2%, rompe el maximo de ayer, +16% en 5 dias) fuera de contango extremo; semis (SMH) -1.3% rompiendo minimo de 5 dias; amplitud negativa (RSP peor que SPY); rendimientos (US10Y) a la baja",
-    "en": "VIX 25.4 (+3.2%, through yesterday's high, +16% over 5 days); semis (SMH) -1.3% breaking a 5-day low; negative breadth (RSP worse than SPY); yields (US10Y) falling"
+    "es": "VIX 25.4 (+3.2%, rompe el maximo de ayer, +16% en 5 dias) pero vixCurve sigue en contango (no es panico extremo); DXY +0.1% rompiendo su maximo de 5 dias (pesa sobre GC); BTC -2.9% rompiendo su minimo (confirma el tono de riesgo, aunque de noche pesa menos); US10Y -0.4% (rendimientos a la baja), amplitud negativa (IWM/SMH peor que SPY)",
+    "en": "VIX 25.4 (+3.2%, through yesterday's high, +16% over 5 days) but the vixCurve stays in contango (not extreme panic); DXY +0.1% through its 5-day high (weighs on GC); BTC -2.9% through its low (confirms the risk tone, though it carries less weight overnight); US10Y -0.4% (yields falling), negative breadth (IWM/SMH worse than SPY)"
    }
   },
   "flows": [
@@ -120,643 +128,623 @@
    "NQ": "net-largo moderado (p69)"
   },
   "note": {
-   "es": "riesgo fuera del grafico alto por el titular de Trump + el salto del VIX; pesa sobre NQ/ES/YM, GC puede beneficiarse de refugio pese a su propio giro tecnico a largo",
-   "en": "off-chart risk is high from the Trump headline + the VIX jump; it weighs on NQ/ES/YM, GC can benefit from safe-haven flow despite its own technical turn long"
+   "es": "riesgo fuera del grafico sigue alto pero mixto: el rebote de la noche ya absorbio buena parte del shock de ayer; GC puede seguir beneficiandose de refugio pese a que su propio giro tecnico a largo ya murio",
+   "en": "off-chart risk stays high but mixed: tonight's bounce already absorbed much of yesterday's shock; GC can keep benefiting from safe-haven flow even though its own technical long turn already died"
   }
  },
  "instruments": {
   "NQ": {
    "biasDay": "SHORT",
-   "biasSession": "LONG",
-   "conviction": "alta",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
    "move24h": {
     "dir": "SHORT",
-    "pct": -1.26
+    "pct": -0.88
    },
    "prevDay": {
     "type": {
-     "es": "tendencia bajista cerrando en el extremo",
-     "en": "downtrend closing at the extreme"
+     "es": "tendencia bajista violenta cerrando en el extremo bajo",
+     "en": "violent downtrend closing at the low extreme"
     },
     "closedAt": {
-     "es": "en el 10% del rango, pegado al low",
-     "en": "in the bottom 10% of the range, pinned to the low"
+     "es": "cerca del low de la sesion anterior",
+     "en": "near the prior session low"
     },
     "prior": {
-     "es": "CONTINUACION corto",
-     "en": "short CONTINUATION"
+     "es": "CONTINUACION corto, aunque ya con un rebote nocturno en marcha",
+     "en": "short CONTINUATION, though an overnight bounce is already underway"
     },
     "note": {
-     "es": "salvo reversal confirmado en la apertura de Asia",
-     "en": "unless a confirmed reversal at the Asia open"
+     "es": "el rebote de Asia ya recupero day open y VWAP; el prior de fondo sigue corto",
+     "en": "Asia's bounce already reclaimed the day open and VWAP; the underlying prior stays short"
     }
    },
    "gap": {
     "pts": 51.25,
     "ticks": 205,
+    "filled": true,
     "size": {
      "es": "grande",
      "en": "large"
     },
-    "filled": false,
     "note": {
-     "es": "reapertura arriba del cierre (pdc 26016.25); borde del hueco cae justo en la zona de rebote de esta noche",
-     "en": "reopen above the close (pdc 26016.25); the gap edge sits right inside tonight's bounce zone"
+     "es": "gap de apertura ya rellenado durante el desplome de la noche",
+     "en": "the opening gap was already filled during the overnight plunge"
     }
    },
-   "weekendGap": null,
    "smt": {
-    "state": "ninguna",
+    "state": "alcista",
     "note": {
-     "es": "sin divergencia NQ/ES ahora mismo",
-     "en": "no NQ/ES divergence right now"
+     "es": "NQ e YM ya recuperaron mas rango que ES en el rebote: vigilar que ES no confirme un nuevo minimo si NQ/YM no lo acompanan",
+     "en": "NQ and YM already reclaimed more range than ES on the bounce: watch for ES not confirming a new low if NQ/YM don't follow"
     }
    },
    "frameConflict": {
-    "on": false,
+    "on": true,
     "note": {
-     "es": "el conflicto de marcos de ayer (1h alcista vs 4h bajista) se resolvio esta noche: ambos marcos ahora bajistas alineados",
-     "en": "yesterday's frame conflict (1h bullish vs 4h bearish) resolved tonight: both frames are now bearish aligned"
+     "es": "fondo diario/semanal bajista alineado vs sesion: orb lee LONG y el regimen de 5m paso a BULL; sesion va contra el fondo",
+     "en": "daily/weekly background bearish aligned vs session: orb reads LONG and the 5m regime flipped to BULL; the session runs against the background"
     }
    },
    "whipsawRisk": {
-    "score": 0.2,
+    "score": 0.55,
     "note": {
-     "es": "dia nuevo recien abierto (recorrido 11% del ADR), sin chop ni conflicto; riesgo bajo",
-     "en": "brand new day just opened (11% of ADR used), no chop or conflict; low risk"
+     "es": "conflicto de marcos + balance pegado al POC de ayer (26278); riesgo de chop real, no fuerces ningun lado",
+     "en": "frame conflict plus balance stuck at yesterday's POC (26278); real chop risk, don't force either side"
     }
    },
    "thesisAlign": {
     "state": "ALIGN",
     "daysHeld": 1,
     "note": {
-     "es": "el conflicto de marcos se resolvio con una ruptura bajista fuerte en NY; narrativa reiniciada a corto, dia 1. El rebote de esta noche es tactico, no cambia el sesgo de fondo",
-     "en": "the frame conflict resolved with a strong bearish break in NY; narrative restarts short, day 1. Tonight's bounce is tactical, it doesn't change the underlying bias"
+     "es": "el rebote de Asia es tactico dentro del corto reiniciado ayer; no choca con la tesis de fondo",
+     "en": "Asia's bounce is tactical within yesterday's restarted short; it doesn't clash with the underlying thesis"
     }
    },
    "counterCase": {
-    "es": "alcista pese al corto: el gap de reapertura (26016->26067) sigue sin rellenar y el perfil semanal (pwl 25638) queda lejos; si acepta con cierre 1h sobre 26200 (VAL), el rebote deja de ser tactico y manda. Lo mantengo pero degrado: solo subo conviccion si eso pasa.",
-    "en": "bullish despite the short: the reopen gap (26016->26067) is still unfilled and the weekly profile (pwl 25638) is far below; if it accepts with a 1h close above 26200 (VAL), the bounce stops being tactical and takes over. I'll keep it but downgrade: I only raise conviction if that happens."
+    "es": "alcista pese al corto: el rebote ya recupero el day open (26067.5) y el VWAP (26080), con el regimen de 5m en BULL; si acepta con cierre 5m sobre el ONH 26363, esto deja de ser un rebote tecnico y el conflicto de marcos lo resuelve al alza. Lo mantengo pero degrado: sin GO en ningun lado mientras el conflicto siga abierto.",
+    "en": "bullish despite the short: the bounce already reclaimed the day open (26067.5) and VWAP (26080), with the 5m regime flipping to BULL; a 5m close above the 26363 ONH would make this more than a technical bounce and resolve the frame conflict to the upside. I keep it but downgrade: no GO on either side while the conflict stays open."
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "A+ rebote VAL 26001-26042 (PDL+ONL/ASL+borde de hueco+sesion), pero confluencia 6 (<7) no salta el freno del edge crudo (expRnet -0.06, fase shadow): se queda en WAIT, no GO",
-     "en": "A+ VAL bounce 26001-26042 (PDL+ONL/ASL+gap edge+session), but confluence 6 (<7) doesn't clear the raw-edge brake (expRnet -0.06, shadow phase): stays WAIT, not GO"
+     "es": "conflicto de marcos abierto (fondo bajista vs sesion que lee LONG con BULL de 5m): sin GO en ningun lado. Unica zona a tiro es un corto de referencia en el techo de la noche (ONH/ASH 26340-26363, tipo oferta), con la noche a favor del corto de fondo pero RR exagerado por lo caro del stop frente al objetivo: RR_SOSPECHOSO, no es foco",
+     "en": "frame conflict open (bearish background vs a session reading LONG with a 5m BULL regime): no GO on either side. The only zone in reach is a reference short at the overnight ceiling (ONH/ASH 26340-26363, supply type), with the background short favored but an exaggerated RR given how cheap the stop is versus the target: RR_SOSPECHOSO, not the focus"
     }
    },
    "context": {
-    "es": "Precio 26056.5, ya por debajo del VAL de ayer (26200.75) y a 55pts del PDL (26001.00). Regimen BAJISTA (score bajo, sin breakout confirmado), estiramiento 0.89 ATR (sin estirar). VIX 25.4 arriba, apetito de riesgo flojo.",
-    "en": "Price 26056.5, already below yesterday's VAL (26200.75) and 55pts from the PDL (26001.00). BEARISH regime (low score, no confirmed breakout), 0.89 ATR stretch (not stretched). VIX 25.4 higher, weak risk appetite."
+    "es": "Precio 26257.5, dentro del rango de balance de ayer y pegado al POC de ayer (26278.35); el rebote ya recupero el day open y el VWAP (26080) con 65% del ADR ya recorrido. El regimen de 5m paso a BULL justo cuando el fondo semanal/diario sigue bajista: conflicto de marcos real, no solo ruido. Confluencia de referencia en 26340-26363 (ONH/ASH respetado 6 veces sin mecha) para un corto tactico si el rebote se agota ahi.",
+    "en": "Price 26257.5, inside yesterday's balance range and stuck at yesterday's POC (26278.35); the bounce already reclaimed the day open and VWAP (26080) with 65% of the ADR already used. The 5m regime flipped to BULL right as the weekly/daily background stays bearish: a real frame conflict, not just noise. Reference confluence at 26340-26363 (ONH/ASH respected 6 times with no wick-through) for a tactical short if the bounce runs out of steam there."
    },
    "scenarioA": {
     "text": {
-     "es": "rebote tactico desde el borde PDL/ONL 26001-26042 de vuelta al EMA20/VWAP 26092-26100 y, si extiende, al VAL/POC 26200-26278",
-     "en": "tactical bounce from the PDL/ONL edge 26001-26042 back to the EMA20/VWAP 26092-26100 and, if it extends, to the VAL/POC 26200-26278"
+     "es": "corto tactico desde el techo de la noche 26340-26363 de vuelta al POC/EMA20 de ayer 26274",
+     "en": "tactical short from the overnight ceiling 26340-26363 back to yesterday's POC/EMA20 26274"
     },
     "trigger": {
-     "es": "cierre 5m sobre 26015 tras mecha bajo 26001",
-     "en": "5m close above 26015 after a wick below 26001"
+     "es": "rechazo con cierre 5m de vuelta bajo 26340 tras tocar la zona, o mecha sobre 26363 que cierre de vuelta abajo",
+     "en": "rejection with a 5m close back below 26340 after tagging the zone, or a wick above 26363 that closes back down"
     },
-    "target": 26095,
-    "target2": 26240,
+    "target": 26274.25,
+    "target2": 26080.25,
     "entryZone": [
-     26001,
-     26042
+     26340,
+     26363
     ]
    },
    "scenarioB": {
     "text": {
-     "es": "sigue la reversion de NY: pierde 26001 (PDL) con cierre 5m y extiende hacia las extensiones 25856/25712",
-     "en": "the NY reversal continues: loses 26001 (PDL) with a 5m close and extends toward the 25856/25712 extensions"
+     "es": "si acepta con cierre 5m sobre 26372 (por encima del ONH con colchon), el conflicto de marcos se resuelve al alza y busca el IBH 26544",
+     "en": "if it accepts with a 5m close above 26372 (above the ONH with a cushion), the frame conflict resolves upward and it targets the 26544 IBH"
     },
     "trigger": {
-     "es": "cierre 5m bajo 25985 sin reclamo",
-     "en": "5m close below 25985 without a reclaim"
+     "es": "cierre 5m sobre 26372",
+     "en": "5m close above 26372"
     },
     "zone": [
-     25856,
-     25712
+     26363,
+     26544
     ]
    },
    "invalidation": {
     "text": {
-     "es": "cierre 5m bajo 25985: el rebote tactico murio, manda la continuacion bajista",
-     "en": "5m close below 25985: the tactical bounce is dead, bearish continuation takes over"
+     "es": "cierre 5m sobre 26372 mata el corto tactico de la noche",
+     "en": "a 5m close above 26372 kills the night's tactical short"
     },
-    "level": 25985
+    "level": 26372
    },
    "predictions": [
     {
      "id": "NQ-1",
      "kind": "range",
-     "resolveAt": "cierre Asia 02:00 CT",
+     "resolveAt": "cierre Londres 07:15 CT",
      "text": {
-      "es": "rango de Asia entre 204 y 359pts",
-      "en": "Asia range between 204 and 359pts"
+      "es": "rango restante de Londres entre 90 y 280 pts",
+      "en": "remaining London range between 90 and 280 pts"
      }
     },
     {
      "id": "NQ-2",
      "kind": "direction",
-     "resolveAt": "cierre Asia",
-     "prob": 0.58,
+     "resolveAt": "cierre Londres",
+     "prob": null,
+     "indeciso": true,
      "text": {
-      "es": "direccion neta de Asia LARGA leve (rebote tactico, cierre > apertura)",
-      "en": "Asia net direction slightly LONG (tactical bounce, close > open)"
+      "es": "direccion neta INDECISA: conflicto de marcos abierto (fondo bajista vs sesion/regimen alcista)",
+      "en": "net direction UNDECIDED: open frame conflict (bearish background vs a bullish session/regime)"
      }
     },
     {
      "id": "NQ-3",
      "kind": "level_first",
-     "resolveAt": "cierre Asia",
-     "prob": 0.55,
+     "resolveAt": "cierre Londres",
+     "prob": 0.6,
      "text": {
-      "es": "toca antes el EMA20/VWAP 26092-26100 que el VAL 26200.75",
-      "en": "touches the EMA20/VWAP 26092-26100 before the VAL 26200.75"
+      "es": "toca antes el techo de la noche 26363 que el POC/EMA20 de ayer 26274",
+      "en": "tags the overnight ceiling 26363 before yesterday's POC/EMA20 26274"
      }
     },
     {
      "id": "NQ-4",
-     "kind": "conditional",
-     "resolveAt": "cierre Asia",
+     "kind": "scenario",
+     "resolveAt": "cierre Londres",
+     "prob": 0.55,
      "text": {
-      "es": "si cierra 1h bajo 25985, la reversion de NY sigue y el rebote queda descartado",
-      "en": "if it closes 1h below 25985, the NY reversal continues and the bounce is off"
+      "es": "se activa el escenario A (corto desde 26340-26363) antes que una ruptura limpia sobre 26372",
+      "en": "scenario A (short from 26340-26363) activates before a clean break above 26372"
      }
     },
     {
      "id": "NQ-5",
-     "kind": "scenario",
-     "resolveAt": "cierre Asia",
-     "prob": 0.5,
+     "kind": "conditional",
+     "resolveAt": "apertura NY",
      "text": {
-      "es": "se activa el escenario A (rebote) con la misma probabilidad que el B (sigue la caida): sin edge suficiente para mojarse mas",
-      "en": "scenario A (bounce) activates with the same probability as B (continued fall): not enough edge to call it harder"
+      "es": "si Londres cierra aceptando sobre 26363, NY abre buscando el IBH 26544, no el corto tactico",
+      "en": "if London closes accepting above 26363, NY opens looking for the 26544 IBH, not the tactical short"
      }
     }
    ],
    "zones": [
     {
      "range": [
-      26001,
-      26042
+      26340,
+      26363
      ],
-     "dir": "LONG",
-     "type": "fade_val",
-     "vs24h": "against",
-     "confluence": 6,
-     "distPts": 14.5,
-     "distTicks": 58,
-     "winRate": 0.5333,
+     "dir": "SHORT",
+     "type": "supply",
+     "vs24h": "with",
+     "confluence": 5,
+     "distPts": 82.5,
+     "distTicks": 330,
+     "winRate": 0.52,
      "winSource": "type",
-     "winN": 2,
+     "winN": 20,
      "n": 0,
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 14.5,
-      "budgetPts": 747.25,
-      "ratio": 0.019,
+      "distPts": 82.5,
+      "budgetPts": 303.2,
+      "ratio": 0.27,
       "class": "TACTICAL"
      },
      "fvg": [],
      "risk": {
-      "stopPts": 30,
-      "stopTk": 120,
-      "stopUsd": 600,
-      "tgtPts": 80,
-      "tgtTk": 320,
-      "tgtUsd": 1600,
-      "rr": 2.7,
-      "flag": "OK",
-      "maxContracts": 0
+      "stopPts": 8.5,
+      "stopTk": 34,
+      "stopUsd": 170,
+      "tgtPts": 88.75,
+      "tgtTk": 355,
+      "tgtUsd": 1775,
+      "rr": 10.44,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 1
      },
      "play": {
-      "window": "17:30-23:00 CT",
+      "window": "01:30-07:15 CT",
       "trigger": {
-       "es": "cierre 5m sobre 26015 tras mecha bajo 26001 (PDL)",
-       "en": "5m close above 26015 after a wick below 26001 (PDL)"
+       "es": "rechazo con cierre 5m de vuelta bajo 26340 tras tocar 26340-26363 (nivel respetado 6 veces sin mecha hoy)",
+       "en": "rejection with a 5m close back below 26340 after tagging 26340-26363 (respected 6 times with no wick today)"
       },
       "structStop": {
-       "es": "cierre 5m bajo 25985 (bajo el PDL)",
-       "en": "5m close below 25985 (under the PDL)"
+       "es": "sobre 26363 (ONH/ASH) + colchon a 26371.5",
+       "en": "above 26363 (ONH/ASH) + cushion to 26371.5"
       },
       "scale": {
-       "es": "1/2 en EMA20/VWAP 26095 y mueve a BE; resto a VAL/POC 26200-26240",
-       "en": "1/2 at EMA20/VWAP 26095 and move to BE; rest to VAL/POC 26200-26240"
+       "es": "1/2 en POC/EMA20 de ayer 26274 y mueve a BE; resto a VWAP 26080",
+       "en": "1/2 at yesterday's POC/EMA20 26274 and move to BE; rest to VWAP 26080"
       },
       "ifWrong": {
-       "es": "rapido: cierre 5m bajo 25985 -> fuera; lento: solo mechas -> aguanta a 25970",
-       "en": "fast: 5m close below 25985 -> out; slow: wicks only -> hold to 25970"
+       "es": "rapido: cierre 5m sobre 26372 fuera; lento: solo mechas sobre 26363 sin cierre, aguanta",
+       "en": "fast: 5m close above 26372, out; slow: wicks above 26363 only with no close, hold"
       }
      }
     }
    ],
    "noTradeZone": [
-    26280.35,
-    26440.21
+    26202.73,
+    26276.35
    ],
    "expectedMove": {
-    "low": 204,
-    "base": 298,
-    "high": 359,
-    "lowTk": 816,
-    "baseTk": 1192,
-    "highTk": 1436,
+    "low": 234,
+    "base": 303,
+    "high": 403,
+    "lowTk": 936,
+    "baseTk": 1212,
+    "highTk": 1612,
     "dayBudget": 843,
-    "dayUsed": 95.75,
-    "dayUsedPct": 11,
-    "dayRemaining": 747.25,
-    "flag": "EXPANSION",
-    "mult": 1.46,
+    "dayUsed": 551.5,
+    "dayUsedPct": 65,
+    "dayRemaining": 291.5,
+    "flag": "EN CURSO",
+    "mult": 1.09,
     "underCal": null
    },
    "keyLevels": [
     {
      "name": {
-      "es": "PDL",
-      "en": "PDL"
+      "es": "POC de ayer",
+      "en": "yesterday's POC"
      },
-     "price": 26001.0,
-     "distPts": 55.5,
-     "distTicks": 222
-    },
-    {
-     "name": {
-      "es": "ONL/ASL (bajo de hoy)",
-      "en": "ONL/ASL (today's low)"
-     },
-     "price": 26042.25,
-     "distPts": 14.25,
-     "distTicks": 57
+     "price": 26278.35,
+     "distPts": 20.85,
+     "distTicks": 83
     },
     {
      "name": {
       "es": "EMA20",
       "en": "EMA20"
      },
-     "price": 26099.5,
-     "distPts": 43.0,
-     "distTicks": 172
+     "price": 26274.25,
+     "distPts": 16.75,
+     "distTicks": 67
+    },
+    {
+     "name": {
+      "es": "ONH",
+      "en": "ONH"
+     },
+     "price": 26363.0,
+     "distPts": 105.5,
+     "distTicks": 422
     },
     {
      "name": {
       "es": "VWAP",
       "en": "VWAP"
      },
-     "price": 26092.75,
-     "distPts": 36.25,
-     "distTicks": 145
-    },
-    {
-     "name": {
-      "es": "VAL (perfil de ayer)",
-      "en": "VAL (yesterday's profile)"
-     },
-     "price": 26200.75,
-     "distPts": 144.25,
-     "distTicks": 577
-    },
-    {
-     "name": {
-      "es": "POC (perfil de ayer)",
-      "en": "POC (yesterday's profile)"
-     },
-     "price": 26278.25,
-     "distPts": 221.75,
-     "distTicks": 887
+     "price": 26080.25,
+     "distPts": 177.25,
+     "distTicks": 709
     }
    ],
    "news": []
   },
   "ES": {
    "biasDay": "SHORT",
-   "biasSession": "LONG",
-   "conviction": "alta",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
    "move24h": {
     "dir": "SHORT",
-    "pct": -1.65
+    "pct": -1.73
    },
    "prevDay": {
     "type": {
-     "es": "tendencia bajista cerrando en el extremo",
-     "en": "downtrend closing at the extreme"
+     "es": "tendencia bajista violenta cerrando en el extremo bajo",
+     "en": "violent downtrend closing at the low extreme"
     },
     "closedAt": {
-     "es": "en el 4% del rango, pegado al low",
-     "en": "in the bottom 4% of the range, pinned to the low"
+     "es": "cerca del low de la sesion anterior",
+     "en": "near the prior session low"
     },
     "prior": {
      "es": "CONTINUACION corto",
      "en": "short CONTINUATION"
     },
     "note": {
-     "es": "salvo reversal confirmado en la apertura de Asia",
-     "en": "unless a confirmed reversal at the Asia open"
+     "es": "el rebote de Asia recupero casi todo el rango overnight sin romper el fondo bajista",
+     "en": "Asia's bounce reclaimed almost all the overnight range without breaking the bearish background"
     }
    },
    "gap": {
     "pts": 8.25,
     "ticks": 33,
+    "filled": true,
     "size": {
      "es": "grande",
      "en": "large"
     },
-    "filled": false,
     "note": {
-     "es": "reapertura arriba del cierre (pdc 6959.75); el borde del hueco cae DENTRO de la zona de rebote de esta noche",
-     "en": "reopen above the close (pdc 6959.75); the gap edge sits INSIDE tonight's bounce zone"
+     "es": "gap de apertura rellenado durante el desplome de la noche",
+     "en": "the opening gap was filled during the overnight plunge"
     }
    },
-   "weekendGap": null,
    "smt": {
     "state": "ninguna",
     "note": {
-     "es": "sin divergencia NQ/ES ahora mismo",
-     "en": "no NQ/ES divergence right now"
+     "es": "sin divergencia clara con NQ en las ultimas 12 velas",
+     "en": "no clear divergence against NQ over the last 12 candles"
     }
    },
    "frameConflict": {
     "on": false,
     "note": {
-     "es": "semanal y diario siguen bajistas alineados, sin conflicto entre marcos",
-     "en": "weekly and daily stay bearish aligned, no conflict between frames"
+     "es": "semanal, diario, 4h y 1h todos bajistas alineados; sin conflicto entre marcos",
+     "en": "weekly, daily, 4h and 1h all bearish aligned; no conflict between frames"
     }
    },
    "whipsawRisk": {
-    "score": 0.2,
+    "score": 0.35,
     "note": {
-     "es": "dia nuevo recien abierto (recorrido 11% del ADR), sin chop; riesgo bajo",
-     "en": "brand new day just opened (11% of ADR used), no chop; low risk"
+     "es": "CHOP de corto plazo mas balance pegado al POC de ayer, pero sin conflicto de marcos; riesgo moderado",
+     "en": "short-term CHOP plus balance stuck at yesterday's POC, but no frame conflict; moderate risk"
     }
    },
    "thesisAlign": {
     "state": "ALIGN",
-    "daysHeld": 5,
+    "daysHeld": 6,
     "note": {
-     "es": "corto de fondo confirmado con fuerza hoy (mismo patron que NQ/YM); el rebote de esta noche es tactico y no choca con la tesis",
-     "en": "underlying short confirmed with force today (same pattern as NQ/YM); tonight's bounce is tactical and doesn't clash with the thesis"
+     "es": "corto de fondo dia 6 confirmado con fuerza ayer; el rebote de esta noche es tactico y no lo rompe",
+     "en": "underlying short day 6 confirmed with force yesterday; tonight's bounce is tactical and doesn't break it"
     }
    },
    "counterCase": {
-    "es": "alcista pese al corto: el hueco de reapertura (6959.75->6968) sigue sin rellenar justo dentro de la zona, y la barrida de PDL de hoy ya reclamo una vez (touchlog con reclaim). Si acepta con cierre 1h sobre 6975 (EMA20/VWAP), el rebote deja de ser tactico. Lo mantengo pero degrado si pasa eso.",
-    "en": "bullish despite the short: the reopen gap (6959.75->6968) is still unfilled right inside the zone, and today's PDL sweep already reclaimed once (touchlog shows a reclaim). If it accepts with a 1h close above 6975 (EMA20/VWAP), the bounce stops being tactical. I'll keep it but downgrade if that happens."
+    "es": "alcista pese al corto: ES recupero casi todo el rango overnight y el VIX, aunque elevado, sigue en contango (no es panico real); si acepta con cierre 5m sobre el TDO 7006 el corto pierde fuerza de inmediato. Lo mantengo: el fondo semanal/diario/4h/1h sigue 100% alineado a la baja y el rebote aun no lo ha tocado.",
+    "en": "bullish despite the short: ES reclaimed almost all of the overnight range and the VIX, though elevated, is still in contango (not real panic); a 5m close above the 7006 TDO would drain the short fast. I keep it: the weekly/daily/4h/1h background stays 100% aligned lower and the bounce hasn't touched it yet."
    },
    "verdict": {
-    "signal": "GO",
+    "signal": "WAIT",
     "reason": {
-     "es": "A+ rebote VAL/PDL 6957.5-6966 (perfil+pivote+barrida con reclamo+sesion), confluencia 8 salta el freno del edge crudo; winRate 0.78 en winN 15.5 lo sostiene",
-     "en": "A+ VAL/PDL bounce 6957.5-6966 (profile+pivot+sweep with reclaim+session), confluence 8 clears the raw-edge brake; 0.78 winRate on winN 15.5 backs it"
+     "es": "sin conflicto de marcos pero sin zona A+ del metodo a tiro: el unico corto disponible (techo de la noche 7004-7010.5, oferta ONH/ASH) es tipo B, con el sesgo mayor a favor pero RR 3.4 sobre un nivel que no es A+: WAIT, no persigas el rebote",
+     "en": "no frame conflict but no A+ zone of the method in reach: the only available short (the night's ceiling 7004-7010.5, ONH/ASH supply) is type B, with the bigger bias in its favor but a 3.4 RR on a level that isn't A+: WAIT, don't chase the bounce"
     }
    },
    "context": {
-    "es": "Precio 6965.75, sentado justo sobre el VAL de ayer (6965.57) y a 8pts del PDL (6957.50). La barrida de PDL de hace ~80min ya reclamo (touchlog VAL 1 toque, reclaim=si). Estiramiento 0.76 ATR, sin estirar.",
-    "en": "Price 6965.75, sitting right on yesterday's VAL (6965.57) and 8pts from the PDL (6957.50). The PDL sweep from ~80min ago already reclaimed (touchlog VAL 1 touch, reclaim=yes). 0.76 ATR stretch, not stretched."
+    "es": "Precio 6995.5, en CHOP de 5m pegado al POC de ayer (7014.17) y al TDO (7006). El rebote de Asia recupero casi todo el rango overnight (de 6922 a 7010) sin romper el fondo bajista, que sigue 100% alineado (semanal/diario/4h/1h). Referencia de corto en 7004-7010.5 (ONH/ASH, respetado 6 veces sin mecha), hacia el EMA20/EMA50 de hoy 6994-6999.",
+    "en": "Price 6995.5, in 5m CHOP stuck at yesterday's POC (7014.17) and the TDO (7006). Asia's bounce reclaimed almost the whole overnight range (from 6922 to 7010) without breaking the bearish background, which stays 100% aligned (weekly/daily/4h/1h). Short reference at 7004-7010.5 (ONH/ASH, respected 6 times with no wick), toward today's EMA20/EMA50 6994-6999."
    },
    "scenarioA": {
     "text": {
-     "es": "rebote desde el borde VAL/PDL 6957.5-6966 de vuelta al EMA20/VWAP 6972-6975 y, si extiende, al POC 7014.5",
-     "en": "bounce from the VAL/PDL edge 6957.5-6966 back to the EMA20/VWAP 6972-6975 and, if it extends, to the POC 7014.5"
+     "es": "corto tactico desde el techo de la noche 7004-7010.5 de vuelta al EMA20/EMA50 de hoy 6994-6999",
+     "en": "tactical short from the night's ceiling 7004-7010.5 back to today's EMA20/EMA50 6994-6999"
     },
     "trigger": {
-     "es": "cierre 5m sobre 6960 tras mecha bajo 6957.5, o reclamo inmediato sobre 6965.57",
-     "en": "5m close above 6960 after a wick below 6957.5, or an immediate reclaim above 6965.57"
+     "es": "rechazo con cierre 5m de vuelta bajo 7004 tras tocar la zona",
+     "en": "rejection with a 5m close back below 7004 after tagging the zone"
     },
-    "target": 6974,
-    "target2": 7014,
+    "target": 6998.75,
+    "target2": 6965.57,
     "entryZone": [
-     6957.5,
-     6966
+     7004,
+     7010.5
     ]
    },
    "scenarioB": {
     "text": {
-     "es": "sigue la reversion de NY: pierde 6957.5 (PDL) con cierre 5m y extiende hacia las extensiones 6915/6873",
-     "en": "the NY reversal continues: loses 6957.5 (PDL) with a 5m close and extends toward the 6915/6873 extensions"
+     "es": "si acepta con cierre 5m sobre 7014 (por encima del techo con colchon), busca el VAH de ayer 7050.98",
+     "en": "if it accepts with a 5m close above 7014 (above the ceiling with a cushion), it targets yesterday's VAH 7050.98"
     },
     "trigger": {
-     "es": "cierre 5m bajo 6954 sin reclamo",
-     "en": "5m close below 6954 without a reclaim"
+     "es": "cierre 5m sobre 7014",
+     "en": "5m close above 7014"
     },
     "zone": [
-     6915,
-     6873
+     7010.5,
+     7050.98
     ]
    },
    "invalidation": {
     "text": {
-     "es": "cierre 5m bajo 6954: la zona de rebote murio",
-     "en": "5m close below 6954: the bounce zone is dead"
+     "es": "cierre 5m sobre 7014 mata el corto tactico de la noche",
+     "en": "a 5m close above 7014 kills the night's tactical short"
     },
-    "level": 6954
+    "level": 7014
    },
    "predictions": [
     {
      "id": "ES-1",
      "kind": "range",
-     "resolveAt": "cierre Asia 02:00 CT",
+     "resolveAt": "cierre Londres 07:15 CT",
      "text": {
-      "es": "rango de Asia entre 36 y 61pts",
-      "en": "Asia range between 36 and 61pts"
+      "es": "rango restante de Londres entre 25 y 85 pts",
+      "en": "remaining London range between 25 and 85 pts"
      }
     },
     {
      "id": "ES-2",
      "kind": "direction",
-     "resolveAt": "cierre Asia",
+     "resolveAt": "cierre Londres",
      "prob": 0.6,
      "text": {
-      "es": "direccion neta de Asia LARGA (rebote con gatillo activado, cierre > apertura)",
-      "en": "Asia net direction LONG (bounce with the trigger active, close > open)"
+      "es": "direccion neta de Londres SHORT (cierre bajo la apertura de sesion)",
+      "en": "London net direction SHORT (close below the session open)"
      }
     },
     {
      "id": "ES-3",
      "kind": "level_first",
-     "resolveAt": "cierre Asia",
+     "resolveAt": "cierre Londres",
      "prob": 0.58,
      "text": {
-      "es": "toca antes el EMA20/VWAP 6972-6975 que el POC 7014.5",
-      "en": "touches the EMA20/VWAP 6972-6975 before the POC 7014.5"
+      "es": "toca antes el techo de la noche 7010 que el VAL de ayer 6965.57",
+      "en": "tags the night's ceiling 7010 before yesterday's VAL 6965.57"
      }
     },
     {
      "id": "ES-4",
-     "kind": "conditional",
-     "resolveAt": "cierre Asia",
+     "kind": "scenario",
+     "resolveAt": "cierre Londres",
+     "prob": 0.5,
      "text": {
-      "es": "si cierra 1h sobre 6975, el rebote gana fuerza y apunta directo al POC",
-      "en": "if it closes 1h above 6975, the bounce gains strength and points straight at the POC"
+      "es": "se activa el escenario A (corto desde 7004-7010.5) antes que una ruptura limpia sobre 7014",
+      "en": "scenario A (short from 7004-7010.5) activates before a clean break above 7014"
      }
     },
     {
      "id": "ES-5",
-     "kind": "scenario",
-     "resolveAt": "cierre Asia",
-     "prob": 0.65,
+     "kind": "conditional",
+     "resolveAt": "apertura NY",
      "text": {
-      "es": "se activa el escenario A (rebote con gatillo) antes que el B (sigue la caida): es el unico GO real de la noche",
-      "en": "scenario A (triggered bounce) activates before B (continued fall): it's the only real GO of the night"
+      "es": "si acepta con cierre 5m sobre el TDO 7006, el corto pierde fuerza y Londres cierra en el tercio alto",
+      "en": "if it accepts with a 5m close above the 7006 TDO, the short drains and London closes in the upper third"
      }
     }
    ],
    "zones": [
     {
      "range": [
-      6957.5,
-      6966
+      7004,
+      7010.5
      ],
-     "dir": "LONG",
-     "type": "fade_val",
-     "vs24h": "against",
-     "confluence": 8,
-     "distPts": 0,
-     "distTicks": 0,
-     "winRate": 0.5333,
+     "dir": "SHORT",
+     "type": "supply",
+     "vs24h": "with",
+     "confluence": 5,
+     "distPts": 15.0,
+     "distTicks": 60,
+     "winRate": 0.52,
      "winSource": "type",
-     "winN": 2,
+     "winN": 20,
      "n": 0,
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 0,
-      "budgetPts": 136.0,
-      "ratio": 0.0,
+      "distPts": 15.0,
+      "budgetPts": 61.3,
+      "ratio": 0.24,
       "class": "TACTICAL"
      },
      "fvg": [],
      "risk": {
-      "stopPts": 6,
-      "stopTk": 24,
-      "stopUsd": 300,
-      "tgtPts": 14,
-      "tgtTk": 56,
-      "tgtUsd": 700,
-      "rr": 2.3,
+      "stopPts": 3.5,
+      "stopTk": 14,
+      "stopUsd": 175.0,
+      "tgtPts": 11.75,
+      "tgtTk": 47,
+      "tgtUsd": 587.5,
+      "rr": 3.36,
       "flag": "OK",
       "maxContracts": 1
      },
      "play": {
-      "window": "17:30-23:00 CT",
+      "window": "01:30-07:15 CT",
       "trigger": {
-       "es": "cierre 5m sobre 6960 tras mecha bajo 6957.5 (PDL); o reclamo inmediato sobre 6965.57 (VAL) si no vuelve a bajar",
-       "en": "5m close above 6960 after a wick below 6957.5 (PDL); or an immediate reclaim above 6965.57 (VAL) if it doesn't dip again"
+       "es": "rechazo con cierre 5m de vuelta bajo 7004 tras tocar 7004-7010.5 (ONH/ASH respetado 6 veces sin mecha)",
+       "en": "rejection with a 5m close back below 7004 after tagging 7004-7010.5 (ONH/ASH respected 6 times with no wick)"
       },
       "structStop": {
-       "es": "cierre 5m bajo 6954 (3.5pts bajo el PDL)",
-       "en": "5m close below 6954 (3.5pts under the PDL)"
+       "es": "sobre 7010.5 (ONH/ASH) + colchon a 7014",
+       "en": "above 7010.5 (ONH/ASH) + cushion to 7014"
       },
       "scale": {
-       "es": "1/2 en EMA20/VWAP 6974 y mueve a BE; resto a POC 7014.5",
-       "en": "1/2 at EMA20/VWAP 6974 and move to BE; rest to POC 7014.5"
+       "es": "1/2 en EMA20 de hoy 6998.75 y mueve a BE; resto al VAL de ayer 6965.57",
+       "en": "1/2 at today's EMA20 6998.75 and move to BE; rest to yesterday's VAL 6965.57"
       },
       "ifWrong": {
-       "es": "rapido: cierre 5m bajo 6954 -> fuera; lento: solo mechas -> aguanta a 6958",
-       "en": "fast: 5m close below 6954 -> out; slow: wicks only -> hold to 6958"
+       "es": "rapido: cierre 5m sobre 7014 fuera; lento: solo mechas sobre 7010.5 sin cierre, aguanta",
+       "en": "fast: 5m close above 7014, out; slow: wicks above 7010.5 only with no close, hold"
       }
      }
     }
    ],
    "noTradeZone": [
     6967.57,
-    7012.17
+    7004.0
    ],
    "expectedMove": {
-    "low": 35.6,
-    "base": 48.3,
-    "high": 61.3,
-    "lowTk": 142,
-    "baseTk": 193,
-    "highTk": 245,
+    "low": 43,
+    "base": 61,
+    "high": 89,
+    "lowTk": 172,
+    "baseTk": 244,
+    "highTk": 356,
     "dayBudget": 153.5,
-    "dayUsed": 17.5,
-    "dayUsedPct": 11,
-    "dayRemaining": 136.0,
-    "flag": "EXPANSION",
-    "mult": 1.3,
+    "dayUsed": 88.0,
+    "dayUsedPct": 57,
+    "dayRemaining": 65.5,
+    "flag": "EN CURSO",
+    "mult": 1.21,
     "underCal": null
    },
    "keyLevels": [
     {
      "name": {
-      "es": "PDL",
-      "en": "PDL"
+      "es": "TDO",
+      "en": "TDO"
      },
-     "price": 6957.5,
-     "distPts": 8.25,
-     "distTicks": 33
+     "price": 7006.0,
+     "distPts": 10.5,
+     "distTicks": 42
     },
     {
      "name": {
-      "es": "VAL (perfil de ayer)",
-      "en": "VAL (yesterday's profile)"
+      "es": "EMA20",
+      "en": "EMA20"
      },
-     "price": 6965.57,
-     "distPts": 0.18,
-     "distTicks": 1
+     "price": 6998.75,
+     "distPts": 3.25,
+     "distTicks": 13
     },
     {
      "name": {
-      "es": "EMA20/VWAP",
-      "en": "EMA20/VWAP"
+      "es": "ONH",
+      "en": "ONH"
      },
-     "price": 6973.0,
-     "distPts": 7.25,
-     "distTicks": 29
+     "price": 7010.25,
+     "distPts": 14.75,
+     "distTicks": 59
     },
     {
      "name": {
-      "es": "POC (perfil de ayer)",
-      "en": "POC (yesterday's profile)"
+      "es": "POC de ayer",
+      "en": "yesterday's POC"
      },
-     "price": 7014.5,
-     "distPts": 48.75,
-     "distTicks": 195
+     "price": 7014.17,
+     "distPts": 18.67,
+     "distTicks": 75
     }
    ],
    "news": []
   },
   "GC": {
-   "biasDay": "LONG",
+   "biasDay": "SHORT",
    "biasSession": "SHORT",
    "conviction": "baja",
    "move24h": {
-    "dir": "LONG",
-    "pct": 1.19
+    "dir": "SHORT",
+    "pct": -0.61
    },
    "prevDay": {
     "type": {
-     "es": "balance, cerrando en el tercio alto",
-     "en": "balance, closing in the upper third"
+     "es": "giro intradia a largo que no se confirmo",
+     "en": "an intraday long turn that didn't confirm"
     },
     "closedAt": {
-     "es": "en el 67% del rango",
-     "en": "in the 67% of the range"
+     "es": "en el tercio bajo, perdiendo el POC del giro",
+     "en": "in the lower third, losing the turn's POC"
     },
     "prior": {
-     "es": "NEUTRAL, favorece fades de extremos",
-     "en": "NEUTRAL, favors fading extremes"
+     "es": "CONTINUACION corto de fondo, el giro a largo murio",
+     "en": "underlying short CONTINUATION, the long turn is dead"
     },
     "note": {
-     "es": "el dia giro a largo con ruptura (BREAKOUT_DN del regimen ahora, tras el BREAKOUT_UP de ayer en la tesis)",
-     "en": "the day turned long on a breakout (regime now shows BREAKOUT_DN, after yesterday's thesis BREAKOUT_UP)"
+     "es": "el precio cerro varias velas de 5m bajo el nivel que invalidaba el giro a largo (3718, POC)",
+     "en": "price closed several 5m candles below the level that invalidated the long turn (3718, POC)"
     }
    },
    "gap": {
     "pts": -13.1,
-    "ticks": 131,
+    "ticks": -131,
+    "filled": false,
     "size": {
      "es": "grande",
      "en": "large"
     },
-    "filled": false,
     "note": {
-     "es": "reapertura abajo del cierre (pdc 3738.1); el hueco sin rellenar queda arriba, por encima de la zona corta de esta noche",
-     "en": "reopen below the close (pdc 3738.1); the unfilled gap sits above tonight's short zone"
+     "es": "gap a la baja sin rellenar; el precio nunca recupero el pdc 3738.1",
+     "en": "gap down unfilled; price never reclaimed the 3738.1 pdc"
     }
    },
-   "weekendGap": null,
    "smt": {
     "state": "ninguna",
     "note": {
@@ -767,447 +755,160 @@
    "frameConflict": {
     "on": false,
     "note": {
-     "es": "htf1/htf2 bajistas alineados en el feed de hoy, sin conflicto entre ellos",
-     "en": "htf1/htf2 bearish aligned in today's feed, no conflict between them"
+     "es": "htf1/htf2 bajistas alineados y orb ya lee SHORT otra vez; sin conflicto entre marcos",
+     "en": "htf1/htf2 bearish aligned and orb already reads SHORT again; no conflict between frames"
     }
    },
    "whipsawRisk": {
-    "score": 0.2,
+    "score": 0.55,
     "note": {
-     "es": "dia nuevo recien abierto (recorrido 7% del ADR); riesgo bajo",
-     "en": "brand new day just opened (7% of ADR used); low risk"
-    }
-   },
-   "thesisAlign": {
-    "state": "CONFLICT",
-    "daysHeld": 1,
-    "note": {
-     "es": "la tesis de hoy giro a LARGO (dia 1, ruptura con COT crowded-short de combustible); el corto tactico de Asia por la regla de 24h va justo en contra de esa tesis recien nacida",
-     "en": "today's thesis turned LONG (day 1, breakout with crowded-short COT fuel); Asia's tactical short from the 24h rule runs right against that newborn thesis"
-    }
-   },
-   "counterCase": {
-    "es": "bajista real, no solo tactico: el regimen ya marca BREAKOUT_DN grado B y el barrido reciente de IBH (hace 2 velas) fallo arriba. Si pierde 3718 (POC) con cierre 5m, el corto deja de ser tactico y la tesis larga de hoy muere. GIRA si eso pasa: paso a corto de fondo otra vez.",
-    "en": "genuinely bearish, not just tactical: the regime already shows a grade-B BREAKOUT_DN and the recent IBH sweep (2 candles ago) failed to the upside. If it loses 3718 (POC) with a 5m close, the short stops being tactical and today's long thesis dies. FLIP if that happens: back to an underlying short."
-   },
-   "verdict": {
-    "signal": "WAIT",
-    "reason": {
-     "es": "A+ fade VAH 3727-3732 (EMA20+EMA50+VAH+sesion), confluencia 6 (<7) no salta el freno del edge; ademas choca con la tesis de hoy (giro a largo, dia 1): conviccion baja, sin GO",
-     "en": "A+ VAH fade 3727-3732 (EMA20+EMA50+VAH+session), confluence 6 (<7) doesn't clear the edge brake; it also clashes with today's thesis (long turn, day 1): low conviction, no GO"
-    }
-   },
-   "context": {
-    "es": "Precio 3719.2, dentro de su propia zona de no-operar y pegado al POC (3716.82). Regimen bajista con ruptura B recien activada; el barrido de IBH hace 2 velas fallo. COT de oro extremo en cortos (p10), combustible para mas rebote de fondo pero no esta noche.",
-    "en": "Price 3719.2, inside its own no-trade zone and glued to the POC (3716.82). Bearish regime with a grade-B breakout just triggered; the IBH sweep 2 candles ago failed. Gold's COT is extreme short (p10), fuel for more upside longer-term but not tonight."
-   },
-   "scenarioA": {
-    "text": {
-     "es": "fade corto desde el borde EMA20/EMA50/VAH 3727-3732 de vuelta al POC 3716.8 y, si extiende, al VAL 3702",
-     "en": "short fade from the EMA20/EMA50/VAH edge 3727-3732 back to the POC 3716.8 and, if it extends, to the VAL 3702"
-    },
-    "trigger": {
-     "es": "rechazo con cierre 5m bajo 3727 tras tocar la zona",
-     "en": "rejection with a 5m close below 3727 after tagging the zone"
-    },
-    "target": 3717,
-    "target2": 3702,
-    "entryZone": [
-     3727,
-     3732
-    ]
-   },
-   "scenarioB": {
-    "text": {
-     "es": "acepta sobre 3732 con cierre 1h: el giro a largo de hoy manda y sigue hacia el PDH 3748.2",
-     "en": "accepts above 3732 with a 1h close: today's long turn takes over and continues toward the PDH 3748.2"
-    },
-    "trigger": {
-     "es": "cierre 1h sobre 3732",
-     "en": "1h close above 3732"
-    },
-    "zone": [
-     3748,
-     3756
-    ]
-   },
-   "invalidation": {
-    "text": {
-     "es": "cierre 1h sobre 3732: el fade corto murio, manda el giro largo",
-     "en": "1h close above 3732: the short fade is dead, the long turn takes over"
-    },
-    "level": 3732
-   },
-   "predictions": [
-    {
-     "id": "GC-1",
-     "kind": "range",
-     "resolveAt": "cierre Asia 02:00 CT",
-     "text": {
-      "es": "rango de Asia entre 36 y 61pts",
-      "en": "Asia range between 36 and 61pts"
-     }
-    },
-    {
-     "id": "GC-2",
-     "kind": "direction",
-     "resolveAt": "cierre Asia",
-     "prob": 0.4,
-     "text": {
-      "es": "direccion neta de Asia CORTA leve (fade tactico, sin conviccion por el choque de tesis)",
-      "en": "Asia net direction slightly SHORT (tactical fade, low conviction given the thesis clash)"
-     }
-    },
-    {
-     "id": "GC-3",
-     "kind": "level_first",
-     "resolveAt": "cierre Asia",
-     "prob": 0.5,
-     "text": {
-      "es": "toca antes el POC 3716.8 (si fadea) que el PDH 3748.2 (si acepta arriba)",
-      "en": "touches the POC 3716.8 (if it fades) before the PDH 3748.2 (if it accepts higher)"
-     }
-    },
-    {
-     "id": "GC-4",
-     "kind": "conditional",
-     "resolveAt": "cierre Asia",
-     "text": {
-      "es": "si cierra 1h sobre 3732, el giro a largo de hoy se confirma y el fade corto queda descartado",
-      "en": "if it closes 1h above 3732, today's long turn is confirmed and the short fade is off"
-     }
-    },
-    {
-     "id": "GC-5",
-     "kind": "scenario",
-     "resolveAt": "cierre Asia",
-     "prob": 0.45,
-     "text": {
-      "es": "se activa el escenario A (fade corto) con menos probabilidad que seguir con el giro largo de hoy (B): sin edge para forzarlo",
-      "en": "scenario A (short fade) activates with lower odds than today's long turn continuing (B): no edge to force it"
-     }
-    }
-   ],
-   "zones": [
-    {
-     "range": [
-      3727,
-      3732
-     ],
-     "dir": "SHORT",
-     "type": "fade_vah",
-     "vs24h": "against",
-     "confluence": 6,
-     "distPts": 7.8,
-     "distTicks": 78,
-     "winRate": 0.6947,
-     "winSource": "symType",
-     "winN": 15,
-     "n": 7,
-     "tcl": null,
-     "role": "tactical",
-     "reach": {
-      "distPts": 7.8,
-      "budgetPts": 103.2,
-      "ratio": 0.076,
-      "class": "TACTICAL"
-     },
-     "fvg": [],
-     "risk": {
-      "stopPts": 5.5,
-      "stopTk": 55,
-      "stopUsd": 550,
-      "tgtPts": 12.7,
-      "tgtTk": 127,
-      "tgtUsd": 1270,
-      "rr": 2.3,
-      "flag": "OK",
-      "maxContracts": 0
-     },
-     "play": {
-      "window": "17:30-23:00 CT",
-      "trigger": {
-       "es": "rechazo con cierre 5m bajo 3727 tras tocar 3727-3732 (EMA20/EMA50/VAH)",
-       "en": "rejection with a 5m close below 3727 after tagging 3727-3732 (EMA20/EMA50/VAH)"
-      },
-      "structStop": {
-       "es": "cierre 5m sobre 3735 (sobre el swing 1h 3733.4)",
-       "en": "5m close above 3735 (above the 1h swing 3733.4)"
-      },
-      "scale": {
-       "es": "1/2 en POC 3716.8 y mueve a BE; resto a VAL 3702",
-       "en": "1/2 at POC 3716.8 and move to BE; rest to VAL 3702"
-      },
-      "ifWrong": {
-       "es": "rapido: cierre 5m sobre 3735 -> fuera; lento: solo mechas -> aguanta a 3737",
-       "en": "fast: 5m close above 3735 -> out; slow: wicks only -> hold to 3737"
-      }
-     }
-    }
-   ],
-   "noTradeZone": [
-    3717.62,
-    3727.0
-   ],
-   "expectedMove": {
-    "low": 35.8,
-    "base": 50.5,
-    "high": 61.3,
-    "lowTk": 358,
-    "baseTk": 505,
-    "highTk": 613,
-    "dayBudget": 111.5,
-    "dayUsed": 8.3,
-    "dayUsedPct": 7,
-    "dayRemaining": 103.2,
-    "flag": "EXPANSION",
-    "mult": 2.06,
-    "underCal": null
-   },
-   "keyLevels": [
-    {
-     "name": {
-      "es": "POC (perfil de ayer)",
-      "en": "POC (yesterday's profile)"
-     },
-     "price": 3716.82,
-     "distPts": 2.38,
-     "distTicks": 24
-    },
-    {
-     "name": {
-      "es": "EMA20/EMA50",
-      "en": "EMA20/EMA50"
-     },
-     "price": 3728.3,
-     "distPts": 9.1,
-     "distTicks": 91
-    },
-    {
-     "name": {
-      "es": "VAH (perfil de ayer)",
-      "en": "VAH (yesterday's profile)"
-     },
-     "price": 3731.68,
-     "distPts": 12.48,
-     "distTicks": 125
-    },
-    {
-     "name": {
-      "es": "VAL (perfil de ayer)",
-      "en": "VAL (yesterday's profile)"
-     },
-     "price": 3701.95,
-     "distPts": 17.25,
-     "distTicks": 173
-    }
-   ],
-   "news": []
-  },
-  "YM": {
-   "biasDay": "SHORT",
-   "biasSession": "LONG",
-   "conviction": "baja",
-   "move24h": {
-    "dir": "SHORT",
-    "pct": -1.94
-   },
-   "prevDay": {
-    "type": {
-     "es": "tendencia bajista cerrando en el extremo",
-     "en": "downtrend closing at the extreme"
-    },
-    "closedAt": {
-     "es": "en el 2% del rango, pegado al low",
-     "en": "in the bottom 2% of the range, pinned to the low"
-    },
-    "prior": {
-     "es": "CONTINUACION corto",
-     "en": "short CONTINUATION"
-    },
-    "note": {
-     "es": "el dia recorrio 101% del ADR, el mas violento de los 5",
-     "en": "the day covered 101% of the ADR, the most violent of the 5"
-    }
-   },
-   "gap": {
-    "pts": 9.0,
-    "ticks": 9,
-    "size": {
-     "es": "grande",
-     "en": "large"
-    },
-    "filled": true,
-    "note": {
-     "es": "reapertura casi encima del cierre (pdc 48143); hueco practicamente ya resuelto",
-     "en": "reopen almost right at the close (pdc 48143); the gap is practically already resolved"
-    }
-   },
-   "weekendGap": null,
-   "smt": {
-    "state": "ninguna",
-    "note": {
-     "es": "sin lectura clara de divergencia hoy",
-     "en": "no clear divergence reading today"
-    }
-   },
-   "frameConflict": {
-    "on": false,
-    "note": {
-     "es": "htf1/htf2 bajistas, sin conflicto entre marcos",
-     "en": "htf1/htf2 bearish, no conflict between frames"
-    }
-   },
-   "whipsawRisk": {
-    "score": 0.2,
-    "note": {
-     "es": "dia nuevo recien abierto (recorrido 10% del ADR); riesgo bajo",
-     "en": "brand new day just opened (10% of ADR used); low risk"
+     "es": "CHOP de corto plazo mas balance pegado al POC de ayer; dia aun con poco recorrido (33% del ADR)",
+     "en": "short-term CHOP plus balance stuck at yesterday's POC; the day still has little range used (33% of ADR)"
     }
    },
    "thesisAlign": {
     "state": "ALIGN",
     "daysHeld": 1,
     "note": {
-     "es": "corto de fondo confirmado con fuerza (913pts, 101% del ADR); el rebote de esta noche es tactico y no choca con la tesis",
-     "en": "underlying short confirmed with force (913pts, 101% of ADR); tonight's bounce is tactical and doesn't clash with the thesis"
+     "es": "GIRA: el giro a largo de ayer (dia 1) murio esta noche, el precio cerro repetidamente bajo su propia invalidacion (3718 POC); la tesis reinicia corta, dia 1. El rebote tactico que se busca ahora (zona 3698-3705.5) es tactico dentro de ese corto, igual que en NQ/ES/YM/CL",
+     "en": "FLIP: yesterday's long turn (day 1) died tonight, price repeatedly closed below its own invalidation (3718 POC); the thesis restarts short, day 1. The tactical bounce now in play (3698-3705.5 zone) is tactical within that short, same as NQ/ES/YM/CL"
     }
    },
    "counterCase": {
-    "es": "alcista pese al corto: el FVG alcista de 5m 48131-48170 queda justo en la zona y ya hubo un barrido de IBL hace varias horas. Si acepta con cierre 1h sobre 48375 (POC), el corto de fondo se rompe de verdad. Lo mantengo pero degrado por el winRate flojo de esta zona.",
-    "en": "bullish despite the short: the 5m bullish FVG at 48131-48170 sits right in the zone and there was already an IBL sweep several hours ago. If it accepts with a 1h close above 48375 (POC), the underlying short genuinely breaks. I'll keep it but downgrade given this zone's weak winRate."
+    "es": "bajista total pese al rebote tactico: si esto es solo un pullback dentro de un rango mayor alcista (el COT seguia crowded-short extremo, p10, hace 24h) el giro a largo de ayer podria no estar muerto del todo, solo retestenado. Lo mantengo: el precio ya cerro varias velas bajo 3718 (la invalidacion que la propia tesis de ayer marcaba) y orb volvio a leer SHORT; la ruptura ya se confirmo, no la estoy anticipando.",
+    "en": "fully bearish despite the tactical bounce: if this is just a pullback inside a bigger bullish range (COT was still crowded-short extreme, p10, 24h ago) yesterday's long turn might not be fully dead, just retesting. I keep it: price already closed several candles below 3718 (the very invalidation yesterday's thesis marked) and orb read SHORT again; the break already confirmed, I'm not front-running it."
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "A+ rebote VAL/PDL 48086-48140 (perfil+pivote+FVG 5m+sesion), confluencia 6 (<7) no salta el freno del edge crudo: se queda en WAIT, no GO",
-     "en": "A+ VAL/PDL bounce 48086-48140 (profile+pivot+5m FVG+session), confluence 6 (<7) doesn't clear the raw-edge brake: stays WAIT, not GO"
+     "es": "A+ del metodo a tiro (rebote VAL/EMA20/EMA50 3698-3705.5 tras barrida de IBL con reclamo, confluencia 8), sin conflicto de marcos y whipsaw 0.55<0.6, pero SIN gatillo confirmado aun: llegada estirada (2.7 ATR) puede hacer overshoot y la narrativa de fondo se acaba de romper esta misma noche. Pendiente del reclamo con cierre 5m, no es GO todavia",
+     "en": "A+ of the method in reach (VAL/EMA20/EMA50 bounce 3698-3705.5 after the IBL sweep with reclaim, confluence 8), no frame conflict and whipsaw 0.55<0.6, but WITHOUT a confirmed trigger yet: an stretched arrival (2.7 ATR) can overshoot and the background narrative just broke tonight. Pending the reclaim with a 5m close, not a GO yet"
     }
    },
    "context": {
-    "es": "Precio 48138, dentro de su propia zona de no-operar, justo sobre el VAL de ayer (48113) y el PDL (48086). Dia mas violento de los 5 (913pts, 101% del ADR). FVG alcista de 5m exacto en el precio (48131-48170).",
-    "en": "Price 48138, inside its own no-trade zone, right above yesterday's VAL (48113) and the PDL (48086). The most violent day of the 5 (913pts, 101% of ADR). A 5m bullish FVG sits right at price (48131-48170)."
+    "es": "Precio 3697.9, justo en la zona VAL de ayer (3701.95) + EMA20/EMA50 de hoy (3702-3705) + IBL (3699.6), tras barrer el IBL hace 2 velas y reclamar. El giro a largo de ayer murio: el precio cerro repetidas veces bajo su propia invalidacion (3718, POC) y orb volvio a leer SHORT. Rebote tactico contra el movimiento de 24h (-0.61%) a tiro ahora mismo, pendiente de confirmar con un cierre 5m de vuelta sobre la zona.",
+    "en": "Price 3697.9, right at yesterday's VAL (3701.95) plus today's EMA20/EMA50 (3702-3705) plus the IBL (3699.6), after sweeping the IBL 2 candles ago and reclaiming. Yesterday's long turn is dead: price repeatedly closed below its own invalidation (3718, POC) and orb read SHORT again. A tactical bounce against the 24h move (-0.61%) is in reach right now, pending confirmation with a 5m close back above the zone."
    },
    "scenarioA": {
     "text": {
-     "es": "rebote tactico desde el borde VAL/PDL 48086-48140 (con el FVG 5m a favor) de vuelta al EMA20/VWAP 48180-48272",
-     "en": "tactical bounce from the VAL/PDL edge 48086-48140 (with the 5m FVG in favor) back to the EMA20/VWAP 48180-48272"
+     "es": "rebote desde 3698-3705.5 (VAL+EMA20+EMA50+IBL, tras barrida con reclamo) hacia el IBH de hoy 3726.1",
+     "en": "bounce from 3698-3705.5 (VAL+EMA20+EMA50+IBL, after a sweep with reclaim) toward today's IBH 3726.1"
     },
     "trigger": {
-     "es": "cierre 5m sobre 48110 tras mecha bajo 48086",
-     "en": "5m close above 48110 after a wick below 48086"
+     "es": "cierre 5m de vuelta sobre 3700 tras la barrida del IBL; o reclamo inmediato sobre el VAL 3701.95",
+     "en": "5m close back above 3700 after the IBL sweep; or an immediate reclaim above VAL 3701.95"
     },
-    "target": 48190,
-    "target2": 48377,
+    "target": 3726.1,
+    "target2": 3731.68,
     "entryZone": [
-     48086,
-     48140
+     3698,
+     3705.5
     ]
    },
    "scenarioB": {
     "text": {
-     "es": "sigue la reversion de NY: pierde 48086 (PDL) con cierre 5m y extiende hacia las extensiones 47755/47424",
-     "en": "the NY reversal continues: loses 48086 (PDL) with a 5m close and extends toward the 47755/47424 extensions"
+     "es": "si pierde 3690 (ONL) con cierre 5m, el corto de fondo retoma el mando directo al PDL 3673.3",
+     "en": "if it loses 3690 (ONL) with a 5m close, the underlying short takes back control straight to the 3673.3 PDL"
     },
     "trigger": {
-     "es": "cierre 5m bajo 48070 sin reclamo",
-     "en": "5m close below 48070 without a reclaim"
+     "es": "cierre 5m bajo 3690",
+     "en": "5m close below 3690"
     },
     "zone": [
-     47755,
-     47424
+     3673.3,
+     3690
     ]
    },
    "invalidation": {
     "text": {
-     "es": "cierre 5m bajo 48070: la referencia de rebote murio",
-     "en": "5m close below 48070: the bounce reference is dead"
+     "es": "cierre 5m bajo 3690 (ONL) mata el rebote tactico",
+     "en": "a 5m close below 3690 (ONL) kills the tactical bounce"
     },
-    "level": 48070
+    "level": 3690
    },
    "predictions": [
     {
-     "id": "YM-1",
+     "id": "GC-1",
      "kind": "range",
-     "resolveAt": "cierre Asia 02:00 CT",
+     "resolveAt": "cierre Londres 07:15 CT",
      "text": {
-      "es": "rango de Asia entre 180 y 305pts",
-      "en": "Asia range between 180 and 305pts"
+      "es": "rango restante de Londres entre 20 y 75 pts",
+      "en": "remaining London range between 20 and 75 pts"
      }
     },
     {
-     "id": "YM-2",
-     "kind": "level_first",
-     "resolveAt": "cierre Asia",
-     "prob": 0.5,
-     "text": {
-      "es": "toca antes el EMA20/VWAP 48180 que el POC 48377",
-      "en": "touches the EMA20/VWAP 48180 before the POC 48377"
-     }
-    },
-    {
-     "id": "YM-3",
+     "id": "GC-2",
      "kind": "direction",
-     "resolveAt": "cierre Asia",
-     "prob": 0.5,
+     "resolveAt": "cierre Londres",
+     "prob": 0.55,
      "text": {
-      "es": "direccion neta de Asia sin ventaja clara: zona A+ real pero sin edge probado que respalde el GO, no me mojo mas fuerte",
-      "en": "Asia net direction without a clear edge: a real A+ zone but no proven edge backs the GO, I won't call it harder"
+      "es": "direccion neta de Londres SHORT (cierre bajo la apertura de sesion) pese al rebote tactico",
+      "en": "London net direction SHORT (close below the session open) despite the tactical bounce"
      }
     },
     {
-     "id": "YM-4",
-     "kind": "conditional",
-     "resolveAt": "cierre Asia",
+     "id": "GC-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Londres",
+     "prob": 0.6,
      "text": {
-      "es": "si pierde 48070 con cierre 5m, abre camino a las extensiones 47755/47424",
-      "en": "if it loses 48070 with a 5m close, it opens the way to the 47755/47424 extensions"
+      "es": "toca antes el IBH de hoy 3726.1 (si el rebote funciona) que el VAH de ayer 3731.68",
+      "en": "tags today's IBH 3726.1 (if the bounce works) before yesterday's VAH 3731.68"
      }
     },
     {
-     "id": "YM-5",
+     "id": "GC-4",
      "kind": "scenario",
-     "resolveAt": "cierre Asia",
-     "prob": 0.4,
+     "resolveAt": "cierre Londres",
+     "prob": 0.66,
      "text": {
-      "es": "se activa el escenario A (rebote) con algo menos de probabilidad que el B (sigue la caida): sin A+ que lo respalde",
-      "en": "scenario A (bounce) activates with slightly lower odds than B (continued fall): no A+ backs it"
+      "es": "se activa el escenario A (rebote con reclamo sobre 3700-3705) antes que la invalidacion bajo 3690",
+      "en": "scenario A (bounce with a reclaim above 3700-3705) activates before the invalidation below 3690"
+     }
+    },
+    {
+     "id": "GC-5",
+     "kind": "conditional",
+     "resolveAt": "apertura NY",
+     "text": {
+      "es": "si pierde 3690 con cierre 5m, NY abre directo al PDL 3673.3, sin rebote de por medio",
+      "en": "if it loses 3690 with a 5m close, NY opens straight at the 3673.3 PDL, no bounce in between"
      }
     }
    ],
    "zones": [
     {
      "range": [
-      48086,
-      48140
+      3698.0,
+      3705.5
      ],
      "dir": "LONG",
-     "type": "fade_val",
+     "type": "bounce_val",
      "vs24h": "against",
-     "confluence": 6,
-     "distPts": 0,
+     "confluence": 8,
+     "distPts": 0.0,
      "distTicks": 0,
-     "winRate": 0.5333,
+     "winRate": 0.5685,
      "winSource": "type",
-     "winN": 2,
+     "winN": 43,
      "n": 0,
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 0,
-      "budgetPts": 838.0,
+      "distPts": 0.0,
+      "budgetPts": 45.3,
       "ratio": 0.0,
       "class": "TACTICAL"
      },
      "fvg": [
       {
-       "tf": "5m",
+       "tf": "4h",
        "dir": "bull",
        "range": [
-        48131,
-        48170
+        3690.9,
+        3691.8
        ],
-       "weight": 1,
+       "weight": 2,
        "role": {
         "es": "confluencia",
         "en": "confluence"
@@ -1215,136 +916,422 @@
       }
      ],
      "risk": {
-      "stopPts": 40,
-      "stopTk": 40,
-      "stopUsd": 200,
-      "tgtPts": 70,
-      "tgtTk": 70,
-      "tgtUsd": 350,
-      "rr": 1.75,
-      "flag": "AJUSTADO",
-      "maxContracts": 1
+      "stopPts": 8.0,
+      "stopTk": 80,
+      "stopUsd": 800,
+      "tgtPts": 28.1,
+      "tgtTk": 281,
+      "tgtUsd": 2810,
+      "rr": 3.51,
+      "flag": "OK",
+      "maxContracts": 0
      },
      "play": {
-      "window": "17:30-23:00 CT",
+      "window": "01:30-07:15 CT",
       "trigger": {
-       "es": "cierre 5m sobre 48110 tras mecha bajo 48086 (PDL); FVG 5m 48131-48170 como confluencia, no como gatillo unico",
-       "en": "5m close above 48110 after a wick below 48086 (PDL); 5m FVG 48131-48170 as confluence, not as the sole trigger"
+       "es": "cierre 5m de vuelta sobre 3700 tras la barrida del IBL (hace 2 velas); o reclamo inmediato sobre el VAL 3701.95 si no vuelve a bajar",
+       "en": "5m close back above 3700 after the IBL sweep (2 candles ago); or an immediate reclaim above VAL 3701.95 if it doesn't dip again"
       },
       "structStop": {
-       "es": "cierre 5m bajo 48070 (16pts bajo el PDL)",
-       "en": "5m close below 48070 (16pts under the PDL)"
+       "es": "bajo el ONL 3690.5, colchon a 3690.0",
+       "en": "below the 3690.5 ONL, cushion to 3690.0"
       },
       "scale": {
-       "es": "1/2 en EMA20/VWAP 48180 y mueve a BE; resto a POC 48377",
-       "en": "1/2 at EMA20/VWAP 48180 and move to BE; rest to POC 48377"
+       "es": "1/2 en el IBH de hoy 3726.1 y mueve a BE; resto al VAH de ayer 3731.68",
+       "en": "1/2 at today's IBH 3726.1 and move to BE; rest to yesterday's VAH 3731.68"
       },
       "ifWrong": {
-       "es": "rapido: cierre 5m bajo 48070 -> fuera; lento: solo mechas -> aguanta a 48055",
-       "en": "fast: 5m close below 48070 -> out; slow: wicks only -> hold to 48055"
+       "es": "rapido: cierre 5m bajo 3690 fuera; lento: solo mechas bajo 3698 sin cierre, aguanta a 3695",
+       "en": "fast: 5m close below 3690, out; slow: wicks below 3698 only with no close, hold to 3695"
       }
      }
     }
    ],
    "noTradeZone": [
-    48140.0,
-    48375.91
+    3702.75,
+    3716.02
    ],
    "expectedMove": {
-    "low": 180.4,
-    "base": 239.0,
-    "high": 304.5,
-    "lowTk": 180,
-    "baseTk": 239,
-    "highTk": 305,
-    "dayBudget": 932,
-    "dayUsed": 94,
-    "dayUsedPct": 10,
-    "dayRemaining": 838,
+    "low": 31,
+    "base": 45,
+    "high": 74,
+    "lowTk": 305,
+    "baseTk": 453,
+    "highTk": 736,
+    "dayBudget": 111.5,
+    "dayUsed": 36.7,
+    "dayUsedPct": 33,
+    "dayRemaining": 74.8,
     "flag": "EXPANSION",
-    "mult": 1.06,
+    "mult": 1.23,
     "underCal": null
    },
    "keyLevels": [
     {
      "name": {
-      "es": "PDL",
-      "en": "PDL"
+      "es": "VAL de ayer",
+      "en": "yesterday's VAL"
      },
-     "price": 48086,
-     "distPts": 52,
-     "distTicks": 52
+     "price": 3701.95,
+     "distPts": 4.05,
+     "distTicks": 41
     },
     {
      "name": {
-      "es": "VAL (perfil de ayer)",
-      "en": "VAL (yesterday's profile)"
+      "es": "IBL de hoy",
+      "en": "today's IBL"
      },
-     "price": 48113.42,
-     "distPts": 24.58,
-     "distTicks": 25
+     "price": 3699.6,
+     "distPts": 1.7,
+     "distTicks": 17
     },
     {
      "name": {
-      "es": "EMA20/VWAP",
-      "en": "EMA20/VWAP"
+      "es": "EMA50",
+      "en": "EMA50"
      },
-     "price": 48180,
-     "distPts": 42,
-     "distTicks": 42
+     "price": 3705.06,
+     "distPts": 7.16,
+     "distTicks": 72
     },
     {
      "name": {
-      "es": "POC (perfil de ayer)",
-      "en": "POC (yesterday's profile)"
+      "es": "IBH de hoy",
+      "en": "today's IBH"
      },
-     "price": 48377,
-     "distPts": 239,
-     "distTicks": 239
+     "price": 3726.1,
+     "distPts": 28.2,
+     "distTicks": 282
     }
    ],
    "news": []
   },
-  "CL": {
+  "YM": {
    "biasDay": "SHORT",
-   "biasSession": "LONG",
-   "conviction": "alta",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
    "move24h": {
     "dir": "SHORT",
-    "pct": -1.51
+    "pct": -2.23
    },
    "prevDay": {
     "type": {
-     "es": "tendencia bajista cerrando bajo, sin llegar al extremo total",
-     "en": "downtrend closing low, without reaching the full extreme"
+     "es": "la sesion mas violenta de los 5 instrumentos, 101% del ADR",
+     "en": "the most violent session of the 5 instruments, 101% of ADR"
     },
     "closedAt": {
-     "es": "en el 23% del rango",
-     "en": "in the 23% of the range"
+     "es": "en el tercio bajo del rango",
+     "en": "in the lower third of the range"
     },
     "prior": {
      "es": "CONTINUACION corto",
      "en": "short CONTINUATION"
     },
     "note": {
+     "es": "el rebote de Asia ya recupero el TDO sin romper el corto de fondo",
+     "en": "Asia's bounce already reclaimed the TDO without breaking the underlying short"
+    }
+   },
+   "gap": {
+    "pts": 9.0,
+    "ticks": 9,
+    "filled": true,
+    "size": {
+     "es": "grande",
+     "en": "large"
+    },
+    "note": {
+     "es": "gap de apertura rellenado durante el desplome de la noche",
+     "en": "the opening gap was filled during the overnight plunge"
+    }
+   },
+   "smt": {
+    "state": "alcista",
+    "note": {
+     "es": "YM recupero mas rango que ES en el rebote: vigilar cortos nuevos si ES no confirma",
+     "en": "YM reclaimed more range than ES on the bounce: watch new shorts if ES doesn't confirm"
+    }
+   },
+   "frameConflict": {
+    "on": true,
+    "note": {
+     "es": "fondo diario/semanal bajista alineado vs sesion: orb lee LONG; sesion va contra el fondo",
+     "en": "daily/weekly background bearish aligned vs session: orb reads LONG; the session runs against the background"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.7,
+    "note": {
+     "es": "conflicto de marcos + CHOP de corto plazo + balance pegado al POC de ayer, tras la sesion mas violenta de los 5: riesgo alto de chop, no fuerces ningun lado",
+     "en": "frame conflict plus short-term CHOP plus balance stuck at yesterday's POC, after the most violent session of the 5: high chop risk, don't force either side"
+    }
+   },
+   "thesisAlign": {
+    "state": "ALIGN",
+    "daysHeld": 2,
+    "note": {
+     "es": "corto de fondo dia 2 confirmado con fuerza (913pts, 101% del ADR); el rebote de esta noche es tactico y no lo rompe",
+     "en": "underlying short day 2 confirmed with force (913pts, 101% of ADR); tonight's bounce is tactical and doesn't break it"
+    }
+   },
+   "counterCase": {
+    "es": "alcista pese al corto: YM tuvo la sesion mas violenta de los 5 (913pts) y ya recupero el TDO; si el mercado lee la noche como capitulacion y no como distribucion, el corto de hoy se queda sin piso rapido. Lo mantengo pero degrado: el whipsaw ya esta en 0.70 (alto) y el conflicto de marcos bloquea cualquier GO de por si.",
+    "en": "bullish despite the short: YM had the most violent session of the 5 (913pts) and already reclaimed the TDO; if the market reads the night as capitulation rather than distribution, today's short loses its floor fast. I keep it but downgrade: whipsaw is already at 0.70 (high) and the frame conflict blocks any GO on its own."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "conflicto de marcos abierto + whipsaw 0.70 (>=0.6): sin GO en ningun lado. Referencia de corto en el techo de la noche (ONH/ASH 48280-48307, oferta) con RR exagerado (3.85) sobre una zona que no es A+: RR_SOSPECHOSO, no es foco",
+     "en": "open frame conflict plus whipsaw 0.70 (>=0.6): no GO on either side. Reference short at the night's ceiling (ONH/ASH 48280-48307, supply) with an exaggerated RR (3.85) on a zone that isn't A+: RR_SOSPECHOSO, not the focus"
+    }
+   },
+   "context": {
+    "es": "Precio 48262, pegado al TDO (48260) y al POC de ayer (48383.91), tras la sesion mas violenta de los 5 (913pts, 101% del ADR). El rebote ya recupero el TDO con regimen de 5m en CHOP. Referencia de corto en 48280-48307 (ONH/ASH, respetado con 5-6 toques sin mecha), hacia el EMA50/TDO 48230-48260.",
+    "en": "Price 48262, stuck at the TDO (48260) and yesterday's POC (48383.91), after the most violent session of the 5 (913pts, 101% of ADR). The bounce already reclaimed the TDO with the 5m regime in CHOP. Short reference at 48280-48307 (ONH/ASH, respected with 5-6 touches and no wick), toward the EMA50/TDO 48230-48260."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "corto tactico desde el techo de la noche 48280-48307 de vuelta al EMA50/TDO 48230-48260",
+     "en": "tactical short from the night's ceiling 48280-48307 back to the EMA50/TDO 48230-48260"
+    },
+    "trigger": {
+     "es": "rechazo con cierre 5m de vuelta bajo 48280 tras tocar la zona",
+     "en": "rejection with a 5m close back below 48280 after tagging the zone"
+    },
+    "target": 48230,
+    "target2": 48113.42,
+    "entryZone": [
+     48280,
+     48307
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "si acepta con cierre 5m sobre 48327 (por encima del techo con colchon), busca el IBL roto 48522 (gap fill)",
+     "en": "if it accepts with a 5m close above 48327 (above the ceiling with a cushion), it targets the broken 48522 IBL (gap fill)"
+    },
+    "trigger": {
+     "es": "cierre 5m sobre 48327",
+     "en": "5m close above 48327"
+    },
+    "zone": [
+     48307,
+     48522
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 5m sobre 48327 mata el corto tactico de la noche",
+     "en": "a 5m close above 48327 kills the night's tactical short"
+    },
+    "level": 48327
+   },
+   "predictions": [
+    {
+     "id": "YM-1",
+     "kind": "range",
+     "resolveAt": "cierre Londres 07:15 CT",
+     "text": {
+      "es": "rango restante de Londres entre 60 y 230 pts",
+      "en": "remaining London range between 60 and 230 pts"
+     }
+    },
+    {
+     "id": "YM-2",
+     "kind": "direction",
+     "resolveAt": "cierre Londres",
+     "prob": null,
+     "indeciso": true,
+     "text": {
+      "es": "direccion neta INDECISA: conflicto de marcos abierto y whipsaw 0.70",
+      "en": "net direction UNDECIDED: open frame conflict and whipsaw 0.70"
+     }
+    },
+    {
+     "id": "YM-3",
+     "kind": "level_first",
+     "resolveAt": "cierre Londres",
+     "prob": 0.58,
+     "text": {
+      "es": "toca antes el techo de la noche 48307 que el EMA50/TDO 48230",
+      "en": "tags the night's ceiling 48307 before the EMA50/TDO 48230"
+     }
+    },
+    {
+     "id": "YM-4",
+     "kind": "scenario",
+     "resolveAt": "cierre Londres",
+     "prob": 0.52,
+     "text": {
+      "es": "se activa el escenario A (corto desde 48280-48307) antes que una ruptura limpia sobre 48327",
+      "en": "scenario A (short from 48280-48307) activates before a clean break above 48327"
+     }
+    },
+    {
+     "id": "YM-5",
+     "kind": "conditional",
+     "resolveAt": "apertura NY",
+     "text": {
+      "es": "si Londres acepta sobre 48307, NY abre buscando el IBL roto 48522; si no, retoma el corto hacia 48086",
+      "en": "if London accepts above 48307, NY opens looking for the broken 48522 IBL; if not, it takes back the short toward 48086"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      48280,
+      48307
+     ],
+     "dir": "SHORT",
+     "type": "supply",
+     "vs24h": "with",
+     "confluence": 5,
+     "distPts": 45.0,
+     "distTicks": 45,
+     "winRate": 0.52,
+     "winSource": "type",
+     "winN": 20,
+     "n": 0,
+     "tcl": null,
+     "role": "tactical",
+     "reach": {
+      "distPts": 45.0,
+      "budgetPts": 298.3,
+      "ratio": 0.15,
+      "class": "TACTICAL"
+     },
+     "fvg": [],
+     "risk": {
+      "stopPts": 20,
+      "stopTk": 20,
+      "stopUsd": 100,
+      "tgtPts": 77,
+      "tgtTk": 77,
+      "tgtUsd": 385,
+      "rr": 3.85,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 3
+     },
+     "play": {
+      "window": "01:30-07:15 CT",
+      "trigger": {
+       "es": "rechazo con cierre 5m de vuelta bajo 48280 tras tocar 48280-48307 (ONH/ASH respetado)",
+       "en": "rejection with a 5m close back below 48280 after tagging 48280-48307 (ONH/ASH respected)"
+      },
+      "structStop": {
+       "es": "sobre 48307 (ONH/ASH) + colchon a 48327",
+       "en": "above 48307 (ONH/ASH) + cushion to 48327"
+      },
+      "scale": {
+       "es": "1/2 en EMA50/TDO 48230 y mueve a BE; resto al VAL de ayer 48113.42",
+       "en": "1/2 at EMA50/TDO 48230 and move to BE; rest to yesterday's VAL 48113.42"
+      },
+      "ifWrong": {
+       "es": "rapido: cierre 5m sobre 48327 fuera; lento: solo mechas sobre 48307 sin cierre, aguanta",
+       "en": "fast: 5m close above 48327, out; slow: wicks above 48307 only with no close, hold"
+      }
+     }
+    }
+   ],
+   "noTradeZone": [
+    48121.42,
+    48280.0
+   ],
+   "expectedMove": {
+    "low": 225,
+    "base": 298,
+    "high": 548,
+    "lowTk": 225,
+    "baseTk": 298,
+    "highTk": 548,
+    "dayBudget": 932,
+    "dayUsed": 415,
+    "dayUsedPct": 45,
+    "dayRemaining": 517,
+    "flag": "EN CURSO",
+    "mult": 0.97,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "TDO",
+      "en": "TDO"
+     },
+     "price": 48260.0,
+     "distPts": 2.0,
+     "distTicks": 2
+    },
+    {
+     "name": {
+      "es": "EMA50",
+      "en": "EMA50"
+     },
+     "price": 48230.0,
+     "distPts": 32.0,
+     "distTicks": 32
+    },
+    {
+     "name": {
+      "es": "ONH",
+      "en": "ONH"
+     },
+     "price": 48307.0,
+     "distPts": 45.0,
+     "distTicks": 45
+    },
+    {
+     "name": {
+      "es": "POC de ayer",
+      "en": "yesterday's POC"
+     },
+     "price": 48383.91,
+     "distPts": 121.9,
+     "distTicks": 122
+    }
+   ],
+   "news": []
+  },
+  "CL": {
+   "biasDay": "SHORT",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.75
+   },
+   "prevDay": {
+    "type": {
      "es": "octava sesion seguida del corto de fondo",
      "en": "eighth straight session of the underlying short"
+    },
+    "closedAt": {
+     "es": "en el tercio bajo del rango",
+     "en": "in the lower third of the range"
+    },
+    "prior": {
+     "es": "CONTINUACION corto",
+     "en": "short CONTINUATION"
+    },
+    "note": {
+     "es": "el rebote de Asia recupero el day open sin romper la racha bajista",
+     "en": "Asia's bounce reclaimed the day open without breaking the bearish streak"
     }
    },
    "gap": {
     "pts": 0.02,
     "ticks": 2,
-    "size": {
-     "es": "sin gap",
-     "en": "no gap"
-    },
     "filled": true,
+    "size": {
+     "es": "minimo, casi sin gap",
+     "en": "tiny, almost no gap"
+    },
     "note": {
-     "es": "reapertura practicamente igual al cierre, sin hueco real",
-     "en": "reopen practically level with the close, no real gap"
+     "es": "apertura practicamente igual al cierre de ayer",
+     "en": "the open was practically the same as yesterday's close"
     }
    },
-   "weekendGap": null,
    "smt": {
     "state": "ninguna",
     "note": {
@@ -1360,10 +1347,10 @@
     }
    },
    "whipsawRisk": {
-    "score": 0.2,
+    "score": 0.55,
     "note": {
-     "es": "dia nuevo recien abierto (recorrido 5% del ADR); riesgo bajo",
-     "en": "brand new day just opened (5% of ADR used); low risk"
+     "es": "CHOP de corto plazo mas balance pegado al POC de ayer; dia con poco recorrido (28% del ADR)",
+     "en": "short-term CHOP plus balance stuck at yesterday's POC; the day has little range used (28% of ADR)"
     }
    },
    "thesisAlign": {
@@ -1375,396 +1362,388 @@
     }
    },
    "counterCase": {
-    "es": "alcista pese al corto: el crudo acepto un sorpresivo retiro de inventarios (API) horas atras y el COT esta extremo en cortos (p2), combustible para un rebote mas largo que el de esta noche. Si acepta con cierre 1h sobre 76.62 (flip), lo mantengo pero degrado el corto de fondo.",
-    "en": "bullish despite the short: crude accepted a surprise inventory draw (API) hours ago and the COT is extremely short (p2), fuel for a bigger bounce than tonight's. If it accepts with a 1h close above 76.62 (flip), I'll keep it but downgrade the underlying short."
+    "es": "alcista pese al corto: el EIA oficial de hoy 09:30 CT (fuera de esta sesion de Londres) puede traer sorpresa de retiro grande que rompa la racha de 8 sesiones; el API de ayer ya trajo un retiro sorpresa. Lo mantengo: sin el dato oficial aun, el rebote actual solo recupero el day open, nada mas.",
+    "en": "bullish despite the short: today's official EIA at 09:30 CT (outside this London session) could bring a surprise big draw that breaks the 8-session streak; yesterday's API already brought a surprise draw. I keep it: without the official print yet, the current bounce only reclaimed the day open, nothing more."
    },
    "verdict": {
     "signal": "WAIT",
     "reason": {
-     "es": "A+ rebote VAL/PDL 75.57-75.70 (perfil+pivote+sesion), pero confluencia 5 (<7) no salta el freno del edge crudo: se queda en WAIT",
-     "en": "A+ VAL/PDL bounce 75.57-75.70 (profile+pivot+session), but confluence 5 (<7) doesn't clear the raw-edge brake: stays WAIT"
+     "es": "sin conflicto de marcos pero sin zona A+ del metodo a tiro: el unico corto disponible (techo de la noche 76.75-77.04, oferta ONH/VAH de ayer) es tipo B, con el sesgo mayor a favor pero RR 4.0 sobre un nivel que no es A+: WAIT. El EIA oficial (09:30 CT) cae fuera de esta sesion",
+     "en": "no frame conflict but no A+ zone of the method in reach: the only available short (the night's ceiling 76.75-77.04, ONH/yesterday's VAH supply) is type B, with the bigger bias in its favor but a 4.0 RR on a level that isn't A+: WAIT. The official EIA (09:30 CT) falls outside this session"
     }
    },
    "context": {
-    "es": "Precio 76.11, a 0.41 del VAL/PDL de ayer (75.57-75.70) y dentro del borde de su propia zona de no-operar. Octava sesion de caida seguida; API con retiro sorpresa horas atras, EIA oficial manana a las 09:30 CT (fuera de esta sesion).",
-    "en": "Price 76.11, 0.41 from yesterday's VAL/PDL (75.57-75.70) and at the edge of its own no-trade zone. Eighth straight down session; API showed a surprise draw hours ago, the official EIA print is tomorrow at 09:30 CT (outside this session)."
+    "es": "Precio 76.49, en CHOP pegado al POC de ayer (76.05) y al day open (76.10). El rebote de Asia recupero el day open sin romper la racha de 8 sesiones bajistas; el API de ayer trajo un retiro sorpresa pero el EIA oficial (09:30 CT) cae fuera de esta sesion de Londres. Referencia de corto en 76.75-77.04 (ONH y VAH de ayer), hacia el EMA20/EMA50 de hoy 76.43-76.44.",
+    "en": "Price 76.49, in CHOP stuck at yesterday's POC (76.05) and the day open (76.10). Asia's bounce reclaimed the day open without breaking the 8-session bearish streak; yesterday's API brought a surprise draw but the official EIA (09:30 CT) falls outside this London session. Short reference at 76.75-77.04 (ONH and yesterday's VAH), toward today's EMA20/EMA50 76.43-76.44."
    },
    "scenarioA": {
     "text": {
-     "es": "rebote tactico desde el borde VAL/PDL 75.57-75.70 de vuelta al cluster POC/EMA 76.05",
-     "en": "tactical bounce from the VAL/PDL edge 75.57-75.70 back to the POC/EMA cluster 76.05"
+     "es": "corto tactico desde el techo de la noche 76.75-77.04 de vuelta al EMA20/EMA50 de hoy 76.43-76.44",
+     "en": "tactical short from the night's ceiling 76.75-77.04 back to today's EMA20/EMA50 76.43-76.44"
     },
     "trigger": {
-     "es": "cierre 5m sobre 75.62 tras mecha bajo 75.57",
-     "en": "5m close above 75.62 after a wick below 75.57"
+     "es": "rechazo con cierre 5m de vuelta bajo 76.75 tras tocar la zona",
+     "en": "rejection with a 5m close back below 76.75 after tagging the zone"
     },
-    "target": 76.05,
-    "target2": 77.07,
+    "target": 76.44,
+    "target2": 75.69,
     "entryZone": [
-     75.57,
-     75.7
+     76.75,
+     77.04
     ]
    },
    "scenarioB": {
     "text": {
-     "es": "sigue el corto de 8 sesiones: pierde 75.57 (PDL) con cierre 5m y extiende hacia 74.95",
-     "en": "the 8-session short continues: loses 75.57 (PDL) with a 5m close and extends toward 74.95"
+     "es": "si acepta con cierre 5m sobre 77.19 (por encima del techo con colchon), busca el IBH de hoy 77.04/siguiente ext 78.67",
+     "en": "if it accepts with a 5m close above 77.19 (above the ceiling with a cushion), it targets today's IBH 77.04/next extension 78.67"
     },
     "trigger": {
-     "es": "cierre 5m bajo 75.45 sin reclamo",
-     "en": "5m close below 75.45 without a reclaim"
+     "es": "cierre 5m sobre 77.19",
+     "en": "5m close above 77.19"
     },
     "zone": [
-     74.95,
-     74.33
+     77.04,
+     78.67
     ]
    },
    "invalidation": {
     "text": {
-     "es": "cierre 5m bajo 75.45: el rebote murio, sigue el corto de fondo",
-     "en": "5m close below 75.45: the bounce is dead, the underlying short continues"
+     "es": "cierre 5m sobre 77.19 mata el corto tactico de la noche",
+     "en": "a 5m close above 77.19 kills the night's tactical short"
     },
-    "level": 75.45
+    "level": 77.19
    },
    "predictions": [
     {
      "id": "CL-1",
      "kind": "range",
-     "resolveAt": "cierre Asia 02:00 CT",
+     "resolveAt": "cierre Londres 07:15 CT",
      "text": {
-      "es": "rango de Asia entre 0.65 y 1.21 USD",
-      "en": "Asia range between 0.65 and 1.21 USD"
+      "es": "rango restante de Londres entre 1.05 y 1.97 USD",
+      "en": "remaining London range between 1.05 and 1.97 USD"
      }
     },
     {
      "id": "CL-2",
-     "kind": "level_first",
-     "resolveAt": "cierre Asia",
-     "prob": 0.55,
+     "kind": "direction",
+     "resolveAt": "cierre Londres",
+     "prob": 0.6,
      "text": {
-      "es": "toca antes el cluster POC/EMA 76.05 que el VAH 77.07",
-      "en": "touches the POC/EMA cluster 76.05 before the VAH 77.07"
+      "es": "direccion neta de Londres SHORT (cierre bajo la apertura de sesion)",
+      "en": "London net direction SHORT (close below the session open)"
      }
     },
     {
      "id": "CL-3",
-     "kind": "direction",
-     "resolveAt": "cierre Asia",
+     "kind": "level_first",
+     "resolveAt": "cierre Londres",
      "prob": 0.55,
      "text": {
-      "es": "direccion neta de Asia LARGA leve (rebote tactico, cierre > apertura)",
-      "en": "Asia net direction slightly LONG (tactical bounce, close > open)"
+      "es": "toca antes el techo de la noche 77.04 que el POC de ayer 76.05",
+      "en": "tags the night's ceiling 77.04 before yesterday's POC 76.05"
      }
     },
     {
      "id": "CL-4",
-     "kind": "conditional",
-     "resolveAt": "cierre Asia",
+     "kind": "scenario",
+     "resolveAt": "cierre Londres",
+     "prob": 0.5,
      "text": {
-      "es": "si cierra 1h sobre 76.62 (flip), el rebote gana fuerza mas alla de lo tactico",
-      "en": "if it closes 1h above 76.62 (flip), the bounce gains strength beyond the tactical"
+      "es": "se activa el escenario A (corto desde 76.75-77.04) antes que una ruptura limpia sobre 77.19",
+      "en": "scenario A (short from 76.75-77.04) activates before a clean break above 77.19"
      }
     },
     {
      "id": "CL-5",
-     "kind": "scenario",
-     "resolveAt": "cierre Asia",
-     "prob": 0.5,
+     "kind": "conditional",
+     "resolveAt": "09:45 CT",
      "text": {
-      "es": "se activa el escenario A (rebote) con la misma probabilidad que el B (sigue el corto de 8 sesiones): confluencia 5, sin edge para mojarse mas",
-      "en": "scenario A (bounce) activates with the same probability as B (the 8-session short continues): confluence 5, not enough edge to call it harder"
+      "es": "si el EIA de las 09:30 CT (fuera de esta sesion) trae un retiro sorpresa grande, la racha bajista de 8 sesiones se refuerza en NY",
+      "en": "if the 09:30 CT EIA (outside this session) brings a big surprise draw, the 8-session bearish streak gets reinforced in NY"
      }
     }
    ],
    "zones": [
     {
      "range": [
-      75.57,
-      75.7
+      76.75,
+      77.04
      ],
-     "dir": "LONG",
-     "type": "fade_val",
-     "vs24h": "against",
+     "dir": "SHORT",
+     "type": "supply",
+     "vs24h": "with",
      "confluence": 5,
-     "distPts": 0.41,
-     "distTicks": 41,
-     "winRate": 0.5333,
+     "distPts": 0.55,
+     "distTicks": 55,
+     "winRate": 0.52,
      "winSource": "type",
-     "winN": 2,
+     "winN": 20,
      "n": 0,
      "tcl": null,
      "role": "tactical",
      "reach": {
-      "distPts": 0.41,
-      "budgetPts": 3.17,
-      "ratio": 0.129,
+      "distPts": 0.55,
+      "budgetPts": 1.397,
+      "ratio": 0.39,
       "class": "TACTICAL"
      },
      "fvg": [],
      "risk": {
-      "stopPts": 0.19,
-      "stopTk": 19,
-      "stopUsd": 190,
-      "tgtPts": 0.41,
-      "tgtTk": 41,
-      "tgtUsd": 410,
-      "rr": 2.2,
-      "flag": "OK",
-      "maxContracts": 1
+      "stopPts": 0.15,
+      "stopTk": 15,
+      "stopUsd": 150,
+      "tgtPts": 0.6,
+      "tgtTk": 60,
+      "tgtUsd": 600,
+      "rr": 4.0,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 2
      },
      "play": {
-      "window": "17:30-23:00 CT",
+      "window": "01:30-07:15 CT",
       "trigger": {
-       "es": "cierre 5m sobre 75.62 tras mecha bajo 75.57 (PDL)",
-       "en": "5m close above 75.62 after a wick below 75.57 (PDL)"
+       "es": "rechazo con cierre 5m de vuelta bajo 76.75 tras tocar 76.75-77.04 (ONH/VAH de ayer)",
+       "en": "rejection with a 5m close back below 76.75 after tagging 76.75-77.04 (ONH/yesterday's VAH)"
       },
       "structStop": {
-       "es": "cierre 5m bajo 75.45",
-       "en": "5m close below 75.45"
+       "es": "sobre 77.04 (ONH) + colchon a 77.19",
+       "en": "above 77.04 (ONH) + cushion to 77.19"
       },
       "scale": {
-       "es": "1/2 en POC/EMA 76.05 y mueve a BE; resto a VAH 77.07",
-       "en": "1/2 at POC/EMA 76.05 and move to BE; rest to VAH 77.07"
+       "es": "1/2 en EMA20/EMA50 de hoy 76.44 y mueve a BE; resto al VAL de ayer 75.69",
+       "en": "1/2 at today's EMA20/EMA50 76.44 and move to BE; rest to yesterday's VAL 75.69"
       },
       "ifWrong": {
-       "es": "rapido: cierre 5m bajo 75.45 -> fuera; lento: solo mechas -> aguanta a 75.50",
-       "en": "fast: 5m close below 75.45 -> out; slow: wicks only -> hold to 75.50"
+       "es": "rapido: cierre 5m sobre 77.19 fuera; lento: solo mechas sobre 77.04 sin cierre, aguanta",
+       "en": "fast: 5m close above 77.19, out; slow: wicks above 77.04 only with no close, hold"
       }
      }
     }
    ],
    "noTradeZone": [
     76.13,
-    76.95
+    76.75
    ],
    "expectedMove": {
-    "low": 0.65,
-    "base": 0.88,
-    "high": 1.21,
-    "lowTk": 65,
-    "baseTk": 88,
-    "highTk": 121,
+    "low": 1.07,
+    "base": 1.4,
+    "high": 1.97,
+    "lowTk": 107,
+    "baseTk": 140,
+    "highTk": 197,
     "dayBudget": 3.35,
-    "dayUsed": 0.18,
-    "dayUsedPct": 5,
-    "dayRemaining": 3.17,
+    "dayUsed": 0.94,
+    "dayUsedPct": 28,
+    "dayRemaining": 2.41,
     "flag": "EXPANSION",
-    "mult": 1.32,
+    "mult": 1.39,
     "underCal": null
    },
    "keyLevels": [
     {
      "name": {
-      "es": "PDL",
-      "en": "PDL"
-     },
-     "price": 75.57,
-     "distPts": 0.54,
-     "distTicks": 54
-    },
-    {
-     "name": {
-      "es": "VAL (perfil de ayer)",
-      "en": "VAL (yesterday's profile)"
-     },
-     "price": 75.7,
-     "distPts": 0.41,
-     "distTicks": 41
-    },
-    {
-     "name": {
-      "es": "POC/EMA20/EMA50",
-      "en": "POC/EMA20/EMA50"
+      "es": "POC de ayer",
+      "en": "yesterday's POC"
      },
      "price": 76.05,
-     "distPts": 0.06,
-     "distTicks": 6
+     "distPts": 0.44,
+     "distTicks": 44
     },
     {
      "name": {
-      "es": "VAH (perfil de ayer)",
-      "en": "VAH (yesterday's profile)"
+      "es": "EMA20/EMA50",
+      "en": "EMA20/EMA50"
      },
-     "price": 77.07,
-     "distPts": 0.96,
-     "distTicks": 96
+     "price": 76.44,
+     "distPts": 0.05,
+     "distTicks": 5
+    },
+    {
+     "name": {
+      "es": "ONH",
+      "en": "ONH"
+     },
+     "price": 76.75,
+     "distPts": 0.26,
+     "distTicks": 26
+    },
+    {
+     "name": {
+      "es": "VAH de ayer",
+      "en": "yesterday's VAH"
+     },
+     "price": 77.03,
+     "distPts": 0.54,
+     "distTicks": 54
     }
    ],
-   "news": [
-    {
-     "title": "Crude Oil Inventories (EIA)",
-     "ct": "09:30 (manana, fuera de esta sesion)",
-     "handsOff": [
-      "manana 09:15",
-      "manana 09:50"
-     ]
-    }
-   ]
+   "news": []
   }
  },
  "dayThesis": {
   "NQ": {
-   "es": "Corto de fondo reiniciado hoy, dia 1: el conflicto de marcos se resolvio con una ruptura violenta en NY (-563pts), ambos marcos ahora bajistas. Asia pide rebote tactico 26001-26042 (PDL/ONL), sin GO por confluencia 6<7. Londres y NY deciden si el rebote se queda en tactico o si el corto de fondo retoma el mando.",
-   "en": "Underlying short restarted today, day 1: the frame conflict resolved with a violent NY break (-563pts), both frames now bearish. Asia calls for a tactical bounce at 26001-26042 (PDL/ONL), no GO given confluence 6<7. London and NY decide whether the bounce stays tactical or the underlying short takes back control."
+   "es": "Corto de fondo dia 1 sigue vivo, pero Asia genero un conflicto de marcos real (sesion/regimen leyendo LONG vs fondo bajista). Update Londres 01:38 CT: el rebote recupero day open y VWAP sin romper el fondo; sin GO en ningun lado mientras el conflicto siga abierto; referencia de corto en el techo de la noche 26340-26363 si se agota ahi. NY decide si el conflicto se resuelve al alza o el corto retoma el mando.",
+   "en": "Underlying short day 1 is still alive, but Asia created a real frame conflict (session/regime reading LONG vs a bearish background). London update 01:38 CT: the bounce reclaimed the day open and VWAP without breaking the background; no GO on either side while the conflict stays open; reference short at the night's ceiling 26340-26363 if it runs out of steam there. NY decides whether the conflict resolves upward or the short takes back control."
   },
   "ES": {
-   "es": "Corto de fondo confirmado con fuerza (dia 5), mismo patron que NQ/YM. Unico GO real de la noche: rebote VAL/PDL 6957.5-6966, barrida ya reclamada una vez, confluencia 8. PPI y Retail Sales de EEUU manana 07:30 CT en Londres, fuera de esta sesion.",
-   "en": "Underlying short confirmed with force (day 5), same pattern as NQ/YM. The night's only real GO: VAL/PDL bounce 6957.5-6966, the sweep already reclaimed once, confluence 8. US PPI and Retail Sales tomorrow at 07:30 CT during London, outside this session."
+   "es": "Corto de fondo dia 6 confirmado, sin conflicto de marcos. Update Londres 01:38 CT: el rebote recupero casi todo el rango overnight sin romper el fondo (100% alineado); sin zona A+ a tiro, solo un corto de referencia B en el techo de la noche 7004-7010.5. NY decide si el corto retoma fuerza.",
+   "en": "Underlying short day 6 confirmed, no frame conflict. London update 01:38 CT: the bounce reclaimed almost the whole overnight range without breaking the background (100% aligned); no A+ zone in reach, only a reference B short at the night's ceiling 7004-7010.5. NY decides whether the short regains force."
   },
   "GC": {
-   "es": "Giro a largo de hoy, dia 1 (ruptura con COT crowded-short de combustible), pero el regimen ya muestra BREAKOUT_DN grado B. Asia pide fade corto 3727-3732 por la regla de 24h, pero choca con la tesis recien nacida: conviccion baja, sin GO. Si pierde 3718 (POC) con cierre 5m, el corto de fondo vuelve a mandar.",
-   "en": "Today's long turn, day 1 (breakout with crowded-short COT fuel), but the regime already shows a grade-B BREAKOUT_DN. Asia calls for a short fade at 3727-3732 under the 24h rule, but it clashes with the newborn thesis: low conviction, no GO. If it loses 3718 (POC) with a 5m close, the underlying short takes back control."
+   "es": "Update Londres 01:38 CT, GIRA: el giro a largo de ayer (dia 1) murio esta noche, con cierres repetidos de 5m bajo su propia invalidacion (3718, POC); orb volvio a leer SHORT. La tesis reinicia corta, dia 1. Justo ahora el precio esta en una A+ real de rebote tactico (3698-3705.5, VAL+EMA20+EMA50+IBL tras barrida con reclamo), pendiente del gatillo de reclamo: WAIT, no GO. Si confirma, el objetivo es el IBH 3726/VAH 3731.68; si pierde 3690, el corto de fondo va directo al PDL 3673.3.",
+   "en": "London update 01:38 CT, FLIP: yesterday's long turn (day 1) died tonight, with repeated 5m closes below its own invalidation (3718, POC); orb read SHORT again. The thesis restarts short, day 1. Right now price sits at a real A+ tactical bounce (3698-3705.5, VAL+EMA20+EMA50+IBL after a sweep with reclaim), pending the reclaim trigger: WAIT, not a GO. If it confirms, the target is the 3726 IBH/3731.68 VAH; if it loses 3690, the underlying short goes straight for the 3673.3 PDL."
   },
   "YM": {
-   "es": "Corto de fondo confirmado con la sesion mas violenta de los 5 (913pts, 101% del ADR). A+ rebote VAL/PDL 48086-48140 (con FVG 5m a favor) real pero confluencia 6<7, sin GO. Si acepta sobre 48375 (POC) con cierre 1h, el corto de fondo se rompe de verdad.",
-   "en": "Underlying short confirmed with the most violent session of the 5 (913pts, 101% of ADR). A real A+ VAL/PDL bounce 48086-48140 (with a 5m FVG in favor) but confluence 6<7, no GO. If it accepts above 48375 (POC) with a 1h close, the underlying short genuinely breaks."
+   "es": "Corto de fondo dia 2 confirmado (913pts, 101% del ADR), pero Asia genero conflicto de marcos (sesion leyendo LONG vs fondo bajista) y whipsaw alto (0.70). Update Londres 01:38 CT: el rebote recupero el TDO sin romper el fondo; sin GO en ningun lado. Referencia de corto en el techo de la noche 48280-48307 si se agota ahi. NY decide la resolucion.",
+   "en": "Underlying short day 2 confirmed (913pts, 101% of ADR), but Asia created a frame conflict (session reading LONG vs a bearish background) and high whipsaw (0.70). London update 01:38 CT: the bounce reclaimed the TDO without breaking the background; no GO on either side. Reference short at the night's ceiling 48280-48307 if it runs out of steam there. NY decides the resolution."
   },
   "CL": {
-   "es": "Octava sesion seguida del corto de fondo. Rebote VAL/PDL 75.57-75.70 real pero confluencia 5<7, sin GO. El EIA oficial manana 09:30 CT (fuera de esta sesion) decide el resto de la semana; el API de hoy ya sorprendio con un retiro.",
-   "en": "Eighth straight session of the underlying short. The VAL/PDL bounce at 75.57-75.70 is real but confluence 5<7, no GO. Tomorrow's official EIA print at 09:30 CT (outside this session) decides the rest of the week; today's API already surprised with a draw."
+   "es": "Octava sesion seguida del corto de fondo, sin conflicto de marcos. Update Londres 01:38 CT: el rebote recupero el day open sin romper la racha; sin zona A+ a tiro, solo un corto de referencia B en el techo de la noche 76.75-77.04. El EIA oficial (09:30 CT) cae en NY, fuera de esta sesion.",
+   "en": "Eighth straight session of the underlying short, no frame conflict. London update 01:38 CT: the bounce reclaimed the day open without breaking the streak; no A+ zone in reach, only a reference B short at the night's ceiling 76.75-77.04. The official EIA (09:30 CT) falls in NY, outside this session."
   }
  },
  "alertLevels": [
   {
-   "sym": "ES",
-   "price": 6961.75,
-   "band": [
-    6957.5,
-    6966
-   ],
-   "dir": "LONG",
-   "kind": "zoneA",
-   "verdict": "GO",
-   "label": {
-    "es": "A+ rebote VAL/PDL · GO",
-    "en": "A+ VAL/PDL bounce · GO"
-   }
-  },
-  {
-   "sym": "ES",
-   "price": 6954,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "label": {
-    "es": "invalida el rebote de ES",
-    "en": "invalidates the ES bounce"
-   }
-  },
-  {
    "sym": "NQ",
-   "price": 26021,
+   "price": 26351.5,
    "band": [
-    26001,
-    26042
-   ],
-   "dir": "LONG",
-   "kind": "zoneA",
-   "verdict": "WAIT",
-   "label": {
-    "es": "A+ rebote VAL (PDL/ONL) · WAIT por edge",
-    "en": "A+ VAL bounce (PDL/ONL) · WAIT on edge"
-   }
-  },
-  {
-   "sym": "NQ",
-   "price": 25985,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "label": {
-    "es": "invalida el rebote de NQ",
-    "en": "invalidates the NQ bounce"
-   }
-  },
-  {
-   "sym": "GC",
-   "price": 3729.5,
-   "band": [
-    3727,
-    3732
+    26340,
+    26363
    ],
    "dir": "SHORT",
    "kind": "zoneA",
    "verdict": "WAIT",
    "label": {
-    "es": "A+ fade VAH · WAIT (choca con tesis)",
-    "en": "A+ VAH fade · WAIT (clashes with thesis)"
+    "es": "B supply de referencia",
+    "en": "B reference supply"
+   }
+  },
+  {
+   "sym": "NQ",
+   "price": 26372,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto/rebote tactico de NQ",
+    "en": "invalidates NQ's tactical short/bounce"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7007.25,
+   "band": [
+    7004,
+    7010.5
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B supply de referencia",
+    "en": "B reference supply"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7014,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto/rebote tactico de ES",
+    "en": "invalidates ES's tactical short/bounce"
    }
   },
   {
    "sym": "GC",
-   "price": 3732,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "label": {
-    "es": "invalida el fade corto de GC",
-    "en": "invalidates the GC short fade"
-   }
-  },
-  {
-   "sym": "YM",
-   "price": 48113,
+   "price": 3701.75,
    "band": [
-    48086,
-    48140
+    3698.0,
+    3705.5
    ],
    "dir": "LONG",
    "kind": "zoneA",
    "verdict": "WAIT",
    "label": {
-    "es": "A+ rebote VAL/PDL · WAIT por edge",
-    "en": "A+ VAL/PDL bounce · WAIT on edge"
+    "es": "A+ bounce_val de referencia",
+    "en": "A+ reference bounce_val"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3690,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto/rebote tactico de GC",
+    "en": "invalidates GC's tactical short/bounce"
    }
   },
   {
    "sym": "YM",
-   "price": 48070,
-   "band": null,
-   "dir": null,
-   "kind": "invalidation",
-   "label": {
-    "es": "invalida la referencia de YM",
-    "en": "invalidates the YM reference"
-   }
-  },
-  {
-   "sym": "CL",
-   "price": 75.635,
+   "price": 48293.5,
    "band": [
-    75.57,
-    75.7
+    48280,
+    48307
    ],
-   "dir": "LONG",
+   "dir": "SHORT",
    "kind": "zoneA",
    "verdict": "WAIT",
    "label": {
-    "es": "A+ rebote VAL/PDL · WAIT por edge",
-    "en": "A+ VAL/PDL bounce · WAIT on edge"
+    "es": "B supply de referencia",
+    "en": "B reference supply"
    }
   },
   {
-   "sym": "CL",
-   "price": 75.45,
+   "sym": "YM",
+   "price": 48327,
    "band": null,
    "dir": null,
    "kind": "invalidation",
    "label": {
-    "es": "invalida el rebote de CL",
-    "en": "invalidates the CL bounce"
+    "es": "invalida el corto/rebote tactico de YM",
+    "en": "invalidates YM's tactical short/bounce"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 76.89500000000001,
+   "band": [
+    76.75,
+    77.04
+   ],
+   "dir": "SHORT",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B supply de referencia",
+    "en": "B reference supply"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 77.19,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "label": {
+    "es": "invalida el corto/rebote tactico de CL",
+    "en": "invalidates CL's tactical short/bounce"
    }
   }
  ],
  "personal": {
-  "patternId": "revenge-after-sl",
+  "patternId": "se-me-escapa",
   "note": {
-   "es": "noche de reversion violenta: si algo de hoy te saco con stop, pausa obligatoria antes de volver a entrar, no subas tamano para recuperar",
-   "en": "night after a violent reversal: if anything today stopped you out, mandatory pause before re-entering, don't size up to recover"
+   "es": "el rebote ya se fue de 5 de 5 instrumentos; perseguirlo ahora es FOMO, no edge. El gatillo de reclamo en GC es la unica entrada que vale esperar",
+   "en": "the bounce already got away in 5 of 5 instruments; chasing it now is FOMO, not edge. GC's reclaim trigger is the only entry worth waiting for"
   },
   "capLine": {
    "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
    "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
   }
- }
+ },
+ "reviewYesterday": null
 }
