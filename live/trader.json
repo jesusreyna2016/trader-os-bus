@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-16T17:15:52.596Z",
+  "asOf": "2026-12-16T17:30:52.421Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 75,
+  "todayViolations": 76,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -29,20 +29,20 @@
     "ofTrades": 38
   },
   "cortexCtx": {
-    "n": 32,
+    "n": 33,
     "atLevel": 18,
-    "noMansLand": 14,
+    "noMansLand": 15,
     "byPhase": {
       "ACCUMULATION": 3,
       "EXPANSION": 5,
-      "MANIPULATION": 24
+      "MANIPULATION": 25
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 8,
-    "total": 328,
-    "ok": 8,
+    "scanned": 9,
+    "total": 329,
+    "ok": 9,
     "failed": [],
     "partial": false
   },
@@ -190,6 +190,12 @@
       "at": 1797439881512,
       "sym": "SP500",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797441346243,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -1209,7 +1215,40 @@
       ]
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7cnp5naye57khfm046wde2fs8m76zz",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "SP500",
+      "side": "short",
+      "size": 15,
+      "entry": 6930.75303264,
+      "openedAt": 1797440957265,
+      "hadStop": true,
+      "flags": []
+    },
+    {
+      "acct": "jh7d7tksq93bky70a95q4y8g1x8m7s2f",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 3,
+      "entry": 26018.46023,
+      "openedAt": 1797441346243,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "CHOP",
+        "loc": "",
+        "smt": -1,
+        "read": "UP ASH"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-15",
