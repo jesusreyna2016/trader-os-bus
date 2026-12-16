@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-16T05:01:03.971Z",
+  "asOf": "2026-12-16T05:15:39.537Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 27,
+  "todayViolations": 30,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -29,13 +29,13 @@
     "ofTrades": 17
   },
   "cortexCtx": {
-    "n": 17,
+    "n": 20,
     "atLevel": 11,
-    "noMansLand": 6,
+    "noMansLand": 9,
     "byPhase": {
       "ACCUMULATION": 2,
       "EXPANSION": 4,
-      "MANIPULATION": 11
+      "MANIPULATION": 14
     },
     "smtAgainst": 0
   },
@@ -120,16 +120,34 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1797397633738,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "stop",
+      "at": 1797397431697,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "stop",
+      "at": 1797397441491,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1797374005286,
       "sym": "BTC",
-      "note": "entrada en tierra de nadie (136 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (105 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
       "at": 1797375399917,
       "sym": "BTC",
-      "note": "entrada en tierra de nadie (105 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (70 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -226,7 +244,7 @@
       "flags": [
         "NO_ZONE"
       ],
-      "distZone": 136,
+      "distZone": 105,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -251,7 +269,7 @@
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 105,
+      "distZone": 70,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_DOWN",
@@ -654,7 +672,73 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh73c78xyfmaf104y60c9b963h8m44y0",
+      "name": "Funded 25K",
+      "sym": "BTC",
+      "side": "short",
+      "size": 3,
+      "entry": 45077.18326667,
+      "openedAt": 1797397633738,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 92,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PPOC"
+      }
+    },
+    {
+      "acct": "jh7eh3cwvp8hj1ra0vr64gvxm58m7p5g",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1,
+      "entry": 26063.86469,
+      "openedAt": 1797397431697,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PVAH"
+      }
+    },
+    {
+      "acct": "jh7eh3cwvp8hj1ra0vr64gvxm58m7p5g",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 2,
+      "entry": 45097.0024,
+      "openedAt": 1797397441491,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 112,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PPOC"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-15",
