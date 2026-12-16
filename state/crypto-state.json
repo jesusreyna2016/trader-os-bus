@@ -1,7 +1,39 @@
 {
   "schema": "crypto-state-1",
-  "updatedAt": "2026-12-15T00:30:00Z",
+  "updatedAt": "2026-12-16T00:30:00Z",
   "runs": [
+    {
+      "plan": "2026-12-15-ny",
+      "graded": {
+        "predictions": {
+          "hit": 1,
+          "miss": 3,
+          "unresolved": 0
+        },
+        "zones": {
+          "worked": 0,
+          "failed": 1,
+          "untouched": 3,
+          "unresolved": 0
+        }
+      }
+    },
+    {
+      "plan": "2026-12-15-close",
+      "graded": {
+        "predictions": {
+          "hit": 1,
+          "miss": 3,
+          "unresolved": 0
+        },
+        "zones": {
+          "worked": 1,
+          "failed": 1,
+          "untouched": 2,
+          "unresolved": 0
+        }
+      }
+    },
     {
       "plan": "2026-12-04-ny",
       "graded": {
@@ -609,48 +641,16 @@
           "unresolved": 0
         }
       }
-    },
-    {
-      "plan": "2026-12-14-close",
-      "graded": {
-        "predictions": {
-          "hit": 2,
-          "miss": 2,
-          "unresolved": 0
-        },
-        "zones": {
-          "worked": 2,
-          "failed": 2,
-          "untouched": 0,
-          "unresolved": 0
-        }
-      }
-    },
-    {
-      "plan": "2026-12-14-ny",
-      "graded": {
-        "predictions": {
-          "hit": 2,
-          "miss": 2,
-          "unresolved": 0
-        },
-        "zones": {
-          "worked": 1,
-          "failed": 0,
-          "untouched": 3,
-          "unresolved": 0
-        }
-      }
     }
   ],
   "scorecard": {
     "predictions": {
-      "n": 217,
-      "hit": 119
+      "n": 225,
+      "hit": 121
     },
     "zones": {
-      "n": 217,
-      "worked": 53
+      "n": 220,
+      "worked": 54
     },
     "byTcl": {
       "favor": {
@@ -658,17 +658,17 @@
         "worked": 10
       },
       "contra": {
-        "n": 66,
-        "worked": 12
+        "n": 69,
+        "worked": 13
       }
     },
     "bySym": {
       "ETHUSDT": {
-        "n": 117,
-        "worked": 29
+        "n": 118,
+        "worked": 30
       },
       "BTCUSDT": {
-        "n": 100,
+        "n": 102,
         "worked": 24
       }
     },
@@ -678,16 +678,16 @@
         "worked": 0
       },
       "funding=shorts-crowded": {
-        "n": 101,
-        "worked": 21
+        "n": 104,
+        "worked": 22
       },
       "funding=neutral": {
         "n": 108,
         "worked": 31
       },
       "fg=fear": {
-        "n": 203,
-        "worked": 52
+        "n": 206,
+        "worked": 53
       },
       "fg=neutral": {
         "n": 2,
@@ -714,12 +714,12 @@
         "worked": 5
       },
       "gap=none": {
-        "n": 164,
-        "worked": 44
+        "n": 167,
+        "worked": 45
       },
       "headline=hack": {
-        "n": 104,
-        "worked": 31
+        "n": 107,
+        "worked": 32
       },
       "headline=etf": {
         "n": 28,
@@ -736,6 +736,7 @@
     }
   },
   "notes": [
+    "2026-12-16 califique 2026-12-15 (close y ny). ETH y BTC siguieron cayendo (ETH -6.45%->sigue bajo, BTC -4.47%->sigue bajo) pero menos violento que el lunes: ETH cerro el dia dentro de su propio rango (1,388.14, bajo los 1,397.56 del piso previsto, prediccion de rango fallo las dos veces) y BTC se quedo muy por debajo del piso previsto (45,799.22, cerro en 45,056.51, fallo las dos veces). Predicciones de texto 2/8 (contadas por cada aparicion en close y ny): el toque de nivel de ETH (ETH-1, FVG 4h + PDL) toco Y cerro de vuelta sobre 1,370 las dos veces (hit, hit); el toque de nivel de BTC (BTC-1, PWL + bolsillo dorado) toco pero rompio hacia abajo sin reclamar las dos veces (miss, miss). Zonas 1/3 decididas (las golden_zone de venta en las dos corridas nunca se tocaron, el precio no volvio a subir ahi): la compra B de ETH en PDL+FVG4h (sweep_pdl) funciono 0.87R en el close; la compra B de BTC en su bolsillo dorado (liq_reclaim) rompio sin reclamar en las dos corridas. El sesgo SHORT de BTC acerto en las dos (close -621.67pts, ny -339.52pts); el de ETH fallo en las dos (el dia recupero terreno en vez de seguir cayendo, +3.3pts close, +3.6pts ny). Contexto de ayer (close): fondeo de ETH cargado de cortos (-0.0048%), BTC neutral, interes abierto bajando en los dos (cierres), miedo extremo (5/100), sin hueco de CME aplicable (martes). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 30/118=25.4%, BTCUSDT 24/102=23.5%, checklist en contra 13/69=18.8%, miedo extremo 53/206=25.7%, sin hueco de CME 45/167=26.9%, titular de hackeo 32/107=29.9%, fondeo cargado de cortos 22/104=21.2% (todos n>=20 y muy por debajo del 40% asumido). Hoy (miercoles UTC) ETH y BTC bajan menos fuerte en 24h (ETH -0.54%, BTC -3.16%): ETH sigue dentro de su propio bolsillo dorado largo entre el POC y el VAL de ayer, BTC ya salio del suyo y cotiza entre el VAL y el PDL. Las dos tienen una zona de compra con PDL + FVG debajo (ETH confluencia 7, BTC confluencia 6), contra la caida de 24h, pero el tipo (barrida de PDL) nunca es A+ del metodo por tipo y el historial propio de cada moneda sigue muy por debajo del 40%: quedan en B. Sin GO en ninguna de las dos. Ventas minoristas de EE.UU. hoy 13:30 UTC caen en la ventana: riskWindow 13:15-14:00 UTC. Cuentas largas de ETH ya sobre el corte de sobrecarga (3.35 a 1); BTC sin sobrecarga (2.42 a 1). ETH mas fuerte que BTC en 24h (cruce +3.02%).",
     "2026-12-15 califique 2026-12-14 (close y ny). ETH y BTC se desplomaron tras abrir la semana planos (ETH -6.45%/BTC -4.47% en 24h al cierre de hoy). Predicciones de texto 4/8 (contadas por cada aparicion en close y ny): los dos toques de nivel citados (ETH-1 bolsillo dorado corto, BTC-1 bolsillo dorado largo) acertaron las dos veces antes de romper su invalidacion; los dos cierres de rango citados (ETH-2 1,461.37-1,485.66 cerro en 1,386.82; BTC-2 47,392.64-48,294.29 cerro en 45,763.90) fallaron las dos, el dia se salio por abajo de lo previsto. Zonas 3/5 decididas: la venta B de ETH en el bolsillo dorado corto (ib_fade) funciono 0.23R en el close; la compra B de ETH en VAL rompio en el close pero SI funciono en la ny (0.13R); la compra B de BTC en su bolsillo dorado largo (bounce_val) rompio sin el cierre de reclamo que pedia; la venta B de continuacion de BTC (retest_break) funciono 0.52R; las otras 3 zonas de la ny nunca se tocaron (el precio ya habia girado). El sesgo SHORT de BTC acerto en las dos corridas (-1,144.72pts close, -845.14pts ny). Contexto de ayer (close): fondeo de ETH y BTC vuelto a shorts-crowded, interes abierto subiendo en ETH (compra nueva) y bajando en BTC (cierres), miedo extremo (6/100), hueco de CME del viernes sin llenar en ETH (iman 2.26% hacia 1,436, no aplicable hoy martes). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 29/117=24.8%, BTCUSDT 24/100=24.0%, fondeo cargado de cortos 21/101=20.8%, miedo extremo 52/203=25.6%, hueco de CME arriba 4/16=25.0%, titular de hackeo 31/104=29.8% (los priores de DVOL no se actualizaron esta vez: el plan de ayer solo guardo el nivel, no el chg24h, y no hay snapshot historico para recuperarlo sin inventar el dato). Hoy (martes UTC) ETH y BTC siguen cayendo: ETH justo sobre su PDL con un FVG de 4h debajo (confluencia 8, A+ del metodo, baja a B por el prior), BTC acaba de barrer y reclamar el minimo de la semana pasada dentro de su bolsillo dorado largo (confluencia 7, A+ del metodo, baja a B por el prior). Sin GO en ninguna de las dos. PPI de EE.UU. hoy 13:30 UTC cae en la ventana: riskWindow 13:15-14:00 UTC. Cuentas largas de ETH ya sobre el corte de sobrecarga (3.74 a 1).",
     "2026-12-14 califique 2026-12-11 (solo close, no existe plans/crypto/2026-12-11-ny.json). ETH y BTC casi planos en 24h (+0.58%/-0.15%). Predicciones de texto 4/4: los dos toques de nivel citados (ETH-1 VWAP+PDH+ONH+IBH, BTC-1 IBL+VAL) acertaron antes de romper su invalidacion, y los dos cierres de rango citados (ETH-2 1,418.73-1,483.32 cerro en 1,448.65; BTC-2 45,757.50-48,699.99 cerro en 46,933.21) tambien acertaron. Zonas 1/2 decididas (las otras 2 de la ligera de NY no corrieron, no hay ese archivo): la venta B de BTC en el bolsillo dorado (liq_reclaim) funciono 0.16R; la compra B de ETH contra el PDL (sweep_pdl) fallo; las dos de continuacion (pullback_cont, a favor del dia) se rompieron sin tocar. Contexto de ese dia (close): fondeo de ETH y BTC vuelto a neutral tras el fondeo cargado de cortos de dias antes, interes abierto bajando en los dos (cierres, no compra nueva), miedo extremo (5/100), DVOL alto (75.4), sin hueco de CME (jueves), titular de regulacion de fondo (cascada de liquidaciones de largos cerca de 10,000M en el trimestre). El 12 y el 13 de diciembre se quedaron sin plan publicado (la rutina no corrio esos dos dias, posible corte de cuota de la otra cuenta que usa este mismo bus): no se califican, no se inventan. Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 27/114=23.7%, BTCUSDT 23/98=23.5%, miedo extremo 49/198=24.7%, fondeo neutral 30/107=28.0%, sin hueco de CME 43/163=26.4%, checklist en contra 12/66=18.2% y a favor 10/51=19.6% (los dos lados por debajo de 40%). Hoy (lunes UTC, abre la semana) ETH y BTC siguen casi planos en 24h: ETH en rango (CHOP) justo bajo el techo de su caja, BTC con una ruptura bajista grado A en curso. Las dos tienen una zona que puntua A+ del metodo (confluencia 7 en las dos, contra el movimiento plano), pero bajan a B por los mismos priores de arriba. Sin GO en ninguna de las dos. Fondeo volvio a cargarse de cortos en las dos, miedo extremo (6/100), hueco de CME del viernes sin llenar en ETH (iman -2.26% hacia 1,436).",
     "2026-12-11 califique 2026-12-10 (close y ny). ETH y BTC siguieron cayendo tras el CPI caliente del miercoles: ambas corridas tenian sesgo de sesion LONG y las dos fallaron (close ETH -32.57pts/BTC -2015.18pts; ny ETH -18.64pts/BTC -1028.26pts). Zonas 0/4 (las dos B de venta en VAH, en las dos corridas, nunca se tocaron: el precio nunca volvio a subir cerca del maximo de ayer). Predicciones de texto 2/8 (contadas por cada aparicion en close y ny, el gatillo de nivel nunca llego a tocarse en ninguna de las dos monedas y el piso del balance inicial se rompio primero, asi que ETH-1 y BTC-1 fallaron las dos veces; ETH-2 el dia cerro dentro del rango citado, acerto las dos veces; BTC-2 el precio cerro bajo el VWAP citado a los pocos minutos de abrir la ventana, la premisa del repunte con interes abierto se rompio de inmediato, fallo las dos veces). Contexto de ayer (close): fondeo de ETH y BTC cargado de cortos con interes abierto subiendo fuerte en los dos (compra nueva, no cierres), miedo extremo (5/100) sin moverse, DVOL alto bajando, sin hueco de CME (cierre de martes), titular de regulacion de fondo (CLARITY Act). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 27/112=24.1%, BTCUSDT 22/96=22.9%, miedo extremo 48/194=24.7%, DVOL bajando 11/59=18.6%, DVOL subiendo 15/65=23.1%, fondeo cargado de cortos 19/97=19.6%, sin hueco de CME 42/159=26.4%, checklist en contra 11/64=17.2% y a favor 10/49=20.4% (los dos lados por debajo de 40%, la muestra de contra sigue creciendo y sigue mal). El prior sigue diciendo lo mismo desde hace semanas: casi ninguna zona de este metodo en cripto pasa 25% de acierto con n>=50, muy por debajo del 55% asumido para reversion.",
@@ -744,7 +745,6 @@
     "2026-12-08 califique 2026-12-07 (close con bars reales 00:00-07:09 UTC; ny sin bars, el apagon del bus empezo a las ~07:09-07:30 UTC de ayer y sigue sin cortarse, ~17h ahora). Zonas del close 1/4 tocadas-decisivas: la venta A+ de BTC (fade_vah, PDH+VAH+FVG) funciono 2.09R; la venta A+ de ETH (fade_vah, POC+IBH+VAH) y su compra B (pullback_cont) rompieron las dos sin el cierre de rechazo/reclamo que pedian; la compra B de BTC (pullback_cont) nunca se toco. Las mismas 4 zonas de la corrida ligera (ny) no se pudieron calificar: su ventana (14:52 UTC en adelante) no tiene ninguna vela real, bars/2026-12-07.json corta en ~07:09 UTC, quedan sin resolver, no se adivina. Predicciones de texto con las velas que si hay (00:00-07:09 UTC, cuenta por aparicion en close y ny): el minimo del balance inicial de ETH (1,418.90) SI se cerro por debajo dos veces (1,416.55 y 1,418.13) antes de que arrancara el squeeze, prediccion ETH-1 miss las dos veces; la zona de ETH (1,443-1,457) y la de BTC (47,310-47,360) si se tocaron (ETH-2 y BTC-2 hit las dos veces); el minimo del balance inicial de BTC (45,760) nunca se vio romperse en lo que hay de datos pero la ventana completa (hasta las 14:45 UTC) no se puede verificar entera, BTC-1 queda unresolved las dos veces. Contexto de ayer (el ultimo leido antes del apagon): fondeo de ETH cargado de cortos (BTC se unio durante la noche), miedo extremo sin moverse (6/100) a pesar del squeeze, DVOL bajando, hueco de CME por debajo (fuera de ventana ya hoy, martes), sin titular cripto confirmable mas alla del aviso no confirmado de la Fundacion Ethereum sobre la criptografia de los validadores. Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 26/108=24.1%, BTCUSDT 21/92=22.8%, fondeo cargado de cortos 19/93=20.4%, miedo extremo 46/186=24.7%, DVOL bajando 9/55=16.4%, hueco de CME por debajo 5/37=13.5%, sin titular 14/75=18.7%. Hoy (martes UTC) el bus sigue completamente ciego desde ayer por la mañana (feed, orb, regime, trendcl, news, macro y bars de los dos simbolos, mismo apagon que ya marcaron la pre-london, pre-ny, crypto-ny y pre-asia de ayer): sin un perfil de ayer (martes) realmente cerrado no hay base para plantear zonas nuevas de verdad, asi que este plan sale con instruments:{} (regla de crypto.md: feed y orb muertos en los dos simbolos) en vez de inventar niveles sobre datos de hace casi un dia completo. move24h.py corrio pero tambien esta medido solo hasta el mismo corte congelado (~07:09 UTC de ayer), no hasta ahora.",
     "2026-12-07 califique 2026-12-06 (close y ny). Squeeze fuerte tras la caida de la semana: ETH +7.1% y BTC +7.54% en 24h. Zonas 1/8: la A+ de rebote en VAL/bolsillo dorado no se toco en ninguna de las dos corridas (el precio nunca volvio a bajar); la venta B de ETH (liq_reclaim) funciono 0.97R; la venta B de BTC (golden_zone) fallo -1R. Predicciones de texto 2/4: los dos minimos de balance inicial resistieron (2/2), pero ningun golden pocket se toco (0/2, el precio nunca bajo ahi). Contexto de ayer: fondeo de ETH cargado de cortos en la corrida de la noche (neutral en el close), miedo extremo (8 bajando a 6), DVOL bajando fuerte (-23%), hueco de CME sin llenar como iman al alza, sin titular cripto confirmable mas alla del aviso de la Fundacion Ethereum sobre la criptografia de los validadores (BN254, no es un hackeo confirmado). Priores que siguen bajo 40% con muestra de sobra: ETHUSDT 26/106=24.5%, BTCUSDT 20/91=22.0%, fondeo cargado de cortos 18/90=20.0%, miedo extremo 45/183=24.6%, hueco de CME por debajo 4/34=11.8%, sin titular 13/72=18.1%. Hoy (lunes UTC, abre la semana cripto) el squeeze sigue: A+ del metodo en resistencia real (ETH POC+IBH+VAH confluencia 7, BTC PDH+VAH confluencia 6), pero conviccion baja de nuevo por los mismos priores de arriba. No hay GO en ninguna de las dos.",
     "2026-12-06 califique 2026-12-05 (solo close, no hubo ny: no existe plans/crypto/2026-12-05-ny.json). Cuarto dia de caida (ETH -16%, BTC -16% la semana): las cuatro zonas fallaron, 0/4 (las dos A+ largas contra las 24h rotas o paradas igual que los tres dias previos, la venta B de ETH tambien rota, la de BTC parada). Predicciones de texto 3/4: ETH no cerro bajo el minimo de Londres citado y toco el VWAP citado (2/2); BTC no cerro bajo su minimo del dia (1/1 acierto) pero si supero por mecha, sin cierre, la apertura 45,500.00 citada (0/1 fallo). Contexto de ayer (una sola corrida): sin fondeo/miedo frescos (macro.crypto ya sin refrescar desde el 2 dic, por primera vez ambos salieron null en vez de un valor viejo), DVOL del feed subiendo (107 ETH, 109 BTC, record de la semana), sin hueco de CME, sin titular cripto confirmable. Priores que aplican hoy siguen todos muy por debajo de 40% con muestra de sobra: ETHUSDT 25/102=24.5%, BTCUSDT 20/87=23.0%, checklist a favor 9/45=20.0% y en contra 10/55=18.2% (los dos lados por debajo de 40%, no distingue), sin hueco de CME 39/147=26.5%, sin titular 12/64=18.8%, DVOL subiendo 15/63=23.8%. Hoy (domingo UTC) ETH y BTC siguen en tierra de nadie con una A+ del metodo en las dos (rebote en VAL/bolsillo dorado del rango de ayer, contraria a las 24h, confluencia 8 ETH y 6 BTC), pero conviccion baja otra vez por los mismos priores de arriba; ETH acaba de barrer y reclamar su propio maximo de balance inicial (venta B, a favor de las 24h, tope B). ETH viene un poco mas debil que BTC en 24h (cruce -1.55%). No hay GO en ninguna de las dos.",
-    "2026-12-05 califique 2026-12-04 (close y ny). Desplome de -16 %: zonas 1/4 (solo la venta B de ETH a favor de la caida), las dos A+ largas contra las 24h rotas o paradas. Predicciones de invalidacion (no cerrar bajo X) fallan en los desplomes: tres dias seguidos. Con DVOL subiendo mis zonas van 15/59.",
-    "2026-12-04 califique 2026-12-03 (close y ny). Close: 3/4 zonas al objetivo, todas con objetivos cortos (r ~0.45); la A+ larga de ETH se rompio en el desplome. NY: la A+ larga de ETH se paro. Las predicciones de invalidacion (no cerrar bajo X) fallaron las dos en el desplome; las de objetivo cercano acertaron. El sesgo corto de NY fallo: NY recompro."
+    "2026-12-05 califique 2026-12-04 (close y ny). Desplome de -16 %: zonas 1/4 (solo la venta B de ETH a favor de la caida), las dos A+ largas contra las 24h rotas o paradas. Predicciones de invalidacion (no cerrar bajo X) fallan en los desplomes: tres dias seguidos. Con DVOL subiendo mis zonas van 15/59."
   ]
 }
