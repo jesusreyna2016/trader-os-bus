@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-16T18:01:08.210Z",
+  "asOf": "2026-12-16T18:15:40.139Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 77,
+  "todayViolations": 78,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -196,6 +196,12 @@
       "at": 1797440957265,
       "sym": "SP500",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797441346243,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -1242,8 +1248,10 @@
       "size": 6,
       "entry": 26044.01844833,
       "openedAt": 1797441346243,
-      "hadStop": true,
-      "flags": [],
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
