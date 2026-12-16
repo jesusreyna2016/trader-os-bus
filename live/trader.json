@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-16T20:01:05.881Z",
+  "asOf": "2026-12-16T20:15:37.781Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 89,
+  "todayViolations": 91,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,26 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 44,
+    "used": 45,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1257.75,
-    "pnlR": -25.15,
+    "pnl": -1290.78,
+    "pnlR": -25.82,
     "maxLossStreak": 10
   },
   "offZone": {
     "count": 17,
     "pnl": -974.75,
-    "ofTrades": 44
+    "ofTrades": 45
   },
   "cortexCtx": {
-    "n": 39,
-    "atLevel": 18,
-    "noMansLand": 21,
+    "n": 40,
+    "atLevel": 20,
+    "noMansLand": 20,
     "byPhase": {
       "ACCUMULATION": 3,
       "EXPANSION": 5,
-      "MANIPULATION": 28,
+      "MANIPULATION": 29,
       "DISTRIBUTION": 3
     },
     "smtAgainst": 0
@@ -223,8 +223,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1797451192592,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1797449906305,
+      "at": 1797451753543,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -304,7 +310,7 @@
       "rule": "zona",
       "at": 1797391443108,
       "sym": "NQ",
-      "note": "entrada en tierra de nadie (45 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (47 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -736,7 +742,7 @@
         "DAY_STOP_HIT",
         "NO_ZONE"
       ],
-      "distZone": 45,
+      "distZone": 47,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
@@ -762,7 +768,7 @@
         "OVER_MAX_TRADES",
         "DAY_STOP_HIT"
       ],
-      "distZone": 9,
+      "distZone": 11,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
@@ -1414,6 +1420,32 @@
         "smt": 0,
         "read": "UP PDH"
       }
+    },
+    {
+      "acct": "jh73st4v7n7yxtg8q6wg4qnxhx8m7frt",
+      "name": "Select 10K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 4.7049,
+      "entry": 26302.52827265,
+      "exit": 26296.98089014,
+      "pnl": -33.03,
+      "r": -0.66,
+      "openedAt": 1797451192592,
+      "closedAt": 1797451753543,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 6,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "PDH",
+        "smt": 0,
+        "read": "UP WO"
+      }
     }
   ],
   "openPositions": [
@@ -1441,21 +1473,20 @@
       "name": "Select 10K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 4.5442,
-      "entry": 26256.4,
-      "openedAt": 1797449906305,
+      "size": 4.6914,
+      "entry": 26296.4,
+      "openedAt": 1797451753543,
       "hadStop": false,
       "flags": [
-        "NO_STOP",
-        "NO_ZONE"
+        "NO_STOP"
       ],
-      "distZone": 22,
+      "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
-        "loc": "",
-        "smt": 0,
-        "read": "UP PDH"
+        "loc": "PDH",
+        "smt": -1,
+        "read": "UP WO"
       }
     }
   ],
