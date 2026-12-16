@@ -8286,6 +8286,136 @@
     "need1m": false
    },
    "history": []
+  },
+  {
+   "id": "D-14121bf1bf",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "e200=below",
+     "rev=sell"
+    ]
+   },
+   "source": "agente",
+   "why": "señal de venta de TDL REV a favor de la tendencia de fondo (bajo la EMA200): el rebote se agota y sigue la caída (exploración: con mom=flat, E[R] 0.47 in-sample; se prueba la versión simple)",
+   "registeredAt": 1797457200,
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 117,
+    "days": 18,
+    "win": 58.1,
+    "expR": 0.166,
+    "se": 0.091,
+    "lb": 0.075,
+    "pf": 1.4,
+    "ctrlExpR": 0.006,
+    "edgeVsCtrl": 0.16,
+    "tEdge": 1.78,
+    "p": 0.0469
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-cc9d33daa1",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "e200=above",
+     "rev=buy"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
+   "registeredAt": 1797457200,
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 68,
+    "days": 16,
+    "win": 55.9,
+    "expR": 0.114,
+    "se": 0.165,
+    "lb": -0.051,
+    "pf": 1.26,
+    "ctrlExpR": -0.003,
+    "edgeVsCtrl": 0.117,
+    "tEdge": 0.72,
+    "p": 0.2403
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-84b2d75c30",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "cxVerdict=go",
+     "plan=LONG",
+     "klEv=reject"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis trial-go-gatillo-asia-ny: un GO con gatillo de 5 m paga en NY; se aproxima con plan largo en GO y rechazo de nivel TDL KL como gatillo (no mide Asia ni el modo gatillo exacto)",
+   "registeredAt": 1797457200,
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 2,
+    "days": 1,
+    "win": 50.0,
+    "expR": 0.417,
+    "se": null,
+    "lb": null,
+    "pf": 1.77,
+    "ctrlExpR": -0.132,
+    "edgeVsCtrl": 0.549,
+    "tEdge": 0.0,
+    "p": 1.0
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-6dce618e0d",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "htf=bull",
+     "do=below",
+     "klEv=reject"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis trial-cont-against-aplus: la continuación con las 24h en contra paga; se aproxima con marco mayor alcista, precio bajo la apertura del día y rechazo de nivel TDL KL",
+   "registeredAt": 1797457200,
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 13,
+    "days": 5,
+    "win": 15.4,
+    "expR": -0.579,
+    "se": 0.505,
+    "lb": -1.083,
+    "pf": 0.34,
+    "ctrlExpR": -0.092,
+    "edgeVsCtrl": -0.486,
+    "tEdge": -0.95,
+    "p": 0.8026
+   },
+   "forward": null,
+   "history": []
   }
  ],
  "lastMine": "2026-12-16T20:04:21+00:00",
