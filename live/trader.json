@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-16",
-  "asOf": "2026-12-16T18:15:49.626Z",
+  "asOf": "2026-12-16T18:30:53.317Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 78,
+  "todayViolations": 77,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,8 +24,8 @@
     "maxLossStreak": 9
   },
   "offZone": {
-    "count": 14,
-    "pnl": -1151.69,
+    "count": 15,
+    "pnl": -961.25,
     "ofTrades": 39
   },
   "cortexCtx": {
@@ -198,12 +198,6 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1797441346243,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
       "rule": "zona",
       "at": 1797379723660,
       "sym": "NQ",
@@ -283,9 +277,15 @@
     },
     {
       "rule": "zona",
+      "at": 1797403461626,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (69 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
       "at": 1797425446680,
       "sym": "BTC",
-      "note": "entrada en tierra de nadie (180 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (190 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -819,9 +819,10 @@
       "closedAt": 1797404796473,
       "flags": [
         "OVER_MAX_TRADES",
-        "NO_STOP"
+        "NO_STOP",
+        "NO_ZONE"
       ],
-      "distZone": 29,
+      "distZone": 69,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -898,7 +899,7 @@
         "OVER_MAX_TRADES",
         "NO_STOP"
       ],
-      "distZone": 10,
+      "distZone": 24,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -925,7 +926,7 @@
         "NO_STOP",
         "DAY_STOP_HIT"
       ],
-      "distZone": 27,
+      "distZone": 40,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -977,7 +978,7 @@
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 180,
+      "distZone": 190,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -1245,13 +1246,11 @@
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 6,
-      "entry": 26044.01844833,
+      "size": 12,
+      "entry": 26030.80087834,
       "openedAt": 1797441346243,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
+      "hadStop": true,
+      "flags": [],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
