@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-17",
-  "asOf": "2026-12-17T05:00:53.027Z",
+  "asOf": "2026-12-17T05:15:38.547Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 5,
+  "todayViolations": 7,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -29,12 +29,13 @@
     "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 4,
-    "atLevel": 1,
-    "noMansLand": 3,
+    "n": 6,
+    "atLevel": 2,
+    "noMansLand": 4,
     "byPhase": {
-      "MANIPULATION": 3,
-      "EXPANSION": 1
+      "MANIPULATION": 4,
+      "EXPANSION": 1,
+      "ACCUMULATION": 1
     },
     "smtAgainst": 0
   },
@@ -63,6 +64,18 @@
       "at": 1797467394349,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797483708226,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "stop",
+      "at": 1797483748248,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -181,7 +194,50 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh71efnnxvmsa3246779pyyyk18m7hsb",
+      "name": "Funded 25K",
+      "sym": "BTC",
+      "side": "short",
+      "size": 1,
+      "entry": 45000,
+      "openedAt": 1797483708226,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 27,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": "PVAH",
+        "smt": 0,
+        "read": "UP PDH"
+      }
+    },
+    {
+      "acct": "jh71efnnxvmsa3246779pyyyk18m7hsb",
+      "name": "Funded 25K",
+      "sym": "NQ",
+      "side": "short",
+      "size": 9.1886,
+      "entry": 26508.86129008,
+      "openedAt": 1797483748248,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "CHOP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP FVG▼"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-16",
