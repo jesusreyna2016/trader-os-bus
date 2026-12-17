@@ -4454,7 +4454,7 @@
    "why": null,
    "registeredAt": 1796426400,
    "registeredIso": "2026-12-04T23:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 25,
     "days": 5,
@@ -4504,7 +4504,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-17",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: largo en GC solo por estar sobre la banda superior del VWAP, sin nivel ni entrada (como D-3da6e7a69d retirada); forward negativo (n 60, E[R] -0.10)"
+    }
+   ]
   },
   {
    "id": "D-af68ff8f14",
@@ -7444,7 +7451,7 @@
    "why": null,
    "registeredAt": 1797033000,
    "registeredIso": "2026-12-11T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 56,
     "days": 12,
@@ -7494,7 +7501,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-17",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: corto en ETH tras una barrida de nivel TDL KL sin saber de qué lado fue la barrida (máximo o mínimo); forward negativo (n 29, E[R] -0.09)"
+    }
+   ]
   },
   {
    "id": "D-7192df8d74",
@@ -8547,6 +8561,71 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-fca0fabe0e",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "do=above",
+     "va=below"
+    ]
+   },
+   "source": "agente",
+   "why": "rebote intradía en cripto sobre la apertura del día pero todavía bajo el valor de ayer: el VA de ayer hace de techo y el rebote vuelve abajo (topInSample: n 93, 9 días, E[R] 0.31 in-sample; versión simple de la de exploración con mom=up)",
+   "registeredAt": 1797519300,
+   "registeredIso": "2026-12-17T14:55+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 93,
+    "days": 9,
+    "win": 65.6,
+    "expR": 0.308,
+    "se": 0.111,
+    "lb": 0.198,
+    "pf": 1.89,
+    "ctrlExpR": -0.039,
+    "edgeVsCtrl": 0.348,
+    "tEdge": 3.05,
+    "p": 0.0079
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-4e5c5470cc",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "sess=nyam",
+     "plan=SHORT",
+     "cxConflict=on"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-12-16-ny-short-squeeze-complejo: con plan corto y conflicto de marcos activo, NY completa el short-squeeze al alza en vez de confirmar el corto (no filtra baja convicción ni el rebote previo de Asia)",
+   "registeredAt": 1797519300,
+   "registeredIso": "2026-12-17T14:55+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 11,
+    "days": 8,
+    "win": 27.3,
+    "expR": -0.233,
+    "se": 0.423,
+    "lb": -0.656,
+    "pf": 0.69,
+    "ctrlExpR": -0.039,
+    "edgeVsCtrl": -0.195,
+    "tEdge": -0.46,
+    "p": 0.6699
+   },
+   "forward": null,
    "history": []
   }
  ],
