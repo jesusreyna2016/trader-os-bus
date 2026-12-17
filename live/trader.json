@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-17",
-  "asOf": "2026-12-17T07:45:38.434Z",
+  "asOf": "2026-12-17T08:00:53.832Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 19,
+  "todayViolations": 20,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -24,25 +24,25 @@
     "maxLossStreak": 10
   },
   "offZone": {
-    "count": 1,
-    "pnl": -201.44,
+    "count": 2,
+    "pnl": -326.03,
     "ofTrades": 10
   },
   "cortexCtx": {
-    "n": 10,
+    "n": 11,
     "atLevel": 3,
-    "noMansLand": 7,
+    "noMansLand": 8,
     "byPhase": {
       "MANIPULATION": 8,
       "EXPANSION": 1,
-      "ACCUMULATION": 1
+      "ACCUMULATION": 2
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 5,
-    "total": 331,
-    "ok": 5,
+    "scanned": 6,
+    "total": 332,
+    "ok": 6,
     "failed": [],
     "partial": false
   },
@@ -96,10 +96,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1797493568501,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1797467394349,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (102 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797483708226,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (82 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -217,9 +229,10 @@
       "openedAt": 1797483708226,
       "closedAt": 1797485545295,
       "flags": [
-        "DAY_STOP_HIT"
+        "DAY_STOP_HIT",
+        "NO_ZONE"
       ],
-      "distZone": 61,
+      "distZone": 82,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -363,7 +376,29 @@
       }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7817r99tn33mtth4vgf1bv198m9hjj",
+      "name": "Select 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 5,
+      "entry": 26556.5,
+      "openedAt": 1797493568501,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PWH"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-16",
