@@ -1,6 +1,6 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-17T19:08:09+00:00",
+ "asOf": "2026-12-17T22:55:19+00:00",
  "lastBar": "2026-12-17T14:55+00:00",
  "data": {
   "BTC": 20,
@@ -60,11 +60,11 @@
   "hold": 12,
   "cooldown": 6
  },
- "lastMine": "2026-12-17T00:05:13+00:00",
- "testsThisRun": 143298,
+ "lastMine": "2026-12-17T22:55:19+00:00",
+ "testsThisRun": 146940,
  "counts": {
   "muerta": 10,
-  "retirada": 52,
+  "retirada": 54,
   "candidato": 62
  },
  "newThisRun": [],
@@ -2325,6 +2325,14 @@
    }
   },
   {
+   "id": "D-14adfdd863",
+   "regla": "GC long 2R si vwap=band+",
+   "date": "2026-12-17",
+   "from": "candidato",
+   "to": "retirada",
+   "why": "sin gatillo: largo en GC solo por estar sobre la banda superior del VWAP, sin nivel ni entrada (como D-3da6e7a69d retirada); forward negativo (n 60, E[R] -0.10)"
+  },
+  {
    "id": "D-305d75764e",
    "regla": "YM long t12 si on=inside",
    "date": "2026-12-10",
@@ -2417,6 +2425,14 @@
    "from": "candidato",
    "to": "retirada",
    "why": "misma idea que D-6a3a22e793 (ETH corto tras barrida de nivel TDL KL); se queda la de mejor forward"
+  },
+  {
+   "id": "D-6a3a22e793",
+   "regla": "ETH short 1R si klEv=sweep & mom=flat",
+   "date": "2026-12-17",
+   "from": "candidato",
+   "to": "retirada",
+   "why": "sin lógica de mercado: corto en ETH tras una barrida de nivel TDL KL sin saber de qué lado fue la barrida (máximo o mínimo); forward negativo (n 29, E[R] -0.09)"
   },
   {
    "id": "D-7192df8d74",
@@ -3996,205 +4012,70 @@
    "se": 0.045,
    "lb": 0.095,
    "pf": 1.33,
-   "ctrlExpR": 0.013,
-   "edgeVsCtrl": 0.127,
-   "tEdge": 2.8,
-   "p": 0.0065,
+   "ctrlExpR": 0.002,
+   "edgeVsCtrl": 0.138,
+   "tEdge": 3.01,
+   "p": 0.0041,
    "tier": "normal"
   },
   {
-   "regla": "YM long 1R si rev=swS",
-   "n": 62,
-   "days": 13,
-   "win": 64.5,
-   "expR": 0.228,
-   "se": 0.117,
-   "lb": 0.111,
-   "pf": 1.66,
-   "ctrlExpR": -0.103,
-   "edgeVsCtrl": 0.331,
-   "tEdge": 2.84,
-   "p": 0.0074,
-   "tier": "normal"
-  },
-  {
-   "regla": "YM short 1R si klEv=retest",
-   "n": 64,
-   "days": 13,
-   "win": 75.0,
-   "expR": 0.43,
-   "se": 0.107,
-   "lb": 0.324,
-   "pf": 2.7,
-   "ctrlExpR": -0.052,
-   "edgeVsCtrl": 0.483,
-   "tEdge": 4.55,
-   "p": 0.0003,
-   "tier": "normal"
-  },
-  {
-   "regla": "YM long 1R si rev=swS",
-   "n": 62,
-   "days": 13,
-   "win": 64.5,
-   "expR": 0.228,
-   "se": 0.117,
-   "lb": 0.111,
-   "pf": 1.66,
-   "ctrlExpR": -0.103,
-   "edgeVsCtrl": 0.331,
-   "tEdge": 2.84,
-   "p": 0.0074,
+   "regla": "CRYPTO long 1R si bar=bear & va=above",
+   "n": 347,
+   "days": 12,
+   "win": 60.5,
+   "expR": 0.198,
+   "se": 0.07,
+   "lb": 0.128,
+   "pf": 1.52,
+   "ctrlExpR": -0.013,
+   "edgeVsCtrl": 0.211,
+   "tEdge": 3.45,
+   "p": 0.0027,
    "tier": "normal"
   },
   {
    "regla": "ETH short 1R si e200=below & zona=long",
-   "n": 79,
-   "days": 16,
-   "win": 65.8,
-   "expR": 0.331,
-   "se": 0.105,
-   "lb": 0.225,
-   "pf": 2.02,
-   "ctrlExpR": 0.017,
-   "edgeVsCtrl": 0.313,
-   "tEdge": 2.98,
-   "p": 0.0047,
-   "tier": "normal"
-  },
-  {
-   "regla": "CRYPTO long 1R si po3Dir=up & zona=short",
-   "n": 249,
-   "days": 20,
-   "win": 62.2,
-   "expR": 0.234,
-   "se": 0.066,
-   "lb": 0.169,
-   "pf": 1.63,
-   "ctrlExpR": -0.01,
-   "edgeVsCtrl": 0.244,
-   "tEdge": 3.72,
-   "p": 0.0007,
-   "tier": "normal"
-  },
-  {
-   "regla": "YM short 1R si klEv=retest",
-   "n": 64,
-   "days": 13,
-   "win": 75.0,
-   "expR": 0.43,
-   "se": 0.107,
-   "lb": 0.324,
-   "pf": 2.7,
-   "ctrlExpR": -0.052,
-   "edgeVsCtrl": 0.483,
-   "tEdge": 4.55,
-   "p": 0.0003,
-   "tier": "normal"
-  },
-  {
-   "regla": "CRYPTO long 1R si klReg=TREND_UP & stretch=mid",
-   "n": 119,
-   "days": 18,
-   "win": 63.0,
-   "expR": 0.242,
-   "se": 0.098,
-   "lb": 0.144,
-   "pf": 1.65,
-   "ctrlExpR": -0.02,
-   "edgeVsCtrl": 0.262,
-   "tEdge": 2.85,
-   "p": 0.0056,
-   "tier": "normal"
-  },
-  {
-   "regla": "YM long 1R si rev=swS",
-   "n": 62,
-   "days": 13,
-   "win": 64.5,
-   "expR": 0.228,
-   "se": 0.117,
-   "lb": 0.111,
-   "pf": 1.66,
-   "ctrlExpR": -0.103,
-   "edgeVsCtrl": 0.331,
-   "tEdge": 2.84,
-   "p": 0.0074,
-   "tier": "normal"
-  },
-  {
-   "regla": "YM long 1R si rev=swS",
-   "n": 62,
-   "days": 13,
-   "win": 64.5,
-   "expR": 0.228,
-   "se": 0.117,
-   "lb": 0.111,
-   "pf": 1.66,
-   "ctrlExpR": -0.103,
-   "edgeVsCtrl": 0.331,
-   "tEdge": 2.84,
-   "p": 0.0074,
-   "tier": "normal"
-  },
-  {
-   "regla": "CRYPTO short 1R si mom=flat & rev=sell",
-   "n": 95,
-   "days": 19,
-   "win": 66.3,
-   "expR": 0.332,
-   "se": 0.103,
-   "lb": 0.228,
-   "pf": 2.01,
-   "ctrlExpR": 0.006,
-   "edgeVsCtrl": 0.325,
-   "tEdge": 3.15,
-   "p": 0.0028,
-   "tier": "normal"
-  },
-  {
-   "regla": "BTC short 1R si klAlign=MIXED & smt=bull",
-   "n": 76,
+   "n": 80,
    "days": 17,
-   "win": 68.4,
-   "expR": 0.367,
-   "se": 0.107,
-   "lb": 0.26,
-   "pf": 2.16,
-   "ctrlExpR": 0.007,
-   "edgeVsCtrl": 0.36,
-   "tEdge": 3.29,
-   "p": 0.0023,
+   "win": 65.0,
+   "expR": 0.314,
+   "se": 0.105,
+   "lb": 0.209,
+   "pf": 1.94,
+   "ctrlExpR": 0.001,
+   "edgeVsCtrl": 0.313,
+   "tEdge": 2.97,
+   "p": 0.0045,
    "tier": "normal"
   },
   {
    "regla": "CL long 2R si mom=flat & po3=expansion & vwap=above",
-   "n": 42,
+   "n": 49,
    "days": 10,
-   "win": 61.9,
+   "win": 63.3,
    "expR": 0.733,
-   "se": 0.199,
-   "lb": 0.533,
-   "pf": 3.5,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.814,
-   "tEdge": 4.1,
-   "p": 0.0013,
+   "se": 0.186,
+   "lb": 0.548,
+   "pf": 3.28,
+   "ctrlExpR": -0.063,
+   "edgeVsCtrl": 0.796,
+   "tEdge": 4.34,
+   "p": 0.0009,
    "tier": "normal"
   },
   {
-   "regla": "YM short 1R si klEv=retest",
-   "n": 64,
-   "days": 13,
-   "win": 75.0,
-   "expR": 0.43,
-   "se": 0.107,
-   "lb": 0.324,
-   "pf": 2.7,
-   "ctrlExpR": -0.052,
-   "edgeVsCtrl": 0.483,
-   "tEdge": 4.55,
-   "p": 0.0003,
+   "regla": "CRYPTO short 1R si mom=flat & rev=sell",
+   "n": 97,
+   "days": 20,
+   "win": 64.9,
+   "expR": 0.304,
+   "se": 0.106,
+   "lb": 0.198,
+   "pf": 1.89,
+   "ctrlExpR": -0.004,
+   "edgeVsCtrl": 0.308,
+   "tEdge": 2.9,
+   "p": 0.0046,
    "tier": "normal"
   },
   {
@@ -4206,10 +4087,145 @@
    "se": 0.111,
    "lb": 0.198,
    "pf": 1.89,
-   "ctrlExpR": -0.023,
-   "edgeVsCtrl": 0.331,
-   "tEdge": 2.92,
-   "p": 0.0097,
+   "ctrlExpR": -0.039,
+   "edgeVsCtrl": 0.348,
+   "tEdge": 3.05,
+   "p": 0.0079,
+   "tier": "normal"
+  },
+  {
+   "regla": "YM long 1R si asia=inside & rev=swS",
+   "n": 51,
+   "days": 13,
+   "win": 70.6,
+   "expR": 0.324,
+   "se": 0.134,
+   "lb": 0.19,
+   "pf": 2.09,
+   "ctrlExpR": -0.102,
+   "edgeVsCtrl": 0.427,
+   "tEdge": 3.22,
+   "p": 0.0037,
+   "tier": "normal"
+  },
+  {
+   "regla": "YM long 1R si on=inside & rev=swS",
+   "n": 59,
+   "days": 13,
+   "win": 69.5,
+   "expR": 0.307,
+   "se": 0.118,
+   "lb": 0.189,
+   "pf": 1.99,
+   "ctrlExpR": -0.1,
+   "edgeVsCtrl": 0.407,
+   "tEdge": 3.45,
+   "p": 0.0024,
+   "tier": "normal"
+  },
+  {
+   "regla": "YM long 1R si on=inside & rev=swS",
+   "n": 59,
+   "days": 13,
+   "win": 69.5,
+   "expR": 0.307,
+   "se": 0.118,
+   "lb": 0.189,
+   "pf": 1.99,
+   "ctrlExpR": -0.1,
+   "edgeVsCtrl": 0.407,
+   "tEdge": 3.45,
+   "p": 0.0024,
+   "tier": "normal"
+  },
+  {
+   "regla": "CRYPTO short 1R si va=inside & zona=long",
+   "n": 87,
+   "days": 17,
+   "win": 69.0,
+   "expR": 0.364,
+   "se": 0.099,
+   "lb": 0.265,
+   "pf": 2.19,
+   "ctrlExpR": -0.018,
+   "edgeVsCtrl": 0.381,
+   "tEdge": 3.92,
+   "p": 0.0006,
+   "tier": "normal"
+  },
+  {
+   "regla": "ES long 1R si mom=dn & vwap=band+",
+   "n": 74,
+   "days": 11,
+   "win": 66.2,
+   "expR": 0.229,
+   "se": 0.109,
+   "lb": 0.12,
+   "pf": 1.64,
+   "ctrlExpR": -0.093,
+   "edgeVsCtrl": 0.322,
+   "tEdge": 2.96,
+   "p": 0.0072,
+   "tier": "normal"
+  },
+  {
+   "regla": "CRYPTO short 1R si va=inside & zona=long",
+   "n": 87,
+   "days": 17,
+   "win": 69.0,
+   "expR": 0.364,
+   "se": 0.099,
+   "lb": 0.265,
+   "pf": 2.19,
+   "ctrlExpR": -0.018,
+   "edgeVsCtrl": 0.381,
+   "tEdge": 3.92,
+   "p": 0.0006,
+   "tier": "normal"
+  },
+  {
+   "regla": "CL long 2R si bar=bear & klReg=TREND_UP & va=inside",
+   "n": 59,
+   "days": 12,
+   "win": 67.8,
+   "expR": 0.715,
+   "se": 0.188,
+   "lb": 0.526,
+   "pf": 3.05,
+   "ctrlExpR": -0.047,
+   "edgeVsCtrl": 0.761,
+   "tEdge": 4.08,
+   "p": 0.0009,
+   "tier": "normal"
+  },
+  {
+   "regla": "CRYPTO long 1R si bar=bear & va=above",
+   "n": 347,
+   "days": 12,
+   "win": 60.5,
+   "expR": 0.198,
+   "se": 0.07,
+   "lb": 0.128,
+   "pf": 1.52,
+   "ctrlExpR": -0.013,
+   "edgeVsCtrl": 0.211,
+   "tEdge": 3.45,
+   "p": 0.0027,
+   "tier": "normal"
+  },
+  {
+   "regla": "CRYPTO long 1R si bar=bear & ema=bull",
+   "n": 677,
+   "days": 20,
+   "win": 57.2,
+   "expR": 0.142,
+   "se": 0.054,
+   "lb": 0.089,
+   "pf": 1.34,
+   "ctrlExpR": -0.003,
+   "edgeVsCtrl": 0.145,
+   "tEdge": 2.9,
+   "p": 0.0045,
    "tier": "normal"
   }
  ],
@@ -4233,79 +4249,33 @@
    "se": 0.045,
    "lb": 0.165,
    "pf": 1.54,
-   "ctrlExpR": -0.001,
-   "edgeVsCtrl": 0.211,
-   "tEdge": 4.72,
+   "ctrlExpR": -0.013,
+   "edgeVsCtrl": 0.223,
+   "tEdge": 4.99,
    "p": 0.0001
   },
   {
-   "regla": "YM long 1R si asia=inside & pd=inside & rev=swS",
+   "regla": "CRYPTO long 1R si bar=bear & chop=mid & va=above",
    "rule": {
-    "scope": "YM",
+    "scope": "CRYPTO",
     "dir": "long",
     "exit": "1R",
     "conds": [
-     "asia=inside",
-     "pd=inside",
-     "rev=swS"
+     "bar=bear",
+     "chop=mid",
+     "va=above"
     ]
    },
-   "n": 45,
-   "days": 13,
-   "win": 77.8,
-   "expR": 0.465,
-   "se": 0.121,
-   "lb": 0.343,
-   "pf": 3.12,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.557,
-   "tEdge": 4.57,
-   "p": 0.0003
-  },
-  {
-   "regla": "YM short 1R si klEv=retest",
-   "rule": {
-    "scope": "YM",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "klEv=retest"
-    ]
-   },
-   "n": 64,
-   "days": 13,
-   "win": 75.0,
-   "expR": 0.43,
-   "se": 0.107,
-   "lb": 0.324,
-   "pf": 2.7,
-   "ctrlExpR": -0.052,
-   "edgeVsCtrl": 0.483,
-   "tEdge": 4.55,
-   "p": 0.0003
-  },
-  {
-   "regla": "YM long 1R si on=inside & pd=inside & rev=swS",
-   "rule": {
-    "scope": "YM",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "on=inside",
-     "pd=inside",
-     "rev=swS"
-    ]
-   },
-   "n": 48,
-   "days": 13,
-   "win": 77.1,
-   "expR": 0.453,
-   "se": 0.119,
-   "lb": 0.334,
-   "pf": 2.99,
-   "ctrlExpR": -0.09,
-   "edgeVsCtrl": 0.542,
-   "tEdge": 4.53,
+   "n": 299,
+   "days": 12,
+   "win": 63.2,
+   "expR": 0.248,
+   "se": 0.055,
+   "lb": 0.193,
+   "pf": 1.69,
+   "ctrlExpR": -0.013,
+   "edgeVsCtrl": 0.261,
+   "tEdge": 4.82,
    "p": 0.0003
   },
   {
@@ -4327,128 +4297,34 @@
    "se": 0.123,
    "lb": 0.44,
    "pf": 3.74,
-   "ctrlExpR": 0.025,
-   "edgeVsCtrl": 0.538,
-   "tEdge": 4.47,
+   "ctrlExpR": 0.012,
+   "edgeVsCtrl": 0.552,
+   "tEdge": 4.57,
    "p": 0.0003
   },
   {
-   "regla": "CRYPTO long 1R si ldn=inside & po3Dir=up & zona=short",
+   "regla": "CL long 2R si mom=flat & po3=expansion & vwap=above",
    "rule": {
-    "scope": "CRYPTO",
+    "scope": "CL",
     "dir": "long",
-    "exit": "1R",
+    "exit": "2R",
     "conds": [
-     "ldn=inside",
-     "po3Dir=up",
-     "zona=short"
+     "mom=flat",
+     "po3=expansion",
+     "vwap=above"
     ]
    },
-   "n": 140,
-   "days": 17,
-   "win": 65.7,
-   "expR": 0.296,
-   "se": 0.079,
-   "lb": 0.217,
-   "pf": 1.88,
-   "ctrlExpR": -0.044,
-   "edgeVsCtrl": 0.34,
-   "tEdge": 4.31,
-   "p": 0.0003
-  },
-  {
-   "regla": "YM short 1R si klEv=retest & pd=inside",
-   "rule": {
-    "scope": "YM",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "klEv=retest",
-     "pd=inside"
-    ]
-   },
-   "n": 46,
-   "days": 11,
-   "win": 76.1,
-   "expR": 0.476,
-   "se": 0.124,
-   "lb": 0.351,
-   "pf": 3.0,
-   "ctrlExpR": -0.053,
-   "edgeVsCtrl": 0.529,
-   "tEdge": 4.3,
-   "p": 0.0008
-  },
-  {
-   "regla": "CRYPTO long 1R si klReg=TREND_UP & stretch=mid & va=inside",
-   "rule": {
-    "scope": "CRYPTO",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "klReg=TREND_UP",
-     "stretch=mid",
-     "va=inside"
-    ]
-   },
-   "n": 51,
-   "days": 13,
-   "win": 76.5,
-   "expR": 0.514,
-   "se": 0.12,
-   "lb": 0.394,
-   "pf": 3.17,
-   "ctrlExpR": -0.006,
-   "edgeVsCtrl": 0.519,
-   "tEdge": 4.29,
-   "p": 0.0005
-  },
-  {
-   "regla": "YM long 1R si asia=inside & on=inside & rev=swS",
-   "rule": {
-    "scope": "YM",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "on=inside",
-     "rev=swS"
-    ]
-   },
-   "n": 46,
-   "days": 13,
-   "win": 76.1,
-   "expR": 0.432,
-   "se": 0.123,
-   "lb": 0.309,
-   "pf": 2.82,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.525,
-   "tEdge": 4.25,
-   "p": 0.0006
-  },
-  {
-   "regla": "YM long 1R si asia=inside & rev=swS",
-   "rule": {
-    "scope": "YM",
-    "dir": "long",
-    "exit": "1R",
-    "conds": [
-     "asia=inside",
-     "rev=swS"
-    ]
-   },
-   "n": 46,
-   "days": 13,
-   "win": 76.1,
-   "expR": 0.432,
-   "se": 0.123,
-   "lb": 0.309,
-   "pf": 2.82,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.525,
-   "tEdge": 4.25,
-   "p": 0.0006
+   "n": 49,
+   "days": 10,
+   "win": 63.3,
+   "expR": 0.733,
+   "se": 0.186,
+   "lb": 0.548,
+   "pf": 3.28,
+   "ctrlExpR": -0.063,
+   "edgeVsCtrl": 0.796,
+   "tEdge": 4.34,
+   "p": 0.0009
   },
   {
    "regla": "CRYPTO short 1R si e200=below & mom=flat & rev=sell",
@@ -4469,82 +4345,10 @@
    "se": 0.108,
    "lb": 0.359,
    "pf": 2.76,
-   "ctrlExpR": 0.011,
-   "edgeVsCtrl": 0.456,
-   "tEdge": 4.19,
-   "p": 0.0004
-  },
-  {
-   "regla": "BTC short 1R si bar=bull & klAlign=MIXED & smt=bull",
-   "rule": {
-    "scope": "BTC",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "bar=bull",
-     "klAlign=MIXED",
-     "smt=bull"
-    ]
-   },
-   "n": 88,
-   "days": 18,
-   "win": 70.5,
-   "expR": 0.419,
-   "se": 0.097,
-   "lb": 0.322,
-   "pf": 2.47,
-   "ctrlExpR": 0.013,
-   "edgeVsCtrl": 0.406,
-   "tEdge": 4.11,
-   "p": 0.0004
-  },
-  {
-   "regla": "CL long 2R si mom=flat & po3=expansion & vwap=above",
-   "rule": {
-    "scope": "CL",
-    "dir": "long",
-    "exit": "2R",
-    "conds": [
-     "mom=flat",
-     "po3=expansion",
-     "vwap=above"
-    ]
-   },
-   "n": 42,
-   "days": 10,
-   "win": 61.9,
-   "expR": 0.733,
-   "se": 0.199,
-   "lb": 0.533,
-   "pf": 3.5,
-   "ctrlExpR": -0.081,
-   "edgeVsCtrl": 0.814,
-   "tEdge": 4.1,
-   "p": 0.0013
-  },
-  {
-   "regla": "YM short 1R si klEv=retest & on=inside & pd=inside",
-   "rule": {
-    "scope": "YM",
-    "dir": "short",
-    "exit": "1R",
-    "conds": [
-     "klEv=retest",
-     "on=inside",
-     "pd=inside"
-    ]
-   },
-   "n": 41,
-   "days": 11,
-   "win": 75.6,
-   "expR": 0.469,
-   "se": 0.131,
-   "lb": 0.338,
-   "pf": 2.97,
-   "ctrlExpR": -0.063,
-   "edgeVsCtrl": 0.532,
-   "tEdge": 4.09,
-   "p": 0.0011
+   "ctrlExpR": 0.002,
+   "edgeVsCtrl": 0.465,
+   "tEdge": 4.29,
+   "p": 0.0003
   },
   {
    "regla": "CRYPTO short 1R si do=above & mom=up & va=below",
@@ -4565,10 +4369,58 @@
    "se": 0.092,
    "lb": 0.27,
    "pf": 2.14,
-   "ctrlExpR": -0.011,
-   "edgeVsCtrl": 0.373,
-   "tEdge": 4.06,
-   "p": 0.0018
+   "ctrlExpR": -0.025,
+   "edgeVsCtrl": 0.387,
+   "tEdge": 4.21,
+   "p": 0.0015
+  },
+  {
+   "regla": "YM long 1R si asia=inside & pd=inside & rev=swS",
+   "rule": {
+    "scope": "YM",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "asia=inside",
+     "pd=inside",
+     "rev=swS"
+    ]
+   },
+   "n": 48,
+   "days": 13,
+   "win": 75.0,
+   "expR": 0.41,
+   "se": 0.123,
+   "lb": 0.288,
+   "pf": 2.64,
+   "ctrlExpR": -0.104,
+   "edgeVsCtrl": 0.514,
+   "tEdge": 4.19,
+   "p": 0.0006
+  },
+  {
+   "regla": "YM long 1R si on=inside & pd=inside & rev=swS",
+   "rule": {
+    "scope": "YM",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "on=inside",
+     "pd=inside",
+     "rev=swS"
+    ]
+   },
+   "n": 51,
+   "days": 13,
+   "win": 74.5,
+   "expR": 0.402,
+   "se": 0.12,
+   "lb": 0.282,
+   "pf": 2.57,
+   "ctrlExpR": -0.101,
+   "edgeVsCtrl": 0.503,
+   "tEdge": 4.18,
+   "p": 0.0006
   },
   {
    "regla": "CRYPTO short 1R si stretch=high & va=inside & zona=long",
@@ -4589,34 +4441,58 @@
    "se": 0.13,
    "lb": 0.402,
    "pf": 3.35,
-   "ctrlExpR": 0.012,
-   "edgeVsCtrl": 0.52,
-   "tEdge": 4.05,
-   "p": 0.0007
+   "ctrlExpR": -0.002,
+   "edgeVsCtrl": 0.535,
+   "tEdge": 4.17,
+   "p": 0.0006
   },
   {
-   "regla": "CRYPTO long 1R si mom=up & pd=above & po3Dir=up",
+   "regla": "YM long 1R si e200=above & on=inside & rev=swS",
    "rule": {
-    "scope": "CRYPTO",
+    "scope": "YM",
     "dir": "long",
     "exit": "1R",
     "conds": [
-     "mom=up",
-     "pd=above",
-     "po3Dir=up"
+     "e200=above",
+     "on=inside",
+     "rev=swS"
     ]
    },
-   "n": 120,
-   "days": 9,
-   "win": 65.8,
-   "expR": 0.318,
-   "se": 0.085,
-   "lb": 0.232,
-   "pf": 1.97,
-   "ctrlExpR": -0.023,
-   "edgeVsCtrl": 0.341,
-   "tEdge": 4.04,
-   "p": 0.0019
+   "n": 41,
+   "days": 13,
+   "win": 78.0,
+   "expR": 0.491,
+   "se": 0.141,
+   "lb": 0.349,
+   "pf": 3.33,
+   "ctrlExpR": -0.101,
+   "edgeVsCtrl": 0.592,
+   "tEdge": 4.17,
+   "p": 0.0006
+  },
+  {
+   "regla": "ES long 1R si asia=inside & mom=dn & vwap=band+",
+   "rule": {
+    "scope": "ES",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "asia=inside",
+     "mom=dn",
+     "vwap=band+"
+    ]
+   },
+   "n": 49,
+   "days": 11,
+   "win": 77.6,
+   "expR": 0.444,
+   "se": 0.127,
+   "lb": 0.316,
+   "pf": 2.8,
+   "ctrlExpR": -0.088,
+   "edgeVsCtrl": 0.532,
+   "tEdge": 4.15,
+   "p": 0.001
   },
   {
    "regla": "CRYPTO short 1R si ldn=inside & va=inside & zona=long",
@@ -4637,57 +4513,200 @@
    "se": 0.125,
    "lb": 0.414,
    "pf": 3.42,
-   "ctrlExpR": 0.032,
-   "edgeVsCtrl": 0.507,
-   "tEdge": 4.04,
-   "p": 0.001
+   "ctrlExpR": 0.022,
+   "edgeVsCtrl": 0.518,
+   "tEdge": 4.12,
+   "p": 0.0009
   },
   {
-   "regla": "IDX short 1R si asia=inside & klEv=retest & zona=short",
+   "regla": "CL long 2R si bar=bear & klReg=TREND_UP & va=inside",
    "rule": {
-    "scope": "IDX",
+    "scope": "CL",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "bar=bear",
+     "klReg=TREND_UP",
+     "va=inside"
+    ]
+   },
+   "n": 59,
+   "days": 12,
+   "win": 67.8,
+   "expR": 0.715,
+   "se": 0.188,
+   "lb": 0.526,
+   "pf": 3.05,
+   "ctrlExpR": -0.047,
+   "edgeVsCtrl": 0.761,
+   "tEdge": 4.08,
+   "p": 0.0009
+  },
+  {
+   "regla": "CRYPTO long 1R si bar=bear & sess=asia & va=above",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "sess=asia",
+     "va=above"
+    ]
+   },
+   "n": 104,
+   "days": 9,
+   "win": 71.2,
+   "expR": 0.446,
+   "se": 0.092,
+   "lb": 0.354,
+   "pf": 2.7,
+   "ctrlExpR": 0.072,
+   "edgeVsCtrl": 0.374,
+   "tEdge": 4.05,
+   "p": 0.0018
+  },
+  {
+   "regla": "CRYPTO long 1R si bar=bear & ema=bull & sess=asia",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "ema=bull",
+     "sess=asia"
+    ]
+   },
+   "n": 240,
+   "days": 19,
+   "win": 68.3,
+   "expR": 0.375,
+   "se": 0.075,
+   "lb": 0.3,
+   "pf": 2.24,
+   "ctrlExpR": 0.072,
+   "edgeVsCtrl": 0.304,
+   "tEdge": 4.04,
+   "p": 0.0004
+  },
+  {
+   "regla": "YM short 1R si klEv=retest",
+   "rule": {
+    "scope": "YM",
     "dir": "short",
     "exit": "1R",
     "conds": [
-     "asia=inside",
-     "klEv=retest",
-     "zona=short"
+     "klEv=retest"
     ]
    },
-   "n": 43,
+   "n": 66,
+   "days": 14,
+   "win": 72.7,
+   "expR": 0.385,
+   "se": 0.109,
+   "lb": 0.276,
+   "pf": 2.38,
+   "ctrlExpR": -0.047,
+   "edgeVsCtrl": 0.431,
+   "tEdge": 4.03,
+   "p": 0.0007
+  },
+  {
+   "regla": "NQ short 1R si do=below & po3Dir=down & zona=long",
+   "rule": {
+    "scope": "NQ",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "do=below",
+     "po3Dir=down",
+     "zona=long"
+    ]
+   },
+   "n": 53,
    "days": 11,
-   "win": 76.7,
-   "expR": 0.489,
-   "se": 0.129,
-   "lb": 0.36,
-   "pf": 3.05,
-   "ctrlExpR": -0.046,
-   "edgeVsCtrl": 0.535,
-   "tEdge": 4.04,
+   "win": 73.6,
+   "expR": 0.45,
+   "se": 0.119,
+   "lb": 0.331,
+   "pf": 2.81,
+   "ctrlExpR": -0.021,
+   "edgeVsCtrl": 0.471,
+   "tEdge": 4.03,
    "p": 0.0012
   },
   {
-   "regla": "YM long 1R si on=inside & rev=swS",
+   "regla": "BTC short 1R si bar=bear & klAlign=MIXED & smt=bull",
+   "rule": {
+    "scope": "BTC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "klAlign=MIXED",
+     "smt=bull"
+    ]
+   },
+   "n": 102,
+   "days": 18,
+   "win": 68.6,
+   "expR": 0.378,
+   "se": 0.092,
+   "lb": 0.286,
+   "pf": 2.23,
+   "ctrlExpR": 0.008,
+   "edgeVsCtrl": 0.37,
+   "tEdge": 4.02,
+   "p": 0.0004
+  },
+  {
+   "regla": "BTC short 1R si bar=bull & klAlign=MIXED & smt=bull",
+   "rule": {
+    "scope": "BTC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "bar=bull",
+     "klAlign=MIXED",
+     "smt=bull"
+    ]
+   },
+   "n": 94,
+   "days": 18,
+   "win": 69.1,
+   "expR": 0.392,
+   "se": 0.095,
+   "lb": 0.297,
+   "pf": 2.31,
+   "ctrlExpR": 0.004,
+   "edgeVsCtrl": 0.388,
+   "tEdge": 4.01,
+   "p": 0.0005
+  },
+  {
+   "regla": "YM long 1R si e200=above & pd=inside & rev=swS",
    "rule": {
     "scope": "YM",
     "dir": "long",
     "exit": "1R",
     "conds": [
-     "on=inside",
+     "e200=above",
+     "pd=inside",
      "rev=swS"
     ]
    },
-   "n": 53,
+   "n": 42,
    "days": 13,
-   "win": 73.6,
-   "expR": 0.388,
-   "se": 0.119,
-   "lb": 0.269,
-   "pf": 2.46,
-   "ctrlExpR": -0.093,
-   "edgeVsCtrl": 0.481,
-   "tEdge": 4.04,
-   "p": 0.0008
+   "win": 73.8,
+   "expR": 0.407,
+   "se": 0.132,
+   "lb": 0.275,
+   "pf": 2.59,
+   "ctrlExpR": -0.115,
+   "edgeVsCtrl": 0.522,
+   "tEdge": 4.0,
+   "p": 0.0009
   }
  ],
  "shadow": {
