@@ -1,16 +1,18 @@
 {
  "schema": "health-1",
- "checkedAt": "2026-12-17T15:30:43.831Z",
- "status": "ok",
+ "checkedAt": "2026-12-17T15:45:32.120Z",
+ "status": "warn",
  "marketOpen": true,
- "issues": [],
+ "issues": [
+  "Velas para el Lab: NQ vieja (46m) · ES vieja (46m) · GC vieja (46m) · CL vieja (46m) · YM vieja (46m) · ETH vieja (46m) · BTC vieja (46m)"
+ ],
  "items": [
   {
    "key": "feeds",
    "label": "Datos crudos (feeds)",
    "writer": "TradingView -> tos-bus-snapshot",
    "status": "ok",
-   "ageMin": 30,
+   "ageMin": 44,
    "at": "2026-12-17T15:01:06.403Z",
    "note": "al dia"
   },
@@ -19,7 +21,7 @@
    "label": "Estado del mercado",
    "writer": "tos-market",
    "status": "ok",
-   "ageMin": 30,
+   "ageMin": 44,
    "at": "2026-12-17T15:01:08.209Z",
    "note": "al dia"
   },
@@ -28,7 +30,7 @@
    "label": "Edge medido",
    "writer": "lente Edge",
    "status": "ok",
-   "ageMin": 30,
+   "ageMin": 44,
    "at": "2026-12-17T15:01:11.523Z",
    "note": "al dia"
   },
@@ -37,7 +39,7 @@
    "label": "Velas 5m del dia",
    "writer": "tos-bus-bars (cada hora)",
    "status": "ok",
-   "ageMin": 22,
+   "ageMin": 36,
    "at": "2026-12-17T15:09:09.558Z",
    "note": "al dia"
   },
@@ -46,7 +48,7 @@
    "label": "Estado del trader (Coach)",
    "writer": "tos-coach",
    "status": "ok",
-   "ageMin": 30,
+   "ageMin": 44,
    "at": "2026-12-17T15:01:08.438Z",
    "note": "al dia"
   },
@@ -55,7 +57,7 @@
    "label": "Plan de futuros (pre-asia)",
    "writer": "lente Contexto (17:20 CT)",
    "status": "ok",
-   "ageMin": 945,
+   "ageMin": 959,
    "at": "2026-12-16T23:46:05.000Z",
    "note": "espera la corrida de hoy"
   },
@@ -64,7 +66,7 @@
    "label": "Plan de cripto",
    "writer": "lente Contexto (00:15Z)",
    "status": "ok",
-   "ageMin": 904,
+   "ageMin": 919,
    "at": "2026-12-17T00:27:00.000Z",
    "note": "al dia"
   },
@@ -73,7 +75,7 @@
    "label": "Noticias + macro",
    "writer": "cc-news/cc-macro -> tos-bus-snapshot",
    "status": "ok",
-   "ageMin": 60,
+   "ageMin": 74,
    "at": "2026-12-17T14:31:10.418Z",
    "note": "al dia"
   },
@@ -82,7 +84,7 @@
    "label": "Journal (ejecucion real)",
    "writer": "journal-server-cron -> SA bus -> tos-bus-snapshot",
    "status": "ok",
-   "ageMin": 650,
+   "ageMin": 665,
    "at": "2026-12-17T04:40:29.273Z",
    "note": "al dia"
   },
@@ -91,7 +93,7 @@
    "label": "Paridad (Paso 4)",
    "writer": "parity.py en pre-asia",
    "status": "ok",
-   "ageMin": 937,
+   "ageMin": 952,
    "at": "2026-12-16T23:53:30.470Z",
    "note": "espera la corrida de hoy"
   },
@@ -99,13 +101,21 @@
    "key": "tvbars",
    "label": "Velas para el Lab",
    "writer": "TDL Feed -> tos-ingest -> snapshot",
-   "status": "ok",
-   "ageMin": 31,
+   "status": "warn",
+   "ageMin": 46,
    "at": null,
-   "note": "al dia"
+   "note": "NQ vieja (46m) · ES vieja (46m) · GC vieja (46m) · CL vieja (46m) · YM vieja (46m) · ETH vieja (46m) · BTC vieja (46m)"
   }
  ],
  "pushed": {
-  "sent": []
+  "sent": [
+   "feed NQ",
+   "feed ES",
+   "feed GC",
+   "feed CL",
+   "feed YM",
+   "feed ETH",
+   "feed BTC"
+  ]
  }
 }
