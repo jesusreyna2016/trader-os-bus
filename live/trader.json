@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-17",
-  "asOf": "2026-12-17T08:45:49.227Z",
+  "asOf": "2026-12-17T09:00:53.623Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 20,
+  "todayViolations": 21,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 10,
+    "used": 11,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -3683.56,
-    "pnlR": -73.67,
-    "maxLossStreak": 10
+    "pnl": -4449.54,
+    "pnlR": -88.99,
+    "maxLossStreak": 11
   },
   "offZone": {
-    "count": 1,
-    "pnl": -201.44,
-    "ofTrades": 10
+    "count": 3,
+    "pnl": -669.55,
+    "ofTrades": 11
   },
   "cortexCtx": {
     "n": 11,
@@ -96,16 +96,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1797493568501,
+      "rule": "zona",
+      "at": 1797462348170,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada en tierra de nadie (19 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
       "at": 1797467394349,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (102 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797483708226,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (85 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -148,9 +154,10 @@
       "flags": [
         "R1_REVENGE",
         "NO_STOP",
-        "DAY_STOP_HIT"
+        "DAY_STOP_HIT",
+        "NO_ZONE"
       ],
-      "distZone": 12,
+      "distZone": 19,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_UP",
@@ -223,9 +230,10 @@
       "openedAt": 1797483708226,
       "closedAt": 1797485545295,
       "flags": [
-        "DAY_STOP_HIT"
+        "DAY_STOP_HIT",
+        "NO_ZONE"
       ],
-      "distZone": 27,
+      "distZone": 85,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -367,9 +375,7 @@
         "smt": -1,
         "read": "UP PWH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7817r99tn33mtth4vgf1bv198m9hjj",
       "name": "Select 25K Challenge",
@@ -377,10 +383,15 @@
       "side": "short",
       "size": 9,
       "entry": 26566.43222222,
+      "exit": 26650.1,
+      "pnl": -765.98,
+      "r": -15.32,
       "openedAt": 1797493568501,
-      "hadStop": false,
+      "closedAt": 1797497327125,
       "flags": [
-        "NO_STOP"
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
       ],
       "distZone": 0,
       "cortex": {
@@ -392,6 +403,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-16",
