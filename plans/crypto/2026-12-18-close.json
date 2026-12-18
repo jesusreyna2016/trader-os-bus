@@ -1,0 +1,90 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-18T00:19:49Z",
+ "date": "2026-12-18",
+ "slot": "close",
+ "validUntil": "2026-12-18T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 558,
+  "stale": [
+   "live/news.json y macro.crypto (armados a las 14:31 UTC del 17, unas 10 h antes de esta corrida)"
+  ],
+  "missing": [
+   "feed:ETH y feed:BTC (muertas: ultimo dato 15:00 UTC del 17, unos 558 min antes de esta corrida; live/health.json marca datos crudos y estado del mercado caidos desde las 15:01 UTC)",
+   "orb:ETH y orb:BTC (muertas, ultimo dato 15:00 UTC)",
+   "trendcl:ETH y trendcl:BTC (muertas, 15:00 UTC) y regime:ETH y regime:BTC (muertas, 14:35 UTC)",
+   "live/shock.json (no existe en el bus, no aplica ventana de shock)"
+  ],
+  "notes": [
+   "Corrida tardia a la hora real (00:18 UTC): la rutina programada no pudo correr en la cuenta de Jesus por su limite de uso.",
+   "Regla de la seccion 1 de crypto.md: ETH y BTC llegan sin feed y sin rango de apertura frescos, asi que el plan sale sin instrumentos (sin niveles, sin zonas, sin sesgo, sin GO). No se recalculan niveles a mano desde las velas.",
+   "Lo unico fresco son las velas de 5m de Yahoo (bars/, ultima vela 00:09 UTC). Con ellas: movimiento de 24 h ETH +6.68% (1,354.90 a 1,445.34) y BTC +2.75% (43,849.55 a 45,056.77). Va solo como lectura, no hay zonas a las que aplicarlo.",
+   "Dia cripto del 17 en velas reales: ETH abrio 1,359.19, maximo 1,503.73 (17:05 UTC), minimo 1,354.05 (00:25 UTC), ultima vela 23:30 UTC en 1,447.88. BTC abrio 43,987.53, maximo 46,438.81 (18:15 UTC), minimo 43,810.56 (00:25 UTC), ultima vela 23:30 UTC en 45,052.45. Son hechos para calificar, no niveles del plan.",
+   "Los niveles diarios que guardo el close del 17 estaban viejos: su PDH/PDL de ETH (1,422.93 / 1,351.20) y de BTC (46,185.45 / 43,675.00) no son el maximo y minimo reales del 16 (ETH 1,412.38 / 1,303.25, BTC 45,165.69 / 42,485.36). La calificacion de hoy se hizo con velas reales contra las zonas tal como se publicaron.",
+   "Calendario (de hace 10 h, puede estar incompleto): sin eventos USD de alto impacto hasta las 14:45 UTC. El Banco de Japon decide tasas a las 03:30 UTC (JPY, no activa la regla de cripto). Sentimiento revisado de la U. de Michigan a las 15:00 UTC (impacto medio, fuera de esta ventana).",
+   "cmeGap no aplica (ultimo cierre de CME de ETH el miercoles 2026-12-16; la regla solo corre de viernes noche a lunes).",
+   "live/edge.json esta caido (9 h) y no trae setups de cripto; sin GO no hay cruce de la seccion 2c.",
+   "Lint: sin zonas no hay nada que avisar."
+  ]
+ },
+ "summary": {
+  "es": "sin feed cripto. El TDL Feed, el rango de apertura, el checklist de tendencia y el regimen de ETH y BTC estan muertos desde las 15:00 UTC del 17 (funcion de Netlify parada): no hay niveles nuevos fiables, asi que este close no publica zonas ni GO. Por las velas de 5m, ETH cotiza en 1,445.34 (+6.68% en 24 h) y BTC en 45,056.77 (+2.75%) a las 00:09 UTC; el 17 fue un dia de subida fuerte (ETH llego a 1,503.73, BTC a 46,438.81) que devolvio parte al cierre. Contexto de las 14:31 UTC: ETH cargado de largos (fondeo en el tope, interes abierto +14.31%), miedo extremo 8/100. Sin plan con niveles, no hay operacion del plan esta noche.",
+  "en": "no crypto feed. ETH and BTC's TDL Feed, opening range, trend checklist and regime have been dead since 15:00 UTC on the 17th (a Netlify function stopped): there are no reliable new levels, so this close publishes no zones and no GO. From the 5m candles, ETH trades at $1,445.34 (+6.68% in 24h) and BTC at $45,056.77 (+2.75%) at 00:09 UTC; the 17th was a strong rally day (ETH reached $1,503.73, BTC $46,438.81) that gave some back into the close. Context as of 14:31 UTC: ETH longs-crowded (funding at the cap, open interest +14.31%), extreme fear 8/100. With no plan levels, there is no plan trade tonight."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin setup: el feed cripto esta caido y el plan no tiene niveles. ETH en 1,445.34 (00:09 UTC), unos 58 puntos bajo el maximo del dia de ayer. Espera la siguiente corrida con feed fresco antes de buscar entrada.",
+   "en": "No setup: the crypto feed is down and the plan has no levels. ETH at $1,445.34 (00:09 UTC), about 58 points below yesterday's high. Wait for the next run with a fresh feed before looking for an entry."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "Datos de las 14:31 UTC del 17 (viejos): ETH cargado de largos, fondeo en el tope (+0.01% por 8 h) con interes abierto +14.31% en 24 h; el salto fue un apreton de cortos (liquidaciones de cortos $5.37M contra $0.85M de largos en 24 h). Cuentas largas de ETH 1.88 a 1 (sin sobrecarga de retail). BTC neutral (+0.0063% por 8 h, interes abierto +1.64%, 2.00 a 1).",
+   "en": "Data as of 14:31 UTC on the 17th (stale): ETH longs-crowded, funding at the cap (+0.01% per 8h) with open interest +14.31% in 24h; the jump was a short squeeze ($5.37M of shorts liquidated vs $0.85M of longs in 24h). ETH long accounts 1.88 to 1 (retail not crowded). BTC neutral (+0.0063% per 8h, open interest +1.64%, 2.00 to 1)."
+  },
+  "dvol": 73.62,
+  "fearGreed": 8,
+  "cmeGap": null,
+  "ethBtc24hPct": 3.0,
+  "drivers": [
+   {
+    "theme": "etf",
+    "headline": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+    "source": "Cointelegraph",
+    "ageH": 9.6,
+    "note": {
+     "es": "fondo, no gatillo: los ETF de BTC llevan 5 dias de salidas (-$1,060M en 5 dias, -$282M el 16); ETH -$12M el 16. Dato de flujos del 16, sin el del 17 todavia.",
+     "en": "background, not a trigger: BTC ETFs have 5 straight days of outflows (-$1,060M over 5 days, -$282M on the 16th); ETH -$12M on the 16th. Flow data is from the 16th, the 17th is not in yet."
+    }
+   }
+  ],
+  "note": {
+   "es": "Todo el contexto fuera del grafico es de las 14:31 UTC del 17: no se refresca desde que se paro el feed. DVOL de ETH 73.62 (-5.85 en 24 h), miedo extremo 8/100 (ayer 6), ETH mas fuerte que BTC (+3.0% en 24 h). Sin titulares de hackeo ni regulatorios nuevos en las ultimas 12 h del archivo de noticias. Con fondeo en el tope y el interes abierto subiendo tanto, un barrido de largos es el escenario a vigilar, pero sin niveles no se planea.",
+   "en": "All off-chart context is from 14:31 UTC on the 17th: it has not refreshed since the feed stopped. ETH DVOL 73.62 (-5.85 in 24h), extreme fear 8/100 (6 the day before), ETH stronger than BTC (+3.0% in 24h). No new hack or regulatory headlines in the last 12h of the news file. With funding at the cap and open interest up that much, a long flush is the scenario to watch, but with no levels there is nothing to plan."
+  }
+ },
+ "personal": {
+  "patternId": "se-me-escapa",
+  "note": {
+   "es": "Patron de hoy: ayer ETH subio fuerte sin que el plan tuviera una entrada viva y hoy no hay plan con niveles; si se vuelve a ir sin ti, dejalo ir y no entres sin nivel ni stop.",
+   "en": "Today's pattern: yesterday ETH ran hard with no live entry in the plan and today there is no plan with levels; if it runs without you again, let it go and don't enter without a level and a stop."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-17",
+  "line": {
+   "es": "2026-12-17 (close y ny): predicciones 2/8, zonas 0/2 decididas (ETH 0/1, BTC 0/1); el sesgo corto fallo en el close y acerto en la ny en las dos monedas.",
+   "en": "2026-12-17 (close and ny): predictions 2/8, zones 0/2 decided (ETH 0/1, BTC 0/1); the short bias missed in the close and hit in the ny on both coins."
+  }
+ },
+ "updated": null
+}
