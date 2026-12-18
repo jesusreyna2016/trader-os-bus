@@ -4402,7 +4402,7 @@
    "why": null,
    "registeredAt": 1796426400,
    "registeredIso": "2026-12-04T23:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 36,
     "days": 4,
@@ -4452,7 +4452,14 @@
     "ambPct": 7.7,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-18",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-639c68adff (vender el estiramiento alto en máximos del día); esta no tiene nivel ni sesión, solo estar sobre Londres; forward n 26, E[R] -0.44"
+    }
+   ]
   },
   {
    "id": "D-14adfdd863",
@@ -6821,7 +6828,7 @@
    "why": null,
    "registeredAt": 1796860200,
    "registeredIso": "2026-12-09T23:50+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 45,
     "days": 9,
@@ -6871,7 +6878,14 @@
     "ambPct": 4.8,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-18",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-2a0215fd2d (comprar dentro de la tendencia alcista de TDL KL) y sin gatillo: estar dentro del IB no es una entrada; forward n 21, E[R] 0.01"
+    }
+   ]
   },
   {
    "id": "D-3206242f64",
@@ -8677,6 +8691,136 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-c435aa416f",
+   "rule": {
+    "scope": "BTC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "cisd=dn",
+     "vwap=below"
+    ]
+   },
+   "source": "agente",
+   "why": "CISD bajista con BTC ya aceptando bajo el VWAP: el cambio de entrega se confirma con la media del día en contra; filtra la CISD sola (D-ee17114cab murió) por aceptación (topInSample: n 62, 19 días, E[R] 0.45 in-sample)",
+   "registeredAt": 1797581100,
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 63,
+    "days": 19,
+    "win": 71.4,
+    "expR": 0.438,
+    "se": 0.113,
+    "lb": 0.324,
+    "pf": 2.59,
+    "ctrlExpR": -0.001,
+    "edgeVsCtrl": 0.439,
+    "tEdge": 3.86,
+    "p": 0.0006
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-d2564c9580",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "ema=bull",
+     "sess=asia"
+    ]
+   },
+   "source": "agente",
+   "why": "comprar la vela roja de retroceso con EMAs alcistas en la Asia de cripto: pullback a favor de la tendencia en la sesión de menos volatilidad (exploración: n 241, 20 días, E[R] 0.37 in-sample)",
+   "registeredAt": 1797581100,
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 241,
+    "days": 20,
+    "win": 68.0,
+    "expR": 0.371,
+    "se": 0.075,
+    "lb": 0.296,
+    "pf": 2.22,
+    "ctrlExpR": 0.066,
+    "edgeVsCtrl": 0.305,
+    "tEdge": 4.06,
+    "p": 0.0003
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-7b6e598bf3",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "va=above"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo de D-4b143c14bd: cripto aceptando sobre el valor de ayer, la vela roja es retroceso y el VA de ayer hace de piso (topInSample: n 371, 13 días, E[R] 0.18 in-sample)",
+   "registeredAt": 1797581100,
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 371,
+    "days": 13,
+    "win": 59.8,
+    "expR": 0.182,
+    "se": 0.06,
+    "lb": 0.123,
+    "pf": 1.47,
+    "ctrlExpR": -0.016,
+    "edgeVsCtrl": 0.198,
+    "tEdge": 3.65,
+    "p": 0.0017
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-630ad9023e",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "t12",
+    "conds": [
+     "sess=asia",
+     "pd=above",
+     "htf=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis H-2026-12-17-asia-post-squeeze-continua: tras un squeeze alcista la Asia siguiente continúa en vez de hacer el fade; se aproxima con Asia sobre el máximo de ayer y marco mayor alcista (sin filtro de squeeze)",
+   "registeredAt": 1797581100,
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 14,
+    "days": 4,
+    "win": 28.6,
+    "expR": -0.312,
+    "se": 0.382,
+    "lb": -0.693,
+    "pf": 0.59,
+    "ctrlExpR": -0.062,
+    "edgeVsCtrl": -0.25,
+    "tEdge": -0.66,
+    "p": 0.7206
+   },
+   "forward": null,
    "history": []
   }
  ],
