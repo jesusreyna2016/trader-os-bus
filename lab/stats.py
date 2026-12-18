@@ -1713,6 +1713,71 @@ def fam_zones(bars, sym, evs, crypto, cfg, cost, ctx_for):
     return out, summ
 
 
+def load_scalp_signals(cfg):
+    """Señales de Scalp CC (scalp-cc-bus/signals) de los marcos y tipos de cfg['scalp'], con su
+    entrada, stop y TP1. En la GitHub Action ya se clona en _scalp/; SCALP_DIR lo sobrescribe."""
+    c = cfg.get("scalp") or {}
+    cands = [os.environ.get("SCALP_DIR"), os.path.join(ROOT, "_scalp", "signals"),
+             os.path.join(os.path.dirname(ROOT), "scalp-cc-bus", "signals"),
+             os.path.join(os.path.dirname(ROOT), "jesusreyna2016", "scalp-cc-bus", "signals")]
+    d = next((x for x in cands if x and os.path.isdir(x)), None)
+    out, seen = defaultdict(list), set()
+    if not d or not c:
+        return out, None
+    tfs, kinds = {str(x) for x in c.get("tfs", [])}, {str(x).upper() for x in c.get("kinds", [])}
+    for path in sorted(glob.glob(os.path.join(d, "*.jsonl"))):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    e = json.loads(line)
+                except ValueError:
+                    continue
+                r = e.get("raw") or e
+                if (e.get("evt") or r.get("evt")) != "signal":
+                    continue
+                tf, kind = str(e.get("tf") or r.get("tf")), str(r.get("kind") or "").upper()
+                side = str(r.get("side") or "").upper()
+                uid = e.get("uid") or e.get("sigId") or r.get("sigId")
+                sym = norm_sym(e.get("sym") or r.get("sym"), cfg)
+                ts, sl, tp1 = num(e.get("ts") or r.get("ts")), num(r.get("sl")), num(r.get("tp1"))
+                if tf not in tfs or kind not in kinds or side not in ("LONG", "SHORT") or sym not in cfg["symbols"] \
+                        or not ts or sl is None or tp1 is None or not uid or str(uid).startswith("TEST") or uid in seen:
+                    continue
+                seen.add(uid)
+                out[sym].append({"t": int(ts // 1000), "tf": tf, "kind": kind, "d": 1 if side == "LONG" else -1,
+                                 "sl": sl, "tp1": tp1, "tier": r.get("tier"), "aligned": r.get("aligned"),
+                                 "kz": r.get("kz")})
+    for v in out.values():
+        v.sort(key=lambda x: x["t"])
+    return out, d
+
+
+def fam_scalp(bars, sym, sigs, crypto, cfg, cost, ctx_for):
+    """SCC: las señales de Scalp CC de cfg['scalp'] (por defecto RETEST de 15m y 29m) con su propio
+    stop y TP1, en las velas de 5m de TDL Feed. La alerta llega al cierre de la vela de la señal: se
+    entra al cierre de la última vela de 5m ya cerrada en ese momento, sin mirar al futuro, y se
+    simula desde la vela siguiente. Si el precio ya pasó el stop o el TP1 al entrar, no hay operación."""
+    c = cfg["scalp"]
+    ts = [b["t"] for b in bars]
+    out = []
+    for s in sigs:
+        k = bisect.bisect_right(ts, s["t"] - BAR) - 1
+        if k < 0 or k + 1 >= len(bars) or s["t"] - (bars[k]["t"] + BAR) > 2 * BAR:
+            continue
+        d, entry = s["d"], bars[k]["c"]
+        date = str(dt.datetime.fromtimestamp(bars[k]["t"], NY).date())
+        feats = {**ctx_for(k, d), "tf": s["tf"], "tier": s.get("tier") or "?", "aligned": s.get("aligned") or "?",
+                 "time": ses_of(bars[k]["t"])}
+        end_t = end_of_hold(bars[k]["t"], crypto, c.get("maxHoldHours", 6))
+        for tg in c.get("targets", ["tp1"]):
+            tp = s["tp1"] if tg == "tp1" else target_px(tg, entry, s["sl"], d)
+            t = trade(bars, k, end_t, d, entry, s["sl"], tp, cost)
+            if t:
+                out.append({"fam": "SCC", "var": f'{s["kind"].lower()}|{tg}', "dir": d, **t, "feat": feats,
+                            "sym": sym, "date": date})
+    return out
+
+
 # ================================================================ agregados
 
 def stats(rows):
@@ -1943,7 +2008,7 @@ def _bh(ps):
     return q
 
 
-def lab_registry(lab, recs, bars_by, minN, comboN, dry):
+def lab_registry(lab, recs, bars_by, minN, comboN, dry, manual=()):
     import hashlib
     try:
         with open(REG_PATH, encoding="utf-8") as f:
@@ -1983,6 +2048,25 @@ def lab_registry(lab, recs, bars_by, minN, comboN, dry):
             R["entries"].append(e)
             new.append(e)
             known.add(i)
+
+    # registros a mano (config.json labRegister): ideas que él pidió medir; no cuentan para el tope
+    # de entradas nuevas y solo cuentan operaciones posteriores a su fecha 'from'
+    for m in manual:
+        fam, var, when = m["fam"], m["var"], m.get("when") or {}
+        i = rid(fam, var, when)
+        if i in known or (fam, var) in open_fv:
+            continue
+        t0 = int(dt.datetime.fromisoformat(m["from"]).timestamp())
+        v = next((x for x in (lab.get(fam) or {}).get("variants", []) if x.get("var") == var), {}) if not when else {}
+        e = {"id": i, "fam": fam, "var": var, "when": when, "registeredAt": t0,
+             "registeredIso": dt.datetime.fromtimestamp(t0, dt.timezone.utc).isoformat(timespec="minutes"),
+             "status": "candidato", "source": "manual", "why": m.get("why"),
+             "inSample": {k: v.get(k) for k in ("n", "days", "expR", "lb", "edgeVsCtrl")},
+             "forward": None, "history": []}
+        R["entries"].append(e)
+        new.append(e)
+        known.add(i)
+        open_fv.add((fam, var))
 
     by_fv = defaultdict(list)
     for r in recs:
@@ -2198,6 +2282,7 @@ def main():
     rif_sum = {"breaks": 0, "withInversion": 0}
     zevs, zdir = load_zone_events(cfg)
     zon_sum = {"touched": 0, "armed": 0, "source": "session-analyst-bus/zones/events" if zdir else None}
+    ssigs, sdir = load_scalp_signals(cfg)
     for sym, bars in bars_by.items():
         crypto = sym in cfg.get("crypto", [])
         tick = cfg["tick"].get(sym, 0.01)
@@ -2223,6 +2308,8 @@ def main():
             rr += zr
             for k in ("touched", "armed"):
                 zon_sum[k] += zs[k]
+        if ssigs.get(sym):
+            rr += fam_scalp(bars, sym, ssigs[sym], crypto, cfg, cost, ctx_for)
         rr = [r for r in rr if dt.date.fromisoformat(r["date"]) >= min_date]
         extra = []
         for r in rr:
@@ -2238,15 +2325,15 @@ def main():
     lab = {}
     comboN = cfg.get("comboMinN", 2 * minN)
     wf = cfg.get("walkForward", {})
-    for fam in ("ORB", "IBB", "IBL", "IBR", "SWR", "SWC", "VA80", "PB", "RIF", "RBO", "ZON", "VAO", "VAE", "NPOC", "MAP"):
+    for fam in ("ORB", "IBB", "IBL", "IBR", "SWR", "SWC", "VA80", "PB", "RIF", "RBO", "ZON", "SCC", "VAO", "VAE", "NPOC", "MAP"):
         bucketize([r for r in recs if r["fam"] == fam])
-    for fam in ("ORB", "IBB", "IBL", "SWR", "SWC", "VA80", "PB", "RIF", "RBO", "ZON", "VAO", "VAE", "NPOC", "MAP"):
+    for fam in ("ORB", "IBB", "IBL", "SWR", "SWC", "VA80", "PB", "RIF", "RBO", "ZON", "SCC", "VAO", "VAE", "NPOC", "MAP"):
         fr = [r for r in recs if r["fam"] == fam and not (fam == "MAP" and r.get("ctrl"))]
         if fr:
             lab[fam] = {**rank(fr, minN, comboN), "confluence": feature_effect(fr, minN),
                         "walkForward": walk_forward(fr, minN, comboN, wf.get("inSampleFrac", 0.6), wf.get("minDays", 20)),
                         "bySym": {s: stats([r for r in fr if r["sym"] == s]) for s in sorted({r["sym"] for r in fr})}}
-    registry = lab_registry(lab, recs, bars_by, minN, comboN, dry)
+    registry = lab_registry(lab, recs, bars_by, minN, comboN, dry, cfg.get("labRegister", []))
     ibr = [r for r in recs if r["fam"] == "IBR"]
     ib_levels = {}
     for name in sorted({r["var"] for r in ibr}, key=lambda x: float(x[2:])):
