@@ -1,148 +1,164 @@
-# Contexto, meta revision semanal 2026-12-07 a 2026-12-11
+# Contexto, meta revision semanal 2026-12-14 a 2026-12-18
 
-Corrida fuera de horario (domingo/lunes en vez de sabado, por falta de cuota de la cuenta de Contexto
-esos dias), pero la semana a revisar sigue siendo la ultima lunes a viernes cerrada. Los 5 dias tienen
-`reviews/contexto/<fecha>.md` y calificacion automatica (`grade_plans.py`), aunque la cobertura no fue
-completa: el lunes hubo un apagon de feed/velas de ~16h que bloqueo la calificacion de Londres y NY, y el
-viernes la rutina `pre-london`/`pre-ny` nunca corrio (gap de cobertura, otra rutina sin creditos), asi que
-solo Asia del viernes quedo calificada. Novedad real esta semana: `live/journal.json` trajo datos reales
-por primera vez en un mes, aunque solo para 2 de los 5 dias (lunes y martes).
+Semana con dos gaps de infraestructura: el jueves 18-12 los feeds (`live/feeds.json`, `market.json`,
+`news.json`, `edge.json`) se congelaron a las 15:01 UTC (09:01 CT) y las corridas `pre-london`/`pre-ny`
+de ese dia no corrieron (limite de cuenta), asi que Londres y NY del jueves quedan **sin plan**. El
+viernes la pre-asia SI corrio pero con el mismo apagon ya en 506 min: los 5 simbolos quedaron fuera del
+plan (sin niveles frescos, regla de la seccion 2) y por tanto **sin review ni calificacion** ese dia
+completo. Los 4 dias restantes (lunes a jueves Asia) tienen `reviews/contexto/<fecha>.md` y calificacion
+automatica (`grade_plans.py`) con velas reales. Semana dominada por dos reversiones violentas en NY
+(lunes y martes, bajistas) seguidas de dos dias de short-squeeze alcista generalizado (miercoles y
+jueves) que rompieron la narrativa de fondo de NQ/ES/YM.
 
 ## Marcador de la semana por instrumento
 
-(De `grades/2026-12-07..11.json` y el `hitLog` reconstruido de esos 5 dias; "/\" contra la semana pasada,
-2026-11-30..12-04.)
+(De `grades/2026-12-14..17.json`, el hitLog de esos 4 dias; viernes sin calificar, no cuenta. "/\" contra
+la semana pasada 2026-12-07..11.)
 
-- **NQ**: sesgo 44% (4/9) sube fuerte vs 25% · escenario A 75% (6/8) sube vs 56% · zona 40% (2/5) sube vs
-  25% · EM dentro 45% (5/11) baja fuerte vs 69%, el jueves de shock desbordo la banda en los 5 simbolos.
-- **ES**: sesgo 40% (4/10) sube fuerte vs 18% · escenario A 56% (5/9) sube vs 44% · zona 25% (1/4) sube vs
-  13% · EM dentro 55% (6/11) igual que 54%.
-- **GC**: sesgo 62% (5/8) sube vs 50% · escenario A 60% (6/10) sube vs 55% · zona 50% (1/2) sube vs 29%
-  (muestra chica) · EM dentro 36% (4/11) baja vs 46%.
-- **YM**: sesgo 50% (3/6) igual que 50% · escenario A 75% (6/8) sube vs 64% · zona 20% (1/5) baja vs 25% ·
-  EM dentro 36% (4/11) baja vs 46%.
-- **CL**: sesgo 50% (5/10) baja vs 67% · escenario A 86% (6/7) sube muy fuerte vs 44%, la mejor celda de la
-  semana · zona 60% (3/5) sube vs 25% · EM dentro 64% (7/11) sube vs 46%.
-- **Global**: `predictionScore` ponderado 57.5% (n=2740), practicamente identico al 57.5% (n=2670) de la
-  semana pasada pero con 70 muestras nuevas: confirma que `update_scorecard.py` si suma muestra cada
-  semana (la duda que dejo abierta el review pasado). Zona global (hitLog de la semana) 38% (8/21) sube
-  fuerte vs 23% (9/39), aunque con mucha menos muestra, cuidado con leerlo como mejora limpia.
+- **NQ**: sesgo 57% (4/7) sube vs 44% · escenario A 100% (10/10) sube vs 75% · zona 9% (1/11) cae fuerte
+  vs 40%, las zonas against se tocaron y rompieron todas en las dos reversiones violentas · EM dentro 70%
+  (7/10) sube vs 45%.
+- **ES**: sesgo 43% (3/7) estable vs 40% · escenario A 89% (8/9) sube vs 56% · zona 10% (1/10) cae vs 25%
+  · EM dentro 40% (4/10) baja vs 55%.
+- **GC**: sesgo 67% (6/9) sube vs 62% · escenario A 57% (4/7) baja vs 60% · zona 17% (1/6) cae vs 50%
+  (muestra chica) · EM dentro 60% (6/10) sube vs 36%.
+- **YM**: sesgo 75% (6/8) sube vs 50% · escenario A 75% (6/8) igual · zona 22% (2/9) estable vs 20% · EM
+  dentro 60% (6/10) sube vs 36%.
+- **CL**: sesgo 67% (4/6) sube vs 50% · escenario A 25% (1/4) cae fuerte vs 86%, las 3 zonas de
+  poc_reversion/bounce_val nunca se tocaron en 3 de 4 sesiones · zona 0% (0/3) cae vs 60% · EM dentro 70%
+  (7/10) sube vs 64%.
+- **Global**: `predictionScore` ponderado 57.8% (n=2939), sube apenas vs 57.5% (n=2740) la semana pasada
+  con 199 muestras nuevas (confirma otra vez que `update_scorecard.py` acumula bien). Zona global
+  (hitLog de la semana) 13% (5/39) cae fuerte vs 38% (8/21): el sesgo y el escenario A acertaron mejor
+  que nunca esta semana, pero las zonas tacticas de entrada (el stop ajustado) fueron arrasadas por la
+  violencia del movimiento, no por mala lectura direccional.
 
 ## Donde fallo y lo que mejor paga
 
-Los `scorecard.blindSpots` con mas n: sesgo en `weekday=tue` 35% (n=31) vs 45% promedio; sesgo en
-`crossAsset=with` 29% (n=21) vs 45%; sesgo en `weekday=mon` 30% (n=20) vs 45%. Aparte, con menos n pero
-repitiendo: zona en dias `calendar=normal` 6% (n=18) vs 24% promedio, el mismo blind spot de la semana
-pasada (6% n=16) con mas muestra, 2a semana seguida sin mejorar. De `scorecard.strengths`: escenario A los
-jueves 80% (n=25) vs 61% promedio (el jueves de esta semana fue el dia del shock de CPI, escenario A
-acerto casi todo), y escenario A de CL en dias `crossAsset=mixed` 87% (n=15) vs 70% promedio.
+Blind spots con mas n (`scorecard.blindSpots`): zona en `weekday=wed` 10% (n=20) vs 23% promedio; escenario
+A en `weekday=fri` 32% (n=19) vs 64%; sesgo de ES en `crossAsset=mixed` 24% (n=17) vs 36%. Ninguno llega a
+n>=40 (umbral para proponer `convictionCap` nuevo). Strengths con mas n: sesgo en `crossAsset=against` 66%
+(n=35) vs 49% promedio (justo lo que paso el miercoles: risk-on fuerte con sesgo a favor); escenario A los
+jueves 77% (n=30) vs 64%; sesgo de CL con `news=medium` 67% (n=18) vs 56%.
 
 ## Expectativa en R
 
-`python3 method/weekly_r.py`: plan +1.17R (n=21, 38% ganan), mejora fuerte vs -0.32R (n=39) la semana
-pasada, aunque con mas o menos la mitad de muestra. Ejecucion real -0.74R (n=28, 14% ganan), primera
-lectura real de brecha en 4 semanas: against -0.45R (n=15, 20% ganan), off-zone -1.07R (n=13, 8% ganan),
-10 posiciones sin stop del plan vigente para medir. Brecha +1.91R por trade (plan gana, la ejecucion
-pierde). Plan cripto +0.98R (n=3, 100% ganan).
+`python3 method/weekly_r.py`: plan **-0.40R** (n=26, 19% ganan), cae fuerte vs +1.17R (n=21) la semana
+pasada: las zonas against de la 8e, la base del metodo, fueron la peor celda posible esta semana. Ejecucion
+real **-0.08R** (n=54, 35% ganan), mejora vs -0.74R la semana pasada: against -0.34R (n=28, 29% ganan),
+off-zone +0.20R (n=26, 42% ganan, la unica celda positiva), 18 posiciones sin stop del plan vigente para
+medir. Brecha **-0.32R por trade** (el plan pierde mas que la ejecucion real, al reves de las ultimas
+semanas donde el plan ganaba y la ejecucion perdia). Plan cripto -0.06R (n=9, 56% ganan) vs +0.98R la
+semana pasada.
 
 ## Plan vs ejecucion
 
-De `scorecard.execution.planFit` (acumulado, no solo esta semana, es el unico dato disponible): in-plan
-NQ apenas n=2 (0% ganador, -12.75pts promedio), against NQ n=136 (27.2% ganador, -4.28pts), off-zone NQ
-n=172 (21.5% ganador, -12.82pts). La muestra in-plan es demasiado chica para decir si gana mas que
-off-zone; lo unico claro es que against y off-zone siguen perdiendo en promedio por igual.
+De `scorecard.execution.planFit` (acumulado historico, no solo esta semana): in-plan NQ sigue en n=2 (0%
+ganador, -12.75pts, sin trade nuevo clasificado in-plan esta semana), against NQ n=164 (27.4% ganador,
+-5.73pts, subio de n=136), off-zone NQ n=197 (23.9% ganador, -10.58pts, subio de n=172). La muestra
+in-plan sigue demasiado chica para concluir nada; against y off-zone de NQ siguen perdiendo en promedio
+por igual, sin que ninguno gane claramente mas que el otro.
 
 ## Contexto fuera del grafico
 
-Lunes: apagon de feed/velas de ~16h bloqueo la calificacion de Londres y NY. Martes: el freno del metodo
-se prendio (avgR -0.69) tras 5 zonas A+/B disparadas y las 5 en -1R. Miercoles: las zonas de reversion de
-GC siguieron rompiendo de lado sin reclamo limpio, 2a sesion seguida. Jueves: CPI de EEUU (core y/y 2.9%
-vs 2.6% previo) disparo un shock risk-off cruzado, VIX +26.5%, DXY +0.97%, BTC -7.4%, y los 5 instrumentos
-cerraron el dia de futuros corto en 24h (-1.09% a -3.78%); el EM calendarizado (+20-25%) no basto para
-ninguno de los 5, pero las zonas de reversion contra el movimiento de 24h si pagaron (7 de 15, incluido YM
-fade_vah +14.07R). Viernes: el rebote tactico LONG post-CPI solo funciono limpio en GC; sin
-`pre-london`/`pre-ny` ese dia, el giro fuerte de NQ/ES/GC durante Londres/NY del viernes (+380pts NQ,
-+31pts ES, +38.8pts GC) nunca quedo calificado formalmente. El tono cruzado fue mixto casi toda la semana,
-claramente risk-off solo el jueves.
+Lunes: rally en Asia/Londres revertido con fuerza en NY por venta de tech/IA + miedo a mas subida de
+tasas (sin dato calendarizado), explico la reversion de los 5. Martes: titular de Trump (16:44 CT) + VIX
++3.2% rompiendo el maximo de ayer + PPI de la manana aceptado, explico la segunda reversion bajista.
+Miercoles: Retail Sales suave + VIX -6.4% volviendo a contango + COT crowded-short en ES/GC/CL + SMH
+liderando (+5.5%, NVDA +3.4%) explico el short-squeeze generalizado. Jueves: el squeeze continuo con mas
+fuerza aun (NQ +3.60%) pero sin lectura de titulares posible (feeds congelados desde las 15:01 UTC, sin
+EIA real ni titulares de la tarde). Viernes: sin plan, sin lectura. El tono cruzado (`crossAsset.tone`)
+fue un buen proxy toda la semana, cosa inusual: risk-off lunes/martes coincidio con las reversiones
+bajistas, risk-on miercoles coincidio con el squeeze alcista.
 
 ## Ejecucion de la semana
 
-Por primera vez en 4 semanas medidas, `live/journal.json` trajo datos reales (fuente "mi-mesa"), pero solo
-para 2 de los 5 dias (lunes y martes; miercoles a viernes sin entrada `byDay`). Disciplinado 0% (0/2
-dias), los dos con `overtrade` y `revenge` marcados, racha de perdidas de hasta 23 seguidas el lunes
-(coincide con el apagon de feed). `fullStopRate` de esos 2 dias 76% (29/38 posiciones), muy por encima del
-acumulado de 45 dias (39%); `scratchRate` 3% (1/38); sin dato de parciales (`partials` null los 2 dias).
-El acumulado de 45 dias sigue en disciplinado 2%, 41/45 dias con overtrade, 42/45 con revenge,
-`fullStopRate` 39%, `partialRate` 0%. La guarda de datos de la seccion 6 sigue activa (`graded=0`,
-`withBias+againstBias+validEdge=0`): no se puede hablar de contra-sesgo ni fuera de zona todavia, solo
-conteos.
+Mejora real de cobertura: `live/journal.json` trajo dato en los **5 de 5 dias** de la semana (vs 2 de 5
+la semana pasada), primera semana completa en mas de dos meses. Disciplinado **0%** (0/5 dias), 4/5 con
+`overtrade` y 4/5 con `revenge` marcados (el miercoles, dia de solo 2 posiciones, fue el unico limpio de
+ambos), racha de perdidas mas larga 7 seguidas (lunes). `fullStopRate` de la semana 53% (38/72
+posiciones), mejor que el 76% de la semana pasada pero todavia por encima del acumulado de 45 dias (~40%);
+`scratchRate` 1% (1/72); sin dato de parciales (`partials` null los 5 dias). La guarda de datos de la
+seccion 6 sigue activa (`graded=0` en los 5 dias): no se puede hablar de contra-sesgo ni fuera de zona
+especifico, solo conteos y calidad de salida.
 
 ## Que se repitio
 
-1. El freno del metodo completo un ciclo entero: se prendio el martes (avgR -0.69) y se apago de nuevo
-   para el viernes (avgR 0.31, asOf 2026-12-11), empujado por los ganadores grandes del jueves.
-2. El blind spot de zonas en dias `calendar=normal` repite 2a semana seguida con mas muestra (6% n=16 la
-   semana pasada, 6% n=18 esta), confirmando la propuesta de la semana pasada.
-3. Las zonas de reversion de GC siguen rompiendo de lado sin reclamo limpio, visto el miercoles y otra vez
-   el viernes.
-4. Segunda semana con un gap de cobertura real por falta de creditos en otra rutina (la semana del
-   2026-12-02 tambien perdio Londres/NY por el mismo motivo); esta vez fue el viernes completo.
+1. Segunda semana seguida con un gap de cobertura por limite de cuenta/apagon de feed (la semana pasada
+   fue el lunes 16h y el viernes completo; esta vez jueves tarde + viernes completo, mas de 29h seguidas).
+2. Las zonas against de la 8e, que la semana pasada pagaron fuerte (+1.17R), esta semana fueron la peor
+   celda: una reversion violenta y repetida (2 dias bajistas + 2 dias de squeeze alcista) rompe cualquier
+   zona tocada sin importar cuan bien leido estuviera el sesgo.
+3. `predictionSkip` de `GC|range` cruzo 0.40 por primera vez desde que se activo el 2026-09-12 (41.8%,
+   n=67, vs 37.1% la semana pasada); si se mantiene sobre 0.40 la proxima semana corresponde retirarlo.
+4. La hipotesis `H-2026-11-09-nq-es-giro-confirma-o-fakea` llego a confirmada (5a ocurrencia a favor,
+   4/5=0.80): NQ y ES rompieron su invalidacion con cierre de 1h el miercoles y Asia del jueves continuo
+   en vez de fadear. Se abrio una nueva, `H-2026-12-17-asia-post-squeeze-continua` (1/1): tras un dia de
+   squeeze generalizado la Asia siguiente no hace el fade default de la 8e.
 
 ## Cambios de la semana
 
-Sin cambios aplicados esta semana, ningun umbral se cruzo:
-- `predictionSkip`: `GC|range` sigue bajo 0.40 (37.1%, n=58) sin cambio de estado desde 2026-09-12; ningun
-  otro `<SYM>|<kind>` con n suficiente cruzo el umbral.
-- `zonePriors`: `method/zone_type_rates.py` no marco ningun arquetipo con `winN>=30` esta semana (todos
-  por debajo o con divergencia dentro de +-0.10); `bounce_val` (0.63), `golden_zone` (0.32) y
-  `retest_break` (0.45) se mantienen sin cambio.
-- `convictionCap`: `ES|calendar=major` sigue activo (30% n=20 vs 46% promedio, brecha 16pts, no cerro;
-  semana pasada 18% n=11). Ningun blind spot de sesgo llego a n>=40 para proponer uno nuevo (el de mas
-  muestra, `weekday=tue`, llego a n=31).
+Sin cambios auto-aplicables esta semana, ningun umbral se cruzo de verdad:
+- `predictionSkip`: ningun `<SYM>|<kind>` nuevo cruzo <0.40 con n suficiente; `GC|range` (ya activo desde
+  2026-09-12) subio a 41.8% (n=67), primera vez sobre el umbral, se vigila la proxima semana.
+- `zonePriors`: `method/zone_type_rates.py` no marco ningun arquetipo con divergencia > 0.10 y
+  `winN>=30` esta semana (`retest_break` diverge 0.003, `bounce_val` -0.085, `golden_zone` -0.079, todos
+  dentro de banda); los 3 overrides vigentes (`bounce_val` 0.63, `golden_zone` 0.32, `retest_break` 0.45)
+  se mantienen sin cambio.
+- `convictionCap`: `ES|calendar=major` sigue vigente (hipotesis `trial-es-calendar-major-cap` ya
+  confirmada el 2026-12-16, sin motivo para retirarla). Ningun blind spot de sesgo nuevo llego a n>=40
+  esta semana (el de mas muestra, zona `weekday=wed`, n=20).
+- Hipotesis `trial-cont-against-aplus` sigue abierta: `zoneEdge continuation|against` n=45, avgR=0.04 (no
+  confirma, falta n>=60; no refuta, avgR no es <0). `trial-golden-zone-tope-b` sigue abierta, sin zonas
+  `golden_zone|against` nuevas esta semana (n=6, insuficiente para confirmar o refutar). `lastChecked`
+  actualizado a hoy en ambas.
 
 ## Propuestas de metodo
 
-1. (reafirmada, 2a semana seguida) Bajar el `winRate` de confianza de zonas de reversion sin catalizador
-   en dias `calendar=normal`: el blind spot formal sigue en el mismo nivel (6%) con mas muestra (n=16 ->
-   n=18) vs 24% promedio. Campo: `method/instructions.md` seccion 4 (score de confluencia de zonas).
-2. Nueva: bucket de calibracion de EM mas agresivo para dias de shock macro simultaneo en los 5 simbolos
-   (CPI/FOMC con VIX ya en backwardation): el jueves el ajuste estandar (+20-25%) se quedo corto en los 5
-   a la vez, mismo patron visto el lunes (desborde en los 5, sin evento de calendario esa vez). Campo:
-   `method/update_scorecard.py` (calculo de `mult` por celda); las celdas mas rezagadas siguen siendo
-   `GC|ny` y `YM|ny`, ambas sobre 32% `errPctAtr`.
-3. Matizar la propuesta 3 de la semana pasada (tope de conviccion dia-1 en indices en dias `news=high`
-   programado): el jueves, dia de CPI programado, el sesgo de dia 1 en NQ/ES/YM acerto en las 3 sesiones,
-   justo lo contrario del NFP del viernes anterior. Antes de aplicar el tope conviene distinguir
-   CPI/FOMC con estres cruzado confirmado (donde el dia 1 si aguanto) de sorpresas de empleo tipo NFP
-   (donde no aguanto). Campo: `method/instructions.md` seccion 8e.
+1. Nueva: considerar un "modo squeeze confirmado" que suprima el fade de 24h de la 8e en la sesion
+   siguiente cuando coincidan VIX cayendo >=5% intradiario, COT crowded en 2+ simbolos y liderazgo fuerte
+   de semiconductores/SMH: el miercoles las 6 zonas against disparadas fallaron el 100% y el sesgo SHORT
+   de NY fallo 0/3 esa noche. Solo 1 semana de evidencia (y la nueva hipotesis `H-2026-12-17-...` recien
+   abierta la mide); no aplicar todavia. Campo: `method/instructions.md` seccion 8e.
+2. Reafirmada: el blind spot de zona en dias normales de calendario sigue sin revisar con muestra fresca
+   suficiente esta semana (no aparecio entre los de mas n); se mantiene la propuesta de bajar el peso del
+   score de confluencia en zonas sin catalizador de calendario, pendiente de revisarla cuando vuelva a
+   tener muestra nueva.
 
 ## Leccion de la semana
 
-El metodo volvio a mejorar fuerte esta semana (plan +1.17R, zonas de reversion contra el shock del jueves
-pagando grande), pero dos gaps de infraestructura (apagon de feed el lunes, sin Londres/NY el viernes)
-siguen comiendo cobertura real, y la primera muestra real de ejecucion en un mes (lunes y martes) muestra
-una racha de 23 perdidas seguidas justo durante el apagon: la mejora de calibracion no sirve de nada si la
-cobertura y la ejecucion no acompanan.
+Dos dias de reversion violenta seguidos de dos dias de squeeze alcista borraron en una sola semana buena
+parte de la calibracion de zonas against (zona global de 38% a 13%, plan de +1.17R a -0.40R), justo
+cuando la cobertura se redujo por el segundo apagon de feed seguido (jueves tarde y viernes completo): el
+sesgo y el escenario A siguieron leyendo bien la direccion (ambos subieron), la fuga estuvo en el stop
+ajustado de las zonas tacticas frente a un movimiento demasiado grande y direccional para cualquier fade.
 
 ## Regimen
 
-- **NQ**: entra dia 1 de un corto ALIGN con `frameConflict` activo, whipsaw 0.55; sale dia 2 de un corto
-  ALIGN con el conflicto ya resuelto (off), whipsaw 0.40, tras el shock de CPI confirmar el corto de
-  fondo.
-- **ES**: entra dia 1 de un corto ALIGN sin conflicto, whipsaw 0.20; sale dia 3 EVOLVING con
-  `frameConflict` activo, whipsaw 0.50, el rebote del viernes post-CPI desalineo la tesis.
-- **GC**: entra dia 4 de la tesis larga, ALIGN sin conflicto, whipsaw 0.20; el shock del jueves gira la
-  tesis a corto: sale dia 1 de un corto ALIGN, whipsaw 0.50.
-- **YM**: entra dia 10 EVOLVING de un corto, whipsaw 0.30; sale dia 2 de un corto ALIGN, whipsaw 0.45.
-- **CL**: entra dia 4 ALIGN (prior neutral, favorece fades de PDH/PDL), whipsaw 0.20; sale dia 7 de un
-  corto ALIGN, whipsaw 0.35.
+- **NQ**: entra la semana en corto dia1 (reiniciado el domingo) EVOLVING, whipsaw 0.20; el corto se rompe
+  con violencia el miercoles en NY, reinicia LARGO dia1; sale la semana (ultimo dato valido, jueves) en
+  largo dia2 CONFIRMADO con fuerza, ALIGN, sin `frameConflict`, whipsaw 0.20.
+- **ES**: entra en corto de fondo EVOLVING (dia4), whipsaw 0.45; rompe el miercoles, reinicia LARGO dia1;
+  sale en largo dia2 CONFIRMADO, ALIGN, sin `frameConflict`, whipsaw 0.20.
+- **GC**: entra en corto de fondo dia1 (reiniciado el lunes en pre-london) ALIGN, whipsaw 0.20; confirma
+  dia2 el martes; el miercoles en NY rompe su invalidacion 3718 con 4 cierres de 1h, reinicia
+  neutral-alcista dia1 pendiente. El propio plan de la manana del jueves (antes de saber el resultado de
+  esa noche) ya marcaba `frameConflict` ON y whipsaw 0.90, el mas alto de toda la semana: el metodo si
+  vio venir el riesgo de giro antes de que ocurriera.
+- **YM**: entra en corto de fondo dia2 ALIGN, whipsaw 0.20; rompe el miercoles, reinicia LARGO dia1; sale
+  en largo dia2 CONFIRMADO con cierre pegado al maximo (98%), pero con `frameConflict` ON y whipsaw 0.55
+  en el plan de salida, aviso de posible pausa.
+- **CL**: entra en largo dia1 (reclamo de la pre-ny del domingo) ALIGN, whipsaw 0.30; confirma dia2 el
+  martes y dia3 el miercoles-jueves (94%, +2.49%); sale en largo dia3, ALIGN, sin `frameConflict`, whipsaw
+  0.20, aunque NY del jueves ya no extendio (cerro en 37% de su propia sesion). Fue la unica narrativa
+  de la semana que no se rompio en ningun momento.
 
 ## Perfil del trader
 
-`state/trader-profile.json` bloque `observed` reescrito con la ventana 2026-12-07..2026-12-11: dato real
-parcial por primera vez en 4 semanas (lunes y martes, 2 de 5 dias; miercoles a viernes sin entrada en el
-journal). Disciplinado 0% (0/2 dias), contra-sesgo y fuera de zona siguen en null (la guarda de datos de
-la seccion 6 sigue activa, `graded=0`). Calidad de salida de esos 2 dias: `fullStopRate` 76% (29/38),
-`scratchRate` 3% (1/38), sin dato de parciales. `exitBaseline` se deja igual: este bus no tiene clonado
-`../scalp-cc-bus` (solo `trader-os-bus` esta presente en este contenedor), no hay `exit-baseline.json` que
-leer.
+`state/trader-profile.json` bloque `observed` reescrito con la ventana 2026-12-14..2026-12-18: primera
+semana completa (5 de 5 dias) con dato real en el journal en mas de dos meses. Disciplinado 0% (0/5 dias),
+4/5 con `overtrade` y `revenge`, racha de perdidas 7 (lunes), `fullStopRate` 53% (38/72, mejor que el 76%
+de la semana pasada pero sobre mas muestra), `scratchRate` 1% (1/72), sin dato de parciales. Contra-sesgo
+y fuera de zona siguen en `null` (guarda de datos de la seccion 6 activa, `graded=0` los 5 dias).
+`exitBaseline` se deja igual: este contenedor no tiene clonado `../scalp-cc-bus`, no hay
+`exit-baseline.json` que leer.

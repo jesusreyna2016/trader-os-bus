@@ -1,7 +1,7 @@
 {
   "schema": "trader-profile-1",
   "note": "Shared profile of the trader, read by every agent (Session Analyst, Scalp CC, Plan Coach, Watchdog). Behavioral and rule data only: no balances, no P&L, no personal life, and no broker, firm or account details. Humans own `core`; the weekly run may only rewrite `observed`.",
-  "updatedAt": "2026-12-13T23:59:00Z",
+  "updatedAt": "2026-12-19T16:07:00Z",
   "core": {
     "instruments": [
       "NQ / NDX (Nasdaq 100)",
@@ -94,15 +94,15 @@
     }
   },
   "observed": {
-    "updatedBy": "weekly 2026-12-12",
-    "window": "2026-12-07..2026-12-11 (5 dias calendario, 2 con dato real en live/journal.json: lunes y martes; miercoles a viernes sin entrada byDay en el journal)",
+    "updatedBy": "weekly 2026-12-19",
+    "window": "2026-12-14..2026-12-18 (5 dias calendario, 5 con dato real en live/journal.json: primera semana completa en mas de dos meses)",
     "disciplinedPct": 0,
     "againstBiasRate": null,
     "outsideEdgeRate": null,
     "trend": {
-      "es": "Primera semana con dato real de ejecucion en un mes, aunque parcial (2 de 5 dias, fuente mi-mesa). Disciplinado 0% (0/2 dias), los dos con overtrade y revenge marcados, racha de perdidas de hasta 23 seguidas el lunes, coincidiendo con un apagon de feed/velas de ~16h en el bus. Contra-sesgo y fuera de zona siguen en null: el journal no clasifica sesgo/zona (graded=0), misma guarda de datos activa desde el 2026-11-06. El acumulado en scorecard.execution.ALL sigue en disciplinado 2%, 41 de 45 dias con overtrade, 42 con revenge, fullStopRate 39.1%, partialRate 0%; los 2 dias nuevos de esta semana salen peor que ese promedio (fullStopRate 76%).",
-      "en": "First week with real execution data in a month, though partial (2 of 5 days, source mi-mesa). Disciplined 0% (0/2 days), both flagged with overtrade and revenge, a losing streak of up to 23 in a row on Monday, coinciding with a ~16h feed/bars outage in the bus. Against-bias and outside-edge stay null: the journal does not classify bias/zone (graded=0), same data guard active since 2026-11-06. The accumulated scorecard.execution.ALL is still at 2% disciplined, 41 of 45 overtrade days, 42 revenge days, 39.1% full-stop rate, 0% partial rate; the 2 new days this week come in worse than that average (76% full-stop rate)."
+      "es": "Primera semana completa (5 de 5 dias) con dato real de ejecucion en mas de dos meses. Disciplinado 0% (0/5 dias), 4 de 5 con overtrade y revenge marcados (el miercoles, dia de solo 2 posiciones, fue el unico limpio de ambos), racha de perdidas de hasta 7 seguidas el lunes. fullStopRate de la semana 53% (38/72 posiciones), mejor que el 76% de la semana pasada pero sobre mas muestra y todavia por encima del acumulado de 45 dias (~40%); scratchRate 1% (1/72); sin dato de parciales (partials null los 5 dias). Contra-sesgo y fuera de zona siguen en null: el journal no clasifica sesgo/zona (graded=0), misma guarda de datos activa desde el 2026-11-06.",
+      "en": "First full week (5 of 5 days) with real execution data in more than two months. Disciplined 0% (0/5 days), 4 of 5 flagged with overtrade and revenge (Wednesday, a 2-position day, was the only one clean of both), a losing streak of up to 7 in a row on Monday. Week full-stop rate 53% (38/72 positions), better than last week's 76% but over a bigger sample and still above the 45-day accumulated average (~40%); scratch rate 1% (1/72); no partials data (partials null all 5 days). Against-bias and outside-edge stay null: the journal does not classify bias/zone (graded=0), same data guard active since 2026-11-06."
     },
-    "exitQuality": { "partialRate": null, "scratchRate": 0.026, "fullStopRate": 0.763 }
+    "exitQuality": { "partialRate": null, "scratchRate": 0.014, "fullStopRate": 0.528 }
   }
 }
