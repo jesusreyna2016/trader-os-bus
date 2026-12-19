@@ -1,6 +1,6 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-18T20:39:27+00:00",
+ "asOf": "2026-12-19T00:42:48+00:00",
  "lastBar": "2026-12-18T08:05+00:00",
  "data": {
   "BTC": 21,
@@ -64,8 +64,8 @@
  "testsThisRun": 151032,
  "counts": {
   "muerta": 11,
-  "retirada": 54,
-  "candidato": 61
+  "retirada": 56,
+  "candidato": 63
  },
  "newThisRun": [],
  "edge": [],
@@ -1398,64 +1398,6 @@
    "stops": null
   },
   {
-   "id": "D-03f27c5836",
-   "regla": "IDX long 1R si ib=inside & klAlign=ALIGNED_UP",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-09T23:50+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 45,
-    "days": 9,
-    "win": 75.6,
-    "expR": 0.474,
-    "se": 0.121,
-    "lb": 0.353,
-    "pf": 3.21,
-    "ctrlExpR": -0.019,
-    "edgeVsCtrl": 0.493,
-    "tEdge": 4.15,
-    "p": 0.0016,
-    "tier": "normal",
-    "maeWin": {
-     "p50": 0.35,
-     "p75": 0.72,
-     "p90": 0.85
-    },
-    "mfe": {
-     "p50": 1.11,
-     "p75": 1.33
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 21,
-    "days": 6,
-    "win": 52.4,
-    "expR": 0.006,
-    "se": 0.27,
-    "lb": -0.264,
-    "pf": 1.01,
-    "ctrlExpR": -0.038,
-    "edgeVsCtrl": 0.044,
-    "tEdge": 0.17,
-    "p": 0.4374,
-    "maeWin": {
-     "p50": 0.11,
-     "p75": 0.29,
-     "p90": 0.56
-    },
-    "mfe": {
-     "p50": 1.08,
-     "p75": 1.39
-    },
-    "ambPct": 4.8,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
    "id": "D-67601d63aa",
    "regla": "IDX long 2R si klEv=accUp & vwap=above",
    "source": "agente",
@@ -2112,47 +2054,75 @@
    "stops": null
   },
   {
-   "id": "D-7d17484c1e",
-   "regla": "IDX short 1R si on=above & klEv=reject",
+   "id": "D-c435aa416f",
+   "regla": "BTC short 1R si cisd=dn & vwap=below",
    "source": "agente",
-   "why": "rechazo de nivel TDL KL por encima del rango overnight: vuelta adentro (familias VAE ON reject y MAP rechazo con mecha del Lab)",
-   "registeredIso": "2026-12-11T21:40+00:00",
+   "why": "CISD bajista con BTC ya aceptando bajo el VWAP: el cambio de entrega se confirma con la media del día en contra; filtra la CISD sola (D-ee17114cab murió) por aceptación (topInSample: n 62, 19 días, E[R] 0.45 in-sample)",
+   "registeredIso": "2026-12-18T08:05+00:00",
    "status": "candidato",
    "inSample": {
-    "n": 6,
-    "days": 3,
-    "win": 66.7,
-    "expR": 0.305,
-    "se": 0.419,
-    "lb": -0.115,
-    "pf": 1.89,
-    "ctrlExpR": 0.043,
-    "edgeVsCtrl": 0.262,
-    "tEdge": 0.61,
-    "p": 0.3029
+    "n": 63,
+    "days": 19,
+    "win": 71.4,
+    "expR": 0.438,
+    "se": 0.113,
+    "lb": 0.324,
+    "pf": 2.59,
+    "ctrlExpR": -0.001,
+    "edgeVsCtrl": 0.439,
+    "tEdge": 3.86,
+    "p": 0.0006
    },
    "forward": {
-    "n": 2,
-    "days": 2,
-    "win": 50.0,
-    "expR": -0.009,
-    "se": 1.0,
-    "lb": -1.01,
-    "pf": 0.98,
-    "ctrlExpR": -0.001,
-    "edgeVsCtrl": -0.009,
-    "tEdge": -0.01,
-    "p": 0.5031,
+    "n": 0,
+    "days": 0,
     "maeWin": {
-     "p50": 0.19,
-     "p75": 0.19,
-     "p90": 0.19
+     "p50": null,
+     "p75": null,
+     "p90": null
     },
     "mfe": {
-     "p50": 1.13,
-     "p75": 1.13
+     "p50": null,
+     "p75": null
     },
-    "ambPct": 0.0,
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-d2564c9580",
+   "regla": "CRYPTO long 1R si bar=bear & ema=bull & sess=asia",
+   "source": "agente",
+   "why": "comprar la vela roja de retroceso con EMAs alcistas en la Asia de cripto: pullback a favor de la tendencia en la sesión de menos volatilidad (exploración: n 241, 20 días, E[R] 0.37 in-sample)",
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 241,
+    "days": 20,
+    "win": 68.0,
+    "expR": 0.371,
+    "se": 0.075,
+    "lb": 0.296,
+    "pf": 2.22,
+    "ctrlExpR": 0.066,
+    "edgeVsCtrl": 0.305,
+    "tEdge": 4.06,
+    "p": 0.0003
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
     "need1m": false
    },
    "stops": null
@@ -2318,6 +2288,14 @@
    }
   },
   {
+   "id": "D-ab33b7e0f1",
+   "regla": "IDX short 1R si ldn=above & stretch=high",
+   "date": "2026-12-18",
+   "from": "candidato",
+   "to": "retirada",
+   "why": "misma idea que D-639c68adff (vender el estiramiento alto en máximos del día); esta no tiene nivel ni sesión, solo estar sobre Londres; forward n 26, E[R] -0.44"
+  },
+  {
    "id": "D-14adfdd863",
    "regla": "GC long 2R si vwap=band+",
    "date": "2026-12-17",
@@ -2362,6 +2340,14 @@
    "from": "candidato",
    "to": "retirada",
    "why": "misma idea que D-b80681c2df (comprar el retroceso en tendencia TDL KL alineada al alza)"
+  },
+  {
+   "id": "D-03f27c5836",
+   "regla": "IDX long 1R si ib=inside & klAlign=ALIGNED_UP",
+   "date": "2026-12-18",
+   "from": "candidato",
+   "to": "retirada",
+   "why": "misma idea que D-2a0215fd2d (comprar dentro de la tendencia alcista de TDL KL) y sin gatillo: estar dentro del IB no es una entrada; forward n 21, E[R] 0.01"
   },
   {
    "id": "D-3206242f64",
@@ -5222,14 +5208,14 @@
    "pnl": 0
   },
   "en prueba": {
-   "n": 149,
-   "R": -240.36,
-   "pnl": -12016.81
+   "n": 148,
+   "R": -244.56,
+   "pnl": -12226.53
   },
   "ninguna": {
-   "n": 343,
-   "R": -83.68,
-   "pnl": -4187.11
+   "n": 344,
+   "R": -79.48,
+   "pnl": -3977.39
   }
  }
 }
