@@ -1,11 +1,11 @@
 {
   "_writer": "coach",
   "_schema": 1,
-  "_day": "2026-12-18",
-  "asOf": "2026-12-18T08:15:36.506Z",
-  "state": "OK",
-  "disciplineStreak": 0,
-  "todayViolations": 0,
+  "_day": "2026-12-19",
+  "asOf": "2026-12-19T05:45:50.695Z",
+  "state": "TILT",
+  "disciplineStreak": 1,
+  "todayViolations": 1,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,61 +16,101 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 0,
+    "used": 1,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 0,
-    "pnlR": 0,
+    "pnl": 15.16,
+    "pnlR": 0.3,
     "maxLossStreak": 0
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 0
+    "count": 1,
+    "pnl": 15.16,
+    "ofTrades": 1
   },
   "cortexCtx": {
-    "n": 1,
-    "atLevel": 1,
-    "noMansLand": 0,
+    "n": 2,
+    "atLevel": 0,
+    "noMansLand": 2,
     "byPhase": {
-      "MANIPULATION": 1
+      "MANIPULATION": 2
     },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 1,
-    "total": 336,
-    "ok": 1,
+    "scanned": 2,
+    "total": 337,
+    "ok": 2,
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
-  "todayTrades": [],
-  "openPositions": [
+  "openFlags": [
+    {
+      "rule": "stop",
+      "at": 1797648915244,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1797630716987,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (98 pts al nivel mas cercano)"
+    }
+  ],
+  "todayTrades": [
     {
       "acct": "jh7bw1dd61g50cf1bdz5xyr49x8maqxk",
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "BTC",
-      "side": "short",
-      "size": 2.3,
-      "entry": 44925.67391304,
-      "openedAt": 1797574200734,
-      "hadStop": true,
-      "flags": [],
-      "distZone": 9,
+      "side": "long",
+      "size": 0.7,
+      "entry": 46719.81428571,
+      "exit": 46770.6,
+      "pnl": 15.16,
+      "r": 0.3,
+      "openedAt": 1797630716987,
+      "closedAt": 1797648535280,
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 98,
       "cortex": {
         "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "FVG 1H▼",
+        "regime": "CHOP",
+        "loc": "",
         "smt": 0,
-        "read": "UP PPOC"
+        "read": "UP PDH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh71xvyh5hg4nkq9cjgbwaata98mcyrk",
+      "name": "Elite 3% DLL 50K Challenge",
+      "sym": "BTC",
+      "side": "long",
+      "size": 1.3,
+      "entry": 46901.43076923,
+      "openedAt": 1797648915244,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 52,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP WO"
       }
     }
   ],
   "captures": [],
   "lastReview": {
-    "date": "2026-12-17",
-    "path": "reviews/2026-12-17.md",
-    "headline": "13 trades contra un tope de 5 (8 marcados OVER_MAX_TRADES), los 13 en perdida: racha de"
+    "date": "2026-12-18",
+    "path": "reviews/2026-12-18.md",
+    "headline": "Un solo trade visible hoy, un corto de BTC, y fue justo el que el acuerdo de ayer pedia no"
   }
 }
