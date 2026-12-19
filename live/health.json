@@ -1,13 +1,11 @@
 {
  "schema": "health-1",
- "checkedAt": "2026-12-19T05:45:29.678Z",
- "status": "bad",
+ "checkedAt": "2026-12-19T06:00:43.418Z",
+ "status": "warn",
  "marketOpen": false,
  "issues": [
-  "Plan de futuros (pre-asia): ultima corrida con error (30h)",
-  "Plan de cripto: no corrio hoy (esperado 0.75Z) (9h)",
-  "Noticias + macro: caido (22h)",
-  "Velas para el Lab: ETH sin velas hace 22h · BTC sin velas hace 22h"
+  "Plan de futuros (pre-asia): ultima corrida con error (31h)",
+  "Plan de cripto: no corrio hoy (esperado 0.75Z) (9h)"
  ],
  "items": [
   {
@@ -15,8 +13,8 @@
    "label": "Datos crudos (feeds)",
    "writer": "TradingView -> tos-bus-snapshot",
    "status": "off",
-   "ageMin": 990,
-   "at": "2026-12-18T13:15:46.117Z",
+   "ageMin": 15,
+   "at": "2026-12-19T05:45:45.529Z",
    "note": "mercado cerrado"
   },
   {
@@ -24,8 +22,8 @@
    "label": "Estado del mercado",
    "writer": "tos-market",
    "status": "off",
-   "ageMin": 1290,
-   "at": "2026-12-18T08:15:36.256Z",
+   "ageMin": 15,
+   "at": "2026-12-19T05:45:50.491Z",
    "note": "mercado cerrado"
   },
   {
@@ -33,8 +31,8 @@
    "label": "Edge medido",
    "writer": "lente Edge",
    "status": "off",
-   "ageMin": 1290,
-   "at": "2026-12-18T08:15:38.468Z",
+   "ageMin": 15,
+   "at": "2026-12-19T05:45:53.028Z",
    "note": "mercado cerrado"
   },
   {
@@ -42,7 +40,7 @@
    "label": "Velas 5m del dia",
    "writer": "tos-bus-bars (cada hora)",
    "status": "off",
-   "ageMin": 36,
+   "ageMin": 52,
    "at": "2026-12-19T05:09:08.243Z",
    "note": "mercado cerrado"
   },
@@ -51,8 +49,8 @@
    "label": "Estado del trader (Coach)",
    "writer": "tos-coach",
    "status": "ok",
-   "ageMin": 1290,
-   "at": "2026-12-18T08:15:36.506Z",
+   "ageMin": 15,
+   "at": "2026-12-19T05:45:50.695Z",
    "note": "al dia"
   },
   {
@@ -60,7 +58,7 @@
    "label": "Plan de futuros (pre-asia)",
    "writer": "lente Contexto (17:20 CT)",
    "status": "warn",
-   "ageMin": 1818,
+   "ageMin": 1833,
    "at": "2026-12-17T23:27:36.000Z",
    "note": "ultima corrida con error"
   },
@@ -69,7 +67,7 @@
    "label": "Plan de cripto",
    "writer": "lente Contexto (00:15Z)",
    "status": "warn",
-   "ageMin": 538,
+   "ageMin": 554,
    "at": "2026-12-18T20:47:12.000Z",
    "note": "no corrio hoy (esperado 0.75Z)"
   },
@@ -77,18 +75,18 @@
    "key": "news",
    "label": "Noticias + macro",
    "writer": "cc-news/cc-macro -> tos-bus-snapshot",
-   "status": "bad",
-   "ageMin": 1305,
-   "at": "2026-12-18T08:00:51.044Z",
-   "note": "caido"
+   "status": "ok",
+   "ageMin": 15,
+   "at": "2026-12-19T05:45:50.012Z",
+   "note": "al dia"
   },
   {
    "key": "journal",
    "label": "Journal (ejecucion real)",
    "writer": "journal-server-cron -> SA bus -> tos-bus-snapshot",
    "status": "ok",
-   "ageMin": 1505,
-   "at": "2026-12-18T04:40:29.042Z",
+   "ageMin": 80,
+   "at": "2026-12-19T04:40:31.219Z",
    "note": "al dia"
   },
   {
@@ -96,7 +94,7 @@
    "label": "Paridad (Paso 4)",
    "writer": "parity.py en pre-asia",
    "status": "ok",
-   "ageMin": 1818,
+   "ageMin": 1833,
    "at": "2026-12-17T23:27:50.250Z",
    "note": "hoy no toca"
   },
@@ -104,13 +102,16 @@
    "key": "tvbars",
    "label": "Velas para el Lab",
    "writer": "TDL Feed -> tos-ingest -> snapshot",
-   "status": "bad",
-   "ageMin": 1295,
+   "status": "ok",
+   "ageMin": 16,
    "at": null,
-   "note": "ETH sin velas hace 22h · BTC sin velas hace 22h"
+   "note": "futuros cerrados · crypto al dia"
   }
  ],
  "pushed": {
-  "sent": []
+  "sent": [
+   "feed ETH ok",
+   "feed BTC ok"
+  ]
  }
 }
