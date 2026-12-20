@@ -1,85 +1,82 @@
-# Review semanal - 2026-W50 (7-13 dic)
+# Review semanal - 2026-W51 (14-20 dic)
 
 ## Marcador de disciplina
 
-**0 de 7 días con proceso limpio (0%).** Los siete días cerraron ROTO, el mismo
-resultado que las dos semanas previas (W48 y W49). Pero el dato no es parejo: lunes a
-jueves (7-10) hay registro completo (trader.json del día, con lista de trades y P&L);
-viernes y sábado (11-12) solo sobreviven los nudges del coach, sin lista de trades ni
-P&L total (brecha de dato real, no días sin operar); domingo (hoy, 13) está parcial, con
-la sesión todavía en curso al momento de escribir esto (17:15 CT).
+**0 de 7 días con proceso limpio (0%)**, igual que las cuatro semanas anteriores.
 
-- **R1 (revancha / reentrada sin pausa): al menos 63 casos** (lunes 33 de 41 trades,
-  martes al menos 17, miércoles 5, jueves 6, viernes y sábado 0 registrados -aunque sin
-  lista completa de trades no se puede descartar que hubiera más-, domingo 2 hasta ahora).
-- **Entradas sin stop (NO_STOP): al menos 20 casos** repartidos en casi todos los días
-  (lunes 3, martes 4 -dos de ellas con sobretamaño de 10.7x-26.9x-, miércoles y jueves
-  varias mencionadas sin tag formal en cada trade, viernes 1 que terminó liquidando una
-  cuenta, domingo 1 hasta ahora).
-- **Cuentas fondeadas perdidas: al menos 7** (lunes 1 - Direct 10K Funded-, martes 4
-  -Elite 5K y tres Elite 10K-, miércoles 1 -Funded 10K-, viernes/sábado 1 -Direct 2.5K
-  Funded, perdida la madrugada del sábado tras una posición de BTC sin stop sostenida casi
-  una hora-, domingo 1 hasta ahora -Elite 3% DLL 25K-).
-- **Tope de 5 trades/día superado todos los días con dato** (lunes 41, martes 21,
-  miércoles 14, jueves 13; viernes/sábado sin dato de conteo; domingo 3 hasta ahora, aún
-  dentro del tope pero con la sesión abierta).
-- **maxLossStreak** más alto de la semana con dato: 6 (martes).
-- **pnlR con dato disponible: -39.05R** (lunes -24.37R, martes -27.43R, miércoles +11.04R,
-  jueves +1.55R, domingo -13.84R hasta ahora; viernes y sábado sin dato de P&L).
+- Lunes 14: ROTO. 49 trades (tope 5), 30 R1_REVENGE, 8 NO_STOP, 14 DAY_STOP_HIT, 1
+  cuenta perdida, racha de 7, -11.27R.
+- Martes 15: ROTO. 34 trades, 29 OVER_MAX_TRADES, 17 R1_REVENGE, 19 NO_STOP, 16
+  DAY_STOP_HIT, 3 cuentas perdidas, racha de 8, **+53.17R** (verde en dinero, roto en
+  proceso desde la primera hora).
+- Miércoles 16: ROTO. 48 trades, 43 OVER_MAX_TRADES, 32 R1_REVENGE, 27 DAY_STOP_HIT, 20
+  NO_STOP, 9 OVERSIZE, 4 cuentas perdidas, racha de 10, -32.68R.
+- Jueves 17: ROTO. 13 trades, 12 DAY_STOP_HIT, 8 R1_REVENGE, 8 NO_STOP, 8
+  OVER_MAX_TRADES, 4 cuentas perdidas (+1 más esa misma noche, reportada un día tarde),
+  racha de 13, -109.24R. Plan de futuros solo cubrió Asia; lo de la tarde/noche no se
+  juzgó contra plan porque no lo había (brecha de dato, no falla de Jesús).
+- Viernes 18: MIXTO, dato incompleto. 1 trade visible, sin R1 marcado, pero entró 32
+  minutos después de perder una cuenta y contra un plan que decía "sin setup". La foto
+  del coach se congeló a las 02:15 CT por caída de feeds; lo de después no está
+  registrado. +0.30R con dato parcial.
+- Sábado 19: ROTO. 7 trades, 5 R1_REVENGE, racha de 6 perdidas, -50.48R. Variante nueva:
+  tras el nudge LOST_ACCOUNT de las 20:35 CT, se siguió operando la MISMA cuenta en vez
+  de saltar a otra. Plan cripto inutilizable todo el día (feed caído, ver brecha abajo):
+  no es falla de Jesús.
+- Domingo 20 (hoy, parcial, sesión aún abierta a las 16:35 CT): 5 trades cerrados más,
+  todos ya sobre el tope, 2 R1_REVENGE, 1 NO_STOP, y otro LOST_ACCOUNT a las 12:47 CT
+  en la MISMA cuenta otra vez. -28.02R hasta ahora. Dos posiciones siguen abiertas sin
+  stop desde las 14:47 y 15:17 CT, en este mismo momento.
 
-Comparado con la semana previa (W49: 0% de días limpios, -68.74R, al menos 138 casos de
-R1): el conteo de R1 baja de 138 a al menos 63, pero esa baja es sospechosa, no
-necesariamente una mejora real, porque coincide exactamente con los dos días (viernes y
-sábado) donde se perdió la lista completa de trades. Las cuentas perdidas, en cambio, suben
-de forma clara: de "al menos 18 incidentes de salto de cuenta" la semana pasada a **al
-menos 7 cuentas fondeadas perdidas por completo** esta semana, contadas una por una.
+**Totales de la semana (lunes a lo que va del domingo): al menos 94 R1_REVENGE, 56
+NO_STOP, 14 cuentas marcadas perdidas, 6 de 7 días sobre el tope de 5 trades, pnlR
+-178.22.**
 
-## Brecha de dato adicional: el plan dejó de publicarse
+Comparado con la semana previa (W50: 63 R1, 20 NO_STOP, 7 cuentas perdidas, 4 días sobre
+tope, -39.05R): todo empeora, y no por poco. R1 sube de 63 a 94, NO_STOP casi triplica
+(20 a 56), las cuentas perdidas duplican (7 a 14) y el P&L cae de -39 a -178R. A
+diferencia de la semana pasada, esta vez el dato está casi completo (solo el viernes 18
+tiene brecha real), así que el empeoramiento no se puede atribuir a que falte registro.
 
-Lunes a jueves hubo plan de NY publicado cada día (aunque a veces tarde, como el lunes, que
-llegó a las 08:04 CT). Desde el viernes 11 a mediodía no se volvió a publicar ningún plan
-nuevo, ni de futuros ni de cripto: el plan de futuros que sigue activo en `live/plan.json`
-es el "pre-asia" del 11, y el plan cripto vigente en `plans/crypto-latest.json` venció el
-11 a las 14:45 UTC. Todas las entradas de viernes en la tarde, sábado y lo que va del
-domingo se marcaron "sin plan" por partida doble: porque no había plan vigente a esa hora,
-y porque no se publicó nada nuevo en casi tres días. Esto no es una falla de Jesús; es un
-corte en la tubería de planes que hay que resolver aparte de esta review.
+## Brecha de dato: el feed cripto se cayó 32+ horas
+
+Desde las 00:00 CT del sábado 19 hasta media mañana del domingo 20 (confirmado en el
+plan ny de hoy: caído desde las 06:00 UTC del 19, más de 32 horas), `live/market.json`
+no trajo velas frescas de BTC/ETH. El plan cripto que en teoría estuvo vigente el sábado
+(el ny de las 08:50 CT) salió con `instruments: {}`, sin niveles reales. En la práctica
+no hubo plan cripto utilizable desde el sábado a medianoche hasta el domingo a media
+mañana: todos los trades de ese tramo se juzgan sin plan por brecha de dato, no como
+fallo de Jesús.
 
 ## Patrón recurrente
 
-El mismo de las tres semanas anteriores: perseguir una pérdida saltando de cuenta en vez de
-parar. Esta semana el patrón cobró su forma más cara hasta ahora: no solo saltar de cuenta,
-sino perder la cuenta completa, siete veces contadas, incluida una posición de BTC que se
-dejó sin stop casi una hora el viernes/sábado hasta que el mercado la liquidó solo. El
-acuerdo firmado hace una semana ("una sola cuenta abierta a la vez; mientras una esté
-bloqueada no se abre otra") se rompió el lunes (3 cuentas nuevas tras perder una), el
-martes (6 cuentas en total) y hoy mismo domingo (al menos una cuenta nueva abierta después
-de perder otra esta madrugada). Se marca roto.
+El mismo de las últimas cinco semanas: perseguir una pérdida sin pausa (R1). Pero esta
+semana aparece una variante que no se había visto: dos veces (sábado y hoy domingo), tras
+el nudge LOST_ACCOUNT, no se abrió una cuenta nueva, se siguió operando la MISMA cuenta
+ya marcada como perdida. El acuerdo de "cuenta perdida bloquea la plataforma" se rompió
+sin necesitar el paso extra de buscar otra cuenta.
 
 ## ¿Mejora o empeora?
 
-**No se puede decir que mejora, aunque el conteo de R1 baje, porque la baja coincide con
-una brecha de dato, no con una sesión más limpia.** Lo que sí es comparable entre semanas
--cuentas fondeadas perdidas- empeora: de una mención genérica de "salto de cuenta" la
-semana pasada a 7 cuentas completas perdidas esta semana, una de ellas por dejar una
-posición sin stop casi una hora. El acuerdo de "una sola cuenta a la vez" lleva dos semanas
-seguidas roto desde el día en que se firmó.
+**Empeora, con el dato más completo de las últimas semanas para sostenerlo.** R1 sube,
+NO_STOP casi triplica, las cuentas perdidas duplican y el P&L cae a -178R. El acuerdo de
+"pasar el freno de modo sombra a activo" (firmado hace una semana) no se ve reflejado en
+el comportamiento: entradas R1 se siguen ejecutando sin freno visible y, ahora mismo, hay
+dos posiciones abiertas sin stop desde hace más de una hora. No hay forma de confirmar
+desde aquí si el freno pasó a modo activo, pero si lo hizo, no está actuando.
 
 ## Ajuste propuesto (1)
 
-Dejar de escribir promesas y usar lo que ya existe: el freno automático (`brake`) lleva
-toda la semana corriendo en modo sombra, registrando con precisión lo que debería haber
-pasado -reducir el tamaño cuando pasa de 3x la cuenta, poner stop cuando pasan más de
-280 segundos sin uno, cerrar todo cuando se toca el día-stop, cerrar la posición si se
-reabre dentro de la pausa de R1- y acertando las cuatro veces que se probó esta semana.
-El problema ya no es si el freno sabe detectar la fuga; es que nunca actúa. Pasar el freno
-de modo sombra a modo activo (que realmente reduzca, ponga el stop o cierre, no solo que lo
-registre) es el único cambio que no depende de que Jesús se acuerde de una promesa en medio
-del impulso.
+Igual que la semana pasada, pero más puntual: que el bloqueo por LOST_ACCOUNT actúe
+sobre la cuenta marcada, no solo como una regla que Jesús debe recordar. Esta semana
+mostró que ni siquiera hace falta saltar a otra cuenta para romper el acuerdo: basta con
+seguir en la misma. Un bloqueo automático a nivel de cuenta (rechazar o ignorar órdenes
+nuevas en la cuenta que acaba de marcarse LOST_ACCOUNT) es el único cambio que no
+depende de que nadie se acuerde de nada en medio del impulso.
 
 ## Nota aparte, hoy
 
-Al momento de escribir esto (domingo, 17:15 CT) sigue abierta una posición larga de NQ en
-la cuenta Elite 3% DLL 25K (FP-18778108), abierta dentro de la pausa de R1 tras la pérdida
-de las 23:03 UTC, y el freno en sombra ya marcó dos veces que la habría cerrado. Resolverla
-con el plan en la mano -si lo hay- antes de seguir operando hoy.
+Al momento de escribir esto (domingo, 16:35 CT) hay dos posiciones abiertas sin stop, una
+de BTC desde las 14:47 CT y una de ETH desde las 15:17 CT, en la cuenta Elite 3% DLL 50K
+Challenge, la misma que se marcó LOST_ACCOUNT a las 12:47 CT tras la última pérdida.
+Resolver esto antes de seguir operando hoy.
