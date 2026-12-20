@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-21",
-  "asOf": "2026-12-20T23:00:58.227Z",
+  "asOf": "2026-12-20T23:15:44.514Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 4,
+  "todayViolations": 5,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 2,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 1101.97,
-    "pnlR": 22.04,
-    "maxLossStreak": 0
+    "pnl": 319.25,
+    "pnlR": 6.39,
+    "maxLossStreak": 2
   },
   "offZone": {
     "count": 1,
     "pnl": 873.56,
-    "ofTrades": 2
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 4,
-    "atLevel": 2,
+    "n": 5,
+    "atLevel": 3,
     "noMansLand": 2,
     "byPhase": {
-      "ACCUMULATION": 2,
-      "MANIPULATION": 2
+      "ACCUMULATION": 1,
+      "MANIPULATION": 4
     },
-    "smtAgainst": 0
+    "smtAgainst": 2
   },
   "dataHealth": {
     "scanned": 1,
@@ -47,15 +47,21 @@
   },
   "openFlags": [
     {
-      "rule": "stop",
-      "at": 1797799620629,
+      "rule": "R1",
+      "at": 1797807728580,
       "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1797807845465,
+      "sym": "SP500",
       "note": "posicion abierta sin stop"
     },
     {
       "rule": "stop",
-      "at": 1797801439652,
-      "sym": "ETH",
+      "at": 1797807851465,
+      "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
     {
@@ -114,50 +120,88 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 6,
+      "entry": 27801.99159667,
+      "exit": 27876.47144,
+      "pnl": -455.23,
+      "r": -9.1,
+      "openedAt": 1797807698025,
+      "closedAt": 1797807801927,
+      "flags": [],
+      "distZone": 4,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "CHOP",
+        "loc": "FVG 15m▲",
+        "smt": 0,
+        "read": "RANGE"
+      }
+    },
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 3,
+      "entry": 46091.11506667,
+      "exit": 46172.6,
+      "pnl": -327.49,
+      "r": -6.55,
+      "openedAt": 1797807728580,
+      "closedAt": 1797807803605,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": "ASL",
+        "smt": 1,
+        "read": "DOWN ONL"
+      }
     }
   ],
   "openPositions": [
     {
       "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
       "name": "Elite 3% DLL 25K Challenge",
-      "sym": "BTC",
-      "side": "short",
-      "size": 1.5,
-      "entry": 46663.85,
-      "openedAt": 1797799620629,
+      "sym": "SP500",
+      "side": "long",
+      "size": 12,
+      "entry": 7313.07608333,
+      "openedAt": 1797807845465,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ]
+    },
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 4,
+      "entry": 27865.4325,
+      "openedAt": 1797807851465,
       "hadStop": false,
       "flags": [
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 69,
-      "cortex": {
-        "phase": "ACCUMULATION",
-        "regime": "MIXED",
-        "loc": "",
-        "smt": 0,
-        "read": "DOWN FVG 1H▲"
-      }
-    },
-    {
-      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
-      "name": "Elite 3% DLL 25K Challenge",
-      "sym": "ETH",
-      "side": "short",
-      "size": 15,
-      "entry": 1544.425,
-      "openedAt": 1797801439652,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 1,
+      "distZone": 20,
       "cortex": {
         "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "PVAL",
-        "smt": 0,
-        "read": "RANGE"
+        "regime": "CHOP",
+        "loc": "",
+        "smt": -1,
+        "read": "UP "
       }
     }
   ],
