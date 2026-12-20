@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-21",
-  "asOf": "2026-12-20T23:30:54.031Z",
-  "state": "TILT",
+  "asOf": "2026-12-20T23:45:44.589Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 5,
+  "todayViolations": 9,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 4,
+    "used": 6,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 319.25,
-    "pnlR": 6.39,
-    "maxLossStreak": 2
+    "pnl": 219.56,
+    "pnlR": 4.39,
+    "maxLossStreak": 4
   },
   "offZone": {
-    "count": 1,
-    "pnl": 873.56,
-    "ofTrades": 4
+    "count": 2,
+    "pnl": 803.2,
+    "ofTrades": 6
   },
   "cortexCtx": {
-    "n": 5,
+    "n": 7,
     "atLevel": 3,
-    "noMansLand": 2,
+    "noMansLand": 4,
     "byPhase": {
       "ACCUMULATION": 1,
-      "MANIPULATION": 4
+      "MANIPULATION": 6
     },
-    "smtAgainst": 2
+    "smtAgainst": 3
   },
   "dataHealth": {
     "scanned": 1,
@@ -53,15 +53,21 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1797807845465,
       "sym": "SP500",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797807851465,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "stop",
-      "at": 1797807851465,
-      "sym": "NQ",
+      "at": 1797809364772,
+      "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
     {
@@ -69,6 +75,12 @@
       "at": 1797799620629,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (69 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797807851465,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (30 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -166,9 +178,7 @@
         "smt": 1,
         "read": "DOWN ONL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
       "name": "Elite 3% DLL 25K Challenge",
@@ -176,9 +186,13 @@
       "side": "long",
       "size": 18,
       "entry": 7311.93183333,
+      "exit": 7310.7083,
+      "pnl": -29.33,
+      "r": -0.59,
       "openedAt": 1797807845465,
-      "hadStop": false,
+      "closedAt": 1797809660668,
       "flags": [
+        "R1_REVENGE",
         "NO_STOP"
       ]
     },
@@ -189,9 +203,14 @@
       "side": "long",
       "size": 5,
       "entry": 27859.04,
+      "exit": 27846.5,
+      "pnl": -70.36,
+      "r": -1.41,
       "openedAt": 1797807851465,
-      "hadStop": false,
+      "closedAt": 1797809656778,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -203,6 +222,61 @@
         "smt": -1,
         "read": "UP "
       }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 2,
+      "entry": 46298.275,
+      "openedAt": 1797809364772,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 1,
+        "read": "DOWN ASL"
+      }
+    },
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 5,
+      "entry": 27844.923202,
+      "openedAt": 1797809656778,
+      "hadStop": true,
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 44,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": -1,
+        "read": "UP "
+      }
+    },
+    {
+      "acct": "jh74rj9r054gw6k3y0jwxnfebd8me7bh",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "SP500",
+      "side": "short",
+      "size": 18,
+      "entry": 7310.48837778,
+      "openedAt": 1797809660668,
+      "hadStop": true,
+      "flags": []
     }
   ],
   "captures": [],
