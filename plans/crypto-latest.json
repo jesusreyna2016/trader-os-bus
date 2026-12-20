@@ -1,94 +1,82 @@
 {
-  "schema": "crypto-plan-1",
-  "runType": "crypto-ny",
-  "builtAt": "2026-12-19T14:50:08Z",
-  "date": "2026-12-19",
-  "slot": "ny",
-  "validUntil": "2026-12-20T00:00:00Z",
-  "dataHealth": {
-    "snapshotAgeMin": 529,
-    "stale": [
-      "live/news.json y macro.crypto (armados a las 05:45 UTC, ~544 min / 9 h antes de esta corrida; fondeo, OI, liquidaciones y fear&greed describen el estado de ANTES de buena parte de la subida de hoy, no el actual)"
-    ],
-    "missing": [
-      "crypto-close de hoy (2026-12-19) nunca corrio: live/health.json marca el plan de cripto sin correr desde la ny de ayer (20:47 UTC, 2026-12-18), 1063+ min. Por la seccion 7, este plan se arma completo como un crypto-close (contexto y niveles), pero SIN calificar el dia anterior (seccion 4) ni tocar state/crypto-state.json",
-      "feed:ETH, feed:BTC, orb:ETH, orb:BTC, trendcl:ETH, trendcl:BTC, regime:ETH, regime:BTC (muertos: live/market.json quedo congelado a las 06:00:52 UTC, ~529 min antes de esta corrida; sin feed y sin orb frescas en los dos simbolos, va instruments: {})",
-      "live/edge.json caido (mismo feed muerto)",
-      "live/shock.json no existe en el bus, no aplica ventana de shock"
-    ],
-    "notes": [
-      "Seccion 7, caso 'falta el close de hoy': se arma este plan como el close (contexto, niveles descriptivos) pero sin calificacion ni tocar el state, tal como pide la rutina.",
-      "Precio, maximo, minimo y variacion 24h salen de bars/2026-12-19.json (Yahoo, hasta las 14:09 UTC, ~41 min antes de esta corrida) y de method/move24h.py sobre esas velas. No hay feed TDL vivo para niveles de perfil (VAH/POC/VAL), PDH/PDL, regime ni trendcl: con feed y orb muertos en los dos simbolos, el plan queda con instruments: {} (regla de la seccion 1).",
-      "cmeGap de ETH (macro.crypto.cmeGap, dato de las 05:45 UTC): cierre del viernes 2026-12-18 en $1,500, gapPct +4.75%. Aplica esta ventana (viernes noche a lunes): el precio actual (~$1,561) quedo muy por encima, asi que el nivel actua como iman hacia abajo si hay un pullback, nunca como gatillo (no hay zonas).",
-      "Sabado: refresco de la mañana, no aplica apertura de NY (es entre semana) ni reapertura del CME (es mañana domingo 17:00 CT).",
-      "Michigan (inflacion esperada 1a/5a, sentimiento del consumidor) a las 15:00 UTC de hoy no esta en la lista de eventos de alto impacto del metodo (CPI/NFP/FOMC/PCE): no abre riskWindow, queda solo como contexto de calendario.",
-      "Titular 'Coinbase Drops Identity Verification Provider After Customer Data Breach' (Decrypt, ~21 h): es una brecha de datos de un proveedor externo de verificacion de identidad (KYC), no un robo de fondos de un exchange ni de un protocolo de ETH; no activa la regla de newsRisk ALTA de la seccion 1b.",
-      "lint OK: sin zonas, no hay nada que el lint pueda objetar."
-    ]
-  },
-  "summary": {
-    "es": "Sin close de hoy y con el feed cripto muerto desde las 06:00 UTC, este update se arma como el close que falto pero sin calificar ni niveles de perfil: por velas (hasta las 14:09 UTC), ETH en $1,561.33 (+6.04% en 24h, de $1,472.40 a $1,561.33), maximo del dia $1,588.00; BTC en $47,214.82 (+4.73%, de $45,080.67 a $47,214.82), maximo $47,419.07. Liquidaciones de las ultimas horas (dato de las 05:45 UTC) mayormente de cortos en las dos monedas: apreton con interes abierto subiendo (ETH +5.16%, BTC +1.99% en 24h), no solo cierres. Fondeo neutral, miedo extremo 12/100 (antes de la subida). Sin niveles ni zonas, no hay GO; el gap del CME del viernes ($1,500, +4.75%) queda abajo como iman si hay pullback.",
-    "en": "With no close for today and the crypto feed dead since 06:00 UTC, this update is built as the missing close but with no grading and no profile levels: from the candles (through 14:09 UTC), ETH at $1,561.33 (+6.04% in 24h, from $1,472.40 to $1,561.33), day high $1,588.00; BTC at $47,214.82 (+4.73%, from $45,080.67 to $47,214.82), day high $47,419.07. Liquidations over the last few hours (05:45 UTC data) were mostly shorts on both coins: a squeeze with open interest rising (ETH +5.16%, BTC +1.99% in 24h), not just closing out. Funding neutral, extreme fear 12/100 (before the rally). With no levels or zones there is no GO; Friday's CME gap ($1,500, +4.75%) sits below as a magnet on any pullback."
-  },
-  "focus": {
-    "sym": "ETHUSDT",
-    "setup": {
-      "es": "Sin setup: no hay plan con niveles (feed muerto, sin close de hoy). ETH subio ~6% en 24h hasta $1,561.33 con maximo $1,588.00; parte del movimiento es apreton de cortos (90% de la liquidacion de las ultimas horas fue de cortos) con OI subiendo, no solo cierre de posiciones. No persigas la extension sin nivel ni stop: espera el proximo close con feed vivo.",
-      "en": "No setup: there is no plan with levels (feed dead, no close today). ETH rallied ~6% in 24h to $1,561.33, day high $1,588.00; part of the move is a short squeeze (90% of recent liquidations were shorts) with OI rising, not just position closing. Don't chase the extension without a level and a stop: wait for the next close with a live feed."
-    }
-  },
-  "riskWindow": null,
-  "cryptoContext": {
-    "risk": "MEDIO",
-    "deriv": {
-      "es": "Dato de las 05:45 UTC (~9h antes de esta corrida, previo a buena parte de la subida de hoy): fondeo neutral en las dos (ETH +0.0092%/8h, BTC +0.0039%/8h, ninguna cargada), interes abierto subiendo (ETH +5.16%, BTC +1.99% en 24h) y liquidaciones recientes muy cargadas al lado corto (ETH $13.50M cortos contra $1.43M largos, 90% corto; BTC $8.79M cortos contra $2.28M largos, 79% corto): apreton de cortos con posiciones nuevas entrando, no solo cierres. Cuentas largo/corto sin sobrecarga de retail (ETH 1.83, BTC 2.23).",
-      "en": "Data as of 05:45 UTC (~9h before this run, before most of today's rally): funding neutral on both (ETH +0.0092%/8h, BTC +0.0039%/8h, neither crowded), open interest rising (ETH +5.16%, BTC +1.99% in 24h) and recent liquidations heavily short-side (ETH $13.50M shorts vs $1.43M longs, 90% short; BTC $8.79M shorts vs $2.28M longs, 79% short): a short squeeze with new positions coming in, not just closing out. Long/short accounts show no retail overcrowding (ETH 1.83, BTC 2.23)."
-    },
-    "dvol": 71.87,
-    "fearGreed": 12,
-    "cmeGap": {
-      "price": 1500,
-      "gapPct": 4.75
-    },
-    "ethBtc24hPct": 4.35,
-    "drivers": [
-      {
-        "theme": "liquidation",
-        "headline": "Liquidaciones de las ultimas horas (macro.crypto.ethLiq/btcLiq, dato de las 05:45 UTC)",
-        "source": "macro.crypto",
-        "ageH": 9,
-        "note": {
-          "es": "90% de lo liquidado en ETH y 79% en BTC fue lado corto: la subida de hoy tiene componente de apreton, reforzado por OI subiendo (no es solo cierre de cortos).",
-          "en": "90% of what got liquidated in ETH and 79% in BTC was short side: today's rally has a squeeze component, reinforced by rising OI (not just shorts closing out)."
-        }
-      }
-    ],
-    "note": {
-      "es": "Contexto de las 05:45 UTC, anterior a buena parte de la subida de hoy: miedo extremo 12/100 (subio de 10 el dia anterior, sigue siendo contrario), DVOL de ETH 71.87 (-0.62 en 24h, caro pero sin ensanchar). ETH mas fuerte que BTC en 24h (ETH/BTC +4.35%). Ambas monedas tienen vencimiento de opciones hoy en ~2h (dato de las 05:45 UTC): maxPain de ETH en $1,460 y de BTC en $45,500, los dos muy por debajo del precio actual, asi que puede haber presion de pin hacia esos niveles cerca del vencimiento. Sin exchange hackeado ni protocolo de ETH comprometido en las ultimas 24h en los titulares del bus.",
-      "en": "Context as of 05:45 UTC, before most of today's rally: extreme fear 12/100 (up from 10 the day before, still contrarian), ETH DVOL 71.87 (-0.62 in 24h, pricey but not widening further). ETH stronger than BTC in 24h (ETH/BTC +4.35%). Both coins have an options expiry today in ~2h (05:45 UTC data): ETH max pain at $1,460 and BTC at $45,500, both well below the current price, so there could be pin pressure toward those levels near expiry. No exchange hack or compromised ETH protocol in the last 24h in the bus headlines."
-    }
-  },
-  "personal": {
-    "patternId": "se-me-escapa",
-    "note": {
-      "es": "ETH y BTC subieron fuerte (+6%/+4.7% en 24h) sin que haya plan con niveles hoy. Si sientes que 'se te escapa', es señal de STOP, no de perseguir sin nivel ni stop puesto.",
-      "en": "ETH and BTC rallied hard (+6%/+4.7% in 24h) with no leveled plan today. If it feels like it's 'getting away from you', that's a STOP signal, not a cue to chase without a level or a resting stop."
-    },
-    "capLine": {
-      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
-      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
-    }
-  },
-  "instruments": {},
-  "graded": {
-    "plan": "2026-12-17",
-    "line": {
-      "es": "2026-12-17 (close y ny): predicciones 2/8, zonas 0/2 decididas (ETH 0/1, BTC 0/1); el sesgo corto fallo en el close y acerto en la ny en las dos monedas.",
-      "en": "2026-12-17 (close and ny): predictions 2/8, zones 0/2 decided (ETH 0/1, BTC 0/1); the short bias missed in the close and hit in the ny on both coins."
-    }
-  },
-  "updated": {
-    "es": "No hubo close hoy: desde la ultima corrida real (ny de ayer, 2026-12-18 20:47 UTC, ya sin feed), ETH subio de ~$1,499 a $1,561.33 (+4.1%) y BTC de ~$45,664 a $47,214.82 (+3.4%), con maximos nuevos en el dia ($1,588.00 y $47,419.07). El feed TDL sigue muerto: sin niveles, sin zonas, sin GO. La subida trae apreton de cortos (90%/79% de la liquidacion reciente) con OI subiendo.",
-    "en": "No close ran today: since the last real run (yesterday's ny, 2026-12-18 20:47 UTC, already feedless), ETH rose from ~$1,499 to $1,561.33 (+4.1%) and BTC from ~$45,664 to $47,214.82 (+3.4%), with new day highs ($1,588.00 and $47,419.07). The TDL feed is still dead: no levels, no zones, no GO. The rally carries a short-squeeze component (90%/79% of recent liquidations) with OI rising."
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-20T00:18:00Z",
+ "date": "2026-12-20",
+ "slot": "close",
+ "validUntil": "2026-12-20T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 1098,
+  "stale": [
+   "live/news.json y macro.crypto (armados a las 05:45 UTC del 19, unas 18.5 h antes de esta corrida)"
+  ],
+  "missing": [
+   "feed:ETH y feed:BTC (muertas: live/feeds.json quedo congelado a las 06:00 UTC del 19, unos 1098 min antes de esta corrida; live/health.json marca datos crudos y mercado caidos desde entonces)",
+   "orb:ETH y orb:BTC, trendcl:ETH y trendcl:BTC, regime:ETH y regime:BTC (muertas, mismo corte de las 06:00 UTC del 19)",
+   "live/edge.json caido (mismo apagon, asOf 06:00:54 UTC del 19)",
+   "live/shock.json (no existe en el bus, no aplica ventana de shock)"
+  ],
+  "notes": [
+   "Regla de la seccion 1 de crypto.md: ETH y BTC llegan sin feed y sin rango de apertura frescos (los dos, mas de 18h), asi que el plan sale sin instrumentos (sin niveles, sin zonas, sin sesgo, sin GO). No se recalculan niveles a mano desde las velas.",
+   "Lo unico fresco son las velas de 5m de Yahoo (bars/, builtAt 00:09 UTC). Dia cripto del 19 (sabado) en velas reales: ETH abrio 1,514.27, maximo 1,588.00 (08:15 UTC), minimo 1,513.57 (00:00 UTC), cerro el dia en 1,563.24; BTC abrio 45,696.65, maximo 47,419.67 (15:30 UTC), minimo 45,667.02 (00:00 UTC), cerro en 47,158.99. Dia de subida fuerte en los dos, con una pequena vuelta en las primeras velas de hoy (ETH 1,559.35, BTC 46,914.53 a las 00:09 UTC). move24h.py sobre bars/: ETH +2.52% (1,521.01 a 1,559.35), BTC +2.58% (45,736.62 a 46,914.53). Son hechos para calificar o para contexto, no niveles del plan.",
+   "Contexto de macro.crypto (dato de las 05:45 UTC del 19, ~18.5h antes, anterior a la mayor parte de la subida del sabado): fondeo neutral en las dos (ETH +0.0092%/8h, BTC +0.0039%/8h), interes abierto subiendo (ETH +5.16%, BTC +1.99% en 24h), miedo extremo 12/100 (subiendo desde 10), DVOL de ETH 71.87 (-0.62 en 24h). Cuentas largo/corto sin sobrecarga (ETH 1.83, BTC 2.23). Va solo como lectura vieja, no decide nada hoy.",
+   "Gap del CME de ETH (macro.crypto.cmeGap, mismo dato viejo): cierre del viernes 2026-12-18 en $1,500, gapPct +4.75%. Esta corrida cae en la ventana (viernes noche a lunes): el precio actual (~$1,559) sigue muy por encima, asi que el nivel sigue actuando como iman hacia abajo si hay un pullback, nunca como gatillo (no hay zonas para aplicarlo).",
+   "Titulares cripto del bus (fetchedAt 19T05:58 UTC, nada mas nuevo): el mas relevante para la regla de hackeo es 'Coinbase Drops Identity Verification Provider After Customer Data Breach' (The Block/Decrypt), que es una brecha de un proveedor externo de verificacion de identidad (KYC), no un robo de fondos de un exchange ni de un protocolo de ETH: no activa newsRisk ALTA de la seccion 1b. Tambien 'Crypto Thefts Topped a Record $10 Billion in 2026, With North Korea Behind Most of It' es un resumen anual, no un hecho de las ultimas 24h. Sin hecho de hackeo, ETF o regulacion fechado en las ultimas 12h que sea accionable.",
+   "Calendario (news.events de hace 18.5h, con fechas ya pasadas en su mayoria por el apagon): sin evento USD de alto impacto visible para la ventana de esta corrida; el feed de eventos no se ha refrescado desde ayer de madrugada, puede faltar algo de hoy domingo.",
+   "Contexto de futuros (vencido, CME cerrado el fin de semana): NQ cerro el viernes en 28,126 (pdc 27,668). ETH correlaciona con el Nasdaq entre semana, hoy es domingo, no aplica.",
+   "live/crypto-heartbeat.json: la corrida de ayer (crypto-ny, 14:50 UTC) ya marcaba el mismo apagon de feed desde las 06:00 UTC; el crypto-close de ayer (2026-12-19) nunca corrio. Esta corrida de hoy si es el crypto-close normal de las 00:15 UTC (aunque con 3 min de retraso real).",
+   "Lint: sin zonas no hay nada que avisar."
+  ]
+ },
+ "summary": {
+  "es": "Sin feed cripto: el TDL Feed, el rango de apertura, el checklist de tendencia y el regimen de ETH y BTC siguen muertos desde las 06:00 UTC de ayer (mas de 18 h), asi que este close no publica zonas ni GO. Por las velas de 5m, ETH cotiza en 1,559.35 (+2.52% en 24 h) y BTC en 46,914.53 (+2.58%) a las 00:09 UTC; el sabado 19 fue otro dia de subida fuerte (ETH llego a 1,588.00, BTC a 47,419.67) con una pequena vuelta en el cierre y en las primeras velas de hoy. Contexto viejo (18.5 h): fondeo neutral, interes abierto subiendo (apreton, no solo cierres), miedo extremo 12/100. Sin plan con niveles, no hay operacion del plan hoy domingo.",
+  "en": "No crypto feed: ETH and BTC's TDL Feed, opening range, trend checklist and regime have been dead since 06:00 UTC yesterday (18+ hours), so this close publishes no zones and no GO. From the 5m candles, ETH trades at $1,559.35 (+2.52% in 24h) and BTC at $46,914.53 (+2.58%) at 00:09 UTC; Saturday the 19th was another strong rally day (ETH reached $1,588.00, BTC $47,419.67) with a small pullback into the close and in today's first candles. Stale context (18.5h old): neutral funding, open interest rising (a squeeze, not just closing out), extreme fear 12/100. With no plan levels, there is no plan trade today, Sunday."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin setup: no hay plan con niveles (feed muerto mas de 18 h). ETH subio ~2.5% en las ultimas 24h hasta $1,559.35 tras un sabado de subida fuerte (maximo $1,588.00); el contexto viejo (fondeo neutral, OI subiendo) apunta a apreton con posiciones nuevas, no solo cierres, pero es de hace 18.5 h y puede ya no aplicar. No persigas la extension sin nivel ni stop: espera el proximo close o ny con feed vivo.",
+   "en": "No setup: there is no plan with levels (feed dead for 18+ hours). ETH rallied ~2.5% in the last 24h to $1,559.35 after a strong Saturday rally (day high $1,588.00); the stale context (neutral funding, OI rising) points to a squeeze with new positions, not just closing out, but it is 18.5h old and may no longer apply. Don't chase the extension without a level and a stop: wait for the next close or ny with a live feed."
   }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "Dato de las 05:45 UTC del 19 (~18.5 h antes de esta corrida, anterior a la mayor parte de la subida del sabado): fondeo neutral en las dos (ETH +0.0092%/8h, BTC +0.0039%/8h), interes abierto subiendo (ETH +5.16%, BTC +1.99% en 24h): posiciones nuevas, no solo cierres. Cuentas largo/corto sin sobrecarga (ETH 1.83, BTC 2.23). Dato viejo, va solo como lectura.",
+   "en": "Data as of 05:45 UTC on the 19th (~18.5h before this run, before most of Saturday's rally): funding neutral on both (ETH +0.0092%/8h, BTC +0.0039%/8h), open interest rising (ETH +5.16%, BTC +1.99% in 24h): new positions, not just closing out. Long/short accounts show no retail overcrowding (ETH 1.83, BTC 2.23). Stale data, read-only."
+  },
+  "dvol": 71.87,
+  "fearGreed": 12,
+  "cmeGap": {
+   "price": 1500,
+   "gapPct": 4.75
+  },
+  "ethBtc24hPct": 4.35,
+  "drivers": [],
+  "note": {
+   "es": "Contexto de hace 18.5 h, anterior a la mayor parte de la subida del sabado: miedo extremo 12/100 (contrario), DVOL de ETH 71.87 (caro). Sin exchange hackeado ni protocolo de ETH comprometido en las ultimas 24h en los titulares del bus (el unico titular de hackeo es una brecha de un proveedor de KYC de Coinbase, no de fondos ni de ETH). Gap del CME de ETH del viernes ($1,500, +4.75%) sigue por debajo del precio actual como iman si hay pullback, nunca como gatillo.",
+   "en": "Context from 18.5h ago, before most of Saturday's rally: extreme fear 12/100 (contrarian), ETH DVOL 71.87 (pricey). No exchange hack or compromised ETH protocol in the last 24h in the bus headlines (the only hack headline is a KYC-provider breach at Coinbase, not a funds theft and not ETH itself). Friday's ETH CME gap ($1,500, +4.75%) still sits below the current price as a magnet on any pullback, never as a trigger."
+  }
+ },
+ "personal": {
+  "patternId": "se-me-escapa",
+  "note": {
+   "es": "ETH y BTC llevan dos dias subiendo fuerte sin que haya plan con niveles. Si sientes que 'se te escapa', es senal de STOP, no de perseguir sin nivel ni stop puesto.",
+   "en": "ETH and BTC have rallied hard for two days with no leveled plan. If it feels like it's 'getting away from you', that's a STOP signal, not a cue to chase without a level or a resting stop."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-19",
+  "line": {
+   "es": "2026-12-19 (solo ny, no corrio close ese dia): nada que calificar, el plan salio sin instrumentos por el mismo apagon de feed (muerto desde las 06:00 UTC).",
+   "en": "2026-12-19 (ny only, no close ran that day): nothing to grade, the plan had no instruments because of the same feed outage (dead since 06:00 UTC)."
+  }
+ },
+ "updated": null
 }
