@@ -6756,7 +6756,7 @@
    "why": "barrida del mínimo overnight en NY AM confirmada por señal de compra de TDL REV: giro tras tomar liquidez",
    "registeredAt": 1796852100,
    "registeredIso": "2026-12-09T21:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 0,
     "days": 0
@@ -6776,7 +6776,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-21",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-768365ffe5 (barrida bajo el rango overnight y giro al alza); 0 señales forward en 12 días"
+    }
+   ]
   },
   {
    "id": "D-d01fc909e2",
@@ -7176,7 +7183,7 @@
    "why": "espejo de D-81820f14e4: barrida del máximo overnight en NY AM confirmada por señal de venta de TDL REV: reversión de la toma de liquidez",
    "registeredAt": 1796938500,
    "registeredIso": "2026-12-10T21:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 2,
     "days": 1,
@@ -7205,7 +7212,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-21",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-b08f44d57b (barrida sobre el rango overnight y vuelta adentro); 0 señales forward en 11 días"
+    }
+   ]
   },
   {
    "id": "D-5d26909e1a",
@@ -8663,7 +8677,7 @@
    "why": "rebote intradía en cripto sobre la apertura del día pero todavía bajo el valor de ayer: el VA de ayer hace de techo y el rebote vuelve abajo (topInSample: n 93, 9 días, E[R] 0.31 in-sample; versión simple de la de exploración con mom=up)",
    "registeredAt": 1797519300,
    "registeredIso": "2026-12-17T14:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 93,
     "days": 9,
@@ -8692,7 +8706,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-21",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-4b143c14bd (rebote de cripto bajo el VA de ayer que falla, corto); 0 señales forward"
+    }
+   ]
   },
   {
    "id": "D-4e5c5470cc",
@@ -8961,6 +8982,104 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-543c7d64d1",
+   "rule": {
+    "scope": "GC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klAlign=CISD_DOWN",
+     "do=below"
+    ]
+   },
+   "source": "agente",
+   "why": "CISD bajista de TDL KL con el oro ya bajo la apertura del día: cambio de entrega confirmado por la aceptación abajo, continuación (topInSample: GC CISD_DOWN n 69, 16 días, E[R] 0.28 in-sample)",
+   "registeredAt": 1797889200,
+   "registeredIso": "2026-12-21T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 49,
+    "days": 14,
+    "win": 73.5,
+    "expR": 0.408,
+    "se": 0.127,
+    "lb": 0.28,
+    "pf": 2.47,
+    "ctrlExpR": -0.033,
+    "edgeVsCtrl": 0.441,
+    "tEdge": 3.49,
+    "p": 0.002
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-18f544ced0",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klEv=fail",
+     "chop=mid",
+     "bar=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "ruptura fallida de nivel TDL KL en régimen medio: la vela verde de rebote hacia el nivel perdido se vende, vuelta al rango (topInSample: n 156, 16 días, E[R] 0.23 in-sample)",
+   "registeredAt": 1797889200,
+   "registeredIso": "2026-12-21T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 156,
+    "days": 16,
+    "win": 64.1,
+    "expR": 0.229,
+    "se": 0.075,
+    "lb": 0.153,
+    "pf": 1.63,
+    "ctrlExpR": -0.083,
+    "edgeVsCtrl": 0.312,
+    "tEdge": 4.13,
+    "p": 0.0004
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-ee115765e6",
+   "rule": {
+    "scope": "CL",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "klReg=TREND_UP",
+     "bar=bear",
+     "va=inside"
+    ]
+   },
+   "source": "agente",
+   "why": "pullback a favor de la tendencia: en CL con régimen KL alcista, la vela roja dentro del valor de ayer es retroceso a zona aceptada y sigue la subida (topInSample: n 68, 14 días, E[R] 0.73 in-sample)",
+   "registeredAt": 1797889200,
+   "registeredIso": "2026-12-21T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 68,
+    "days": 14,
+    "win": 67.6,
+    "expR": 0.732,
+    "se": 0.163,
+    "lb": 0.569,
+    "pf": 3.06,
+    "ctrlExpR": -0.065,
+    "edgeVsCtrl": 0.796,
+    "tEdge": 4.93,
+    "p": 0.0001
+   },
+   "forward": null,
    "history": []
   }
  ],
