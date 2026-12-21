@@ -1,7 +1,7 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-21T10:04:31+00:00",
- "lastBar": "2026-12-21T09:50+00:00",
+ "asOf": "2026-12-21T11:03:16+00:00",
+ "lastBar": "2026-12-21T10:50+00:00",
  "data": {
   "BTC": 24,
   "ETH": 24,
@@ -117,6 +117,98 @@
    "stops": null
   },
   {
+   "id": "D-cc9d33daa1",
+   "regla": "CRYPTO long 1R si e200=above & rev=buy",
+   "source": "agente",
+   "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 68,
+    "days": 16,
+    "win": 55.9,
+    "expR": 0.114,
+    "se": 0.165,
+    "lb": -0.051,
+    "pf": 1.26,
+    "ctrlExpR": -0.003,
+    "edgeVsCtrl": 0.117,
+    "tEdge": 0.72,
+    "p": 0.2403
+   },
+   "forward": {
+    "n": 27,
+    "days": 4,
+    "win": 63.0,
+    "expR": 0.255,
+    "se": 0.189,
+    "lb": 0.066,
+    "pf": 1.69,
+    "ctrlExpR": -0.028,
+    "edgeVsCtrl": 0.284,
+    "tEdge": 1.47,
+    "p": 0.1183,
+    "maeWin": {
+     "p50": 0.28,
+     "p75": 0.71,
+     "p90": 0.91
+    },
+    "mfe": {
+     "p50": 1.1,
+     "p75": 1.5
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-d46adc9f51",
+   "regla": "IDX long 1R si ibBrk=up & klEv=retest",
+   "source": "agente",
+   "why": "ruptura del IB al alza y retest de nivel TDL KL: continuación tras el retest (familia IBB del Lab, IB|retest|edge|1R)",
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 41,
+    "days": 6,
+    "win": 36.6,
+    "expR": -0.32,
+    "se": 0.149,
+    "lb": -0.468,
+    "pf": 0.51,
+    "ctrlExpR": -0.019,
+    "edgeVsCtrl": -0.301,
+    "tEdge": -1.99,
+    "p": 0.9484
+   },
+   "forward": {
+    "n": 36,
+    "days": 7,
+    "win": 63.9,
+    "expR": 0.171,
+    "se": 0.16,
+    "lb": 0.011,
+    "pf": 1.44,
+    "ctrlExpR": -0.058,
+    "edgeVsCtrl": 0.229,
+    "tEdge": 1.46,
+    "p": 0.0968,
+    "maeWin": {
+     "p50": 0.22,
+     "p75": 0.42,
+     "p90": 0.74
+    },
+    "mfe": {
+     "p50": 1.14,
+     "p75": 1.33
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
    "id": "D-504006ff39",
    "regla": "IDX short 1R si klEv=retest",
    "source": "minero",
@@ -152,14 +244,14 @@
     "n": 162,
     "days": 15,
     "win": 53.7,
-    "expR": 0.037,
+    "expR": 0.035,
     "se": 0.078,
-    "lb": -0.04,
-    "pf": 1.08,
-    "ctrlExpR": -0.078,
-    "edgeVsCtrl": 0.115,
-    "tEdge": 1.49,
-    "p": 0.079,
+    "lb": -0.043,
+    "pf": 1.07,
+    "ctrlExpR": -0.076,
+    "edgeVsCtrl": 0.111,
+    "tEdge": 1.44,
+    "p": 0.0863,
     "maeWin": {
      "p50": 0.32,
      "p75": 0.56,
@@ -322,98 +414,6 @@
    }
   },
   {
-   "id": "D-cc9d33daa1",
-   "regla": "CRYPTO long 1R si e200=above & rev=buy",
-   "source": "agente",
-   "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
-   "registeredIso": "2026-12-16T21:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 68,
-    "days": 16,
-    "win": 55.9,
-    "expR": 0.114,
-    "se": 0.165,
-    "lb": -0.051,
-    "pf": 1.26,
-    "ctrlExpR": -0.003,
-    "edgeVsCtrl": 0.117,
-    "tEdge": 0.72,
-    "p": 0.2403
-   },
-   "forward": {
-    "n": 27,
-    "days": 4,
-    "win": 63.0,
-    "expR": 0.255,
-    "se": 0.189,
-    "lb": 0.066,
-    "pf": 1.69,
-    "ctrlExpR": -0.026,
-    "edgeVsCtrl": 0.282,
-    "tEdge": 1.46,
-    "p": 0.1199,
-    "maeWin": {
-     "p50": 0.28,
-     "p75": 0.71,
-     "p90": 0.91
-    },
-    "mfe": {
-     "p50": 1.1,
-     "p75": 1.5
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-d46adc9f51",
-   "regla": "IDX long 1R si ibBrk=up & klEv=retest",
-   "source": "agente",
-   "why": "ruptura del IB al alza y retest de nivel TDL KL: continuación tras el retest (familia IBB del Lab, IB|retest|edge|1R)",
-   "registeredIso": "2026-12-08T21:35+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 41,
-    "days": 6,
-    "win": 36.6,
-    "expR": -0.32,
-    "se": 0.149,
-    "lb": -0.468,
-    "pf": 0.51,
-    "ctrlExpR": -0.019,
-    "edgeVsCtrl": -0.301,
-    "tEdge": -1.99,
-    "p": 0.9484
-   },
-   "forward": {
-    "n": 36,
-    "days": 7,
-    "win": 63.9,
-    "expR": 0.16,
-    "se": 0.159,
-    "lb": 0.0,
-    "pf": 1.41,
-    "ctrlExpR": -0.057,
-    "edgeVsCtrl": 0.216,
-    "tEdge": 1.39,
-    "p": 0.107,
-    "maeWin": {
-     "p50": 0.22,
-     "p75": 0.42,
-     "p90": 0.74
-    },
-    "mfe": {
-     "p50": 1.09,
-     "p75": 1.33
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
    "id": "D-7b6e598bf3",
    "regla": "CRYPTO long 1R si bar=bear & va=above",
    "source": "agente",
@@ -441,10 +441,10 @@
     "se": 0.175,
     "lb": 0.017,
     "pf": 1.49,
-    "ctrlExpR": -0.002,
-    "edgeVsCtrl": 0.193,
-    "tEdge": 1.13,
-    "p": 0.1879,
+    "ctrlExpR": -0.003,
+    "edgeVsCtrl": 0.195,
+    "tEdge": 1.14,
+    "p": 0.1864,
     "maeWin": {
      "p50": 0.3,
      "p75": 0.56,
@@ -499,10 +499,10 @@
     "se": 0.165,
     "lb": 0.002,
     "pf": 1.42,
-    "ctrlExpR": -0.014,
+    "ctrlExpR": -0.015,
     "edgeVsCtrl": 0.182,
     "tEdge": 1.09,
-    "p": 0.1631,
+    "p": 0.1623,
     "maeWin": {
      "p50": 0.44,
      "p75": 0.63,
@@ -513,52 +513,6 @@
      "p75": 1.27
     },
     "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-f5286086f7",
-   "regla": "IDX long 1R si chop=trend & newx=hod",
-   "source": "agente",
-   "why": "espejo: máximo nuevo del día con régimen trend; continuación de la ruptura del HOD",
-   "registeredIso": "2026-12-10T21:35+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 45,
-    "days": 9,
-    "win": 42.2,
-    "expR": -0.22,
-    "se": 0.145,
-    "lb": -0.365,
-    "pf": 0.63,
-    "ctrlExpR": -0.07,
-    "edgeVsCtrl": -0.149,
-    "tEdge": -1.04,
-    "p": 0.8355
-   },
-   "forward": {
-    "n": 72,
-    "days": 7,
-    "win": 55.6,
-    "expR": 0.072,
-    "se": 0.117,
-    "lb": -0.046,
-    "pf": 1.16,
-    "ctrlExpR": -0.043,
-    "edgeVsCtrl": 0.114,
-    "tEdge": 0.97,
-    "p": 0.1855,
-    "maeWin": {
-     "p50": 0.29,
-     "p75": 0.55,
-     "p90": 0.74
-    },
-    "mfe": {
-     "p50": 1.09,
-     "p75": 1.33
-    },
-    "ambPct": 4.2,
     "need1m": false
    },
    "stops": null
@@ -596,24 +550,24 @@
     "need1m": false
    },
    "forward": {
-    "n": 272,
+    "n": 273,
     "days": 14,
-    "win": 39.7,
-    "expR": 0.035,
-    "se": 0.115,
-    "lb": -0.079,
-    "pf": 1.06,
-    "ctrlExpR": -0.073,
-    "edgeVsCtrl": 0.109,
-    "tEdge": 0.91,
-    "p": 0.1901,
+    "win": 39.6,
+    "expR": 0.031,
+    "se": 0.116,
+    "lb": -0.085,
+    "pf": 1.05,
+    "ctrlExpR": -0.072,
+    "edgeVsCtrl": 0.104,
+    "tEdge": 0.86,
+    "p": 0.2029,
     "maeWin": {
      "p50": 0.38,
      "p75": 0.61,
      "p90": 0.8
     },
     "mfe": {
-     "p50": 1.02,
+     "p50": 1.01,
      "p75": 2.1
     },
     "ambPct": 1.1,
@@ -815,47 +769,47 @@
    "stops": null
   },
   {
-   "id": "D-fbe2911e77",
-   "regla": "IDX long t12 si stretch=high & vwap=band+ & htf=bull",
+   "id": "D-f5286086f7",
+   "regla": "IDX long 1R si chop=trend & newx=hod",
    "source": "agente",
-   "why": "hipótesis stretch5-pullback-no-llega: con estiramiento alto el pullback de continuación no llega; se mide seguir la tendencia sin esperar retroceso",
-   "registeredIso": "2026-12-08T21:35+00:00",
+   "why": "espejo: máximo nuevo del día con régimen trend; continuación de la ruptura del HOD",
+   "registeredIso": "2026-12-10T21:35+00:00",
    "status": "candidato",
    "inSample": {
-    "n": 69,
-    "days": 5,
-    "win": 21.7,
-    "expR": -0.336,
-    "se": 0.177,
-    "lb": -0.512,
-    "pf": 0.57,
-    "ctrlExpR": -0.046,
-    "edgeVsCtrl": -0.29,
-    "tEdge": -1.64,
-    "p": 0.9123
+    "n": 45,
+    "days": 9,
+    "win": 42.2,
+    "expR": -0.22,
+    "se": 0.145,
+    "lb": -0.365,
+    "pf": 0.63,
+    "ctrlExpR": -0.07,
+    "edgeVsCtrl": -0.149,
+    "tEdge": -1.04,
+    "p": 0.8355
    },
    "forward": {
-    "n": 48,
-    "days": 6,
-    "win": 47.9,
-    "expR": 0.441,
-    "se": 0.528,
-    "lb": -0.087,
-    "pf": 1.82,
-    "ctrlExpR": -0.007,
-    "edgeVsCtrl": 0.448,
-    "tEdge": 0.85,
-    "p": 0.2175,
+    "n": 73,
+    "days": 7,
+    "win": 54.8,
+    "expR": 0.056,
+    "se": 0.117,
+    "lb": -0.061,
+    "pf": 1.12,
+    "ctrlExpR": -0.043,
+    "edgeVsCtrl": 0.098,
+    "tEdge": 0.84,
+    "p": 0.2173,
     "maeWin": {
-     "p50": 0.65,
-     "p75": 0.86,
-     "p90": 0.96
+     "p50": 0.29,
+     "p75": 0.55,
+     "p90": 0.74
     },
     "mfe": {
-     "p50": 1.27,
-     "p75": 2.67
+     "p50": 1.07,
+     "p75": 1.32
     },
-    "ambPct": 0.0,
+    "ambPct": 4.1,
     "need1m": false
    },
    "stops": null
@@ -900,6 +854,52 @@
     "mfe": {
      "p50": 1.1,
      "p75": 1.28
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-fbe2911e77",
+   "regla": "IDX long t12 si stretch=high & vwap=band+ & htf=bull",
+   "source": "agente",
+   "why": "hipótesis stretch5-pullback-no-llega: con estiramiento alto el pullback de continuación no llega; se mide seguir la tendencia sin esperar retroceso",
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 69,
+    "days": 5,
+    "win": 21.7,
+    "expR": -0.336,
+    "se": 0.177,
+    "lb": -0.512,
+    "pf": 0.57,
+    "ctrlExpR": -0.046,
+    "edgeVsCtrl": -0.29,
+    "tEdge": -1.64,
+    "p": 0.9123
+   },
+   "forward": {
+    "n": 49,
+    "days": 6,
+    "win": 46.9,
+    "expR": 0.41,
+    "se": 0.518,
+    "lb": -0.108,
+    "pf": 1.75,
+    "ctrlExpR": -0.01,
+    "edgeVsCtrl": 0.42,
+    "tEdge": 0.81,
+    "p": 0.2268,
+    "maeWin": {
+     "p50": 0.65,
+     "p75": 0.86,
+     "p90": 0.96
+    },
+    "mfe": {
+     "p50": 1.24,
+     "p75": 2.62
     },
     "ambPct": 0.0,
     "need1m": false
@@ -980,10 +980,10 @@
     "se": 0.35,
     "lb": -0.122,
     "pf": 1.59,
-    "ctrlExpR": -0.027,
-    "edgeVsCtrl": 0.255,
-    "tEdge": 0.76,
-    "p": 0.2513,
+    "ctrlExpR": -0.026,
+    "edgeVsCtrl": 0.254,
+    "tEdge": 0.75,
+    "p": 0.2527,
     "maeWin": {
      "p50": 0.49,
      "p75": 0.78,
@@ -995,65 +995,6 @@
     },
     "ambPct": 0.0,
     "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-a5c1a581ba",
-   "regla": "CRYPTO long 1R si ldn=inside & smt=bull & zona=short",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-08T01:55+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 41,
-    "days": 10,
-    "win": 73.2,
-    "expR": 0.444,
-    "se": 0.139,
-    "lb": 0.305,
-    "pf": 2.65,
-    "ctrlExpR": -0.114,
-    "edgeVsCtrl": 0.558,
-    "tEdge": 4.1,
-    "p": 0.0013,
-    "tier": "normal",
-    "maeWin": {
-     "p50": 0.38,
-     "p75": 0.68,
-     "p90": 0.84
-    },
-    "mfe": {
-     "p50": 1.17,
-     "p75": 1.38
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 40,
-    "days": 11,
-    "win": 55.0,
-    "expR": 0.096,
-    "se": 0.159,
-    "lb": -0.063,
-    "pf": 1.21,
-    "ctrlExpR": -0.024,
-    "edgeVsCtrl": 0.12,
-    "tEdge": 0.75,
-    "p": 0.2339,
-    "maeWin": {
-     "p50": 0.45,
-     "p75": 0.65,
-     "p90": 0.72
-    },
-    "mfe": {
-     "p50": 1.06,
-     "p75": 1.47
-    },
-    "ambPct": 0.0,
-    "need1m": false,
-    "q": 0.4005
    },
    "stops": null
   },
@@ -1100,6 +1041,65 @@
     },
     "ambPct": 0.0,
     "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-a5c1a581ba",
+   "regla": "CRYPTO long 1R si ldn=inside & smt=bull & zona=short",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-08T01:55+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 41,
+    "days": 10,
+    "win": 73.2,
+    "expR": 0.444,
+    "se": 0.139,
+    "lb": 0.305,
+    "pf": 2.65,
+    "ctrlExpR": -0.114,
+    "edgeVsCtrl": 0.558,
+    "tEdge": 4.1,
+    "p": 0.0013,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.38,
+     "p75": 0.68,
+     "p90": 0.84
+    },
+    "mfe": {
+     "p50": 1.17,
+     "p75": 1.38
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 41,
+    "days": 12,
+    "win": 53.7,
+    "expR": 0.069,
+    "se": 0.158,
+    "lb": -0.088,
+    "pf": 1.15,
+    "ctrlExpR": -0.026,
+    "edgeVsCtrl": 0.096,
+    "tEdge": 0.61,
+    "p": 0.2778,
+    "maeWin": {
+     "p50": 0.45,
+     "p75": 0.65,
+     "p90": 0.72
+    },
+    "mfe": {
+     "p50": 1.04,
+     "p75": 1.42
+    },
+    "ambPct": 0.0,
+    "need1m": false,
+    "q": 0.4005
    },
    "stops": null
   },
@@ -1177,10 +1177,10 @@
     "se": 0.35,
     "lb": -0.209,
     "pf": 1.33,
-    "ctrlExpR": -0.066,
-    "edgeVsCtrl": 0.206,
+    "ctrlExpR": -0.064,
+    "edgeVsCtrl": 0.205,
     "tEdge": 0.59,
-    "p": 0.2936,
+    "p": 0.2948,
     "maeWin": {
      "p50": 0.33,
      "p75": 0.7,
@@ -1235,10 +1235,10 @@
     "se": 0.118,
     "lb": -0.051,
     "pf": 1.15,
-    "ctrlExpR": -0.0,
-    "edgeVsCtrl": 0.067,
-    "tEdge": 0.55,
-    "p": 0.2959,
+    "ctrlExpR": -0.002,
+    "edgeVsCtrl": 0.069,
+    "tEdge": 0.56,
+    "p": 0.2906,
     "maeWin": {
      "p50": 0.36,
      "p75": 0.52,
@@ -1347,43 +1347,6 @@
    "stops": null
   },
   {
-   "id": "D-aed7bd897e",
-   "regla": "IDX long 1R si ibBrk=dn & fvg=ifvgNewUp",
-   "source": "agente",
-   "why": "ruptura del IB a la baja que se invierte con un iFVG alcista nuevo: ruptura fallida (el Lab ve que el iFVG tras romper rango paga más que la ruptura)",
-   "registeredIso": "2026-12-02T21:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 0,
-    "days": 0
-   },
-   "forward": {
-    "n": 24,
-    "days": 7,
-    "win": 54.2,
-    "expR": 0.026,
-    "se": 0.21,
-    "lb": -0.184,
-    "pf": 1.05,
-    "ctrlExpR": -0.056,
-    "edgeVsCtrl": 0.081,
-    "tEdge": 0.39,
-    "p": 0.356,
-    "maeWin": {
-     "p50": 0.32,
-     "p75": 0.4,
-     "p90": 0.71
-    },
-    "mfe": {
-     "p50": 1.29,
-     "p75": 1.51
-    },
-    "ambPct": 8.3,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
    "id": "D-22ecd14238",
    "regla": "IDX short 2R si klEv=accDn & vwap=below",
    "source": "agente",
@@ -1430,47 +1393,38 @@
    "stops": null
   },
   {
-   "id": "D-76ea529a51",
-   "regla": "NQ long 2R si klEv=accUp & htf=bull & sess=asia",
+   "id": "D-aed7bd897e",
+   "regla": "IDX long 1R si ibBrk=dn & fvg=ifvgNewUp",
    "source": "agente",
-   "why": "hipótesis H-2026-11-09-nq-es-giro-confirma-o-fakea: giro confirmado con aceptación sostenida continúa en la sesión siguiente en vez de fakear",
-   "registeredIso": "2026-12-08T21:35+00:00",
+   "why": "ruptura del IB a la baja que se invierte con un iFVG alcista nuevo: ruptura fallida (el Lab ve que el iFVG tras romper rango paga más que la ruptura)",
+   "registeredIso": "2026-12-02T21:40+00:00",
    "status": "candidato",
    "inSample": {
-    "n": 8,
-    "days": 3,
-    "win": 50.0,
-    "expR": 0.238,
-    "se": 0.492,
-    "lb": -0.254,
-    "pf": 1.47,
-    "ctrlExpR": -0.092,
-    "edgeVsCtrl": 0.33,
-    "tEdge": 0.67,
-    "p": 0.2858
+    "n": 0,
+    "days": 0
    },
    "forward": {
-    "n": 2,
-    "days": 2,
-    "win": 50.0,
-    "expR": 0.487,
-    "se": 1.499,
-    "lb": -1.012,
-    "pf": 1.96,
-    "ctrlExpR": -0.033,
-    "edgeVsCtrl": 0.52,
-    "tEdge": 0.35,
-    "p": 0.3938,
+    "n": 24,
+    "days": 7,
+    "win": 54.2,
+    "expR": 0.026,
+    "se": 0.21,
+    "lb": -0.184,
+    "pf": 1.05,
+    "ctrlExpR": -0.055,
+    "edgeVsCtrl": 0.081,
+    "tEdge": 0.38,
+    "p": 0.3568,
     "maeWin": {
-     "p50": 0.73,
-     "p75": 0.73,
-     "p90": 0.73
+     "p50": 0.32,
+     "p75": 0.4,
+     "p90": 0.71
     },
     "mfe": {
-     "p50": 2.14,
-     "p75": 2.14
+     "p50": 1.29,
+     "p75": 1.51
     },
-    "ambPct": 0.0,
+    "ambPct": 8.3,
     "need1m": false
    },
    "stops": null
@@ -1515,10 +1469,10 @@
     "se": 0.187,
     "lb": -0.092,
     "pf": 1.17,
-    "ctrlExpR": 0.029,
-    "edgeVsCtrl": 0.067,
-    "tEdge": 0.34,
-    "p": 0.3679,
+    "ctrlExpR": 0.026,
+    "edgeVsCtrl": 0.069,
+    "tEdge": 0.36,
+    "p": 0.3625,
     "maeWin": {
      "p50": 0.44,
      "p75": 0.63,
@@ -1531,6 +1485,52 @@
     "ambPct": 0.0,
     "need1m": false,
     "q": 0.4005
+   },
+   "stops": null
+  },
+  {
+   "id": "D-76ea529a51",
+   "regla": "NQ long 2R si klEv=accUp & htf=bull & sess=asia",
+   "source": "agente",
+   "why": "hipótesis H-2026-11-09-nq-es-giro-confirma-o-fakea: giro confirmado con aceptación sostenida continúa en la sesión siguiente en vez de fakear",
+   "registeredIso": "2026-12-08T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 8,
+    "days": 3,
+    "win": 50.0,
+    "expR": 0.238,
+    "se": 0.492,
+    "lb": -0.254,
+    "pf": 1.47,
+    "ctrlExpR": -0.092,
+    "edgeVsCtrl": 0.33,
+    "tEdge": 0.67,
+    "p": 0.2858
+   },
+   "forward": {
+    "n": 2,
+    "days": 2,
+    "win": 50.0,
+    "expR": 0.487,
+    "se": 1.499,
+    "lb": -1.012,
+    "pf": 1.96,
+    "ctrlExpR": -0.033,
+    "edgeVsCtrl": 0.52,
+    "tEdge": 0.35,
+    "p": 0.3938,
+    "maeWin": {
+     "p50": 0.73,
+     "p75": 0.73,
+     "p90": 0.73
+    },
+    "mfe": {
+     "p50": 2.14,
+     "p75": 2.14
+    },
+    "ambPct": 0.0,
+    "need1m": false
    },
    "stops": null
   },
@@ -1609,10 +1609,10 @@
     "se": 0.362,
     "lb": -0.302,
     "pf": 1.11,
-    "ctrlExpR": -0.022,
-    "edgeVsCtrl": 0.083,
+    "ctrlExpR": -0.025,
+    "edgeVsCtrl": 0.086,
     "tEdge": 0.25,
-    "p": 0.406,
+    "p": 0.4031,
     "maeWin": {
      "p50": 0.73,
      "p75": 0.86,
@@ -1621,64 +1621,6 @@
     "mfe": {
      "p50": 1.04,
      "p75": 2.14
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-8c87837f76",
-   "regla": "ETH short 1R si e200=below & zona=long",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-15T23:05+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 77,
-    "days": 15,
-    "win": 66.2,
-    "expR": 0.339,
-    "se": 0.106,
-    "lb": 0.233,
-    "pf": 2.06,
-    "ctrlExpR": 0.014,
-    "edgeVsCtrl": 0.325,
-    "tEdge": 3.05,
-    "p": 0.0043,
-    "tier": "normal",
-    "maeWin": {
-     "p50": 0.33,
-     "p75": 0.74,
-     "p90": 0.88
-    },
-    "mfe": {
-     "p50": 1.17,
-     "p75": 1.66
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 30,
-    "days": 6,
-    "win": 50.0,
-    "expR": -0.005,
-    "se": 0.186,
-    "lb": -0.191,
-    "pf": 0.99,
-    "ctrlExpR": -0.03,
-    "edgeVsCtrl": 0.025,
-    "tEdge": 0.13,
-    "p": 0.4493,
-    "maeWin": {
-     "p50": 0.17,
-     "p75": 0.4,
-     "p90": 0.64
-    },
-    "mfe": {
-     "p50": 1.12,
-     "p75": 1.58
     },
     "ambPct": 0.0,
     "need1m": false
@@ -1759,10 +1701,10 @@
     "se": 0.337,
     "lb": -0.404,
     "pf": 0.88,
-    "ctrlExpR": -0.086,
-    "edgeVsCtrl": 0.02,
+    "ctrlExpR": -0.085,
+    "edgeVsCtrl": 0.018,
     "tEdge": 0.06,
-    "p": 0.4779,
+    "p": 0.4792,
     "maeWin": {
      "p50": 0.17,
      "p75": 0.6,
@@ -1824,6 +1766,122 @@
    "stops": null
   },
   {
+   "id": "D-e43ed75b1d",
+   "regla": "CRYPTO short 1R si bar=bull & klEv=accDn",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-09T19:50+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 53,
+    "days": 11,
+    "win": 75.5,
+    "expR": 0.505,
+    "se": 0.158,
+    "lb": 0.346,
+    "pf": 3.05,
+    "ctrlExpR": 0.031,
+    "edgeVsCtrl": 0.474,
+    "tEdge": 2.92,
+    "p": 0.0077,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.3,
+     "p75": 0.51,
+     "p90": 0.8
+    },
+    "mfe": {
+     "p50": 1.15,
+     "p75": 1.36
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 54,
+    "days": 8,
+    "win": 50.0,
+    "expR": 0.012,
+    "se": 0.141,
+    "lb": -0.129,
+    "pf": 1.02,
+    "ctrlExpR": 0.006,
+    "edgeVsCtrl": 0.006,
+    "tEdge": 0.04,
+    "p": 0.4848,
+    "maeWin": {
+     "p50": 0.36,
+     "p75": 0.7,
+     "p90": 0.89
+    },
+    "mfe": {
+     "p50": 1.01,
+     "p75": 1.49
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-8c87837f76",
+   "regla": "ETH short 1R si e200=below & zona=long",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-15T23:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 77,
+    "days": 15,
+    "win": 66.2,
+    "expR": 0.339,
+    "se": 0.106,
+    "lb": 0.233,
+    "pf": 2.06,
+    "ctrlExpR": 0.014,
+    "edgeVsCtrl": 0.325,
+    "tEdge": 3.05,
+    "p": 0.0043,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.33,
+     "p75": 0.74,
+     "p90": 0.88
+    },
+    "mfe": {
+     "p50": 1.17,
+     "p75": 1.66
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 31,
+    "days": 6,
+    "win": 48.4,
+    "expR": -0.019,
+    "se": 0.18,
+    "lb": -0.199,
+    "pf": 0.96,
+    "ctrlExpR": -0.027,
+    "edgeVsCtrl": 0.007,
+    "tEdge": 0.04,
+    "p": 0.4844,
+    "maeWin": {
+     "p50": 0.17,
+     "p75": 0.4,
+     "p90": 0.64
+    },
+    "mfe": {
+     "p50": 0.9,
+     "p75": 1.58
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
    "id": "D-a806a60d35",
    "regla": "NQ long 1R si sess=nyam & ldn=below & cxNews=ninguna",
    "source": "agente",
@@ -1875,64 +1933,6 @@
      "p75": null
     },
     "ambPct": null,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-e43ed75b1d",
-   "regla": "CRYPTO short 1R si bar=bull & klEv=accDn",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-09T19:50+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 53,
-    "days": 11,
-    "win": 75.5,
-    "expR": 0.505,
-    "se": 0.158,
-    "lb": 0.346,
-    "pf": 3.05,
-    "ctrlExpR": 0.031,
-    "edgeVsCtrl": 0.474,
-    "tEdge": 2.92,
-    "p": 0.0077,
-    "tier": "normal",
-    "maeWin": {
-     "p50": 0.3,
-     "p75": 0.51,
-     "p90": 0.8
-    },
-    "mfe": {
-     "p50": 1.15,
-     "p75": 1.36
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 54,
-    "days": 8,
-    "win": 50.0,
-    "expR": 0.005,
-    "se": 0.138,
-    "lb": -0.133,
-    "pf": 1.01,
-    "ctrlExpR": 0.004,
-    "edgeVsCtrl": 0.0,
-    "tEdge": 0.0,
-    "p": 0.4988,
-    "maeWin": {
-     "p50": 0.36,
-     "p75": 0.7,
-     "p90": 0.89
-    },
-    "mfe": {
-     "p50": 1.01,
-     "p75": 1.49
-    },
-    "ambPct": 0.0,
     "need1m": false
    },
    "stops": null
@@ -2832,8 +2832,8 @@
      "lb": 0.031,
      "pf": 1.36,
      "sumR": 59.74,
-     "ctrlExpR": 0.068,
-     "edgeVsCtrl": 0.133,
+     "ctrlExpR": 0.105,
+     "edgeVsCtrl": 0.096,
      "mfe": {
       "p50": 0.95,
       "p75": 2.52
@@ -2843,8 +2843,8 @@
       "p75": 1.0
      },
      "nMore95": 519,
-     "p": 0.217,
-     "q": 0.2893
+     "p": 0.2861,
+     "q": 0.3616
     }
    },
    {
@@ -2884,7 +2884,7 @@
      "expROpt": 0.232,
      "nMore95": 58,
      "p": 0.1393,
-     "q": 0.2893
+     "q": 0.3616
     }
    },
    {
@@ -3081,7 +3081,7 @@
      },
      "nMore95": 1647,
      "p": 0.1923,
-     "q": 0.2893
+     "q": 0.3616
     }
    },
    {
@@ -3099,27 +3099,27 @@
      "edgeVsCtrl": 0.011
     },
     "forward": {
-     "n": 421,
+     "n": 422,
      "days": 13,
-     "winPct": 31.4,
-     "expR": 0.085,
-     "se": 0.08,
-     "lb": 0.005,
-     "pf": 1.19,
-     "sumR": 35.78,
-     "ctrlExpR": 0.004,
-     "edgeVsCtrl": 0.081,
+     "winPct": 31.3,
+     "expR": 0.074,
+     "se": 0.079,
+     "lb": -0.005,
+     "pf": 1.16,
+     "sumR": 31.24,
+     "ctrlExpR": 0.018,
+     "edgeVsCtrl": 0.056,
      "mfe": {
-      "p50": 0.86,
+      "p50": 0.87,
       "p75": 1.74
      },
      "mae": {
       "p50": 0.78,
       "p75": 1.0
      },
-     "nMore95": 1011,
-     "p": 0.1556,
-     "q": 0.2893
+     "nMore95": 1446,
+     "p": 0.2392,
+     "q": 0.3616
     }
    },
    {
@@ -3137,16 +3137,16 @@
      "edgeVsCtrl": 0.18
     },
     "forward": {
-     "n": 217,
+     "n": 218,
      "days": 13,
-     "winPct": 33.6,
-     "expR": 0.073,
+     "winPct": 33.5,
+     "expR": 0.067,
      "se": 0.113,
-     "lb": -0.04,
-     "pf": 1.16,
-     "sumR": 15.78,
-     "ctrlExpR": -0.068,
-     "edgeVsCtrl": 0.141,
+     "lb": -0.046,
+     "pf": 1.14,
+     "sumR": 14.68,
+     "ctrlExpR": -0.073,
+     "edgeVsCtrl": 0.14,
      "mfe": {
       "p50": 1.07,
       "p75": 1.55
@@ -3156,10 +3156,10 @@
       "p75": 1.0
      },
      "ambPct": 0.5,
-     "expROpt": 0.084,
-     "nMore95": 1800,
-     "p": 0.1061,
-     "q": 0.2893
+     "expROpt": 0.078,
+     "nMore95": 2146,
+     "p": 0.1077,
+     "q": 0.3616
     }
    },
    {
@@ -3412,25 +3412,25 @@
     "forward": {
      "n": 82,
      "days": 9,
-     "winPct": 31.7,
-     "expR": -0.004,
-     "se": 0.186,
-     "lb": -0.19,
-     "pf": 0.99,
-     "sumR": -0.29,
-     "ctrlExpR": 0.076,
-     "edgeVsCtrl": -0.08,
+     "winPct": 30.5,
+     "expR": -0.044,
+     "se": 0.159,
+     "lb": -0.203,
+     "pf": 0.93,
+     "sumR": -3.62,
+     "ctrlExpR": 0.08,
+     "edgeVsCtrl": -0.124,
      "mfe": {
       "p50": 0.8,
-      "p75": 2.11
+      "p75": 2.27
      },
      "mae": {
       "p50": 1.0,
       "p75": 1.0
      },
      "ambPct": 2.4,
-     "expROpt": 0.094,
-     "p": 0.6664
+     "expROpt": 0.053,
+     "p": 0.7823
     }
    },
    {
@@ -3459,8 +3459,8 @@
      "lb": -0.367,
      "pf": 0.91,
      "sumR": -1.47,
-     "ctrlExpR": -0.326,
-     "edgeVsCtrl": 0.269,
+     "ctrlExpR": -0.249,
+     "edgeVsCtrl": 0.192,
      "mfe": {
       "p50": 0.93,
       "p75": 2.09
@@ -3469,7 +3469,7 @@
       "p50": 1.0,
       "p75": 1.0
      },
-     "p": 0.1928
+     "p": 0.2678
     }
    },
    {
@@ -3613,8 +3613,8 @@
      "lb": -0.455,
      "pf": 0.74,
      "sumR": -3.11,
-     "ctrlExpR": -0.197,
-     "edgeVsCtrl": 0.056,
+     "ctrlExpR": -0.201,
+     "edgeVsCtrl": 0.06,
      "mfe": {
       "p50": 1.22,
       "p75": 1.56
@@ -3623,7 +3623,7 @@
       "p50": 1.0,
       "p75": 1.0
      },
-     "p": 0.4292
+     "p": 0.4242
     }
    },
    {
