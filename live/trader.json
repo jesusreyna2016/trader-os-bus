@@ -2,7 +2,7 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-21",
-  "asOf": "2026-12-21T15:31:11.541Z",
+  "asOf": "2026-12-21T15:45:45.457Z",
   "state": "TILT",
   "disciplineStreak": 0,
   "todayViolations": 41,
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 21,
+    "used": 22,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 1903.03,
-    "pnlR": 38.06,
+    "pnl": 1263.16,
+    "pnlR": 25.26,
     "maxLossStreak": 6
   },
   "offZone": {
-    "count": 7,
-    "pnl": 1759.14,
-    "ofTrades": 21
+    "count": 8,
+    "pnl": 2043.21,
+    "ofTrades": 22
   },
   "cortexCtx": {
     "n": 22,
@@ -114,18 +114,6 @@
     },
     {
       "rule": "stop",
-      "at": 1797865748154,
-      "sym": "SP500",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "stop",
-      "at": 1797865460761,
-      "sym": "SP500",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "stop",
       "at": 1797865892463,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
@@ -156,6 +144,12 @@
     },
     {
       "rule": "zona",
+      "at": 1797840746431,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (62 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
       "at": 1797863781186,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (90 pts al nivel mas cercano)"
@@ -164,7 +158,7 @@
       "rule": "zona",
       "at": 1797863823331,
       "sym": "BTC",
-      "note": "entrada en tierra de nadie (89 pts al nivel mas cercano)"
+      "note": "entrada en tierra de nadie (90 pts al nivel mas cercano)"
     },
     {
       "rule": "zona",
@@ -545,9 +539,10 @@
       "openedAt": 1797840746431,
       "closedAt": 1797840825027,
       "flags": [
-        "OVER_MAX_TRADES"
+        "OVER_MAX_TRADES",
+        "NO_ZONE"
       ],
-      "distZone": 4,
+      "distZone": 62,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -649,7 +644,7 @@
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 89,
+      "distZone": 90,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
@@ -684,6 +679,23 @@
         "smt": 0,
         "read": "DOWN PPOC"
       }
+    },
+    {
+      "acct": "jh7ct2xyc0kmsdqtw9m2wac7hs8mgjp6",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "SP500",
+      "side": "short",
+      "size": 30,
+      "entry": 7328.03333333,
+      "exit": 7348.94969,
+      "pnl": -639.87,
+      "r": -12.8,
+      "openedAt": 1797865460761,
+      "closedAt": 1797867894795,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "NO_STOP"
+      ]
     }
   ],
   "openPositions": [
@@ -707,6 +719,17 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh7fcsj24ckwvn716mz85rkxgn8mhfk4",
+      "name": "Funded 25K",
+      "sym": "SP500",
+      "side": "short",
+      "size": 1,
+      "entry": 7338,
+      "openedAt": 1797867017840,
+      "hadStop": true,
+      "flags": []
     },
     {
       "acct": "jh7f9e4btz7m1ny3xs489aaq618mg73v",
@@ -737,37 +760,33 @@
       "size": 30,
       "entry": 7327.84666667,
       "openedAt": 1797865748154,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ]
+      "hadStop": true,
+      "flags": []
     },
     {
       "acct": "jh7ct2xyc0kmsdqtw9m2wac7hs8mgjp6",
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "SP500",
       "side": "short",
-      "size": 25,
-      "entry": 7326.502,
+      "size": 30,
+      "entry": 7328.03333333,
       "openedAt": 1797865460761,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ]
+      "hadStop": true,
+      "flags": []
     },
     {
       "acct": "jh7ct2xyc0kmsdqtw9m2wac7hs8mgjp6",
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "BTC",
       "side": "long",
-      "size": 0.1,
-      "entry": 45168,
+      "size": 0.3,
+      "entry": 45084.59666667,
       "openedAt": 1797865892463,
       "hadStop": false,
       "flags": [
         "NO_STOP"
       ],
-      "distZone": 40,
+      "distZone": 16,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
