@@ -7420,7 +7420,7 @@
    "why": "barrida bajo el PDL que toma un nivel TDL KL en NY AM: reversión al rango de ayer (familia SWR pdl del Lab, extreme 1R lb>0)",
    "registeredAt": 1797025200,
    "registeredIso": "2026-12-11T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 4,
     "days": 3,
@@ -7449,7 +7449,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-22",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-768365ffe5 (barrida bajo un nivel con sweep de TDL KL, largo en IDX); 0 señales en 11 días"
+    }
+   ]
   },
   {
    "id": "D-aaf19c2559",
@@ -7467,7 +7474,7 @@
    "why": "espejo: barrida sobre el PDH que toma un nivel TDL KL en NY AM: reversión al rango de ayer (familia SWR)",
    "registeredAt": 1797025200,
    "registeredIso": "2026-12-11T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 6,
     "days": 4,
@@ -7505,7 +7512,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-22",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-b08f44d57b (barrida sobre un nivel con sweep de TDL KL, corto en IDX)"
+    }
+   ]
   },
   {
    "id": "D-7d17484c1e",
@@ -7522,7 +7536,7 @@
    "why": "rechazo de nivel TDL KL por encima del rango overnight: vuelta adentro (familias VAE ON reject y MAP rechazo con mecha del Lab)",
    "registeredAt": 1797025200,
    "registeredIso": "2026-12-11T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 6,
     "days": 3,
@@ -7560,7 +7574,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-22",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-4435cc026b (rechazo de TDL KL por encima del rango previo, corto en IDX)"
+    }
+   ]
   },
   {
    "id": "D-6a3a22e793",
@@ -9328,6 +9349,104 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-6aa78c0ecc",
+   "rule": {
+    "scope": "BTC",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "e200=above",
+     "pd=inside",
+     "po3=manipulation"
+    ]
+   },
+   "source": "agente",
+   "why": "PO3 4H en manipulación con BTC sobre la EMA200 y dentro del rango de ayer: la barrida contra la tendencia de fondo es la trampa antes de la expansión al alza",
+   "registeredAt": 1797975600,
+   "registeredIso": "2026-12-22T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 52,
+    "days": 17,
+    "win": 61.5,
+    "expR": 0.73,
+    "se": 0.194,
+    "lb": 0.536,
+    "pf": 2.98,
+    "ctrlExpR": 0.01,
+    "edgeVsCtrl": 0.719,
+    "tEdge": 3.75,
+    "p": 0.0009
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-6e90b6a1b6",
+   "rule": {
+    "scope": "GC",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bull",
+     "do=above",
+     "pd=inside"
+    ]
+   },
+   "source": "agente",
+   "why": "oro aceptando sobre la apertura del día dentro del rango de ayer: la vela verde confirma el lado comprador intradía y busca el PDH",
+   "registeredAt": 1797975600,
+   "registeredIso": "2026-12-22T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 224,
+    "days": 15,
+    "win": 62.1,
+    "expR": 0.19,
+    "se": 0.064,
+    "lb": 0.126,
+    "pf": 1.48,
+    "ctrlExpR": -0.054,
+    "edgeVsCtrl": 0.244,
+    "tEdge": 3.78,
+    "p": 0.001
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-b737cf9202",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "on=above",
+     "klEv=accUp"
+    ]
+   },
+   "source": "agente",
+   "why": "inspirada en VAE (aceptación del overnight): ya sobre el rango overnight, la aceptación sobre un nivel TDL KL abre continuación al alza",
+   "registeredAt": 1797975600,
+   "registeredIso": "2026-12-22T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 33,
+    "days": 12,
+    "win": 30.3,
+    "expR": -0.192,
+    "se": 0.24,
+    "lb": -0.432,
+    "pf": 0.7,
+    "ctrlExpR": -0.019,
+    "edgeVsCtrl": -0.173,
+    "tEdge": -0.76,
+    "p": 0.7676
+   },
+   "forward": null,
    "history": []
   }
  ],
