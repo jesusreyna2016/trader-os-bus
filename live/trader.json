@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-22",
-  "asOf": "2026-12-21T23:45:42.768Z",
-  "state": "TILT",
+  "asOf": "2026-12-22T00:00:56.632Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 2,
+  "todayViolations": 5,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 3,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -253.09,
-    "pnlR": -5.06,
-    "maxLossStreak": 1
+    "pnl": -312.94,
+    "pnlR": -6.26,
+    "maxLossStreak": 3
   },
   "offZone": {
-    "count": 1,
-    "pnl": -253.09,
-    "ofTrades": 1
+    "count": 2,
+    "pnl": -254.96,
+    "ofTrades": 3
   },
   "cortexCtx": {
-    "n": 3,
-    "atLevel": 2,
+    "n": 4,
+    "atLevel": 3,
     "noMansLand": 1,
     "byPhase": {
-      "MANIPULATION": 2,
+      "MANIPULATION": 3,
       "ACCUMULATION": 1
     },
     "smtAgainst": 1
@@ -47,14 +47,20 @@
   },
   "openFlags": [
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1797894361644,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1797894481561,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "stop",
-      "at": 1797894481561,
+      "at": 1797897024598,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
@@ -63,6 +69,12 @@
       "at": 1797887016554,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (108 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797894361644,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (62 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -89,9 +101,7 @@
         "smt": 1,
         "read": "UP NYO"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7frz87ym0gv2fypf2y0jt7qd8mgaj8",
       "name": "Direct 5K Funded",
@@ -99,9 +109,13 @@
       "side": "short",
       "size": 1,
       "entry": 27910.7,
+      "exit": 27911,
+      "pnl": -1.87,
+      "r": -0.04,
       "openedAt": 1797894361644,
-      "hadStop": false,
+      "closedAt": 1797897035800,
       "flags": [
+        "R1_REVENGE",
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -121,16 +135,43 @@
       "side": "short",
       "size": 0.8,
       "entry": 44989.2,
+      "exit": 45034.1,
+      "pnl": -57.98,
+      "r": -1.16,
       "openedAt": 1797894481561,
-      "hadStop": false,
+      "closedAt": 1797897024598,
       "flags": [
+        "R1_REVENGE",
         "NO_STOP"
       ],
-      "distZone": 7,
+      "distZone": 21,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_UP",
         "loc": "NYO",
+        "smt": 0,
+        "read": "RANGE"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7frz87ym0gv2fypf2y0jt7qd8mgaj8",
+      "name": "Direct 5K Funded",
+      "sym": "BTC",
+      "side": "long",
+      "size": 0.8,
+      "entry": 45034.1,
+      "openedAt": 1797897024598,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 24,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG▲",
         "smt": 0,
         "read": "RANGE"
       }
