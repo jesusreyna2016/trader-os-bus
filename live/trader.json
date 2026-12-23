@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-23",
-  "asOf": "2026-12-23T14:15:40.689Z",
+  "asOf": "2026-12-23T14:30:52.173Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 49,
+  "todayViolations": 50,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 24,
+    "used": 25,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1417.71,
-    "pnlR": -28.35,
+    "pnl": -1267.02,
+    "pnlR": -25.34,
     "maxLossStreak": 13
   },
   "offZone": {
-    "count": 21,
-    "pnl": -1128.51,
-    "ofTrades": 24
+    "count": 22,
+    "pnl": -977.82,
+    "ofTrades": 25
   },
   "cortexCtx": {
     "n": 25,
@@ -148,12 +148,6 @@
       "at": 1798023321514,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
-    },
-    {
-      "rule": "stop",
-      "at": 1798027152360,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -280,6 +274,12 @@
       "at": 1798023321514,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (36 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798027152360,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (82 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -917,9 +917,7 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73dqbyxaf25s1px46t66jvw98mngjg",
       "name": "Ascent 5K - Level 2",
@@ -927,10 +925,15 @@
       "side": "short",
       "size": 4,
       "entry": 27495.475,
+      "exit": 27456.0412,
+      "pnl": 150.69,
+      "r": 3.01,
       "openedAt": 1798027152360,
-      "hadStop": false,
+      "closedAt": 1798035637636,
       "flags": [
+        "OVER_MAX_TRADES",
         "NO_STOP",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
       "distZone": 82,
@@ -943,6 +946,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-22",
