@@ -1,29 +1,35 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-close",
- "builtAt": "2026-12-23T00:30:38Z",
+ "runType": "crypto-ny",
+ "builtAt": "2026-12-23T14:46:00Z",
  "date": "2026-12-23",
- "slot": "close",
- "validUntil": "2026-12-23T14:45:00Z",
+ "slot": "ny",
+ "validUntil": "2026-12-24T00:00:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 10,
+  "snapshotAgeMin": 16,
   "stale": [],
-  "missing": [],
+  "missing": [
+   "macro.crypto",
+   "news.headlines",
+   "news.events",
+   "macro.reactions"
+  ],
   "notes": [
-   "Hueco de CME no aplica hoy (cmeCloseDate 2026-12-22 es lunes; la regla de imán solo corre de viernes noche a lunes).",
-   "Trend Checklist (trendcl.v) solo registro pasivo (tcl), retirado de score y de verdict.reason desde 2026-11-14/23.",
-   "live/shock.json no existe en el bus, no aplica ventana de shock."
+   "macro.crypto llego vacio en esta corrida (sin funding/OI/DVOL agregado/fearGreed/ethBtc nuevos): cryptoContext.deriv/dvol/fearGreed/ethBtc24hPct quedan intactos del close, no se refrescan.",
+   "news.headlines y news.events vacios: sin confirmacion de como reacciono el mercado al Core PCE/PIB final de las 13:30 UTC (macro.reactions tambien vacio), sin titulares nuevos de hack/etf/regulation. Se dice en 'updated'.",
+   "live/shock.json sigue sin existir en el bus, no aplica ventana de shock.",
+   "Trend Checklist (trendcl.v) solo registro pasivo (tcl), retirado de score y de verdict.reason desde 2026-11-14/23."
   ]
  },
  "summary": {
-  "es": "ETH y BTC rebotaron fuerte en 24h (+3.55%/+6.1%) en un squeeze de cortos (liquidaciones de las ultimas ~3h casi todas de cortos), BTC reclamando el maximo de la semana pasada. Las dos quedan dentro de su propia zona dorada corta, un tipo que nunca es A+ del metodo y que ademas baja por el prior (ETHUSDT 24.2% n=132, BTCUSDT 25.4% n=114): sin GO en ninguna. Hackeo menor en el exchange turco Paribu (retiros pausados, hace ~1.4h) y demanda de la CFTC contra California/Kalshi de fondo; miedo extremo (10/100) sin panico nuevo. Core PCE y PIB final de EE.UU. hoy 13:30 UTC: riskWindow 13:15-14:00 UTC, nada de GO ahi. NQ cae -1.08% en 24h mientras ETH/BTC suben: diverge del Nasdaq hoy.",
-  "en": "ETH and BTC bounced hard in 24h (+3.55%/+6.1%) in a short squeeze (liquidations over the last ~3h almost all shorts), BTC reclaiming last week's high. Both sit inside their own short golden pocket, a type that is never A+ of the method and is also downgraded by the prior (ETHUSDT 24.2% n=132, BTCUSDT 25.4% n=114): no GO on either. Minor hack at Turkish exchange Paribu (withdrawals paused, ~1.4h ago) and the CFTC suing California/Kalshi in the background; extreme fear (10/100) with no fresh panic. US Core PCE and final GDP today 13:30 UTC: riskWindow 13:15-14:00 UTC, no GO there. NQ falls -1.08% in 24h while ETH/BTC rise: diverging from the Nasdaq today."
+  "es": "Las dos monedas dieron la vuelta completa desde el close: la zona dorada corta de ETH (1,531.75-1,554.98) toco su techo (1,549.80, dentro del rango del gatillo) y cayo derecho, corrio mas alla de tp1 (1,515.44) hasta un minimo de 1,497.37 (entre tp1 y tp2); la de BTC (47,697.90-48,529.15) ni llego a tocar el techo descrito (48,300-48,530, el maximo del dia quedo en 48,146.68) pero igual se desplomo, tambien mas alla de tp1 (47,663.9) hasta 46,680.32. Ninguna activo su stop (1,559 / 48,600): no estan rotas, ya dieron su recorrido. ETH cotiza en 1,502.48 (+2.54% en 24h, bajo de +3.55% en el close) y BTC en 46,745.21 (+3.52%, bajo de +6.1%), las dos a pocos dolares de su propia zona dorada LARGA (ETH 1,475.90-1,499.13, BTC 45,698.94-46,530.19), un tipo que el metodo nunca da A+. La caida fue de Asia y Londres (ETH y BTC barrieron su PVAH/PWH en esas sesiones), no de NY: NQ y ES abrieron la apertura de NY mixtos y practicamente planos (NQ score -0.5 RANGE, ES score -4.5 TREND_DOWN leve), sin empuje claro que explique o contradiga el movimiento cripto. Sin dato de como reacciono el mercado al Core PCE/PIB de las 13:30 UTC (macro.reactions vacio) ni titulares nuevos (macro.crypto y news vacios esta corrida): el contexto de derivados, miedo y DVOL queda igual que en el close. Sin zona A+ a mano en ninguna: AVOID en las dos, no hay borde para perseguir el rebote ni para sumarse a la caida ya corrida.",
+  "en": "Both coins made a full round trip since the close: ETH's short golden pocket (1,531.75-1,554.98) tagged its top (1,549.80, inside the trigger's range) and fell straight through, running past tp1 (1,515.44) down to a 1,497.37 low (between tp1 and tp2); BTC's (47,697.90-48,529.15) never even tagged the described top (48,300-48,530, the day's high stopped at 48,146.68) but collapsed anyway, also past tp1 (47,663.9) down to 46,680.32. Neither hit its stop (1,559 / 48,600): they aren't broken, they simply already ran. ETH trades at 1,502.48 (+2.54% in 24h, down from +3.55% at the close) and BTC at 46,745.21 (+3.52%, down from +6.1%), both a few dollars from their own LONG golden pocket (ETH 1,475.90-1,499.13, BTC 45,698.94-46,530.19), a type the method never grades A+. The drop happened in Asia and London (both swept their PVAH/PWH in those sessions), not in NY: NQ and ES opened the NY cash session mixed and essentially flat (NQ score -0.5 RANGE, ES score -4.5 mild TREND_DOWN), no clear push that explains or contradicts the crypto move. No data on how the market reacted to the 13:30 UTC Core PCE/final GDP (macro.reactions empty) or any fresh headlines (macro.crypto and news both empty this run): derivatives, fear and DVOL context stay as they were at the close. No A+ zone within reach on either: AVOID on both, no edge to chase the bounce or to add to the drop that already ran."
  },
  "focus": {
   "sym": "ETHUSDT",
   "setup": {
-   "es": "ETH descansa dentro de su propia zona dorada corta (1,531.75-1,554.98) tras el squeeze de 3.55% en 24h; vigilar un rechazo con cierre de 5m bajo el EMA20 (1,549.10) para la venta B hacia 1,515.44/1,491.43, sin GO por el tipo de zona ni el historico.",
-   "en": "ETH sits inside its own short golden pocket (1,531.75-1,554.98) after the 3.55% 24h squeeze; watch for a rejection with a 5m close below EMA20 (1,549.10) for the B sell toward 1,515.44/1,491.43, no GO given the zone type and the track record."
+   "es": "El SHORT B de ETH ya disparo y corrio mas alla de tp1 camino a tp2 (minimo 1,497.37); ventana vencida, no accionable para nueva entrada. Vigilar solo su propia zona dorada LARGA (1,475.90-1,499.13), a 3 USD abajo del precio, de puro contexto: el tipo nunca es A+ del metodo, no da GO aunque la toque.",
+   "en": "ETH's short B zone already triggered and ran past tp1 toward tp2 (1,497.37 low); window expired, not actionable for a new entry. Only watch its own LONG golden pocket (1,475.90-1,499.13), $3 below price, for context: the type is never A+ of the method, it won't give a GO even if tagged."
   }
  },
  "riskWindow": {
@@ -77,8 +83,8 @@
    }
   ],
   "note": {
-   "es": "Miedo extremo (10/100, bajo 2 puntos desde ayer) junto con un squeeze alcista fuerte: contexto contrario clasico (panico vendedor que termina siendo combustible para los cortos). Nada de alto impacto en la ventana salvo el PCE de la tarde.",
-   "en": "Extreme fear (10/100, down 2 points from yesterday) alongside a strong bullish squeeze: a classic contrarian setup (seller panic ending up as fuel for the shorts). Nothing high-impact in the window besides this afternoon's PCE."
+   "es": "Miedo extremo (10/100, bajo 2 puntos desde ayer) junto con un squeeze alcista fuerte: contexto contrario clasico (panico vendedor que termina siendo combustible para los cortos). Nada de alto impacto en la ventana salvo el PCE de la tarde. Ya paso la ventana del PCE/PIB (13:15-14:00 UTC) sin dato de reaccion (macro.reactions vacio). Sin datos nuevos de macro.crypto ni news esta corrida (vacios): fondeo, OI, DVOL, miedo/codicia y los drivers (Paribu, CFTC, flujos ETF) quedan igual que en el close de las 00:30 UTC, ya con varias horas de antiguedad.",
+   "en": "Extreme fear (10/100, down 2 points from yesterday) alongside a strong bullish squeeze: a classic contrarian setup (seller panic ending up as fuel for the shorts). Nothing high-impact in the window besides this afternoon's PCE. The PCE/GDP window (13:15-14:00 UTC) has already passed with no reaction data (macro.reactions empty). No fresh macro.crypto or news data this run (both empty): funding, OI, DVOL, fear/greed and the drivers (Paribu, CFTC, ETF flows) stay as they were at the 00:30 UTC close, already several hours old."
   }
  },
  "personal": {
@@ -94,13 +100,13 @@
  },
  "instruments": {
   "ETHUSDT": {
-   "price": 1540.97,
+   "price": 1502.48,
    "biasDay": "LONG",
    "biasSession": "SHORT",
    "conviction": "baja",
    "move24h": {
     "dir": "LONG",
-    "pct": 3.55
+    "pct": 2.54
    },
    "regime": "BULL",
    "tcl": {
@@ -108,8 +114,8 @@
     "flip": 1504.13
    },
    "context": {
-    "es": "Precio 1,540.97, dentro de su propia zona dorada corta (1,531.75-1,554.98) y pegado al EMA20/VWAP (1,543.57-1,549.10) tras subir 3.55% en 24h; regimen alcista con caja de hoy muy estrecha (1,538.33-1,549.80, apenas 11% del ATR).",
-    "en": "Price 1,540.97, inside its own short golden pocket (1,531.75-1,554.98) and glued to EMA20/VWAP (1,543.57-1,549.10) after rising 3.55% in 24h; bullish regime with today's box very narrow (1,538.33-1,549.80, barely 11% of ATR)."
+    "es": "Precio 1,502.48, justo encima de su propia zona dorada LARGA (1,475.90-1,499.13) tras caer desde el maximo del dia (1,549.80, dentro de la dorada corta) a un minimo de 1,497.37; por debajo de EMA20/50/200 (1,511.69/1,516.16/1,516.3) y del VWAP (1,521.64). Estructura ahora TREND_DOWN alineada a la baja (cortex score -2.5, fase manipulacion); el salto de 24h bajo a +2.54% desde el +3.55% del close.",
+    "en": "Price 1,502.48, just above its own LONG golden pocket (1,475.90-1,499.13) after falling from the day's high (1,549.80, inside the short golden pocket) to a 1,497.37 low; below EMA20/50/200 (1,511.69/1,516.16/1,516.3) and VWAP (1,521.64). Structure now TREND_DOWN aligned down (cortex score -2.5, manipulation phase); the 24h move eased to +2.54% from +3.55% at the close."
    },
    "levels": {
     "vah": 1522.06,
@@ -140,8 +146,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Mecha hacia el techo de la zona dorada (1,549-1,555) y cierre 5m de vuelta bajo 1,549.00 (EMA20).",
-       "en": "Wick toward the top of the golden pocket (1,549-1,555) and a 5m close back below 1,549.00 (EMA20)."
+       "es": "Ya disparo: toco el techo de la zona dorada corta (hod 1,549.80, dentro de 1,549-1,555) y cayo con fuerza, corriendo mas alla de tp1 (1,515.44) hasta un minimo de 1,497.37 (entre tp1 y tp2). Stop (1,559) nunca se toco: zona no rota, ya recorrida. Ventana vencida, no accionable.",
+       "en": "Already fired: tagged the short golden pocket's top (hod $1,549.80, inside $1,549-1,555) and dropped hard, running past tp1 ($1,515.44) down to a $1,497.37 low (between tp1 and tp2). Stop ($1,559) was never touched: zone not broken, already run. Window expired, not actionable."
       },
       "stop": 1559.0,
       "tp1": 1515.44,
@@ -155,10 +161,10 @@
     }
    ],
    "verdict": {
-    "signal": "WAIT",
+    "signal": "AVOID",
     "reason": {
-     "es": "Zona B (zona dorada, nunca A+ del metodo; ademas baja por el prior ETHUSDT 24.2% n=132). Precio ya adentro sin cierre de rechazo confirmado. No hay GO.",
-     "en": "B-grade zone (golden pocket, never A+ of the method; also downgraded by the ETHUSDT 24.2% n=132 prior). Price already inside with no confirmed rejection close yet. No GO."
+     "es": "La zona B (dorada corta) ya disparo y corrio mas alla de tp1: no queda edge ahi para una nueva entrada. El precio esta en tierra de nadie, pegado a su propia zona dorada LARGA, que el metodo nunca da A+. Sin zona A+ a mano: AVOID.",
+     "en": "The B zone (short golden pocket) already fired and ran past tp1: no edge left there for a new entry. Price sits in no man's land, glued to its own LONG golden pocket, which the method never grades A+. No A+ zone within reach: AVOID."
     }
    },
    "counterCase": {
@@ -187,13 +193,13 @@
    ]
   },
   "BTCUSDT": {
-   "price": 47889.95,
+   "price": 46745.21,
    "biasDay": "LONG",
    "biasSession": "SHORT",
    "conviction": "baja",
    "move24h": {
     "dir": "LONG",
-    "pct": 6.1
+    "pct": 3.52
    },
    "regime": "BULL",
    "tcl": {
@@ -201,8 +207,8 @@
     "flip": 46361.15
    },
    "context": {
-    "es": "Precio 47,889.95, dentro de su propia zona dorada corta (47,697.90-48,529.15), justo sobre el maximo de la semana pasada ya reclamado (48,031.87) tras subir 6.1% en 24h; regimen alcista con caja de hoy muy estrecha (47,788.49-48,146.68, 12% del ATR).",
-    "en": "Price 47,889.95, inside its own short golden pocket (47,697.90-48,529.15), just above last week's high already reclaimed (48,031.87) after rising 6.1% in 24h; bullish regime with today's box very narrow (47,788.49-48,146.68, 12% of ATR)."
+    "es": "Precio 46,745.21, unos 215 USD encima de su propia zona dorada LARGA (45,698.94-46,530.19), tras caer desde un maximo del dia de 48,146.68 (dentro de la dorada corta, sin llegar a tocar el techo de 48,300-48,530 descrito en el gatillo) a un minimo de 46,680.32; por debajo de EMA20/50/200 (47,000.7/47,129.41/47,040.43) y del VWAP (47,246.7). Estructura MIXED (menos alineada a la baja que ETH), cortex score -4.5, fase manipulacion a la baja; el salto de 24h bajo a +3.52% desde el +6.1% del close.",
+    "en": "Price 46,745.21, about $215 above its own LONG golden pocket (45,698.94-46,530.19), after falling from a day's high of 48,146.68 (inside the short golden pocket, never tagging the $48,300-48,530 top described in the trigger) to a 46,680.32 low; below EMA20/50/200 (47,000.7/47,129.41/47,040.43) and VWAP (47,246.7). MIXED structure (less aligned down than ETH), cortex score -4.5, manipulation phase pointing down; the 24h move eased to +3.52% from +6.1% at the close."
    },
    "levels": {
     "vah": 46997.79,
@@ -233,8 +239,8 @@
      },
      "play": {
       "trigger": {
-       "es": "Mecha hacia el techo de la zona dorada (48,300-48,530) y cierre 5m de vuelta bajo 48,300.00.",
-       "en": "Wick toward the top of the golden pocket (48,300-48,530) and a 5m close back below 48,300.00."
+       "es": "Dispara sin llegar a tocar el techo descrito (48,300-48,530: el maximo del dia quedo en 48,146.68, dentro de la zona pero mas abajo); cayo igual con fuerza, corriendo mas alla de tp1 (47,663.9) hasta un minimo de 46,680.32. Stop (48,600) nunca se toco: zona no rota, ya recorrida sin el gatillo exacto. Ventana vencida, no accionable.",
+       "en": "Fired without ever tagging the described top (48,300-48,530: the day's high stopped at 48,146.68, inside the zone but lower); it dropped hard anyway, running past tp1 ($47,663.9) down to a 46,680.32 low. Stop ($48,600) was never touched: zone not broken, already run without the exact trigger. Window expired, not actionable."
       },
       "stop": 48600.0,
       "tp1": 47663.9,
@@ -248,10 +254,10 @@
     }
    ],
    "verdict": {
-    "signal": "WAIT",
+    "signal": "AVOID",
     "reason": {
-     "es": "Zona B (zona dorada, nunca A+ del metodo; ademas baja por el prior BTCUSDT 25.4% n=114). Precio acaba de reclamar el maximo de la semana pasada, sin cierre de rechazo. No hay GO.",
-     "en": "B-grade zone (golden pocket, never A+ of the method; also downgraded by the BTCUSDT 25.4% n=114 prior). Price just reclaimed last week's high, no rejection close yet. No GO."
+     "es": "La zona B (dorada corta) ya corrio mas alla de tp1 sin siquiera tocar el gatillo exacto: no queda edge ahi. Precio en tierra de nadie, cerca de su propia zona dorada LARGA (nunca A+ del metodo). Sin zona A+ a mano: AVOID.",
+     "en": "The B zone (short golden pocket) already ran past tp1 without ever tagging the exact trigger: no edge left there. Price in no man's land, close to its own LONG golden pocket (never A+ of the method). No A+ zone within reach: AVOID."
     }
    },
    "counterCase": {
@@ -286,5 +292,9 @@
    "es": "El sesgo SHORT de ayer acerto solo en la ETH del close (-12.86pts); fallo en el resto por el squeeze alcista (ETH ny +93.3pts, BTC close +318.16pts, BTC ny +3,272.35pts). Zonas 4/7 decididas funcionaron (liq_reclaim y retest_break/ib_fade); predicciones de texto 2/8.",
    "en": "Yesterday's SHORT bias only hit on ETH's close (-12.86pts); it missed everywhere else as the bullish squeeze ran (ETH ny +93.3pts, BTC close +318.16pts, BTC ny +3,272.35pts). 4/7 decided zones worked (liq_reclaim and retest_break/ib_fade); text predictions 2/8."
   }
+ },
+ "updated": {
+  "es": "Aguanto: biasDay LONG y biasSession SHORT en las dos (no se toca en la ny), igual que la conviccion baja. Cambio fuerte: ETH y BTC dieron la vuelta completa desde el close. Las dos zonas doradas cortas que eran B (nunca A+) dispararon y corrieron mas alla de tp1 sin activar su stop: ETH toco el techo exacto del gatillo (1,549.80) antes de caer a 1,497.37; BTC se desplomo sin llegar a tocar su techo descrito (maximo del dia 48,146.68) hasta 46,680.32. Las dos quedan ahora pegadas a su propia zona dorada LARGA (tipo que tampoco es A+), sin zona a mano: verdict baja de WAIT a AVOID en las dos. La caida fue de Asia/Londres (barrida de PVAH/PWH en esas sesiones), no de NY: en la apertura de NY (08:30 CT) NQ y ES abrieron mixtos y casi planos (NQ score -0.5 RANGE, ES score -4.5 TREND_DOWN leve), sin empuje que explique el movimiento cripto. Sin dato de como reacciono el mercado al Core PCE/PIB de las 13:30 UTC: macro.reactions y news llegaron vacios esta corrida, igual que macro.crypto (fondeo, OI, DVOL, miedo/codicia y drivers quedan intactos del close, ya con horas de antiguedad).",
+  "en": "Held: LONG biasDay and SHORT biasSession on both (untouched in the ny), same as the low conviction. Big change: ETH and BTC made a full round trip since the close. Both short golden pocket B zones (never A+) fired and ran past tp1 without hitting their stop: ETH tagged the trigger's exact top ($1,549.80) before falling to $1,497.37; BTC collapsed without ever tagging its described top (day's high $48,146.68) down to $46,680.32. Both now sit glued to their own LONG golden pocket (also never A+), with no zone in reach: verdict drops from WAIT to AVOID on both. The drop happened in Asia/London (PVAH/PWH swept in those sessions), not in NY: at the NY open (08:30 CT) NQ and ES opened mixed and nearly flat (NQ score -0.5 RANGE, ES score -4.5 mild TREND_DOWN), no push that explains the crypto move. No data on how the market reacted to the 13:30 UTC Core PCE/GDP: macro.reactions and news came back empty this run, same as macro.crypto (funding, OI, DVOL, fear/greed and drivers stay as they were at the close, already hours old)."
  }
 }
