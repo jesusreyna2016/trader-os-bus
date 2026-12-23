@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-23",
-  "asOf": "2026-12-23T04:00:53.923Z",
-  "state": "TILT",
+  "asOf": "2026-12-23T04:15:38.447Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 10,
+  "todayViolations": 12,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 7,
+    "used": 8,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -151.6,
-    "pnlR": -3.03,
-    "maxLossStreak": 2
+    "pnl": -305.97,
+    "pnlR": -6.12,
+    "maxLossStreak": 3
   },
   "offZone": {
-    "count": 4,
-    "pnl": 137.6,
-    "ofTrades": 7
+    "count": 5,
+    "pnl": -16.77,
+    "ofTrades": 8
   },
   "cortexCtx": {
     "n": 8,
@@ -60,10 +60,10 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1797996067076,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -88,6 +88,12 @@
       "at": 1797995443189,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (220 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797996067076,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (221 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -264,9 +270,7 @@
         "smt": 0,
         "read": "DOWN FVG▲"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cjgbk8yaq7ghzwfc6tgda9d8mna6t",
       "name": "Ascent 5K - Level 2",
@@ -274,9 +278,14 @@
       "side": "short",
       "size": 6.0532,
       "entry": 27356.666692,
+      "exit": 27380.8,
+      "pnl": -154.37,
+      "r": -3.09,
       "openedAt": 1797996067076,
-      "hadStop": false,
+      "closedAt": 1797998865345,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -290,6 +299,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-22",
