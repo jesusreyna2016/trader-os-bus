@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-23",
-  "asOf": "2026-12-23T07:45:39.945Z",
+  "asOf": "2026-12-23T08:00:55.197Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 29,
+  "todayViolations": 34,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,33 +16,33 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 16,
+    "used": 18,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1389.43,
-    "pnlR": -27.79,
-    "maxLossStreak": 11
+    "pnl": -1754.64,
+    "pnlR": -35.09,
+    "maxLossStreak": 13
   },
   "offZone": {
-    "count": 13,
-    "pnl": -1100.23,
-    "ofTrades": 16
+    "count": 15,
+    "pnl": -1465.44,
+    "ofTrades": 18
   },
   "cortexCtx": {
-    "n": 17,
-    "atLevel": 7,
-    "noMansLand": 10,
+    "n": 19,
+    "atLevel": 8,
+    "noMansLand": 11,
     "byPhase": {
       "ACCUMULATION": 10,
-      "EXPANSION": 4,
+      "EXPANSION": 6,
       "MANIPULATION": 3
     },
     "smtAgainst": 1
   },
   "dataHealth": {
-    "scanned": 4,
-    "total": 355,
-    "ok": 4,
+    "scanned": 5,
+    "total": 356,
+    "ok": 5,
     "failed": [],
     "partial": false
   },
@@ -108,8 +108,20 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1798010927076,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1798012127880,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798012519209,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -190,6 +202,18 @@
       "at": 1798010287693,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (108 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798010927076,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (64 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798012127880,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (40 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -607,9 +631,7 @@
         "smt": 0,
         "read": "UP PVAH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7fvk9hkvfqhnb4yf5t8t6cz58mmdcv",
       "name": "Ascent 5K Challenge",
@@ -617,10 +639,16 @@
       "side": "short",
       "size": 6,
       "entry": 27514.225,
+      "exit": 27557,
+      "pnl": -264.91,
+      "r": -5.3,
       "openedAt": 1798010927076,
-      "hadStop": false,
+      "closedAt": 1798011960148,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
         "NO_STOP",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
       "distZone": 64,
@@ -630,6 +658,57 @@
         "loc": "",
         "smt": 0,
         "read": "UP PVAH"
+      }
+    },
+    {
+      "acct": "jh7ffth5df08n60cbjv68ctbg58mmma7",
+      "name": "Ascent 5K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 4,
+      "entry": 27538.1,
+      "exit": 27561.79787,
+      "pnl": -100.3,
+      "r": -2.01,
+      "openedAt": 1798012127880,
+      "closedAt": 1798012392438,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 40,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
+        "loc": "PVAH",
+        "smt": 0,
+        "read": "UP EQH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7ffth5df08n60cbjv68ctbg58mmma7",
+      "name": "Ascent 5K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2,
+      "entry": 27546.2,
+      "openedAt": 1798012519209,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 32,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP EQH"
       }
     }
   ],
