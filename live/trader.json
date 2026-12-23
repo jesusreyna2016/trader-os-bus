@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-23",
-  "asOf": "2026-12-23T07:00:54.177Z",
+  "asOf": "2026-12-23T07:15:40.893Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 21,
+  "todayViolations": 24,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 13,
+    "used": 14,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -859.78,
-    "pnlR": -17.2,
-    "maxLossStreak": 8
+    "pnl": -1303.6,
+    "pnlR": -26.07,
+    "maxLossStreak": 9
   },
   "offZone": {
-    "count": 10,
-    "pnl": -570.58,
-    "ofTrades": 13
+    "count": 11,
+    "pnl": -1014.4,
+    "ofTrades": 14
   },
   "cortexCtx": {
-    "n": 14,
+    "n": 15,
     "atLevel": 7,
-    "noMansLand": 7,
+    "noMansLand": 8,
     "byPhase": {
-      "ACCUMULATION": 9,
+      "ACCUMULATION": 10,
       "EXPANSION": 2,
       "MANIPULATION": 3
     },
@@ -88,6 +88,18 @@
       "at": 1798001271294,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1798001539619,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798009689245,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "zona",
@@ -148,6 +160,12 @@
       "at": 1798001271294,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (150 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798001539619,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (172 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -483,6 +501,33 @@
         "smt": 0,
         "read": "DOWN PVAL"
       }
+    },
+    {
+      "acct": "jh7882vdv3762vap0mfkvvgah98mm9jb",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 16,
+      "entry": 27405.75468626,
+      "exit": 27431.82290937,
+      "pnl": -443.82,
+      "r": -8.88,
+      "openedAt": 1798001539619,
+      "closedAt": 1798009640641,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 172,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN FVG▲"
+      }
     }
   ],
   "openPositions": [
@@ -491,14 +536,15 @@
       "name": "Elite 3% DLL 25K Challenge",
       "sym": "NQ",
       "side": "short",
-      "size": 16,
-      "entry": 27405.75468626,
-      "openedAt": 1798001539619,
-      "hadStop": true,
+      "size": 1,
+      "entry": 27425,
+      "openedAt": 1798009689245,
+      "hadStop": false,
       "flags": [
+        "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 172,
+      "distZone": 153,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "MIXED",
