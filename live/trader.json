@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-23",
-  "asOf": "2026-12-23T02:45:40.971Z",
+  "asOf": "2026-12-23T03:00:53.476Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 5,
+  "todayViolations": 6,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,25 +16,26 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 4,
+    "used": 5,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -43.65,
-    "pnlR": -0.87,
+    "pnl": -13.88,
+    "pnlR": -0.28,
     "maxLossStreak": 2
   },
   "offZone": {
-    "count": 1,
-    "pnl": 245.55,
-    "ofTrades": 4
+    "count": 2,
+    "pnl": 275.32,
+    "ofTrades": 5
   },
   "cortexCtx": {
-    "n": 5,
+    "n": 6,
     "atLevel": 3,
-    "noMansLand": 2,
+    "noMansLand": 3,
     "byPhase": {
       "ACCUMULATION": 3,
-      "EXPANSION": 2
+      "EXPANSION": 2,
+      "MANIPULATION": 1
     },
     "smtAgainst": 1
   },
@@ -53,10 +54,22 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "stop",
+      "at": 1797994604182,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
       "rule": "zona",
       "at": 1797989855288,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (187 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1797991895503,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (243 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -157,9 +170,7 @@
         "smt": 0,
         "read": "DOWN PVAL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cjgbk8yaq7ghzwfc6tgda9d8mna6t",
       "name": "Ascent 5K - Level 2",
@@ -167,8 +178,11 @@
       "side": "long",
       "size": 2,
       "entry": 27334.65,
+      "exit": 27350.9,
+      "pnl": 29.77,
+      "r": 0.6,
       "openedAt": 1797991895503,
-      "hadStop": true,
+      "closedAt": 1797994604182,
       "flags": [
         "NO_ZONE"
       ],
@@ -176,6 +190,30 @@
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PVAL"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7cjgbk8yaq7ghzwfc6tgda9d8mna6t",
+      "name": "Ascent 5K - Level 2",
+      "sym": "NQ",
+      "side": "short",
+      "size": 3.2952,
+      "entry": 27350.16759226,
+      "openedAt": 1797994604182,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 228,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
         "loc": "",
         "smt": 0,
         "read": "DOWN PVAL"
