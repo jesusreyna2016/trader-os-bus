@@ -8281,7 +8281,7 @@
    "why": "retest de nivel TDL KL con EMAs bajistas: continuación tras el retest; réplica en cripto de D-504006ff39 (IDX) con filtro de tendencia",
    "registeredAt": 1797370800,
    "registeredIso": "2026-12-15T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 113,
     "days": 16,
@@ -8319,7 +8319,14 @@
     "ambPct": 2.6,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-23",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-14121bf1bf (vender el rebote a favor de la tendencia bajista en cripto, 1R); retest KL con EMAs bajistas vs REV bajo EMA200"
+    }
+   ]
   },
   {
    "id": "D-22ecd14238",
@@ -8959,7 +8966,7 @@
    "why": "comprar la vela roja de retroceso con EMAs alcistas en la Asia de cripto: pullback a favor de la tendencia en la sesión de menos volatilidad (exploración: n 241, 20 días, E[R] 0.37 in-sample)",
    "registeredAt": 1797581100,
    "registeredIso": "2026-12-18T08:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 241,
     "days": 20,
@@ -8997,7 +9004,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-23",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-7b6e598bf3 (comprar la vela roja de retroceso en cripto alcista, 1R); esta solo la acota a Asia"
+    }
+   ]
   },
   {
    "id": "D-7b6e598bf3",
@@ -9538,7 +9552,7 @@
    "why": "inspirada en VAE (aceptación del overnight): ya sobre el rango overnight, la aceptación sobre un nivel TDL KL abre continuación al alza",
    "registeredAt": 1797975600,
    "registeredIso": "2026-12-22T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 33,
     "days": 12,
@@ -9576,7 +9590,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-23",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-67601d63aa (largo 2R en aceptación sobre nivel TDL KL); cambia VWAP por estar sobre el overnight, comparte klEv=accUp"
+    }
+   ]
   },
   {
    "id": "D-4c402ec61c",
@@ -9594,7 +9615,7 @@
    "why": null,
    "registeredAt": 1798055700,
    "registeredIso": "2026-12-23T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 42,
     "days": 19,
@@ -9635,7 +9656,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-23",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en ETH con EMAs alcistas y SMT alcista en régimen mixto; misma combinación que D-2805197769 y D-266120d570, ya retiradas"
+    }
+   ]
   },
   {
    "id": "D-d66686fe99",
@@ -9711,7 +9739,7 @@
    "why": null,
    "registeredAt": 1798055700,
    "registeredIso": "2026-12-23T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 131,
     "days": 16,
@@ -9752,6 +9780,141 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-12-23",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en CL por estar dentro del rango de Asia, bajo EMA200 y estiramiento medio; no hay nivel ni gatillo"
+    }
+   ]
+  },
+  {
+   "id": "D-aa12955b8a",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "ibBrk=dn",
+     "klEv=retest"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo de D-d46adc9f51: ruptura del IB a la baja y retest de nivel TDL KL, continuación (familia IBB del Lab, IB|retest|edge con lb 0.24)",
+   "registeredAt": 1798062000,
+   "registeredIso": "2026-12-23T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 62,
+    "days": 12,
+    "win": 59.7,
+    "expR": 0.148,
+    "se": 0.125,
+    "lb": 0.024,
+    "pf": 1.36,
+    "ctrlExpR": -0.075,
+    "edgeVsCtrl": 0.224,
+    "tEdge": 1.81,
+    "p": 0.0486
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-94c5a4a1a9",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "pd=above",
+     "klEv=retest"
+    ]
+   },
+   "source": "agente",
+   "why": "aceptación sobre el máximo de ayer con retest de nivel TDL KL: continuación (familia VAE del Lab, PD|accept|retest, lb 0.29)",
+   "registeredAt": 1798062000,
+   "registeredIso": "2026-12-23T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 43,
+    "days": 13,
+    "win": 32.6,
+    "expR": -0.116,
+    "se": 0.196,
+    "lb": -0.312,
+    "pf": 0.82,
+    "ctrlExpR": 0.017,
+    "edgeVsCtrl": -0.133,
+    "tEdge": -0.67,
+    "p": 0.7418
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-9e18b94089",
+   "rule": {
+    "scope": "ES",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "plan=LONG",
+     "smt=bear"
+    ]
+   },
+   "source": "agente",
+   "why": "hipótesis es-smt-peso-extra: sesgo largo de ES contra SMT bajista NQ/ES falla más; espejo de D-dd1c429ac6 (muerta), se mide ir con la SMT",
+   "registeredAt": 1798062000,
+   "registeredIso": "2026-12-23T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 8,
+    "days": 4,
+    "win": 50.0,
+    "expR": -0.096,
+    "se": 0.404,
+    "lb": -0.501,
+    "pf": 0.82,
+    "ctrlExpR": -0.097,
+    "edgeVsCtrl": 0.0,
+    "tEdge": 0.0,
+    "p": 0.4996
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-fbda66f21b",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "po3=accumulation",
+     "va=below"
+    ]
+   },
+   "source": "agente",
+   "why": "PO3 4H en acumulación con cripto bajo el valor de ayer: el rango bajo absorbe ventas y vuelve hacia el VA (inspirada en exploración, sin la condición de zona)",
+   "registeredAt": 1798062000,
+   "registeredIso": "2026-12-23T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 76,
+    "days": 16,
+    "win": 47.4,
+    "expR": -0.043,
+    "se": 0.113,
+    "lb": -0.156,
+    "pf": 0.91,
+    "ctrlExpR": 0.005,
+    "edgeVsCtrl": -0.048,
+    "tEdge": -0.42,
+    "p": 0.6609
+   },
+   "forward": null,
    "history": []
   }
  ],
