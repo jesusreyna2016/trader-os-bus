@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-24",
-  "asOf": "2026-12-24T17:45:52.555Z",
+  "asOf": "2026-12-24T18:00:55.067Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 36,
+  "todayViolations": 38,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 19,
+    "used": 20,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -795.32,
-    "pnlR": -15.91,
+    "pnl": -1045.48,
+    "pnlR": -20.91,
     "maxLossStreak": 4
   },
   "offZone": {
-    "count": 3,
-    "pnl": -237.55,
-    "ofTrades": 19
+    "count": 4,
+    "pnl": -487.71,
+    "ofTrades": 20
   },
   "cortexCtx": {
     "n": 20,
@@ -97,10 +97,10 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1798131957313,
       "sym": "BTC",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -119,6 +119,12 @@
       "at": 1798122041788,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (21 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798131957313,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (93 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -593,7 +599,7 @@
         "NO_STOP",
         "DAY_STOP_HIT"
       ],
-      "distZone": 18,
+      "distZone": 6,
       "cortex": {
         "phase": "ACCUMULATION",
         "regime": "TREND_UP",
@@ -601,9 +607,7 @@
         "smt": -1,
         "read": "UP "
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73mk8brtkb5ek3v96w59z8q58mpz00",
       "name": "Ascent 5K - Level 2",
@@ -611,13 +615,19 @@
       "side": "long",
       "size": 0.865,
       "entry": 49756.6,
+      "exit": 49497.8,
+      "pnl": -250.16,
+      "r": -5,
       "openedAt": 1798131957313,
-      "hadStop": false,
+      "closedAt": 1798134819805,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
         "NO_STOP",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
-      "distZone": 69,
+      "distZone": 93,
       "cortex": {
         "phase": "DISTRIBUTION",
         "regime": "MIXED",
@@ -627,6 +637,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-23",
