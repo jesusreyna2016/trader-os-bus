@@ -9321,7 +9321,7 @@
    "why": null,
    "registeredAt": 1797969300,
    "registeredIso": "2026-12-22T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 79,
     "days": 14,
@@ -9371,7 +9371,14 @@
     "ambPct": 9.1,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-24",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: largo en GC solo por estar en la parte alta del día con régimen MIXED; forward n 11, E[R] -0.11"
+    }
+   ]
   },
   {
    "id": "D-611bebfd05",
@@ -9388,7 +9395,7 @@
    "why": null,
    "registeredAt": 1797969300,
    "registeredIso": "2026-12-22T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 285,
     "days": 16,
@@ -9438,7 +9445,14 @@
     "ambPct": 3.1,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-24",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: comprar con momentum bajista sobre la banda superior del VWAP, condiciones contradictorias y sin nivel; forward n 32, E[R] 0.09 lb -0.16"
+    }
+   ]
   },
   {
    "id": "D-6aa78c0ecc",
@@ -10029,7 +10043,7 @@
    "why": null,
    "registeredAt": 1798071000,
    "registeredIso": "2026-12-24T00:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 228,
     "days": 26,
@@ -10079,7 +10093,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-24",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo ni lógica: corto en ETH solo por régimen KL MIXED; forward n 6, E[R] -0.26"
+    }
+   ]
   },
   {
    "id": "D-f375fd1020",
@@ -10096,7 +10117,7 @@
    "why": null,
    "registeredAt": 1798071000,
    "registeredIso": "2026-12-24T00:10+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 204,
     "days": 26,
@@ -10146,6 +10167,112 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-12-24",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica clara: vender cripto con SMT alcista en régimen MIXED; misma idea base que D-fcd7e0eb06 (MIXED como único contexto); forward n 3, E[R] -1.0"
+    }
+   ]
+  },
+  {
+   "id": "D-a93d1946c0",
+   "rule": {
+    "scope": "ES",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "dpos=high",
+     "po3=expansion",
+     "stretch=high"
+    ]
+   },
+   "source": "agente",
+   "why": "agotamiento: ES en la parte alta del día, estirado y con PO3 4H ya en expansión; el tramo final se queda sin combustible y devuelve hacia el valor",
+   "registeredAt": 1798148400,
+   "registeredIso": "2026-12-24T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 42,
+    "days": 15,
+    "win": 76.2,
+    "expR": 0.399,
+    "se": 0.133,
+    "lb": 0.266,
+    "pf": 2.52,
+    "ctrlExpR": -0.138,
+    "edgeVsCtrl": 0.538,
+    "tEdge": 4.02,
+    "p": 0.0006
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-9d30e27b41",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "e200=above",
+     "sess=london",
+     "vwap=band+"
+    ]
+   },
+   "source": "agente",
+   "why": "continuación: en Londres cripto acepta sobre la banda superior del VWAP a favor de la EMA200; la aceptación fuera de banda con tendencia de fondo tiende a extenderse",
+   "registeredAt": 1798148400,
+   "registeredIso": "2026-12-24T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 76,
+    "days": 18,
+    "win": 60.5,
+    "expR": 0.729,
+    "se": 0.179,
+    "lb": 0.551,
+    "pf": 2.84,
+    "ctrlExpR": 0.046,
+    "edgeVsCtrl": 0.683,
+    "tEdge": 3.84,
+    "p": 0.0007
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-687e84eed9",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "bar=bear",
+     "dpos=high",
+     "ema=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "pullback en tendencia: vela roja en la parte alta del día con EMAs alcistas; la toma de ganancias corta se compra y sigue la subida",
+   "registeredAt": 1798148400,
+   "registeredIso": "2026-12-24T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 586,
+    "days": 25,
+    "win": 59.9,
+    "expR": 0.195,
+    "se": 0.04,
+    "lb": 0.155,
+    "pf": 1.51,
+    "ctrlExpR": 0.009,
+    "edgeVsCtrl": 0.187,
+    "tEdge": 4.74,
+    "p": 0.0
+   },
+   "forward": null,
    "history": []
   }
  ],
