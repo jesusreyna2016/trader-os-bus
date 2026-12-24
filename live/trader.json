@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-24",
-  "asOf": "2026-12-24T20:00:54.692Z",
+  "asOf": "2026-12-24T20:15:39.378Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 47,
+  "todayViolations": 50,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,29 +16,29 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 24,
+    "used": 25,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1364.25,
-    "pnlR": -27.28,
+    "pnl": -1376.79,
+    "pnlR": -27.54,
     "maxLossStreak": 4
   },
   "offZone": {
-    "count": 4,
-    "pnl": -487.71,
-    "ofTrades": 24
+    "count": 5,
+    "pnl": -500.25,
+    "ofTrades": 25
   },
   "cortexCtx": {
-    "n": 25,
-    "atLevel": 8,
+    "n": 26,
+    "atLevel": 9,
     "noMansLand": 17,
     "byPhase": {
       "MANIPULATION": 16,
-      "EXPANSION": 4,
+      "EXPANSION": 5,
       "ACCUMULATION": 3,
       "DISTRIBUTION": 2
     },
-    "smtAgainst": 7
+    "smtAgainst": 8
   },
   "dataHealth": {
     "scanned": 10,
@@ -115,8 +115,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1798139387488,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798142677160,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
@@ -143,6 +149,12 @@
       "at": 1798131957313,
       "sym": "BTC",
       "note": "entrada en tierra de nadie (140 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798139387488,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (62 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -757,6 +769,34 @@
         "smt": -1,
         "read": "UP ONH"
       }
+    },
+    {
+      "acct": "jh7ea0rr9we406tj3r2sz5nk2d8mqd0k",
+      "name": "Ascent 5K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.989,
+      "entry": 48364.24115268,
+      "exit": 48347.3,
+      "pnl": -12.54,
+      "r": -0.25,
+      "openedAt": 1798139387488,
+      "closedAt": 1798142677160,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 62,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "NYO",
+        "smt": -1,
+        "read": "DOWN PDH"
+      }
     }
   ],
   "openPositions": [
@@ -764,16 +804,15 @@
       "acct": "jh7ea0rr9we406tj3r2sz5nk2d8mqd0k",
       "name": "Ascent 5K Challenge",
       "sym": "BTC",
-      "side": "short",
-      "size": 0.865,
-      "entry": 48371.3,
-      "openedAt": 1798139387488,
+      "side": "long",
+      "size": 1.024,
+      "entry": 48347.66230469,
+      "openedAt": 1798142677160,
       "hadStop": false,
       "flags": [
-        "NO_STOP",
-        "NO_ZONE"
+        "NO_STOP"
       ],
-      "distZone": 69,
+      "distZone": 46,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
