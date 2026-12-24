@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-24",
-  "asOf": "2026-12-24T01:00:55.466Z",
-  "state": "TILT",
+  "asOf": "2026-12-24T01:15:40.274Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 2,
+  "todayViolations": 6,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,27 +16,27 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 4,
+    "used": 6,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 303.5,
-    "pnlR": 6.07,
-    "maxLossStreak": 2
+    "pnl": 73.65,
+    "pnlR": 1.47,
+    "maxLossStreak": 4
   },
   "offZone": {
     "count": 1,
     "pnl": 354.92,
-    "ofTrades": 4
+    "ofTrades": 6
   },
   "cortexCtx": {
-    "n": 5,
-    "atLevel": 2,
-    "noMansLand": 3,
+    "n": 7,
+    "atLevel": 1,
+    "noMansLand": 6,
     "byPhase": {
       "MANIPULATION": 3,
-      "EXPANSION": 2
+      "EXPANSION": 4
     },
-    "smtAgainst": 1
+    "smtAgainst": 3
   },
   "dataHealth": {
     "scanned": 2,
@@ -53,8 +53,20 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1798074048087,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1798074117446,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1798073578649,
+      "at": 1798074117446,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -147,7 +159,8 @@
       "openedAt": 1798073578649,
       "closedAt": 1798074042410,
       "flags": [
-        "R1_REVENGE"
+        "R1_REVENGE",
+        "NO_STOP"
       ],
       "distZone": 0,
       "cortex": {
@@ -155,6 +168,55 @@
         "regime": "TREND_DOWN",
         "loc": "FVG 1H▲",
         "smt": 0,
+        "read": "DOWN PVAH"
+      }
+    },
+    {
+      "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
+      "name": "Ascent 5K - Level 3",
+      "sym": "NQ",
+      "side": "long",
+      "size": 7.1015,
+      "entry": 27795.20075477,
+      "exit": 27784.3475463,
+      "pnl": -86.94,
+      "r": -1.74,
+      "openedAt": 1798074048087,
+      "closedAt": 1798074117446,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 1,
+        "read": "DOWN PVAH"
+      }
+    },
+    {
+      "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
+      "name": "Ascent 5K - Level 3",
+      "sym": "NQ",
+      "side": "short",
+      "size": 6.9871,
+      "entry": 27782.43558129,
+      "exit": 27801.5,
+      "pnl": -142.91,
+      "r": -2.86,
+      "openedAt": 1798074117446,
+      "closedAt": 1798074920896,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 1,
         "read": "DOWN PVAH"
       }
     }
@@ -165,9 +227,9 @@
       "name": "Ascent 5K - Level 3",
       "sym": "NQ",
       "side": "short",
-      "size": 7.1053,
-      "entry": 27795.67079786,
-      "openedAt": 1798073578649,
+      "size": 6.9871,
+      "entry": 27782.43558129,
+      "openedAt": 1798074117446,
       "hadStop": false,
       "flags": [
         "NO_STOP"
@@ -176,8 +238,8 @@
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
-        "loc": "FVG 1H▲",
-        "smt": 0,
+        "loc": "",
+        "smt": 1,
         "read": "DOWN PVAH"
       }
     }
