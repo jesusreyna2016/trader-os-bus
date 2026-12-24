@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-24",
-  "asOf": "2026-12-24T00:45:39.438Z",
-  "state": "OK",
+  "asOf": "2026-12-24T01:00:55.466Z",
+  "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 0,
+  "todayViolations": 2,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,25 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 4,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 3.78,
-    "pnlR": 0.08,
-    "maxLossStreak": 0
+    "pnl": 303.5,
+    "pnlR": 6.07,
+    "maxLossStreak": 2
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 1
+    "count": 1,
+    "pnl": 354.92,
+    "ofTrades": 4
   },
   "cortexCtx": {
-    "n": 2,
-    "atLevel": 0,
-    "noMansLand": 2,
+    "n": 5,
+    "atLevel": 2,
+    "noMansLand": 3,
     "byPhase": {
-      "MANIPULATION": 2
+      "MANIPULATION": 3,
+      "EXPANSION": 2
     },
     "smtAgainst": 1
   },
@@ -44,11 +45,30 @@
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
+  "openFlags": [
+    {
+      "rule": "R1",
+      "at": 1798073578649,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798073578649,
+      "sym": "NQ",
+      "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1798070542213,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (23 pts al nivel mas cercano)"
+    }
+  ],
   "todayTrades": [
     {
       "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
-      "name": "Ascent 5K - Level 2",
+      "name": "Ascent 5K - Level 3",
       "sym": "BTC",
       "side": "short",
       "size": 0.951,
@@ -59,7 +79,7 @@
       "openedAt": 1798065381493,
       "closedAt": 1798070511049,
       "flags": [],
-      "distZone": 3,
+      "distZone": 9,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -67,18 +87,19 @@
         "smt": 0,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
-      "name": "Ascent 5K - Level 2",
+      "name": "Ascent 5K - Level 3",
       "sym": "NQ",
       "side": "short",
       "size": 6.8044,
       "entry": 27864.87280437,
+      "exit": 27811.2,
+      "pnl": 354.92,
+      "r": 7.1,
       "openedAt": 1798070542213,
-      "hadStop": true,
+      "closedAt": 1798073232143,
       "flags": [
         "NO_ZONE"
       ],
@@ -89,6 +110,75 @@
         "loc": "",
         "smt": 1,
         "read": "DOWN PWH"
+      }
+    },
+    {
+      "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
+      "name": "Ascent 5K - Level 3",
+      "sym": "NQ",
+      "side": "long",
+      "size": 5.9592,
+      "entry": 27808.90998791,
+      "exit": 27801.6,
+      "pnl": -51.85,
+      "r": -1.04,
+      "openedAt": 1798073458114,
+      "closedAt": 1798073569080,
+      "flags": [],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN FVG 1H▲"
+      }
+    },
+    {
+      "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
+      "name": "Ascent 5K - Level 3",
+      "sym": "NQ",
+      "side": "short",
+      "size": 7.1053,
+      "entry": 27795.67079786,
+      "exit": 27794.75275357,
+      "pnl": -3.35,
+      "r": -0.07,
+      "openedAt": 1798073578649,
+      "closedAt": 1798074042410,
+      "flags": [
+        "R1_REVENGE"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "FVG 1H▲",
+        "smt": 0,
+        "read": "DOWN PVAH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7ek1n7tcx0h8gwphpgp0pab98mne22",
+      "name": "Ascent 5K - Level 3",
+      "sym": "NQ",
+      "side": "short",
+      "size": 7.1053,
+      "entry": 27795.67079786,
+      "openedAt": 1798073578649,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "EXPANSION",
+        "regime": "TREND_DOWN",
+        "loc": "FVG 1H▲",
+        "smt": 0,
+        "read": "DOWN PVAH"
       }
     }
   ],
