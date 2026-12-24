@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-24",
-  "asOf": "2026-12-24T17:00:54.332Z",
+  "asOf": "2026-12-24T17:15:39.972Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 34,
+  "todayViolations": 36,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,28 +16,29 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 18,
+    "used": 19,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -694.07,
-    "pnlR": -13.88,
+    "pnl": -795.32,
+    "pnlR": -15.91,
     "maxLossStreak": 4
   },
   "offZone": {
     "count": 3,
     "pnl": -237.55,
-    "ofTrades": 18
+    "ofTrades": 19
   },
   "cortexCtx": {
-    "n": 19,
+    "n": 20,
     "atLevel": 5,
-    "noMansLand": 14,
+    "noMansLand": 15,
     "byPhase": {
       "MANIPULATION": 13,
       "EXPANSION": 3,
-      "ACCUMULATION": 3
+      "ACCUMULATION": 3,
+      "DISTRIBUTION": 1
     },
-    "smtAgainst": 3
+    "smtAgainst": 4
   },
   "dataHealth": {
     "scanned": 8,
@@ -97,7 +98,7 @@
     },
     {
       "rule": "stop",
-      "at": 1798129759973,
+      "at": 1798131957313,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
@@ -574,9 +575,7 @@
         "smt": -1,
         "read": "UP "
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh73mk8brtkb5ek3v96w59z8q58mpz00",
       "name": "Ascent 5K - Level 2",
@@ -584,16 +583,44 @@
       "side": "short",
       "size": 0.865,
       "entry": 49670,
+      "exit": 49756.6,
+      "pnl": -101.25,
+      "r": -2.02,
       "openedAt": 1798129759973,
+      "closedAt": 1798131957313,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 47,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": -1,
+        "read": "UP "
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh73mk8brtkb5ek3v96w59z8q58mpz00",
+      "name": "Ascent 5K - Level 2",
+      "sym": "BTC",
+      "side": "long",
+      "size": 0.865,
+      "entry": 49756.6,
+      "openedAt": 1798131957313,
       "hadStop": false,
       "flags": [
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 88,
+      "distZone": 133,
       "cortex": {
-        "phase": "ACCUMULATION",
-        "regime": "TREND_UP",
+        "phase": "DISTRIBUTION",
+        "regime": "MIXED",
         "loc": "",
         "smt": -1,
         "read": "UP "
