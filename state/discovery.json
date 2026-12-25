@@ -6268,7 +6268,7 @@
    "why": null,
    "registeredAt": 1796694900,
    "registeredIso": "2026-12-08T01:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 41,
     "days": 10,
@@ -6319,7 +6319,14 @@
     "need1m": false,
     "q": 0.4089
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-25",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica de mercado: largo en cripto justo en una zona short de Mi Mesa, dentro del rango de Londres y con SMT alcista; mezcla señales opuestas sin gatillo"
+    }
+   ]
   },
   {
    "id": "D-4e908865c8",
@@ -10537,6 +10544,72 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-640e0ce3b2",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "2R",
+    "conds": [
+     "ib=above",
+     "klEv=reject",
+     "vwap=above"
+    ]
+   },
+   "source": "agente",
+   "why": "inspirada en las familias MAP (rechazo con mecha en nivel) e IBB (retest del IB) que están en edge en el Lab: aceptación sobre el IB y el VWAP, el retroceso rechaza un nivel TDL KL y la subida continúa",
+   "registeredAt": 1798234500,
+   "registeredIso": "2026-12-25T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 19,
+    "days": 11,
+    "win": 31.6,
+    "expR": -0.108,
+    "se": 0.331,
+    "lb": -0.439,
+    "pf": 0.85,
+    "ctrlExpR": -0.018,
+    "edgeVsCtrl": -0.09,
+    "tEdge": -0.27,
+    "p": 0.6022
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-21899f9098",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "2R",
+    "conds": [
+     "ib=below",
+     "klEv=reject",
+     "vwap=below"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: aceptación bajo el IB y el VWAP, el rebote rechaza un nivel TDL KL y la bajada continúa; si la lógica MAP/IBB es real debe aguantar en los dos lados",
+   "registeredAt": 1798234500,
+   "registeredIso": "2026-12-25T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 17,
+    "days": 7,
+    "win": 35.3,
+    "expR": -0.035,
+    "se": 0.347,
+    "lb": -0.382,
+    "pf": 0.95,
+    "ctrlExpR": -0.106,
+    "edgeVsCtrl": 0.071,
+    "tEdge": 0.21,
+    "p": 0.4199
+   },
+   "forward": null,
    "history": []
   }
  ],
