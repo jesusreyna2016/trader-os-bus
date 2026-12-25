@@ -1,7 +1,7 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-25T21:51:25+00:00",
- "lastBar": "2026-12-25T21:35+00:00",
+ "asOf": "2026-12-25T22:48:53+00:00",
+ "lastBar": "2026-12-25T22:35+00:00",
  "data": {
   "BTC": 28,
   "ETH": 28,
@@ -64,58 +64,12 @@
  "testsThisRun": 165120,
  "counts": {
   "muerta": 22,
-  "retirada": 71,
-  "candidato": 60
+  "retirada": 72,
+  "candidato": 61
  },
  "newThisRun": [],
  "edge": [],
  "candidatos": [
-  {
-   "id": "D-cc9d33daa1",
-   "regla": "CRYPTO long 1R si e200=above & rev=buy",
-   "source": "agente",
-   "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
-   "registeredIso": "2026-12-16T21:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 68,
-    "days": 16,
-    "win": 55.9,
-    "expR": 0.114,
-    "se": 0.165,
-    "lb": -0.051,
-    "pf": 1.26,
-    "ctrlExpR": -0.003,
-    "edgeVsCtrl": 0.117,
-    "tEdge": 0.72,
-    "p": 0.2403
-   },
-   "forward": {
-    "n": 47,
-    "days": 8,
-    "win": 63.8,
-    "expR": 0.272,
-    "se": 0.142,
-    "lb": 0.131,
-    "pf": 1.75,
-    "ctrlExpR": -0.004,
-    "edgeVsCtrl": 0.276,
-    "tEdge": 1.93,
-    "p": 0.0473,
-    "maeWin": {
-     "p50": 0.47,
-     "p75": 0.71,
-     "p90": 0.96
-    },
-    "mfe": {
-     "p50": 1.1,
-     "p75": 1.47
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
   {
    "id": "D-3f4c631e4c",
    "regla": "IDX short 2R si zona=long",
@@ -171,7 +125,7 @@
     },
     "ambPct": 1.3,
     "need1m": false,
-    "q": 0.3663
+    "q": 0.3256
    },
    "stops": {
     "variants": {
@@ -322,6 +276,52 @@
    }
   },
   {
+   "id": "D-cc9d33daa1",
+   "regla": "CRYPTO long 1R si e200=above & rev=buy",
+   "source": "agente",
+   "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
+   "registeredIso": "2026-12-16T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 68,
+    "days": 16,
+    "win": 55.9,
+    "expR": 0.114,
+    "se": 0.165,
+    "lb": -0.051,
+    "pf": 1.26,
+    "ctrlExpR": -0.003,
+    "edgeVsCtrl": 0.117,
+    "tEdge": 0.72,
+    "p": 0.2403
+   },
+   "forward": {
+    "n": 48,
+    "days": 8,
+    "win": 62.5,
+    "expR": 0.246,
+    "se": 0.141,
+    "lb": 0.105,
+    "pf": 1.65,
+    "ctrlExpR": -0.007,
+    "edgeVsCtrl": 0.252,
+    "tEdge": 1.78,
+    "p": 0.0595,
+    "maeWin": {
+     "p50": 0.47,
+     "p75": 0.71,
+     "p90": 0.96
+    },
+    "mfe": {
+     "p50": 1.1,
+     "p75": 1.47
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
    "id": "D-14121bf1bf",
    "regla": "CRYPTO short 1R si e200=below & rev=sell",
    "source": "agente",
@@ -361,52 +361,6 @@
     "mfe": {
      "p50": 1.15,
      "p75": 1.92
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
-   "id": "D-7b6e598bf3",
-   "regla": "CRYPTO long 1R si bar=bear & va=above",
-   "source": "agente",
-   "why": "espejo de D-4b143c14bd: cripto aceptando sobre el valor de ayer, la vela roja es retroceso y el VA de ayer hace de piso (topInSample: n 371, 13 días, E[R] 0.18 in-sample)",
-   "registeredIso": "2026-12-18T08:05+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 371,
-    "days": 13,
-    "win": 59.8,
-    "expR": 0.182,
-    "se": 0.06,
-    "lb": 0.123,
-    "pf": 1.47,
-    "ctrlExpR": -0.016,
-    "edgeVsCtrl": 0.198,
-    "tEdge": 3.65,
-    "p": 0.0017
-   },
-   "forward": {
-    "n": 222,
-    "days": 7,
-    "win": 56.8,
-    "expR": 0.132,
-    "se": 0.095,
-    "lb": 0.038,
-    "pf": 1.32,
-    "ctrlExpR": 0.005,
-    "edgeVsCtrl": 0.127,
-    "tEdge": 1.34,
-    "p": 0.1149,
-    "maeWin": {
-     "p50": 0.29,
-     "p75": 0.56,
-     "p90": 0.81
-    },
-    "mfe": {
-     "p50": 1.05,
-     "p75": 1.37
     },
     "ambPct": 0.0,
     "need1m": false
@@ -460,6 +414,52 @@
    "stops": null
   },
   {
+   "id": "D-7b6e598bf3",
+   "regla": "CRYPTO long 1R si bar=bear & va=above",
+   "source": "agente",
+   "why": "espejo de D-4b143c14bd: cripto aceptando sobre el valor de ayer, la vela roja es retroceso y el VA de ayer hace de piso (topInSample: n 371, 13 días, E[R] 0.18 in-sample)",
+   "registeredIso": "2026-12-18T08:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 371,
+    "days": 13,
+    "win": 59.8,
+    "expR": 0.182,
+    "se": 0.06,
+    "lb": 0.123,
+    "pf": 1.47,
+    "ctrlExpR": -0.016,
+    "edgeVsCtrl": 0.198,
+    "tEdge": 3.65,
+    "p": 0.0017
+   },
+   "forward": {
+    "n": 226,
+    "days": 7,
+    "win": 55.8,
+    "expR": 0.112,
+    "se": 0.102,
+    "lb": 0.01,
+    "pf": 1.26,
+    "ctrlExpR": 0.003,
+    "edgeVsCtrl": 0.109,
+    "tEdge": 1.07,
+    "p": 0.1628,
+    "maeWin": {
+     "p50": 0.29,
+     "p75": 0.56,
+     "p90": 0.81
+    },
+    "mfe": {
+     "p50": 1.04,
+     "p75": 1.37
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
    "id": "D-b588780bf4",
    "regla": "CRYPTO long 1R si klReg=TREND_UP & stretch=mid",
    "source": "minero",
@@ -499,10 +499,10 @@
     "se": 0.135,
     "lb": 0.011,
     "pf": 1.35,
-    "ctrlExpR": 0.012,
-    "edgeVsCtrl": 0.135,
-    "tEdge": 1.0,
-    "p": 0.1715,
+    "ctrlExpR": 0.011,
+    "edgeVsCtrl": 0.136,
+    "tEdge": 1.01,
+    "p": 0.1704,
     "maeWin": {
      "p50": 0.28,
      "p75": 0.58,
@@ -514,7 +514,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -699,7 +699,7 @@
     "ctrlExpR": 0.044,
     "edgeVsCtrl": 0.117,
     "tEdge": 0.69,
-    "p": 0.2497,
+    "p": 0.2494,
     "maeWin": {
      "p50": 0.47,
      "p75": 0.72,
@@ -711,7 +711,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -758,7 +758,7 @@
     },
     "ambPct": 2.1,
     "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -851,7 +851,7 @@
     },
     "ambPct": 2.9,
     "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -981,7 +981,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -1071,10 +1071,10 @@
     "se": 0.118,
     "lb": -0.051,
     "pf": 1.15,
-    "ctrlExpR": 0.012,
+    "ctrlExpR": 0.011,
     "edgeVsCtrl": 0.055,
-    "tEdge": 0.46,
-    "p": 0.3255,
+    "tEdge": 0.47,
+    "p": 0.3245,
     "maeWin": {
      "p50": 0.36,
      "p75": 0.52,
@@ -1086,66 +1086,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.4089
-   },
-   "stops": null
-  },
-  {
-   "id": "D-a5c1a581ba",
-   "regla": "CRYPTO long 1R si ldn=inside & smt=bull & zona=short",
-   "source": "minero",
-   "why": null,
-   "registeredIso": "2026-12-08T01:55+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 41,
-    "days": 10,
-    "win": 73.2,
-    "expR": 0.444,
-    "se": 0.139,
-    "lb": 0.305,
-    "pf": 2.65,
-    "ctrlExpR": -0.114,
-    "edgeVsCtrl": 0.558,
-    "tEdge": 4.1,
-    "p": 0.0013,
-    "tier": "normal",
-    "maeWin": {
-     "p50": 0.38,
-     "p75": 0.68,
-     "p90": 0.84
-    },
-    "mfe": {
-     "p50": 1.17,
-     "p75": 1.38
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "forward": {
-    "n": 49,
-    "days": 15,
-    "win": 53.1,
-    "expR": 0.046,
-    "se": 0.143,
-    "lb": -0.097,
-    "pf": 1.1,
-    "ctrlExpR": -0.005,
-    "edgeVsCtrl": 0.051,
-    "tEdge": 0.36,
-    "p": 0.3635,
-    "maeWin": {
-     "p50": 0.45,
-     "p75": 0.6,
-     "p90": 0.72
-    },
-    "mfe": {
-     "p50": 1.02,
-     "p75": 1.42
-    },
-    "ambPct": 0.0,
-    "need1m": false,
-    "q": 0.4089
+    "q": 0.3709
    },
    "stops": null
   },
@@ -1235,10 +1176,10 @@
     "se": 0.09,
     "lb": -0.081,
     "pf": 1.02,
-    "ctrlExpR": -0.02,
+    "ctrlExpR": -0.019,
     "edgeVsCtrl": 0.028,
     "tEdge": 0.31,
-    "p": 0.3825,
+    "p": 0.3846,
     "maeWin": {
      "p50": 0.38,
      "p75": 0.68,
@@ -2076,6 +2017,55 @@
     "need1m": false
    },
    "stops": null
+  },
+  {
+   "id": "D-69b1bcbdc9",
+   "regla": "CL short 1R si chop=mid & rev=swL & va=below",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-24T23:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 40,
+    "days": 9,
+    "win": 75.0,
+    "expR": 0.383,
+    "se": 0.132,
+    "lb": 0.252,
+    "pf": 2.53,
+    "ctrlExpR": -0.163,
+    "edgeVsCtrl": 0.546,
+    "tEdge": 4.09,
+    "p": 0.0017,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.39,
+     "p75": 0.57,
+     "p90": 0.8
+    },
+    "mfe": {
+     "p50": 1.12,
+     "p75": 1.44
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
   }
  ],
  "cambios7d": [
@@ -2184,6 +2174,14 @@
     "lb": -0.326,
     "q": null
    }
+  },
+  {
+   "id": "D-a5c1a581ba",
+   "regla": "CRYPTO long 1R si ldn=inside & smt=bull & zona=short",
+   "date": "2026-12-25",
+   "from": "candidato",
+   "to": "retirada",
+   "why": "sin lógica de mercado: largo en cripto justo en una zona short de Mi Mesa, dentro del rango de Londres y con SMT alcista; mezcla señales opuestas sin gatillo"
   },
   {
    "id": "D-4e908865c8",
@@ -2400,26 +2398,7 @@
    "candidato": 55,
    "edge": 5
   },
-  "newThisRun": [
-   {
-    "id": "L-ee252a09c8",
-    "fam": "ORB",
-    "var": "GX30m|close|opp|3R|be1",
-    "when": {},
-    "status": "candidato",
-    "registeredIso": "2026-12-25T21:35+00:00",
-    "inSample": {
-     "n": 133,
-     "days": 25,
-     "expR": 0.218,
-     "lb": 0.067,
-     "edgeVsCtrl": 0.214
-    },
-    "forward": {
-     "n": 0
-    }
-   }
-  ],
+  "newThisRun": [],
   "edge": [
    {
     "id": "L-5b0f3d01c8",
@@ -2575,7 +2554,7 @@
      },
      "nMore95": 52,
      "p": 0.1149,
-     "q": 0.1595
+     "q": 0.1697
     }
    },
    {
@@ -2593,29 +2572,29 @@
      "edgeVsCtrl": 0.18
     },
     "forward": {
-     "n": 296,
+     "n": 297,
      "days": 17,
-     "winPct": 34.5,
-     "expR": 0.111,
+     "winPct": 34.3,
+     "expR": 0.107,
      "se": 0.099,
-     "lb": 0.011,
-     "pf": 1.23,
-     "sumR": 32.81,
-     "ctrlExpR": -0.104,
-     "edgeVsCtrl": 0.215,
+     "lb": 0.008,
+     "pf": 1.22,
+     "sumR": 31.79,
+     "ctrlExpR": -0.107,
+     "edgeVsCtrl": 0.214,
      "mfe": {
-      "p50": 1.04,
-      "p75": 1.49
+      "p50": 1.03,
+      "p75": 1.48
      },
      "mae": {
       "p50": 0.85,
       "p75": 1.0
      },
      "ambPct": 0.7,
-     "expROpt": 0.126,
-     "nMore95": 618,
-     "p": 0.0149,
-     "q": 0.0596
+     "expROpt": 0.123,
+     "nMore95": 683,
+     "p": 0.0153,
+     "q": 0.0612
     }
    }
   ],
@@ -3033,8 +3012,8 @@
      "lb": 0.056,
      "pf": 1.3,
      "sumR": 76.76,
-     "ctrlExpR": 0.042,
-     "edgeVsCtrl": 0.093,
+     "ctrlExpR": 0.045,
+     "edgeVsCtrl": 0.09,
      "mfe": {
       "p50": 0.94,
       "p75": 1.78
@@ -3044,8 +3023,8 @@
       "p75": 1.0
      },
      "nMore95": 180,
-     "p": 0.1196,
-     "q": 0.1595
+     "p": 0.1273,
+     "q": 0.1697
     }
    },
    {
