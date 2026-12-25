@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-25",
-  "asOf": "2026-12-25T17:15:38.696Z",
+  "asOf": "2026-12-25T17:30:48.472Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 15,
+  "todayViolations": 17,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 9,
+    "used": 10,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -3240.17,
-    "pnlR": -64.8,
-    "maxLossStreak": 9
+    "pnl": -3291.17,
+    "pnlR": -65.82,
+    "maxLossStreak": 10
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 9
+    "ofTrades": 10
   },
   "cortexCtx": {
-    "n": 11,
-    "atLevel": 7,
+    "n": 12,
+    "atLevel": 8,
     "noMansLand": 4,
     "byPhase": {
-      "MANIPULATION": 9,
+      "MANIPULATION": 10,
       "ACCUMULATION": 2
     },
     "smtAgainst": 0
@@ -87,6 +87,12 @@
       "at": 1798188782593,
       "sym": "BTC",
       "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798204110952,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
     },
     {
       "rule": "stop",
@@ -322,6 +328,31 @@
         "smt": 0,
         "read": "UP ASH"
       }
+    },
+    {
+      "acct": "jh7382bz5g2n70t0nhe7zjzn0x8msm32",
+      "name": "Elite 3% DLL 25K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.5,
+      "entry": 49433.58,
+      "exit": 49505.9,
+      "pnl": -51,
+      "r": -1.02,
+      "openedAt": 1798219184744,
+      "closedAt": 1798219279779,
+      "flags": [
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "LNL",
+        "smt": 0,
+        "read": "UP NYO"
+      }
     }
   ],
   "openPositions": [
@@ -333,8 +364,10 @@
       "size": 0.2,
       "entry": 49749.5,
       "openedAt": 1798204110952,
-      "hadStop": true,
-      "flags": [],
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
