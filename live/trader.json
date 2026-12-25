@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-25",
-  "asOf": "2026-12-25T00:45:39.096Z",
-  "state": "OK",
+  "asOf": "2026-12-25T01:00:52.517Z",
+  "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 0,
+  "todayViolations": 1,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,35 +16,90 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 0,
+    "used": 1,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 0,
-    "pnlR": 0,
-    "maxLossStreak": 0
+    "pnl": -89.12,
+    "pnlR": -1.78,
+    "maxLossStreak": 1
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 0
+    "ofTrades": 1
   },
   "cortexCtx": {
-    "n": 0,
+    "n": 2,
     "atLevel": 0,
-    "noMansLand": 0,
-    "byPhase": {},
+    "noMansLand": 2,
+    "byPhase": {
+      "MANIPULATION": 1,
+      "ACCUMULATION": 1
+    },
     "smtAgainst": 0
   },
   "dataHealth": {
-    "scanned": 0,
-    "total": 371,
-    "ok": 0,
+    "scanned": 1,
+    "total": 372,
+    "ok": 1,
     "failed": [],
     "partial": false
   },
-  "openFlags": [],
-  "todayTrades": [],
-  "openPositions": [],
+  "openFlags": [
+    {
+      "rule": "stop",
+      "at": 1798160166594,
+      "sym": "BTC",
+      "note": "posicion abierta sin stop"
+    }
+  ],
+  "todayTrades": [
+    {
+      "acct": "jh71jcyna41wbmgg4r6cs2n13s8msrgf",
+      "name": "Ascent 5K Challenge",
+      "sym": "BTC",
+      "side": "long",
+      "size": 1.008,
+      "entry": 49356.1,
+      "exit": 49297.9,
+      "pnl": -89.12,
+      "r": -1.78,
+      "openedAt": 1798159798271,
+      "closedAt": 1798160166594,
+      "flags": [],
+      "distZone": 49,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PVAH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh71jcyna41wbmgg4r6cs2n13s8msrgf",
+      "name": "Ascent 5K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.993,
+      "entry": 49297.9,
+      "openedAt": 1798160166594,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "TREND_UP",
+        "loc": "",
+        "smt": 0,
+        "read": "UP PVAH"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-24",
