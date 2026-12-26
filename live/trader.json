@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T18:00:52.928Z",
+  "asOf": "2026-12-26T18:15:37.389Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 31,
+  "todayViolations": 33,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,32 +16,33 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 14,
+    "used": 15,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1056.31,
-    "pnlR": -21.13,
+    "pnl": -1610.32,
+    "pnlR": -32.21,
     "maxLossStreak": 5
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 14
+    "ofTrades": 15
   },
   "cortexCtx": {
-    "n": 15,
+    "n": 16,
     "atLevel": 9,
-    "noMansLand": 6,
+    "noMansLand": 7,
     "byPhase": {
       "MANIPULATION": 12,
-      "EXPANSION": 3
+      "EXPANSION": 3,
+      "ACCUMULATION": 1
     },
-    "smtAgainst": 4
+    "smtAgainst": 5
   },
   "dataHealth": {
-    "scanned": 5,
-    "total": 381,
-    "ok": 5,
+    "scanned": 6,
+    "total": 382,
+    "ok": 6,
     "failed": [],
     "partial": false
   },
@@ -102,7 +103,7 @@
     },
     {
       "rule": "stop",
-      "at": 1798291357425,
+      "at": 1798308693133,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     }
@@ -465,9 +466,7 @@
         "smt": 0,
         "read": "DOWN PWH"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh75qnzkv2xk6j10c5t6p261g98mrqaw",
       "name": "Elite 3% DLL 25K Challenge",
@@ -475,15 +474,43 @@
       "side": "short",
       "size": 4,
       "entry": 49337.2283875,
+      "exit": 49444.4,
+      "pnl": -554.01,
+      "r": -11.08,
       "openedAt": 1798291357425,
-      "hadStop": false,
+      "closedAt": 1798308255053,
       "flags": [
-        "NO_STOP"
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
       ],
       "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
+        "loc": "",
+        "smt": 1,
+        "read": "RANGE"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7cfz0eaparbyvxt9fn35qbqs8mvycq",
+      "name": "Ascent 5K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.953,
+      "entry": 49552.3,
+      "openedAt": 1798308693133,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 1,
+      "cortex": {
+        "phase": "ACCUMULATION",
+        "regime": "MIXED",
         "loc": "",
         "smt": 1,
         "read": "RANGE"
