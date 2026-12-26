@@ -1,87 +1,59 @@
 {
   "schema": "crypto-plan-1",
-  "runType": "crypto-close",
-  "builtAt": "2026-12-26T00:33:00Z",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-26T14:52:00Z",
   "date": "2026-12-26",
-  "slot": "close",
-  "validUntil": "2026-12-26T14:45:00Z",
+  "slot": "ny",
+  "validUntil": "2026-12-27T00:00:00Z",
   "dataHealth": {
-    "snapshotAgeMin": 32,
-    "stale": [
-      "feed@ETHUSDT ~32min",
-      "feed@BTCUSDT ~32min",
-      "macro.crypto@news.json ~48min (fearGreed, funding, dvol, etfFlows, liquidaciones)"
-    ],
+    "snapshotAgeMin": 0,
+    "stale": [],
     "missing": [],
     "notes": [
-      "Mismo bug de corte de dia que los ultimos dias en live/market.json: justo despues de 00:00 UTC, do/pdh/pdl/pdc/pdMid/hod/lod/rangeToday/rangePct/remPts/emRegime/rngHi/rngLo/eq/disc25/prem75/gzLong/gzShort/dPos seguian anclados al dia 24->25 en vez de rodar a 25->26. Sustitui PDH/PDL/PDC/DO/HOD/LOD con los valores reales de bars/2026-12-25.json (dia que cerro) y bars/2026-12-26.json (apertura real de hoy, solo 3 velas de 5m publicadas); el perfil (vah/poc/val) lo tome de dvah/dpoc/dval (verificado dentro del rango real de ayer) en vez de vah/poc/val sin prefijo (perfil de hace 2 dias). Derive eq/disc25/prem75/gzLong/gzShort con la formula de Fibonacci (0.214/0.25/0.382/0.5/0.618/0.75/0.786) sobre el PDH/PDL corregido.",
-      "vwap/vwapUp/vwapDn (y por lo tanto stretchAtr, que depende de vwap) probablemente tambien atrasados un dia justo tras el corte: no los use para confluencia ni para el aviso de estiramiento esta corrida, igual que ayer.",
-      "Trend Checklist y Market Regime (regime/trendcl auxiliares de la seccion 2) siguen sin campo equivalente en symbols.ETH/BTC de live/market.json: quedan sin dato (auxiliar, no bloquea nada). Use cortex.regime/struct.align como lectura informal (regimen MIXED en las dos, fase MANIPULATION con phaseDir -1 en las dos, alineacion CISD_UP en ETH y MIXED en BTC).",
-      "cmeGap de ETH si aplica hoy (cmeCloseDate 2026-12-25 es viernes, ventana viernes noche a lunes) pero gapPct 0.75% queda bajo el umbral de iman (1.5%): lo uso solo como confluencia menor de la zona de compra, nunca como objetivo fuerte.",
-      "live/shock.json no existe en el bus, no aplica ventana de shock.",
-      "Sin eventos de calendario USD de alto impacto programados para hoy sabado 26 de diciembre en news.events/eventsAhead (fin de semana, nada entre ahora y el lunes): sin riskWindow por calendario."
+      "cmeGap de ETH no aplica esta corrida: macro.crypto.cmeGap ahora trae cmeCloseDate 2026-12-24 (jueves; CME no abrio el viernes 25 por Navidad) en vez de viernes, asi que no cumple la regla de la seccion 2 (solo aplica con cierre de viernes); lo quito de cryptoContext (de todas formas el 0.75% del close quedaba bajo el umbral de iman, sin efecto real).",
+      "live/shock.json sigue sin existir en el bus: no aplica ventana de shock.",
+      "El titular de Coinbase (exploit, ~11h en el close) y el de ETF (Bitcoin ETFs draw $282M) ya salieron de la ventana de 24h de news.headlines; solo queda activo el de Lido (hackeo, protocolo de ETH).",
+      "Sabado: sin apertura real de NY (NQ/ES siguen cerrados desde el viernes), es el refresco de la manana de la seccion 7; sin eventos de calendario USD en news.events/eventsAhead para hoy.",
+      "Lint WARN (4, no bloquean, regla 8e): vs24h de las 4 zonas quedo against/with calculado contra move24h del close (LONG/SHORT); ahora move24h es FLAT en las dos monedas y vs24h no se toca en la ny (rango y confluencia intactos), por eso el lint lo marca."
     ]
   },
   "summary": {
-    "es": "ETH y BTC siguen arriba en 24h (ETH +1.72%, BTC +1.19%) pero retroceden desde el maximo de Londres de anoche (ETH 1,623.45, BTC 50,704.68, primera vez sobre 50k en 2 semanas); ahora cotizan casi en el equilibrio de su propio rango de ayer (ETH 1,589.23, equilibrio 1,589.22; BTC 49,907.12, equilibrio 49,866.20). Cada uno tiene una zona dorada corta de venta arriba (ETH 1,596.87-1,608.80 confluencia 7; BTC 50,052.05-50,317.01 confluencia 8) y una zona de compra de continuacion mas floja abajo (ETH 1,569.64-1,581.14 confluencia 4; BTC 49,415.39-49,680.20 confluencia 2), pero el tipo (zona dorada / continuacion con las 24h) nunca es A+ del metodo y el historico propio de cada moneda sigue muy por debajo del 40% asumido (ETHUSDT 26.4%, BTCUSDT 24.2%). Sin GO en ninguna. Riesgo ALTO por 24h: Coinbase confirmo un exploit el 25 (exchange grande, hace ~11h, precio ya lo absorbio) y el operador Launchnodes de Lido salio de sus validadores de ETH tras una violacion de seguridad (hace ~2h, protocolo de ETH: pesa mas sobre el escenario bajista de ETH que sobre el de BTC). Miedo extremo (15/100, subio 2 puntos, sin panico nuevo), fondeo de ETH en shorts-crowded y BTC neutral, DVOL bajando (-4.25 en 24h), hueco de CME de ETH del viernes (0.75%, bajo el umbral de iman). Salidas de ETF de BTC se revirtieron el 24 (+$282M, rompiendo la racha de salidas) y ETH sigue con entradas leves. NQ cerro el viernes en 28,246.50 dentro de su rango (+1.69% en 24h), sin sesion CME hoy. Sabado: liquidez fina de fin de semana, desconfia de rupturas sin volumen.",
-    "en": "ETH and BTC are still up in 24h (ETH +1.72%, BTC +1.19%) but are pulling back from last night's London high (ETH 1,623.45, BTC 50,704.68, first time above $50K in 2 weeks); they now trade almost at the equilibrium of their own range from yesterday (ETH 1,589.23, equilibrium 1,589.22; BTC 49,907.12, equilibrium 49,866.20). Each has a short golden-pocket sell zone above (ETH 1,596.87-1,608.80 confluence 7; BTC 50,052.05-50,317.01 confluence 8) and a weaker continuation buy zone below (ETH 1,569.64-1,581.14 confluence 4; BTC 49,415.39-49,680.20 confluence 2), but the type (golden pocket / continuation with the 24h move) is never A+ of the method and each coin's own track record stays well below the assumed 40% (ETHUSDT 26.4%, BTCUSDT 24.2%). No GO on either. Risk ALTO for 24h: Coinbase confirmed an exploit on the 25th (large exchange, ~11h ago, price already absorbed it) and Lido's Launchnodes operator exited its ETH validators after a security breach (~2h ago, an ETH protocol: weighs more on ETH's bearish case than BTC's). Extreme fear (15/100, up 2 points, no fresh panic), ETH funding shorts-crowded and BTC neutral, DVOL falling (-4.25 in 24h), ETH's Friday CME gap (0.75%, below the magnet threshold). BTC ETF outflows reversed on the 24th (+$282M, breaking the outflow streak) while ETH keeps light inflows. NQ closed Friday at 28,246.50 inside its range (+1.69% in 24h), no CME session today. Saturday: thin weekend liquidity, distrust breakouts without volume."
+    "es": "ETH y BTC dieron una vuelta completa durante la noche: las dos rompieron su zona de compra de continuacion (stop tocado a las 03:10 UTC), cayeron a un minimo del dia (ETH 1,551.17 a las 04:20 UTC, BTC 48,661.59 a las 10:05 UTC) y recuperaron casi todo, quedando ahora practicamente planas en 24h (ETH -0.07%, BTC -0.01%, contra el +1.72%/+1.19% del close). Sus zonas doradas cortas de venta siguen intactas y sin tocar: el maximo del dia se quedo 4 puntos bajo el piso de la de ETH (1,592.88 vs 1,596.87) y apenas rozo el borde exterior de la de BTC (50,070.13 vs piso 50,052.05) sin llegar a la subzona de gatillo (50,210-50,317). Sin GO en ninguna, igual que al close. Riesgo sigue ALTO por 24h pero ya solo por el hackeo de Lido (protocolo de ETH, hace ~17h, pesa mas sobre el escenario bajista de ETH que el de BTC): el de Coinbase ya salio de su ventana de 24h. Miedo extremo sin cambios (15/100). Fondeo de ETH sigue shorts-crowded y BTC neutral, pero el interes abierto ahora BAJA en las dos (ETH -1.73%, BTC -0.5% en 24h, cierres de posiciones durante la caida, no entradas nuevas, al reves que en el close). El hueco de CME de ETH ya no aplica esta corrida (el ultimo cierre de CME antes del feriado de Navidad quedo en jueves, no viernes). NQ sigue cerrado desde el viernes en 28,246.50, sin sesion CME hoy. Sabado: liquidez fina de fin de semana, desconfia de rupturas sin volumen.",
+    "en": "ETH and BTC made a full round trip overnight: both broke their continuation buy zone (stop hit at 03:10 UTC), fell to a day's low (ETH $1,551.17 at 04:20 UTC, BTC $48,661.59 at 10:05 UTC) and clawed back almost all of it, now sitting essentially flat in 24h (ETH -0.07%, BTC -0.01%, versus the close's +1.72%/+1.19%). Their short golden-pocket sell zones stay intact and untouched: the day's high stopped 4 points under ETH's zone floor (1,592.88 vs 1,596.87) and only grazed the outer edge of BTC's (50,070.13 vs floor 50,052.05) without reaching the trigger sub-zone (50,210-50,317). No GO on either, same as the close. Risk stays ALTO for 24h but now only from the Lido hack (an ETH protocol, ~17h ago, weighs more on ETH's bearish case than BTC's): Coinbase's hack already exited its 24h window. Extreme fear unchanged (15/100). ETH funding stays shorts-crowded and BTC neutral, but open interest now FALLS on both (ETH -1.73%, BTC -0.5% in 24h, closes during the overnight drop, not fresh entries, the opposite of the close). ETH's CME gap no longer applies this run (the last CME close before the Christmas holiday landed on Thursday, not Friday). NQ is still closed since Friday at 28,246.50, no CME session today. Saturday: thin weekend liquidity, distrust breakouts without volume."
   },
   "focus": {
     "sym": "ETHUSDT",
     "setup": {
-      "es": "ETH justo bajo su zona dorada corta (1,596.87-1,608.80, con el VAH de ayer dentro): vigilar mecha hacia el techo y cierre de 5m de vuelta bajo 1,601.00 para la venta B hacia el EMA50 de hoy (1,586.51) y el POC de ayer (1,576.07), sin GO por el tipo de zona ni el historico.",
-      "en": "ETH just under its short golden pocket (1,596.87-1,608.80, with yesterday's VAH inside): watch for a wick toward the top with a 5m close back below 1,601.00 for the B sell toward today's EMA50 (1,586.51) and yesterday's POC (1,576.07), no GO given the zone type and the track record."
+      "es": "ETH recupero del minimo del dia (1,551.17) hasta 1,577.16, otra vez cerca del POC de ayer; vigilar si retoma el camino hacia su zona dorada corta (1,596.87-1,608.80, unos 20 puntos arriba, el maximo del dia se quedo justo bajo el piso) para la venta B hacia el EMA50 de hoy (1,586.51) y el POC de ayer (1,576.07), sin GO por el tipo de zona ni el historico.",
+      "en": "ETH clawed back from the day's low ($1,551.17) to $1,577.16, again near yesterday's POC; watch whether it retakes the path toward its short golden pocket (1,596.87-1,608.80, about 20 points above, the day's high stopped just under the floor) for the B sell toward today's EMA50 (1,586.51) and yesterday's POC (1,576.07), no GO given the zone type and the track record."
     }
   },
   "riskWindow": null,
   "cryptoContext": {
     "risk": "ALTO",
     "deriv": {
-      "es": "Fondeo de ETH en shorts-crowded (-0.0005%/8h, los cortos pagan) mientras BTC sigue neutral (+0.0041%/8h, lejos del tope de OKX); interes abierto subiendo en las dos (ETH +2.19% en 24h, BTC +1.84%, posiciones nuevas, no solo cierres). Cuentas largo/corto sin sobrecarga en ninguna (ETH 2.09, BTC 1.54). Liquidaciones de las ultimas ~13h parejas en ETH (53% cortos) y mayoria de largos en BTC (66%, el retroceso desde el maximo si saco apalancamiento largo).",
-      "en": "ETH funding is shorts-crowded (-0.0005%/8h, shorts pay) while BTC stays neutral (+0.0041%/8h, far from OKX's cap); open interest rising on both (ETH +2.19% in 24h, BTC +1.84%, fresh positions, not just closing out). No account overcrowding on either (ETH 2.09, BTC 1.54). Liquidations over the last ~13h were split in ETH (53% shorts) and mostly longs in BTC (66%, the pullback from the high did shake out leveraged longs)."
+      "es": "Fondeo de ETH sigue en shorts-crowded (-0.0019%/8h, los cortos pagan) y BTC sigue neutral (+0.0007%/8h); cambio clave desde el close: el interes abierto ahora BAJA en las dos (ETH -1.73% en 24h, BTC -0.5%), senal de cierres durante la caida de la noche, no de entradas nuevas (antes del close subia en las dos). Cuentas largo/corto sin sobrecarga (ETH 2.11, BTC 1.56). Liquidaciones de las ultimas ~17-24h ahora con mas peso de largos en las dos (ETH 60%, BTC 55%), consistente con el retroceso desde los maximos de Londres.",
+      "en": "ETH funding stays shorts-crowded (-0.0019%/8h, shorts pay) and BTC stays neutral (+0.0007%/8h); key change since the close: open interest now FALLS on both (ETH -1.73% in 24h, BTC -0.5%), a sign of closes during the overnight drop, not fresh entries (it was rising on both at the close). No account overcrowding on either (ETH 2.11, BTC 1.56). Liquidations over the last ~17-24h now skew more toward longs on both (ETH 60%, BTC 55%), consistent with the pullback from London's highs."
     },
-    "dvol": 67.42,
+    "dvol": 66.65,
     "fearGreed": 15,
-    "cmeGap": {
-      "price": 1578,
-      "gapPct": 0.75
-    },
-    "ethBtc24hPct": 0.39,
+    "cmeGap": null,
+    "ethBtc24hPct": 0.31,
     "drivers": [
-      {
-        "theme": "hack",
-        "headline": "Coinbase confirms exploit on Christmas, says user funds safe",
-        "source": "Cointelegraph",
-        "ageH": 10.7,
-        "note": {
-          "es": "Exchange grande: activa riesgo ALTO por 24h desde el titular (25 dic 13:32 UTC) aunque el precio ya lo absorbio; el veto de la primera hora ya vencio.",
-          "en": "Large exchange: triggers ALTO risk for 24h from the headline (Dec 25 13:32 UTC) even though price already absorbed it; the first-hour veto already expired."
-        }
-      },
       {
         "theme": "hack",
         "headline": "Lido operator Launchnodes to exit Ethereum validators following security breach",
         "source": "Cointelegraph",
-        "ageH": 2.4,
+        "ageH": 16.9,
         "note": {
-          "es": "Protocolo de ETH (liquid staking de Lido): el escenario bajista de ETH pesa mas que el de BTC mientras esta activo (24h desde el titular).",
-          "en": "An ETH protocol (Lido liquid staking): ETH's bearish scenario weighs more than BTC's while this is active (24h from the headline)."
-        }
-      },
-      {
-        "theme": "etf",
-        "headline": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-        "source": "Cointelegraph",
-        "ageH": 15.5,
-        "note": {
-          "es": "Racha de 3 dias de salidas de BTC se rompio el 24; ETH sigue con entradas leves (5d +$60M), no es un cambio de tendencia todavia.",
-          "en": "BTC's 3-day outflow streak broke on the 24th; ETH keeps light inflows (5d +$60M), not a trend change yet."
+          "es": "Protocolo de ETH (liquid staking de Lido): el escenario bajista de ETH pesa mas que el de BTC mientras sigue activo (quedan ~7h de su ventana de 24h). El hackeo de Coinbase ya salio de su propia ventana.",
+          "en": "An ETH protocol (Lido liquid staking): ETH's bearish scenario weighs more than BTC's while this stays active (~7h left in its 24h window). Coinbase's hack already exited its own window."
         }
       }
     ],
     "note": {
-      "es": "Miedo extremo (15/100, subio 2 puntos, sin panico nuevo) de fondo contrario clasico mientras el precio sigue arriba en 24h; DVOL bajando (-4.25) favorece operar los bordes del perfil en vez de perseguir la ruptura. Dos hackeos activos (Coinbase y Lido) mantienen el riesgo en ALTO aunque ninguno de los dos mueva precio en este momento.",
-      "en": "Extreme fear (15/100, up 2 points, no fresh panic) stays classic contrarian background while price is still up in 24h; DVOL falling (-4.25) favors trading the profile's edges over chasing the breakout. Two active hacks (Coinbase and Lido) keep risk at ALTO even though neither is moving price right now."
+      "es": "Miedo extremo sin cambios (15/100) de fondo contrario clasico mientras las dos monedas quedan practicamente planas en 24h tras el round trip de la noche. El hackeo de Lido mantiene el riesgo en ALTO; el de Coinbase ya no cuenta (paso su ventana de 24h). El interes abierto cayendo en las dos confirma que el ultimo tramo (caida y recuperacion) fue mas de cierres que de posiciones nuevas: desconfia de perseguir cualquier ruptura hasta que vuelva a subir.",
+      "en": "Extreme fear unchanged (15/100) stays classic contrarian background while both coins sit essentially flat in 24h after the overnight round trip. The Lido hack keeps risk at ALTO; Coinbase's no longer counts (its 24h window passed). Open interest falling on both confirms the last leg (the drop and the recovery) was more about closes than fresh positions: distrust chasing any breakout until it turns back up."
     }
   },
   "personal": {
@@ -97,19 +69,19 @@
   },
   "instruments": {
     "ETHUSDT": {
-      "price": 1589.23,
+      "price": 1577.16,
       "biasDay": "NEUTRAL",
       "biasSession": "NEUTRAL",
       "conviction": "baja",
       "move24h": {
-        "dir": "LONG",
-        "pct": 1.72
+        "dir": "FLAT",
+        "pct": -0.07
       },
       "regime": "NEUTRAL",
       "tcl": null,
       "context": {
-        "es": "Precio 1,589.23, practicamente en el equilibrio de su propio rango de ayer (1,589.22), entre su zona dorada corta (1,596.87-1,608.80) arriba y su zona de compra de continuacion (1,569.64-1,581.14) abajo. Retrocedio desde el maximo de Londres (1,623.45) de anoche. Estructura mixta (alineacion diaria CISD_UP, fase de 5m en MANIPULATION con giro a la baja).",
-        "en": "Price 1,589.23, basically at the equilibrium of its own range from yesterday (1,589.22), between its short golden pocket (1,596.87-1,608.80) above and its continuation buy zone (1,569.64-1,581.14) below. Pulled back from last night's London high (1,623.45). Mixed structure (daily alignment CISD_UP, 5m phase in MANIPULATION turning down)."
+        "es": "Precio 1,577.16: rompio su zona de compra de continuacion (1,569.64-1,581.14) y el stop de 1,568.50 a las 03:10 UTC, cayo a un minimo del dia de 1,551.17 (04:20 UTC) y recupero casi todo, quedando otra vez dentro del rango de esa zona ya rota (sin re-entrar, la invalidacion ya ocurrio). Su zona dorada corta de venta (1,596.87-1,608.80) sigue intacta: el maximo del dia (1,592.88, 01:35 UTC, en la ventana Asia) se quedo 4 puntos bajo el piso, sin tocarla.",
+        "en": "Price $1,577.16: broke its continuation buy zone (1,569.64-1,581.14) and the 1,568.50 stop at 03:10 UTC, fell to a day's low of $1,551.17 (04:20 UTC) and clawed back almost all of it, landing back inside that already-broken zone's range (not a re-entry, the invalidation already happened). Its short golden-pocket sell zone (1,596.87-1,608.80) stays intact: the day's high ($1,592.88, 01:35 UTC, in the Asia window) stopped 4 points under the floor, never touching it."
       },
       "levels": {
         "vah": 1596.87,
@@ -168,8 +140,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Mecha hacia el techo de la zona dorada corta (1,604-1,609, con el FVG bajista de 1h dentro) y cierre 5m de vuelta bajo 1,601.00.",
-              "en": "Wick toward the top of the short golden pocket (1,604-1,609, with the 1h bearish FVG inside) and a 5m close back below 1,601.00."
+              "es": "Mecha hacia el techo de la zona dorada corta (1,604-1,609, con el FVG bajista de 1h dentro) y cierre 5m de vuelta bajo 1,601.00. El maximo del dia (1,592.88 a la 01:35 UTC, en la ventana Asia) se quedo 4 puntos bajo el piso de la zona (1,596.87); no se toco, sigue vigente.",
+              "en": "A wick toward the top of the short golden pocket (1,604-1,609, with the 1h bearish FVG inside) and a 5m close back below 1,601.00. The day's high (1,592.88 at 01:35 UTC, in the Asia window) stopped 4 points under the zone's floor (1,596.87); untouched, still live."
             },
             "structStop": {
               "es": "Sobre 1,609.50, sobre el techo de la zona (1,608.80) y el FVG bajista de 1h.",
@@ -242,8 +214,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Retest de 1,576-1,581 (POC de ayer y el FVG alcista de 15m dentro) con cierre 5m de vuelta sobre 1,577.00.",
-              "en": "Retest of 1,576-1,581 (yesterday's POC and the 15m bullish FVG inside) with a 5m close back above 1,577.00."
+              "es": "Ya se rompio: cierre 5m bajo 1,568.50 (stop) a las 03:10 UTC sin dar el reclamo esperado, siguio hasta un minimo del dia de 1,551.17 (04:20 UTC) antes de recuperar casi todo hasta 1,577.16 actual. No accionable.",
+              "en": "Already broken: a 5m close below 1,568.50 (the stop) at 03:10 UTC with no reclaim given, went on to a day's low of $1,551.17 (04:20 UTC) before clawing back almost all of it to the current $1,577.16. Not actionable."
             },
             "structStop": {
               "es": "Bajo 1,568.50, bajo el bolsillo dorado largo propio.",
@@ -269,14 +241,15 @@
               "es": "Arriesgar $50 (default): 50/8.5 ≈ 5.88 ETH, notional ≈ $9,277.",
               "en": "Risk $50 (default): 50/8.5 ≈ 5.88 ETH, notional ≈ $9,277."
             }
-          }
+          },
+          "broken": true
         }
       ],
       "verdict": {
         "signal": "WAIT",
         "reason": {
-          "es": "B en zona dorada corta (nunca A+ del metodo), baja por el prior de ETHUSDT (26.4% n=140); la de compra es continuacion con las 24h (confluencia 4, nunca A+ al ir con el movimiento). Riesgo ALTO por los dos hackeos activos. Sin GO.",
-          "en": "B in a short golden pocket (never A+ of the method), downgraded by ETHUSDT's prior (26.4% n=140); the buy zone is continuation with the 24h move (confluence 4, never A+ when going with the move). Risk ALTO from the two active hacks. No GO."
+          "es": "La zona B de compra (continuacion) ya rompio sin reclamo (03:10 UTC), llego a 1,551.17 y recupero casi todo; la zona B de venta (dorada corta) sigue viva pero el maximo del dia (1,592.88) se quedo justo bajo su piso, sin tocarla. Riesgo ALTO sigue por el hackeo de Lido (ya no por Coinbase, fuera de su ventana de 24h). Sin GO.",
+          "en": "The B buy zone (continuation) already broke with no reclaim (03:10 UTC), reached 1,551.17 and clawed back almost all of it; the B sell zone (short golden pocket) stays live but the day's high (1,592.88) stopped just under its floor, never touching it. Risk stays ALTO from the Lido hack (no longer from Coinbase, outside its 24h window). No GO."
         }
       },
       "counterCase": {
@@ -305,19 +278,19 @@
       ]
     },
     "BTCUSDT": {
-      "price": 49907.12,
+      "price": 49392.26,
       "biasDay": "NEUTRAL",
       "biasSession": "NEUTRAL",
       "conviction": "baja",
       "move24h": {
-        "dir": "LONG",
-        "pct": 1.19
+        "dir": "FLAT",
+        "pct": -0.01
       },
       "regime": "NEUTRAL",
       "tcl": null,
       "context": {
-        "es": "Precio 49,907.12, casi en el equilibrio de su propio rango de ayer (49,866.20), entre su zona dorada corta (50,052.05-50,317.01) arriba y su zona de compra de continuacion (49,415.39-49,680.20) abajo. Retrocedio desde el maximo de Londres (50,704.68, primera vez sobre 50k en 2 semanas) de anoche. Estructura mixta entre marcos (alineacion MIXED, fase de 5m en MANIPULATION con giro a la baja).",
-        "en": "Price 49,907.12, almost at the equilibrium of its own range from yesterday (49,866.20), between its short golden pocket (50,052.05-50,317.01) above and its continuation buy zone (49,415.39-49,680.20) below. Pulled back from last night's London high (50,704.68, first time above $50K in 2 weeks). Mixed structure across frames (MIXED alignment, 5m phase in MANIPULATION turning down)."
+        "es": "Precio 49,392.26: rompio su zona de compra de continuacion (49,415.39-49,680.20) y el stop de 49,395.00 a las 03:10 UTC, cayo a un minimo del dia de 48,661.59 (10:05 UTC) y recupero hasta quedar justo bajo el piso original de esa zona ya rota (sin re-entrar, la invalidacion ya ocurrio). Su zona dorada corta de venta (50,052.05-50,317.01) sigue intacta: una mecha (50,070.13, 02:30 UTC, en la ventana Asia) entro al piso de la zona pero nunca llego a la subzona de gatillo (50,210-50,317) ni cerro bajo 50,100.00.",
+        "en": "Price $49,392.26: broke its continuation buy zone (49,415.39-49,680.20) and the 49,395.00 stop at 03:10 UTC, fell to a day's low of $48,661.59 (10:05 UTC) and clawed back to just under that already-broken zone's original floor (not a re-entry, the invalidation already happened). Its short golden-pocket sell zone (50,052.05-50,317.01) stays intact: a wick ($50,070.13, 02:30 UTC, in the Asia window) entered the zone's floor but never reached the trigger sub-zone (50,210-50,317) nor closed below 50,100.00."
       },
       "levels": {
         "vah": 50154.49,
@@ -376,8 +349,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Mecha hacia 50,210-50,317 (VAH de ayer y el FVG bajista de 15m dentro) y cierre 5m de vuelta bajo 50,100.00.",
-              "en": "Wick toward 50,210-50,317 (yesterday's VAH and the 15m bearish FVG inside) and a 5m close back below 50,100.00."
+              "es": "Mecha hacia 50,210-50,317 (VAH de ayer y el FVG bajista de 15m dentro) y cierre 5m de vuelta bajo 50,100.00. Una mecha (50,070.13, 02:30 UTC, en la ventana Asia) entro al piso de la zona pero se quedo lejos de la subzona de gatillo; no se toco, sigue vigente.",
+              "en": "A wick into 50,210-50,317 (yesterday's VAH and the 15m bearish FVG inside) and a 5m close back below 50,100.00. A wick ($50,070.13, 02:30 UTC, in the Asia window) entered the zone's floor but stayed well short of the trigger sub-zone; untouched, still live."
             },
             "structStop": {
               "es": "Sobre 50,330.00, sobre el FVG bajista de 5m (50,214.14-50,271.14).",
@@ -450,8 +423,8 @@
           ],
           "play": {
             "trigger": {
-              "es": "Retest de 49,500-49,650 (FVG alcista de 1h y el bolsillo dorado largo propio dentro) con cierre 5m de vuelta sobre 49,520.00.",
-              "en": "Retest of 49,500-49,650 (the 1h bullish FVG and its own long golden pocket inside) with a 5m close back above 49,520.00."
+              "es": "Ya se rompio: cierre 5m bajo 49,395.00 (stop) a las 03:10 UTC sin dar el reclamo esperado, siguio hasta un minimo del dia de 48,661.59 (10:05 UTC) antes de recuperar hasta 49,392.26 actual, justo bajo el piso original de la zona. No accionable.",
+              "en": "Already broken: a 5m close below 49,395.00 (the stop) at 03:10 UTC with no reclaim given, went on to a day's low of $48,661.59 (10:05 UTC) before clawing back to the current $49,392.26, just under the zone's original floor. Not actionable."
             },
             "structStop": {
               "es": "Bajo 49,395.00, bajo el bolsillo dorado largo propio.",
@@ -477,14 +450,15 @@
               "es": "Arriesgar $50 (default): 50/125 = 0.40 BTC, notional ≈ $19,808.",
               "en": "Risk $50 (default): 50/125 = 0.40 BTC, notional ≈ $19,808."
             }
-          }
+          },
+          "broken": true
         }
       ],
       "verdict": {
         "signal": "WAIT",
         "reason": {
-          "es": "B en zona dorada corta (nunca A+ del metodo), baja por el prior de BTCUSDT (24.2% n=120); la de compra es continuacion con las 24h y la mas floja de las dos monedas (confluencia 2). Riesgo ALTO por el hackeo de Coinbase. Sin GO.",
-          "en": "B in a short golden pocket (never A+ of the method), downgraded by BTCUSDT's prior (24.2% n=120); the buy zone is continuation with the 24h move and the weakest of the two coins' zones (confluence 2). Risk ALTO from the Coinbase hack. No GO."
+          "es": "La zona B de compra (continuacion) ya rompio sin reclamo (03:10 UTC), llego a 48,661.59 y recupero casi hasta el piso original; la zona B de venta (dorada corta) sigue viva, con una mecha que toco su borde exterior (50,070.13) sin llegar a la subzona de gatillo. Riesgo ALTO sigue por el hackeo de Lido (pesa mas sobre ETH; el de Coinbase ya salio de su ventana de 24h). Sin GO.",
+          "en": "The B buy zone (continuation) already broke with no reclaim (03:10 UTC), reached 48,661.59 and clawed back almost to the original floor; the B sell zone (short golden pocket) stays live, with a wick that touched its outer edge (50,070.13) without reaching the trigger sub-zone. Risk stays ALTO from the Lido hack (weighs more on ETH; Coinbase's already exited its 24h window). No GO."
         }
       },
       "counterCase": {
@@ -520,5 +494,8 @@
       "en": "Yesterday (Dec 25) graded: the up-squeeze kept going much stronger than expected (ETH tagged 1,623.45 and BTC 50,704.68 in London). Zones 2/3 decided in the close (ETH's B sell worked 0.57R, ETH's B buy on a sweep-with-reclaim also worked; BTC's B sell broke with no reclaim) and in the ny ETH's sell broke without confirming and BTC's broke again. Predictions 0/8 (counted per appearance in close and ny): all four level touches and both range closes failed, the day's high went well above the PDH for both coins."
     }
   },
-  "updated": null
+  "updated": {
+    "es": "Aguanto: biasDay y biasSession NEUTRAL en las dos (no se tocan en la ny), conviccion baja sin cambios (ya en el piso), y las dos zonas doradas cortas de venta del close (nunca A+) siguen vivas sin tocar, confluencia intacta. Cambio fuerte: ETH y BTC rompieron durante la noche su zona de compra de continuacion (stop tocado a las 03:10 UTC en las dos), cayeron a un minimo del dia (ETH 1,551.17 a las 04:20 UTC, BTC 48,661.59 a las 10:05 UTC) y recuperaron casi todo, quedando ahora practicamente planas en 24h (ETH -0.07%, BTC -0.01%, contra el +1.72%/+1.19% del close); el interes abierto paso de subir a bajar en las dos (cierres de posiciones, no entradas nuevas). Sabado sin apertura real de NY (NQ/ES siguen cerrados desde el viernes en 28,246.50): es solo el refresco de la manana, sin dato de calendario que revisar. Riesgo sigue ALTO pero cambia la fuente: el hackeo de Coinbase ya salio de su ventana de 24h, queda activo solo el de Lido (protocolo de ETH, ~17h, pesa mas sobre el escenario bajista de ETH). El hueco de CME de ETH ya no aplica esta corrida (el ultimo cierre antes del feriado de Navidad fue el jueves, no el viernes). Sin GO en ninguna, WAIT sin cambios.",
+    "en": "Held: NEUTRAL biasDay and biasSession on both (untouched in the ny), low conviction unchanged (already at the floor), and both of the close's short golden-pocket sell zones (never A+) stay live and untouched, confluence intact. Big change: ETH and BTC broke their continuation buy zone overnight (stop hit at 03:10 UTC on both), fell to a day's low (ETH $1,551.17 at 04:20 UTC, BTC $48,661.59 at 10:05 UTC) and clawed back almost all of it, now sitting essentially flat in 24h (ETH -0.07%, BTC -0.01%, versus the close's +1.72%/+1.19%); open interest flipped from rising to falling on both (closes, not fresh entries). Saturday with no real NY open (NQ/ES still closed since Friday at 28,246.50): just the morning refresh, no calendar data to review. Risk stays ALTO but the source shifts: Coinbase's hack already exited its 24h window, only Lido's stays active (an ETH protocol, ~17h, weighs more on ETH's bearish case). ETH's CME gap no longer applies this run (the last close before the Christmas holiday landed on Thursday, not Friday). No GO on either, WAIT unchanged."
+  }
 }
