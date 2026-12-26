@@ -2,7 +2,7 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T02:45:37.401Z",
+  "asOf": "2026-12-26T03:00:52.873Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
   "todayViolations": 16,
@@ -16,31 +16,31 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 7,
+    "used": 8,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -837.16,
-    "pnlR": -16.74,
+    "pnl": -616.67,
+    "pnlR": -12.33,
     "maxLossStreak": 5
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 7
+    "count": 1,
+    "pnl": -12.6,
+    "ofTrades": 8
   },
   "cortexCtx": {
-    "n": 9,
-    "atLevel": 8,
+    "n": 8,
+    "atLevel": 7,
     "noMansLand": 1,
     "byPhase": {
-      "MANIPULATION": 9
+      "MANIPULATION": 8
     },
-    "smtAgainst": 2
+    "smtAgainst": 3
   },
   "dataHealth": {
-    "scanned": 4,
-    "total": 380,
-    "ok": 4,
+    "scanned": 5,
+    "total": 381,
+    "ok": 5,
     "failed": [],
     "partial": false
   },
@@ -76,16 +76,16 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1798251516305,
+      "rule": "R1",
+      "at": 1798253271920,
       "sym": "BTC",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1798251524120,
+      "rule": "zona",
+      "at": 1798248203456,
       "sym": "BTC",
-      "note": "posicion abierta sin stop"
+      "note": "entrada en tierra de nadie (62 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -104,7 +104,7 @@
       "flags": [
         "NO_STOP"
       ],
-      "distZone": 14,
+      "distZone": 25,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_UP",
@@ -151,9 +151,10 @@
       "openedAt": 1798248203456,
       "closedAt": 1798250478268,
       "flags": [
-        "NO_STOP"
+        "NO_STOP",
+        "NO_ZONE"
       ],
-      "distZone": 2,
+      "distZone": 62,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -178,7 +179,7 @@
         "R1_REVENGE",
         "NO_STOP"
       ],
-      "distZone": 21,
+      "distZone": 39,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -203,7 +204,7 @@
         "R1_REVENGE",
         "NO_STOP"
       ],
-      "distZone": 27,
+      "distZone": 33,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
@@ -265,52 +266,35 @@
         "smt": 0,
         "read": "UP PDH"
       }
-    }
-  ],
-  "openPositions": [
-    {
-      "acct": "jh7457nctngt5r1cascwce5qzn8mrm4v",
-      "name": "Elite 10K Challenge",
-      "sym": "BTC",
-      "side": "long",
-      "size": 1.923,
-      "entry": 50037.26172646,
-      "openedAt": 1798251516305,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 1,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "PVAH",
-        "smt": 0,
-        "read": "UP PDH"
-      }
     },
     {
-      "acct": "jh70d1th4tw05917a3xtp9xb9x8mr7v1",
-      "name": "Ascent 5K - Level 3",
+      "acct": "jh7exazcx6nne0xvbn5zas6d0x8mv0w9",
+      "name": "Ascent 5K - Level 2",
       "sym": "BTC",
-      "side": "long",
-      "size": 0.985,
-      "entry": 50035.1,
-      "openedAt": 1798251524120,
-      "hadStop": false,
+      "side": "short",
+      "size": 1.002,
+      "entry": 49704.9,
+      "exit": 49455.1,
+      "pnl": 220.49,
+      "r": 4.41,
+      "openedAt": 1798253271920,
+      "closedAt": 1798253630207,
       "flags": [
-        "NO_STOP"
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT"
       ],
-      "distZone": 1,
+      "distZone": 0,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "MIXED",
-        "loc": "PVAH",
-        "smt": 0,
-        "read": "UP PDH"
+        "loc": "PPOC",
+        "smt": 1,
+        "read": "DOWN FVG 1H▲"
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-25",
