@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T02:00:52.325Z",
+  "asOf": "2026-12-26T02:15:38.267Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 3,
+  "todayViolations": 6,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 3,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -63.08,
-    "pnlR": -1.26,
+    "pnl": -4.25,
+    "pnlR": -0.08,
     "maxLossStreak": 1
   },
   "offZone": {
     "count": 0,
     "pnl": 0,
-    "ofTrades": 1
+    "ofTrades": 3
   },
   "cortexCtx": {
-    "n": 3,
-    "atLevel": 2,
+    "n": 5,
+    "atLevel": 4,
     "noMansLand": 1,
     "byPhase": {
-      "MANIPULATION": 3
+      "MANIPULATION": 5
     },
     "smtAgainst": 2
   },
@@ -46,14 +46,20 @@
   },
   "openFlags": [
     {
+      "rule": "R1",
+      "at": 1798245735334,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1798248203456,
+      "at": 1798250483087,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
     {
       "rule": "stop",
-      "at": 1798245735334,
+      "at": 1798250490193,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     }
@@ -82,29 +88,6 @@
         "smt": 0,
         "read": "UP ASH"
       }
-    }
-  ],
-  "openPositions": [
-    {
-      "acct": "jh7457nctngt5r1cascwce5qzn8mrm4v",
-      "name": "Elite 10K Challenge",
-      "sym": "BTC",
-      "side": "long",
-      "size": 1.427,
-      "entry": 49974.6,
-      "openedAt": 1798248203456,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 13,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "",
-        "smt": -1,
-        "read": "UP PVAH"
-      }
     },
     {
       "acct": "jh70d1th4tw05917a3xtp9xb9x8mr7v1",
@@ -113,9 +96,13 @@
       "side": "long",
       "size": 0.986,
       "entry": 49900.66156187,
+      "exit": 50003.7,
+      "pnl": 71.43,
+      "r": 1.43,
       "openedAt": 1798245735334,
-      "hadStop": false,
+      "closedAt": 1798250490193,
       "flags": [
+        "R1_REVENGE",
         "NO_STOP"
       ],
       "distZone": 2,
@@ -124,6 +111,74 @@
         "regime": "MIXED",
         "loc": "DO",
         "smt": -1,
+        "read": "UP PVAH"
+      }
+    },
+    {
+      "acct": "jh7457nctngt5r1cascwce5qzn8mrm4v",
+      "name": "Elite 10K Challenge",
+      "sym": "BTC",
+      "side": "long",
+      "size": 1.427,
+      "entry": 49974.6,
+      "exit": 49996.38479328,
+      "pnl": -12.6,
+      "r": -0.25,
+      "openedAt": 1798248203456,
+      "closedAt": 1798250478268,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 5,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": -1,
+        "read": "UP PVAH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7457nctngt5r1cascwce5qzn8mrm4v",
+      "name": "Elite 10K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 1.923,
+      "entry": 49997.31435257,
+      "openedAt": 1798250483087,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 18,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG 15m▲",
+        "smt": 0,
+        "read": "UP PVAH"
+      }
+    },
+    {
+      "acct": "jh70d1th4tw05917a3xtp9xb9x8mr7v1",
+      "name": "Ascent 5K - Level 3",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.998,
+      "entry": 50003.60260521,
+      "openedAt": 1798250490193,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 24,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG 15m▲",
+        "smt": 0,
         "read": "UP PVAH"
       }
     }
