@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T05:00:54.446Z",
+  "asOf": "2026-12-26T05:15:38.956Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 24,
+  "todayViolations": 26,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 11,
+    "used": 12,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -176.79,
-    "pnlR": -3.54,
+    "pnl": -102.77,
+    "pnlR": -2.06,
     "maxLossStreak": 5
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
-    "ofTrades": 11
+    "count": 1,
+    "pnl": 74.02,
+    "ofTrades": 12
   },
   "cortexCtx": {
-    "n": 12,
-    "atLevel": 7,
+    "n": 13,
+    "atLevel": 8,
     "noMansLand": 5,
     "byPhase": {
-      "MANIPULATION": 9,
+      "MANIPULATION": 10,
       "EXPANSION": 3
     },
     "smtAgainst": 3
@@ -96,9 +96,15 @@
     },
     {
       "rule": "stop",
-      "at": 1798257407882,
+      "at": 1798261498879,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1798257407882,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (145 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -382,9 +388,7 @@
         "smt": 0,
         "read": "DOWN PVAL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7exazcx6nne0xvbn5zas6d0x8mv0w9",
       "name": "Ascent 5K - Level 3",
@@ -392,17 +396,44 @@
       "side": "long",
       "size": 1.018,
       "entry": 48942.98497053,
+      "exit": 49045.7,
+      "pnl": 74.02,
+      "r": 1.48,
       "openedAt": 1798257407882,
-      "hadStop": false,
+      "closedAt": 1798261498879,
       "flags": [
+        "OVER_MAX_TRADES",
         "NO_STOP",
         "NO_ZONE"
       ],
-      "distZone": 157,
+      "distZone": 145,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
         "loc": "",
+        "smt": 0,
+        "read": "DOWN PWH"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7exazcx6nne0xvbn5zas6d0x8mv0w9",
+      "name": "Ascent 5K - Level 3",
+      "sym": "BTC",
+      "side": "short",
+      "size": 1.018,
+      "entry": 49045.7,
+      "openedAt": 1798261498879,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 43,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": "PDL",
         "smt": 0,
         "read": "DOWN PWH"
       }
