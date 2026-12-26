@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T21:15:39.203Z",
+  "asOf": "2026-12-26T21:30:50.237Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 33,
+  "todayViolations": 36,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,28 +16,28 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 15,
+    "used": 16,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -1610.32,
-    "pnlR": -32.21,
+    "pnl": -1382.57,
+    "pnlR": -27.65,
     "maxLossStreak": 5
   },
   "offZone": {
     "count": 2,
     "pnl": -533.91,
-    "ofTrades": 15
+    "ofTrades": 16
   },
   "cortexCtx": {
-    "n": 16,
+    "n": 17,
     "atLevel": 10,
-    "noMansLand": 6,
+    "noMansLand": 7,
     "byPhase": {
-      "MANIPULATION": 12,
+      "MANIPULATION": 13,
       "EXPANSION": 3,
       "ACCUMULATION": 1
     },
-    "smtAgainst": 5
+    "smtAgainst": 6
   },
   "dataHealth": {
     "scanned": 6,
@@ -102,8 +102,14 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1798308693133,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "stop",
+      "at": 1798320311607,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
@@ -506,20 +512,24 @@
         "smt": 1,
         "read": "RANGE"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7cfz0eaparbyvxt9fn35qbqs8mvycq",
-      "name": "Ascent 5K Challenge",
+      "name": "Ascent 5K - Level 2",
       "sym": "BTC",
       "side": "short",
       "size": 0.999,
       "entry": 49549.42994995,
+      "exit": 49290,
+      "pnl": 227.75,
+      "r": 4.56,
       "openedAt": 1798308693133,
-      "hadStop": false,
+      "closedAt": 1798319971781,
       "flags": [
-        "NO_STOP"
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
       ],
       "distZone": 4,
       "cortex": {
@@ -528,6 +538,29 @@
         "loc": "LNH",
         "smt": 1,
         "read": "RANGE"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7cfz0eaparbyvxt9fn35qbqs8mvycq",
+      "name": "Ascent 5K - Level 2",
+      "sym": "BTC",
+      "side": "short",
+      "size": 0.3,
+      "entry": 49276.74,
+      "openedAt": 1798320311607,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 1,
+        "read": "DOWN PVAL"
       }
     }
   ],
