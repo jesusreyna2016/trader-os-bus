@@ -2,7 +2,7 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-26",
-  "asOf": "2026-12-26T20:15:37.442Z",
+  "asOf": "2026-12-26T20:30:49.303Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
   "todayViolations": 33,
@@ -24,8 +24,8 @@
     "maxLossStreak": 5
   },
   "offZone": {
-    "count": 0,
-    "pnl": 0,
+    "count": 2,
+    "pnl": -533.91,
     "ofTrades": 15
   },
   "cortexCtx": {
@@ -106,6 +106,18 @@
       "at": 1798308693133,
       "sym": "BTC",
       "note": "posicion abierta sin stop"
+    },
+    {
+      "rule": "zona",
+      "at": 1798257407882,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (70 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798264047963,
+      "sym": "BTC",
+      "note": "entrada en tierra de nadie (92 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -404,9 +416,10 @@
       "closedAt": 1798261498879,
       "flags": [
         "OVER_MAX_TRADES",
-        "NO_STOP"
+        "NO_STOP",
+        "NO_ZONE"
       ],
-      "distZone": 15,
+      "distZone": 70,
       "cortex": {
         "phase": "EXPANSION",
         "regime": "TREND_DOWN",
@@ -456,9 +469,10 @@
         "R1_REVENGE",
         "OVER_MAX_TRADES",
         "NO_STOP",
-        "DAY_STOP_HIT"
+        "DAY_STOP_HIT",
+        "NO_ZONE"
       ],
-      "distZone": 7,
+      "distZone": 92,
       "cortex": {
         "phase": "MANIPULATION",
         "regime": "TREND_DOWN",
