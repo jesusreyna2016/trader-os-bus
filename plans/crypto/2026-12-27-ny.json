@@ -1,0 +1,449 @@
+{
+  "schema": "crypto-plan-1",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-27T14:49:00Z",
+  "date": "2026-12-27",
+  "slot": "ny",
+  "validUntil": "2026-12-28T00:00:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 19,
+    "stale": [],
+    "missing": [
+      "orb@ETHUSDT",
+      "orb@BTCUSDT"
+    ],
+    "notes": [
+      "orb:ETH y orb:BTC siguen llegando null en esta corrida (igual que en el close); feed (TDL Feed) fresca en los dos (~19min), sigo sin ellas, no bloquean.",
+      "cmeGap de ETH sigue sin aplicar: cmeCloseDate sigue en 2026-12-24 (jueves), fuera de la ventana viernes noche a lunes.",
+      "live/shock.json sigue sin existir en el bus: no aplica ventana de shock.",
+      "Domingo, sin apertura de NY que mirar (no hay cash de NQ/ES hoy): refresco de la manana segun la seccion 7.",
+      "lint: 4 WARN vs24h (las 4 zonas, ETH y BTC) porque move24h giro de SHORT a LONG en los dos desde el close y la seccion 7 prohibe re-puntuar vs24h en la ny; vs24h se queda como lo fijo el close, solo move24h se actualizo."
+    ]
+  },
+  "summary": {
+    "es": "Update ligero 08:45 CT. Desde el close (00:33 UTC) ETH y BTC remontaron fuerte durante la noche y Asia/Londres: ETH toco 1,604.50 (maximo del dia) y BTC 50,228.04, los dos por encima de sus zonas de venta del close (ETH fade_vah 1,590.87-1,594.13 stop 1,594.50; BTC golden_zone 49,587.47-49,831.98 stop 49,855), que quedan rotas, nunca dispararon. Ahora ETH cotiza en 1,595.83 (24h +0.63%, giro desde -0.37% en el close) y BTC en 49,770.12 (24h +0.70%, giro desde -0.96%), los dos retrocediendo un poco desde el maximo del dia (barrida de maximo de Asia hace pocas velas). Las zonas de compra contra la caida de 24h del close (ETH 1,561.07-1,568.14; BTC 48,872.60-49,243.98) nunca se tocaron, el minimo del dia se quedo arriba de las dos (ETH 1,566.92, BTC 49,142.18): siguen intactas pero ahora lejos del precio. Sin gatillo nuevo, sigue WAIT en los dos. Riesgo ALTO por los dos hackeos de exchanges (Binance ~19.6h, Coinbase ~20.6h desde el primer titular) sigue activo pero se vence en unas horas; sin titulares nuevos de hackeo, ETF o regulacion como hecho reciente. Fondeo cambio de signo en los dos: ETH paso de shorts-crowded a neutral, BTC paso de neutral a shorts-crowded (ninguno re-puntua la confluencia ya fijada por el close). Miedo extremo se mantiene (16/100). Domingo: agrego riskWindow por la reapertura de futuros CME a las 17:00 CT (23:00 UTC), nada de GO en la hora alrededor.",
+    "en": "Light 08:45 CT update. Since the close (00:33 UTC) ETH and BTC rallied hard overnight through Asia/London: ETH tagged 1,604.50 (day high) and BTC 50,228.04, both above their close-plan sell zones (ETH fade_vah 1,590.87-1,594.13 stop 1,594.50; BTC golden_zone 49,587.47-49,831.98 stop 49,855), which are now broken, never triggered. ETH now trades at 1,595.83 (24h +0.63%, flipped from -0.37% at the close) and BTC at 49,770.12 (24h +0.70%, flipped from -0.96%), both pulling back a bit from the day's high (an Asia-high sweep a few candles ago). The close's buy zones against the 24h drop (ETH 1,561.07-1,568.14; BTC 48,872.60-49,243.98) were never touched, the day's low stayed above both (ETH 1,566.92, BTC 49,142.18): still intact but now far from price. No new trigger, still WAIT on both. ALTO risk from the two exchange hacks (Binance ~19.6h, Coinbase ~20.6h since the first headline) stays active but expires in a few hours; no new hack, ETF or regulation headline as a recent fact. Funding flipped sign on both: ETH went from shorts-crowded to neutral, BTC went from neutral to shorts-crowded (neither re-scores the confluence the close already set). Extreme fear holds (16/100). Sunday: adding a riskWindow for the CME futures reopen at 17:00 CT (23:00 UTC), no GO in the hour around it."
+  },
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "El setup que importaba (venta en VAH/PDH de ayer 1,590.87-1,594.13) se rompio de noche: ETH paso por encima de su stop (1,594.50) hasta 1,604.50 y ahora retrocede a 1,595.83. La oportunidad viva sigue siendo la compra contra la caida de 24h en 1,561.07-1,568.14 (confluencia 7, B por historico y miedo extremo), pero el precio esta ahora ~30 puntos mas arriba y nunca la toco. Sin gatillo, sin GO. Riesgo ALTO por los hackeos sigue activo.",
+      "en": "The setup that mattered (sell at yesterday's VAH/PDH 1,590.87-1,594.13) broke overnight: ETH ran through its stop (1,594.50) up to 1,604.50 and is now pulling back to 1,595.83. The live opportunity stays the buy against the 24h drop at 1,561.07-1,568.14 (confluence 7, B on track record and extreme fear), but price is now ~30 points higher and never touched it. No trigger, no GO. ALTO risk from the hacks stays active."
+    }
+  },
+  "riskWindow": {
+    "from": "2026-12-27T22:30:00Z",
+    "to": "2026-12-27T23:30:00Z",
+    "why": {
+      "es": "Reapertura de futuros CME hoy domingo (17:00 CT = 23:00 UTC): ventana de volatilidad tipica, nada de GO en la hora alrededor.",
+      "en": "CME futures reopen today, Sunday (17:00 CT = 23:00 UTC): typical volatility window, no GO in the hour around it."
+    }
+  },
+  "cryptoContext": {
+    "risk": "ALTO",
+    "deriv": {
+      "es": "Fondeo cambio de signo en los dos desde el close: ETH paso a neutral (+0.0008%/8h, lejos del tope) y BTC paso a shorts-crowded (-0.0018%/8h, los cortos pagan). OI de ETH subiendo en 24h (+4.1%, posiciones nuevas con la subida) y el de BTC casi plano (+0.42%). Cuentas largo/corto sin sobrecarga (ETH 1.8, BTC 1.46). Liquidaciones de ventana ~23h siguen con mayoria de largos en ETH (60%) y case parejas en BTC (48%).",
+      "en": "Funding flipped sign on both since the close: ETH moved to neutral (+0.0008%/8h, far from the cap) and BTC moved to shorts-crowded (-0.0018%/8h, shorts pay). ETH OI rising in 24h (+4.1%, fresh positions with the rally) and BTC's nearly flat (+0.42%). No account overcrowding (ETH 1.8, BTC 1.46). Liquidations over the ~23h window stay mostly longs on ETH (60%) and near-even on BTC (48%)."
+    },
+    "dvol": 69.05,
+    "fearGreed": 16,
+    "cmeGap": null,
+    "ethBtc24hPct": 0.12,
+    "drivers": [
+      {
+        "theme": "hack",
+        "headline": "North Korean hackers breached two Binance executives' computers before separate group stole $6.3 billion: WSJ",
+        "source": "The Block",
+        "ageH": 19.6,
+        "note": {
+          "es": "Hackeo de un exchange grande (Binance): riesgo ALTO por 24h desde el primer titular (Coinbase), se vence en unas horas.",
+          "en": "Hack of a major exchange (Binance): ALTO risk for 24h from the first headline (Coinbase), expires in a few hours."
+        }
+      },
+      {
+        "theme": "hack",
+        "headline": "Coinbase loses $86 million, more than last quarter's operating income, to Christmas Day hack: onchain data",
+        "source": "The Block",
+        "ageH": 20.6,
+        "note": {
+          "es": "Primer titular de la ventana de 24h (fija el reloj): precio ya reacciono con la caida nocturna de ayer y despues remonto fuerte; riesgo de titular sigue activo ~3h mas.",
+          "en": "First headline of the 24h window (sets the clock): price already reacted with last night's drop and then rallied hard; headline risk stays active ~3h more."
+        }
+      }
+    ],
+    "note": {
+      "es": "Riesgo ALTO por los mismos dos hackeos de exchanges del close, ahora a ~20h del primer titular (vence en unas 3-4h); sin titulares nuevos de hackeo, ETF o regulacion como hecho reciente. Ninguno es un hackeo de ETH en si.",
+      "en": "ALTO risk from the same two exchange hacks as the close, now ~20h from the first headline (expires in about 3-4h); no new hack, ETF or regulation headline as a recent fact. Neither is an ETH-protocol hack."
+    }
+  },
+  "personal": {
+    "patternId": "revenge-after-sl",
+    "note": {
+      "es": "Las dos ventas doradas de ayer fueron un vaiven violento (BTC si funciono 0.37R, ETH nunca se toco): si hoy te paran, pausa obligatoria antes de reentrar, nada de subir tamano para 'recuperarlo'.",
+      "en": "Yesterday's two golden-pocket sells were a violent back-and-forth (BTC's did work 0.37R, ETH's never got touched): if you get stopped today, mandatory pause before re-entering, no sizing up to 'get it back'."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {
+    "ETHUSDT": {
+      "price": 1595.83,
+      "biasDay": "NEUTRAL",
+      "biasSession": "NEUTRAL",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "LONG",
+        "pct": 0.63
+      },
+      "regime": "NEUTRAL",
+      "tcl": {
+        "v": 2,
+        "flip": 1576.7
+      },
+      "context": {
+        "es": "Precio 1,595.83 (24h +0.63%, giro desde -0.37% en el close). Durante la noche/Asia toco 1,604.50 (maximo del dia), por encima de su zona de venta del close (VAH/PDH de ayer 1,590.87-1,594.13, stop 1,594.50): zona rota, nunca disparo. Ahora retrocede (barrida del maximo de Asia hace pocas velas de 5m). El minimo del dia (1,566.92) se quedo arriba de la zona de compra (1,561.07-1,568.14): sigue intacta, sin tocar. Checklist de tendencia sigue confirmado largo en diario/4h/1h (v=2, solo registro).",
+        "en": "Price 1,595.83 (24h +0.63%, flipped from -0.37% at the close). Overnight/Asia it tagged 1,604.50 (day high), above its close-plan sell zone (yesterday's VAH/PDH 1,590.87-1,594.13, stop 1,594.50): zone broken, never triggered. Now pulling back (an Asia-high sweep a few 5m candles ago). The day's low (1,566.92) stayed above the buy zone (1,561.07-1,568.14): still intact, untouched. Trend checklist stays confirmed long on daily/4h/1h (v=2, record only)."
+      },
+      "levels": {
+        "vah": 1590.87,
+        "poc": 1578.26,
+        "val": 1565.65,
+        "pdh": 1594.13,
+        "pdl": 1552.07,
+        "dayOpen": 1579.51,
+        "vwap": 1579.25,
+        "pwh": 1589.97,
+        "pwl": 1304.55
+      },
+      "zones": [
+        {
+          "range": [
+            1561.07,
+            1568.14
+          ],
+          "dir": "LONG",
+          "type": "bounce_val",
+          "confluence": 7,
+          "grade": "B",
+          "tcl": "favor",
+          "vs24h": "against",
+          "why": {
+            "es": "Contra la caida 24h (-0.37%, +2); VAL de ayer 1,565.65 dentro (+1 perfil); TDO 1,561.24 dentro (+1 pivote); FVG alcista de 5m 1,561.03-1,563.10 solapado (+1); bolsillo dorado largo + descuento propios (+1); sesion favorece fade de extremos (+1). Confluencia cruda 7: por la 8e seria A+ del metodo (reversion contra las 24h, tipo bounce_val), pero baja a B por los mismos priores de siempre: ETHUSDT 25.7% (n=144), miedo extremo 26.0% (n=254), fondeo cargado de cortos 20.5% (n=117), titular de hackeo 29.8% (n=131), todos n>=8 y muy por debajo del 40% asumido.",
+            "en": "Against the 24h drop (-0.37%, +2); yesterday's VAL 1,565.65 inside (+1 profile); TDO 1,561.24 inside (+1 pivot); 5m bullish FVG 1,561.03-1,563.10 overlapping (+1); its own long golden pocket + discount zone (+1); session favors fading extremes (+1). Raw confluence 7: by rule 8e this would be A+ of the method (reversal against the 24h move, bounce_val type), but it is downgraded to B by the usual priors: ETHUSDT 25.7% (n=144), extreme fear 26.0% (n=254), shorts-crowded funding 20.5% (n=117), hack headline 29.8% (n=131), all n>=8 and well below the assumed 40%."
+          },
+          "fvg": [
+            {
+              "tf": "5m",
+              "dir": "bull",
+              "range": [
+                1561.03,
+                1563.1
+              ],
+              "weight": 1,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Barrida de 1,561-1,565 (VAL de ayer + bolsillo dorado largo + TDO) y cierre 5m de vuelta sobre 1,565.65; o reclamo del FVG alcista de 5m en 1,561.03-1,563.10.",
+              "en": "Sweep of 1,561-1,565 (yesterday's VAL + long golden pocket + TDO) and a 5m close back above 1,565.65; or a reclaim of the 5m bullish FVG at 1,561.03-1,563.10."
+            },
+            "structStop": {
+              "es": "Bajo 1,559.00, bajo el TDO y el FVG alcista de 5m.",
+              "en": "Below 1,559.00, below the TDO and the 5m bullish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 1,578.26 (tambien EMA20/50/200 de hoy) y mueve a BE; resto al VAH de ayer 1,590.87.",
+              "en": "1/2 at yesterday's POC 1,578.26 (also today's EMA20/50/200) and move to BE; rest to yesterday's VAH 1,590.87."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m bajo 1,559.00, fuera. Lento: solo mechas sin cierre, aguanta hasta el PDL de ayer 1,552.07.",
+              "en": "Fast: 5m close below 1,559.00, out. Slow: only wicks with no close, hold until yesterday's PDL 1,552.07."
+            },
+            "window": {
+              "es": "En curso, 24/7 (sesion Asia hasta ~02:00 CT).",
+              "en": "Ongoing, 24/7 (Asia session until ~02:00 CT)."
+            },
+            "stop": 1559.0,
+            "tp1": 1578.26,
+            "tp2": 1590.87,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/6.65 ≈ 7.52 ETH, notional ≈ $11,773.",
+              "en": "Risk $50 (default): 50/6.65 ≈ 7.52 ETH, notional ≈ $11,773."
+            }
+          },
+          "broken": false
+        },
+        {
+          "range": [
+            1590.87,
+            1594.13
+          ],
+          "dir": "SHORT",
+          "type": "fade_vah",
+          "confluence": 4,
+          "grade": "B",
+          "tcl": "contra",
+          "vs24h": "with",
+          "why": {
+            "es": "VAH de ayer 1,590.87 dentro (+1 perfil); PDH de ayer 1,594.13 dentro (+1 pivote); zona premium (prem75 1,583.62, +1); sesion favorece fade de extremos (+1). Confluencia cruda 4. Reversion yendo CON las 24h (SHORT, -0.37%): tope B siempre por la 8e, nunca A+. ETHUSDT tambien bajo el 40% asumido (25.7%, n=144).",
+            "en": "Yesterday's VAH 1,590.87 inside (+1 profile); yesterday's PDH 1,594.13 inside (+1 pivot); premium zone (prem75 1,583.62, +1); session favors fading extremes (+1). Raw confluence 4. Reversal going WITH the 24h move (SHORT, -0.37%): always capped B by rule 8e, never A+. ETHUSDT also under the assumed 40% (25.7%, n=144)."
+          },
+          "fvg": [],
+          "play": {
+            "trigger": {
+              "es": "Mecha hacia el PDH de ayer 1,594.13 (con el VAH 1,590.87 dentro, zona premium) y cierre 5m de vuelta bajo 1,590.00.",
+              "en": "Wick toward yesterday's PDH 1,594.13 (with VAH 1,590.87 inside, premium zone) and a 5m close back below 1,590.00."
+            },
+            "structStop": {
+              "es": "Sobre 1,594.50, sobre el PDH de ayer y la zona premium.",
+              "en": "Above 1,594.50, above yesterday's PDH and the premium zone."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 1,578.26 y mueve a BE; resto al VAL de ayer 1,565.65.",
+              "en": "1/2 at yesterday's POC 1,578.26 and move to BE; rest to yesterday's VAL 1,565.65."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m sobre 1,594.50, fuera. Lento: solo mechas sin cierre, aguanta hasta el maximo de ayer 1,623.45 (PDH de hace 2 dias).",
+              "en": "Fast: 5m close above 1,594.50, out. Slow: only wicks with no close, hold until the 2-day high 1,623.45."
+            },
+            "window": {
+              "es": "En curso, 24/7 (sesion Asia hasta ~02:00 CT).",
+              "en": "Ongoing, 24/7 (Asia session until ~02:00 CT)."
+            },
+            "stop": 1594.5,
+            "tp1": 1578.26,
+            "tp2": 1565.65,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/4.50 ≈ 11.11 ETH, notional ≈ $17,666.",
+              "en": "Risk $50 (default): 50/4.50 ≈ 11.11 ETH, notional ≈ $17,666."
+            }
+          },
+          "broken": true
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "B en bounce_val (seria A+ por la 8e, baja por el prior de ETHUSDT 25.7% n=144, miedo extremo 26.0%, fondeo cargado de cortos 20.5%, titular de hackeo 29.8%); la zona corta es reversion yendo CON las 24h (nunca A+). Riesgo ALTO por dos hackeos de exchanges activos. Sin GO.",
+          "en": "B in bounce_val (would be A+ by rule 8e, downgraded by ETHUSDT's prior 25.7% n=144, extreme fear 26.0%, shorts-crowded funding 20.5%, hack headline 29.8%); the sell zone is a reversal going WITH the 24h move (never A+). Risk ALTO from two active exchange hacks. No GO."
+        }
+      },
+      "counterCase": {
+        "es": "Alcista pese a la caida 24h: el checklist de tendencia sigue confirmado largo en diario/4h/1h (v=2), el fondeo cargado de cortos da combustible para un squeeze si vuelve el apetito de riesgo, y las liquidaciones de las ultimas horas ya fueron mayoria de largos (76%), senal de que el apalancamiento largo debil ya se limpio. Si ETH acepta sobre el POC de ayer (1,578.26) con cierres de 1h, el sesgo corto de hoy muere. Lo mantengo: el riesgo de titular (dos hackeos en <24h, miedo extremo 16/100) pesa mas que un checklist retirado como senal.",
+        "en": "Bullish despite the 24h drop: the trend checklist stays confirmed long on daily/4h/1h (v=2), shorts-crowded funding fuels a squeeze if risk appetite returns, and recent liquidations were already mostly longs (76%), a sign weak long leverage already flushed. If ETH accepts above yesterday's POC (1,578.26) with 1h closes, today's short lean dies. I keep it: headline risk (two hacks in <24h, extreme fear 16/100) outweighs a retired checklist signal."
+      },
+      "predictions": [
+        {
+          "id": "ETH-1",
+          "kind": "level",
+          "text": {
+            "es": "ETH no cierra una vela de 5m por encima de 1,594.50 (stop del lado SHORT de la zona corta en VAH/PDH de ayer) antes de las 14:45 UTC del 27.",
+            "en": "ETH does not close a 5m candle above 1,594.50 (the VAH/PDH short zone's SHORT-side stop) before 14:45 UTC on the 27th."
+          },
+          "resolveAt": "2026-12-27T14:45:00Z"
+        },
+        {
+          "id": "ETH-2",
+          "kind": "range",
+          "text": {
+            "es": "El dia cripto de ETH (00:00-24:00 UTC del 27) se mantiene dentro de 1,552.07-1,594.13 (PDL-PDH de ayer).",
+            "en": "ETH's crypto day (00:00-24:00 UTC on the 27th) stays within 1,552.07-1,594.13 (yesterday's PDL-PDH)."
+          },
+          "resolveAt": "2026-12-27T14:45:00Z"
+        }
+      ]
+    },
+    "BTCUSDT": {
+      "price": 49770.12,
+      "biasDay": "NEUTRAL",
+      "biasSession": "NEUTRAL",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "LONG",
+        "pct": 0.7
+      },
+      "regime": "NEUTRAL",
+      "tcl": {
+        "v": 0,
+        "flip": 49369.24
+      },
+      "context": {
+        "es": "Precio 49,770.12 (24h +0.70%, giro desde -0.96% en el close). Durante la noche/Asia toco 50,228.04 (maximo del dia), por encima de su zona de venta del close (bolsillo dorado corto 49,587.47-49,831.98, stop 49,855): zona rota, nunca disparo. Ahora retrocede dentro del rango de esa misma zona (barrida del maximo de Asia hace pocas velas de 5m). El minimo del dia (49,142.18) se quedo arriba de la zona de compra (48,872.60-49,243.98): sigue intacta, sin tocar.",
+        "en": "Price 49,770.12 (24h +0.70%, flipped from -0.96% at the close). Overnight/Asia it tagged 50,228.04 (day high), above its close-plan sell zone (short golden pocket 49,587.47-49,831.98, stop 49,855): zone broken, never triggered. Now pulling back inside that same zone's range (an Asia-high sweep a few 5m candles ago). The day's low (49,142.18) stayed above the buy zone (48,872.60-49,243.98): still intact, untouched."
+      },
+      "levels": {
+        "vah": 49496.99,
+        "poc": 49411.85,
+        "val": 48872.6,
+        "pdh": 50143.45,
+        "pdl": 48688.0,
+        "dayOpen": 49346.4,
+        "vwap": 49351.22,
+        "pwh": 48031.87,
+        "pwl": 42507.0
+      },
+      "zones": [
+        {
+          "range": [
+            48872.6,
+            49243.98
+          ],
+          "dir": "LONG",
+          "type": "bounce_val",
+          "confluence": 6,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "against",
+          "why": {
+            "es": "Contra la caida 24h (-0.96%, +2); VAL de ayer 48,872.60 dentro (+1 perfil); TDO 49,087.78 dentro (+1 pivote); bolsillo dorado largo + descuento propios (disc25 49,051.86, +1); sesion favorece fade de extremos (+1). Confluencia cruda 6: por la 8e seria A+ del metodo (reversion contra las 24h, tipo bounce_val), pero baja a B por los mismos priores de siempre: BTCUSDT 24.2% (n=124), miedo extremo 26.0% (n=254), fondeo de ETH cargado de cortos 20.5% (n=117), titular de hackeo 29.8% (n=131), todos n>=8 y muy por debajo del 40% asumido.",
+            "en": "Against the 24h drop (-0.96%, +2); yesterday's VAL 48,872.60 inside (+1 profile); TDO 49,087.78 inside (+1 pivot); its own long golden pocket + discount zone (disc25 49,051.86, +1); session favors fading extremes (+1). Raw confluence 6: by rule 8e this would be A+ of the method (reversal against the 24h move, bounce_val type), but it is downgraded to B by the usual priors: BTCUSDT 24.2% (n=124), extreme fear 26.0% (n=254), ETH's shorts-crowded funding 20.5% (n=117), hack headline 29.8% (n=131), all n>=8 and well below the assumed 40%."
+          },
+          "fvg": [],
+          "play": {
+            "trigger": {
+              "es": "Barrida de 48,872-49,000 (VAL de ayer + borde del bolsillo dorado largo) y cierre 5m de vuelta sobre 48,999.47; TDO 49,087.78 como referencia dentro.",
+              "en": "Sweep of 48,872-49,000 (yesterday's VAL + edge of the long golden pocket) and a 5m close back above 48,999.47; TDO 49,087.78 as a reference inside."
+            },
+            "structStop": {
+              "es": "Bajo 48,800, bajo el VAL de ayer.",
+              "en": "Below 48,800, below yesterday's VAL."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 49,411.85 y mueve a BE; resto al VAH de ayer 49,496.99.",
+              "en": "1/2 at yesterday's POC 49,411.85 and move to BE; rest to yesterday's VAH 49,496.99."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m bajo 48,800, fuera. Lento: solo mechas sin cierre, aguanta hasta el PDL de ayer 48,688.00.",
+              "en": "Fast: 5m close below 48,800, out. Slow: only wicks with no close, hold until yesterday's PDL 48,688.00."
+            },
+            "window": {
+              "es": "En curso, 24/7 (sesion Asia hasta ~02:00 CT).",
+              "en": "Ongoing, 24/7 (Asia session until ~02:00 CT)."
+            },
+            "stop": 48800,
+            "tp1": 49411.85,
+            "tp2": 49496.99,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/199.47 ≈ 0.2507 BTC, notional ≈ $12,286.",
+              "en": "Risk $50 (default): 50/199.47 ≈ 0.2507 BTC, notional ≈ $12,286."
+            }
+          },
+          "broken": false
+        },
+        {
+          "range": [
+            49587.47,
+            49831.98
+          ],
+          "dir": "SHORT",
+          "type": "golden_zone",
+          "confluence": 4,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "with",
+          "why": {
+            "es": "Bolsillo dorado corto + zona premium propios (prem75 49,779.59 dentro, +1); FVG bajista de 15m 49,544.35-49,615.43 solapado (peso 2, +2); sesion favorece fade de extremos (+1). Confluencia cruda 4. Zona dorada: tope B SIEMPRE por la 8e, nunca A+. BTCUSDT tambien bajo el 40% asumido (24.2%, n=124).",
+            "en": "Its own short golden pocket + premium zone (prem75 49,779.59 inside, +1); 15m bearish FVG 49,544.35-49,615.43 overlapping (weight 2, +2); session favors fading extremes (+1). Raw confluence 4. Golden pocket: ALWAYS capped B by rule 8e, never A+. BTCUSDT also under the assumed 40% (24.2%, n=124)."
+          },
+          "fvg": [
+            {
+              "tf": "15m",
+              "dir": "bear",
+              "range": [
+                49544.35,
+                49615.43
+              ],
+              "weight": 2,
+              "role": {
+                "es": "confluencia",
+                "en": "confluence"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Barrida hacia el techo del bolsillo dorado corto (prem75 49,779.59, dentro de 49,587-49,832, con el FVG bajista de 15m debajo) y cierre 5m de vuelta bajo 49,750.00.",
+              "en": "Sweep toward the top of the short golden pocket (prem75 49,779.59, inside 49,587-49,832, with the 15m bearish FVG below) and a 5m close back below 49,750.00."
+            },
+            "structStop": {
+              "es": "Sobre 49,855, sobre el techo del bolsillo y el FVG bajista.",
+              "en": "Above 49,855, above the pocket's top and the bearish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 49,411.85 y mueve a BE; resto al VAL de ayer 48,872.60.",
+              "en": "1/2 at yesterday's POC 49,411.85 and move to BE; rest to yesterday's VAL 48,872.60."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m sobre 49,855, fuera. Lento: solo mechas sin cierre, aguanta hasta el PDH de ayer 50,143.45.",
+              "en": "Fast: 5m close above 49,855, out. Slow: only wicks with no close, hold until yesterday's PDH 50,143.45."
+            },
+            "window": {
+              "es": "En curso, 24/7 (sesion Asia hasta ~02:00 CT).",
+              "en": "Ongoing, 24/7 (Asia session until ~02:00 CT)."
+            },
+            "stop": 49855,
+            "tp1": 49411.85,
+            "tp2": 48872.6,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/105 ≈ 0.476 BTC, notional ≈ $23,682.",
+              "en": "Risk $50 (default): 50/105 ≈ 0.476 BTC, notional ≈ $23,682."
+            }
+          },
+          "broken": true
+        }
+      ],
+      "verdict": {
+        "signal": "WAIT",
+        "reason": {
+          "es": "B en bounce_val (seria A+ por la 8e, baja por el prior de BTCUSDT 24.2% n=124, miedo extremo 26.0%, fondeo de ETH cargado de cortos 20.5%, titular de hackeo 29.8%); la zona corta es golden_zone (tope B siempre). Riesgo ALTO por dos hackeos de exchanges activos. Sin GO.",
+          "en": "B in bounce_val (would be A+ by rule 8e, downgraded by BTCUSDT's prior 24.2% n=124, extreme fear 26.0%, ETH's shorts-crowded funding 20.5%, hack headline 29.8%); the sell zone is a golden_zone (always capped B). Risk ALTO from two active exchange hacks. No GO."
+        }
+      },
+      "counterCase": {
+        "es": "Alcista pese a la caida 24h: el fondeo de BTC sigue neutral (lejos de extremos), las salidas de ETF se revirtieron (+$282M, racha de 2 dias) y las liquidaciones de las ultimas horas estan balanceadas (48% largos), sin limpieza unilateral. Si BTC acepta sobre el POC de ayer (49,411.85) con cierres de 1h, el sesgo corto muere. Lo mantengo: el riesgo ALTO por los hackeos y el prior fuerte en contra (BTCUSDT 24.2%, miedo extremo 26.0%) pesan mas.",
+        "en": "Bullish despite the 24h drop: BTC funding stays neutral (far from extremes), ETF outflows reversed (+$282M, 2-day streak) and recent liquidations are balanced (48% longs), no one-sided flush. If BTC accepts above yesterday's POC (49,411.85) with 1h closes, the short lean dies. I keep it: risk ALTO from the hacks and the strong prior against it (BTCUSDT 24.2%, extreme fear 26.0%) outweigh it."
+      },
+      "predictions": [
+        {
+          "id": "BTC-1",
+          "kind": "level",
+          "text": {
+            "es": "BTC no cierra una vela de 5m por encima de 49,855 (stop del lado SHORT del bolsillo dorado corto) antes de las 14:45 UTC del 27.",
+            "en": "BTC does not close a 5m candle above 49,855 (the short golden pocket's SHORT-side stop) before 14:45 UTC on the 27th."
+          },
+          "resolveAt": "2026-12-27T14:45:00Z"
+        },
+        {
+          "id": "BTC-2",
+          "kind": "range",
+          "text": {
+            "es": "El dia cripto de BTC (00:00-24:00 UTC del 27) se mantiene dentro de 48,688.00-50,143.45 (PDL-PDH de ayer).",
+            "en": "BTC's crypto day (00:00-24:00 UTC on the 27th) stays within 48,688.00-50,143.45 (yesterday's PDL-PDH)."
+          },
+          "resolveAt": "2026-12-27T14:45:00Z"
+        }
+      ]
+    }
+  },
+  "graded": {
+    "plan": "2026-12-26",
+    "line": {
+      "es": "Ayer (26 dic) calificado: el dia extendio la subida en la madrugada (ETH 1,592.88, BTC 50,070.13) antes de revertir fuerte durante la noche (cierre ETH 1,575.08, BTC 49,290.40). Zonas 1/4 decididas: la venta B de BTC en su zona dorada corta funciono 0.37R en el close; la venta B de ETH nunca se toco; las dos compras de continuacion fallaron las dos corridas. Predicciones 4/8 (contadas por cada aparicion en close y ny): los dos toques de nivel aguantaron las dos veces, los dos cierres de rango fallaron las dos, el minimo del dia rompio el PDL de ayer en las dos monedas.",
+      "en": "Yesterday (Dec 26) graded: the day extended the rise overnight (ETH 1,592.88, BTC 50,070.13) before reversing hard during the night (close ETH 1,575.08, BTC 49,290.40). Zones 1/4 decided: BTC's B sell in its golden pocket worked 0.37R in the close; ETH's B sell never got touched; both continuation buys failed both runs. Predictions 4/8 (counted per appearance in close and ny): both level touches held both times, both range closes failed both times, the day's low broke yesterday's PDL on both coins."
+    }
+  },
+  "updated": {
+    "es": "Noche alcista en los dos: ETH y BTC rompieron al alza sus zonas de venta del close (ETH stop 1,594.50 superado hasta 1,604.50; BTC stop 49,855 superado hasta 50,228.04), las dos quedan rotas sin haber disparado. Las zonas de compra contra la caida de 24h del close nunca se tocaron (minimo del dia arriba de las dos) y siguen intactas, solo que ahora mas lejos del precio. move24h giro de SHORT a LONG en los dos (no re-puntua nada, solo registro). Fondeo cambio de signo: ETH de shorts-crowded a neutral, BTC de neutral a shorts-crowded. Sin biasSession (regla del 2026-12-06): no se toca. Agrego riskWindow de la reapertura CME de las 17:00 CT (23:00 UTC), ausente en el close. Riesgo ALTO por los hackeos sigue, a horas de vencer. Domingo, sin apertura de NY que mirar.",
+    "en": "Bullish night for both: ETH and BTC broke above their close-plan sell zones (ETH's stop 1,594.50 cleared up to 1,604.50; BTC's stop 49,855 cleared up to 50,228.04), both now broken without ever triggering. The close's buy zones against the 24h drop were never touched (day low stayed above both) and remain intact, just farther from price now. move24h flipped from SHORT to LONG on both (no re-scoring, record only). Funding flipped sign: ETH from shorts-crowded to neutral, BTC from neutral to shorts-crowded. biasSession untouched (2026-12-06 rule). Adding the 17:00 CT (23:00 UTC) CME-reopen riskWindow, absent at the close. ALTO risk from the hacks continues, hours from expiring. Sunday, no NY open to check."
+  }
+}
