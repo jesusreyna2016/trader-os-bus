@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T22:40:00Z",
+  "updatedAt": "2026-12-27T22:43:56Z",
   "disciplineStreak": 0,
   "weekly": [
     {
@@ -57,26 +57,45 @@
       },
       "pnlR": -178.22,
       "dataGap": "viernes 18 con foto congelada desde las 02:15 CT (sin dato de lo que paso despues); feed cripto caido desde medianoche del sabado 19 hasta media manana del domingo 20 (32+ horas), asi que esos trades se juzgan sin plan por brecha de dato; domingo 20 parcial, sesion aun abierta al escribir"
+    },
+    {
+      "week": "2026-W52",
+      "cleanDaysPct": 0,
+      "violations": {
+        "R1": 98,
+        "NO_STOP": 109,
+        "LOST_ACCOUNT": 29,
+        "OVER_MAX_TRADES_DAYS": 7,
+        "AFTER_LOST": 7
+      },
+      "pnlR": -370.71,
+      "dataGap": "sabado 26 sin foto de live/trader.json guardada ese dia, asi que R1_REVENGE/OVER_MAX_TRADES/DAY_STOP_HIT de ese dia no tienen conteo confiable (reconstruido con el libro de trades y los nudges en vivo, que si persistieron); domingo 27 parcial, sesion aun abierta al escribir"
     }
   ],
   "leaks": [
     {
       "name": "revancha post-SL",
-      "count": 94,
-      "lastSeen": "2026-12-20",
-      "trend": "↑"
+      "count": 98,
+      "lastSeen": "2026-12-27",
+      "trend": "↑ (dato incompleto el sabado 26, el numero real probablemente es mayor)"
     },
     {
       "name": "salto/perdida de cuenta para evadir el day-stop o seguir persiguiendo",
-      "count": 14,
-      "lastSeen": "2026-12-20",
-      "trend": "↑ (nueva variante: seguir en la MISMA cuenta ya marcada perdida, no solo saltar a otra)"
+      "count": 29,
+      "lastSeen": "2026-12-27",
+      "trend": "↑ (casi duplica la semana previa)"
     },
     {
       "name": "entrada sin stop colocado",
-      "count": 56,
-      "lastSeen": "2026-12-20",
-      "trend": "↑"
+      "count": 109,
+      "lastSeen": "2026-12-27",
+      "trend": "↑ (casi duplica la semana previa)"
+    },
+    {
+      "name": "operar dentro de la ventana de 12h ya anunciada como bloqueada (AFTER_LOST)",
+      "count": 7,
+      "lastSeen": "2026-12-27",
+      "trend": "↑ (nueva variante, aparecio el sabado 26 y escalo a 6 veces el domingo 27: ya no hace falta reabrir cuenta para romper el acuerdo, basta con seguir operando durante la pausa misma)"
     }
   ],
   "agreements": [
@@ -103,6 +122,11 @@
     {
       "text": "Si una cuenta se marca LOST_ACCOUNT, esa cuenta se cierra de verdad: no se abre otra ni se sigue operando la misma.",
       "since": "2026-12-20",
+      "status": "roto"
+    },
+    {
+      "text": "Mientras la ventana de 12 horas post-perdida este activa (nudge AFTER_LOST), cualquier orden nueva se rechaza de verdad, sin esperar a que Jesus reaccione al aviso.",
+      "since": "2026-12-27",
       "status": "activo"
     }
   ]
