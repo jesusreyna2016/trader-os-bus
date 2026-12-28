@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-28",
-  "asOf": "2026-12-28T15:15:39.941Z",
+  "asOf": "2026-12-28T15:30:52.498Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 14,
+  "todayViolations": 16,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,33 +16,33 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 9,
+    "used": 10,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -516.75,
-    "pnlR": -10.33,
-    "maxLossStreak": 3
+    "pnl": -542.02,
+    "pnlR": -10.84,
+    "maxLossStreak": 4
   },
   "offZone": {
-    "count": 6,
-    "pnl": -928.36,
-    "ofTrades": 9
+    "count": 7,
+    "pnl": -953.63,
+    "ofTrades": 10
   },
   "cortexCtx": {
-    "n": 9,
-    "atLevel": 4,
+    "n": 11,
+    "atLevel": 6,
     "noMansLand": 5,
     "byPhase": {
-      "MANIPULATION": 7,
+      "MANIPULATION": 9,
       "EXPANSION": 1,
       "ACCUMULATION": 1
     },
     "smtAgainst": 2
   },
   "dataHealth": {
-    "scanned": 5,
-    "total": 394,
-    "ok": 5,
+    "scanned": 6,
+    "total": 396,
+    "ok": 6,
     "failed": [],
     "partial": false
   },
@@ -62,6 +62,12 @@
     {
       "rule": "R1",
       "at": 1798447479801,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1798470808425,
       "sym": "NQ",
       "note": "entrada dentro de la pausa tras un SL"
     },
@@ -100,6 +106,12 @@
       "at": 1798469728167,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (134 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798470808425,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (40 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -330,9 +342,58 @@
         "smt": 0,
         "read": "DOWN LNL"
       }
+    },
+    {
+      "acct": "jh7ekv763pb8wz8n8erc1x92658my2r5",
+      "name": "Ascent 5K Challenge",
+      "sym": "NQ",
+      "side": "long",
+      "size": 2.9767,
+      "entry": 27820.8,
+      "exit": 27813.7,
+      "pnl": -25.27,
+      "r": -0.51,
+      "openedAt": 1798470808425,
+      "closedAt": 1798470830370,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "DAY_STOP_HIT",
+        "NO_ZONE"
+      ],
+      "distZone": 40,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "LNH",
+        "smt": 0,
+        "read": "DOWN NYO"
+      }
     }
   ],
-  "openPositions": [],
+  "openPositions": [
+    {
+      "acct": "jh7ekv763pb8wz8n8erc1x92658my2r5",
+      "name": "Ascent 5K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 2.9767,
+      "entry": 27813.03202204,
+      "openedAt": 1798470830370,
+      "hadStop": true,
+      "flags": [
+        "NO_ZONE"
+      ],
+      "distZone": 48,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "LNH",
+        "smt": 0,
+        "read": "DOWN NYO"
+      }
+    }
+  ],
   "captures": [],
   "lastReview": {
     "date": "2026-12-26",
