@@ -1,0 +1,451 @@
+{
+  "schema": "crypto-plan-1",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-28T14:51:00Z",
+  "date": "2026-12-28",
+  "slot": "ny",
+  "validUntil": "2026-12-29T00:00:00Z",
+  "dataHealth": {
+    "snapshotAgeMin": 21,
+    "stale": [],
+    "missing": [],
+    "notes": [
+      "Todas las fuentes frescas esta corrida (feed/orb/regime/trendcl de ETH y BTC, todas < 32 min de edad).",
+      "cmeGap de ETH sigue sin aplicar: cmeCloseDate sigue siendo 2026-12-24 (jueves), fuera de la ventana viernes noche a lunes; gapPct ahora -2.67% (crecio porque el spot cayo, pero el dia de la semana sigue sin ser el correcto para usarlo como iman).",
+      "live/shock.json sigue sin existir en el bus: no aplica ventana de shock.",
+      "Calendario: 'President Trump Speaks' (impacto medio, 14:30 UTC) no es de los eventos USD de alto impacto de la seccion 1 (CPI/NFP/FOMC/PCE): sin riskWindow por calendario. Sin dato a las 07:30 CT hoy (nada en news.events a esa hora). FOMC Meeting Minutes sigue el miercoles 30, fuera de ventana.",
+      "Titular de hackeo nuevo (eCash/Cashtab, filtracion de semillas) es de una wallet/protocolo menor, no un exchange grande ni de ETH: no activa newsRisk ALTA de la regla 1b.",
+      "Las dos zonas de compra del close (bounce_val de ETH y BTC) se rompieron durante Asia/Londres, con cierre de 5m bajo su stop desde antes de las 02:00 UTC y sin reclamo desde entonces: marcadas broken.",
+      "move24h.py re-corrido con velas frescas (304 barras, sin cruce de cierre): ETH -3.53%, BTC -2.77%."
+    ]
+  },
+  "summary": {
+    "es": "Update de NY: desde el close, ETH y BTC se fueron abajo con fuerza en Asia/Londres, rompiendo las dos zonas de compra contra la caida de 24h (ETH 1,565.65-1,577.25, BTC 48,688.00-48,872.60) con cierre bajo su stop desde antes de las 02:00 UTC y sin recuperarlas desde entonces (zonas rotas). ETH toco el minimo del dia 1,521.80 y BTC 47,676.34 en Londres, antes de estabilizarse hacia NY en 1,530-1,542 (ETH) y 48,400-48,650 (BTC), ETH ahora en -3.53% y BTC en -2.77% en 24h (SHORT las dos). Las zonas de venta en el bolsillo dorado corto (ETH 1,592.81-1,603.88, BTC 49,757.94-50,048.79) quedaron lejos, sin tocarse. NQ y ES abrieron el cash de NY con aceptacion a la baja, acompañando la debilidad cripto, despues de que Trump anunciara un ataque militar de EEUU a Cuba (~11:13 UTC) que golpeo el apetito de riesgo en general; el grueso de la caida cripto fue anterior a ese titular, durante la sesion asiatica. Fondeo de ETH giro a shorts-crowded (contrario, historico de rebote 66% a 24h, n chico) mientras BTC sigue neutral; liquidaciones de las ultimas horas con mayoria de largos en las dos (ETH 76%, BTC 69%), cascada de apalancamiento largo. Miedo extremo sin cambio (13/100). Sin zona viva a tiro en ninguna de las dos: AVOID en las dos, sin GO. Riesgo MEDIO, sin hackeo activo (el titular de eCash es una wallet menor, no un exchange grande ni ETH).",
+    "en": "NY update: since the close, ETH and BTC sold off hard through Asia/London, breaking both buy zones against the 24h drop (ETH 1,565.65-1,577.25, BTC 48,688.00-48,872.60) with a 5m close below their stop before 02:00 UTC and no reclaim since (zones broken). ETH hit the day's low 1,521.80 and BTC 47,676.34 in London before stabilizing into NY at 1,530-1,542 (ETH) and 48,400-48,650 (BTC), ETH now -3.53% and BTC -2.77% in 24h (SHORT on both). The sell zones in the short golden pocket (ETH 1,592.81-1,603.88, BTC 49,757.94-50,048.79) stayed far away, untouched. NQ and ES opened the NY cash session with acceptance to the downside, matching crypto's weakness, after Trump announced a US military strike on Cuba (~11:13 UTC) that hit risk appetite broadly; most of crypto's drop predates that headline, during the Asia session. ETH funding flipped to shorts-crowded (contrarian, 66% historical 24h bounce rate, small sample) while BTC stays neutral; recent liquidations show mostly longs on both (ETH 76%, BTC 69%), a long-leverage cascade. Extreme fear unchanged (13/100). No live zone within reach on either: AVOID on both, no GO. Risk MEDIO, no active hack (the eCash headline is a minor wallet, not a major exchange or ETH)."
+  },
+  "focus": {
+    "sym": "ETHUSDT",
+    "setup": {
+      "es": "Sin oportunidad viva: la zona de compra que importaba (1,565.65-1,577.25) se rompio en Asia sin reclamo y el precio (1,536.66) sigue por debajo de su invalidacion (1,562.00); la zona de venta dorada (1,592.81-1,603.88) quedo muy arriba, sin tocarse. No hay nada a tiro para operar ahora mismo; la siguiente zona la arma la proxima crypto-close con los niveles nuevos del dia.",
+      "en": "No live opportunity: the buy zone that mattered (1,565.65-1,577.25) broke in Asia with no reclaim and price (1,536.66) stays below its invalidation (1,562.00); the golden-pocket sell zone (1,592.81-1,603.88) sits far above, untouched. Nothing within reach to trade right now; the next crypto-close will build the next zone with the day's new levels."
+    }
+  },
+  "riskWindow": null,
+  "cryptoContext": {
+    "risk": "MEDIO",
+    "deriv": {
+      "es": "Fondeo de ETH giro a shorts-crowded (-0.0029%/8h, los cortos pagan: historico de rebote a 24h 66%, 5/5 en fin de semana, n chico); BTC sigue neutral (+0.0012%/8h). Interes abierto bajando en las dos (ETH -6.6%, BTC -2.31%): la caida es de cierres/desapalancamiento, no de cortos nuevos agresivos. Cuentas largo/corto mas cargadas de largos que en el close (ETH 2.87, BTC 1.88), contrario. Liquidaciones de las ultimas ~10-12h con mayoria de largos en las dos (ETH 76%, BTC 69%), limpieza de apalancamiento largo.",
+      "en": "ETH funding flipped to shorts-crowded (-0.0029%/8h, shorts pay: 66% historical 24h bounce rate, 5/5 on weekends, small sample); BTC stays neutral (+0.0012%/8h). Open interest falling on both (ETH -6.6%, BTC -2.31%): the drop is closes/deleveraging, not aggressive fresh shorting. Long/short accounts more long-loaded than at the close (ETH 2.87, BTC 1.88), contrarian. Liquidations over the last ~10-12h mostly longs on both (ETH 76%, BTC 69%), long-leverage cleanup."
+    },
+    "dvol": 69.17,
+    "fearGreed": 13,
+    "cmeGap": null,
+    "ethBtc24hPct": -0.93,
+    "drivers": [
+      {
+        "theme": "geo",
+        "headline": "US launches 'precision strike' against Cuba, stock futures fall",
+        "source": "CNBC",
+        "ageH": 3.6,
+        "note": {
+          "es": "Trump anuncio un ataque militar de EEUU a Cuba (~11:13 UTC): golpeo el apetito de riesgo en general (Nasdaq futuros -1.18%) y va en el contexto de riesgo general, pero el grueso de la caida de ETH/BTC fue ANTES de este titular, durante la sesion asiatica: no es la causa principal del movimiento cripto.",
+          "en": "Trump announced a US military strike on Cuba (~11:13 UTC): hit broad risk appetite (Nasdaq futures -1.18%) and goes into the general risk context, but most of ETH/BTC's drop happened BEFORE this headline, during the Asia session: it is not the main cause of the crypto move."
+        }
+      }
+    ],
+    "note": {
+      "es": "Sin hackeo activo (el titular de eCash/Cashtab es una wallet menor, no un exchange grande ni ETH). Miedo extremo sin cambio (13/100). Fondeo de ETH girado a shorts-crowded (contrario), BTC neutral. DVOL 69.17 (dvolRank 27 ETH / 29 BTC, bajo-medio). Liquidaciones con mayoria de largos limpiandose en las dos. Riesgo general MEDIO.",
+      "en": "No active hack (the eCash/Cashtab headline is a minor wallet, not a major exchange or ETH). Extreme fear unchanged (13/100). ETH funding flipped to shorts-crowded (contrarian), BTC stays neutral. DVOL 69.17 (dvolRank 27 ETH / 29 BTC, low-mid). Liquidations show mostly longs cleaning up on both. Overall risk MEDIO."
+    }
+  },
+  "personal": {
+    "patternId": "no-stop-averaging",
+    "note": {
+      "es": "Ayer las dos ventas doradas rompieron fuerte y rapido sin reclamo (ETH hasta 1,601.22, BTC hasta 50,097.77): con 50x sin stop en el libro un movimiento asi se come la cuenta, pon el stop ANTES de entrar, no despues.",
+      "en": "Yesterday's two golden-pocket sells broke hard and fast with no reclaim (ETH up to 1,601.22, BTC up to 50,097.77): at 50x with no resting stop a move like that can take the account, put the stop in the book BEFORE entering, not after."
+    },
+    "capLine": {
+      "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+      "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+    }
+  },
+  "instruments": {
+    "ETHUSDT": {
+      "price": 1536.66,
+      "biasDay": "SHORT",
+      "biasSession": "SHORT",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "SHORT",
+        "pct": -3.53
+      },
+      "regime": "BEAR",
+      "tcl": null,
+      "context": {
+        "es": "Precio 1,536.66, bien por debajo del POC/TDO/dayOpen de ayer (1,577.91-1,579.52): la zona de compra del close (1,565.65-1,577.25, VAL + bolsillo dorado largo) se rompio con cierre de 5m bajo 1,562.00 ya desde las 01:50 UTC y nunca se recupero (zona rota, sin reclamo), hasta el minimo del dia 1,521.80 en Londres. Desde ahi estabilizo hacia NY en 1,530-1,542, dentro del bolsillo dorado largo y la zona sin operar del feed en vivo (1,542.38-1,558.54 y 1,577.10-1,590.46 respectivamente). La zona de venta dorada (1,592.81-1,603.88) quedo lejos, sin tocarse. NQ/ES tambien con aceptacion a la baja esta mañana (acompañan, no divergen) tras el titular de Cuba de las 11:13 UTC, aunque el grueso de la caida de ETH fue anterior a ese titular.",
+        "en": "Price 1,536.66, well below yesterday's POC/TDO/dayOpen (1,577.91-1,579.52): the close's buy zone (1,565.65-1,577.25, VAL + long golden pocket) broke with a 5m close below 1,562.00 as early as 01:50 UTC and never recovered (zone broken, no reclaim), down to the day's low 1,521.80 in London. From there it stabilized into NY at 1,530-1,542, inside the live feed's own long golden pocket and no-trade zone (1,542.38-1,558.54 and 1,577.10-1,590.46 respectively). The golden-pocket sell zone (1,592.81-1,603.88) stayed far away, untouched. NQ/ES also show acceptance to the downside this morning (accompanying, not diverging) after the 11:13 UTC Cuba headline, though most of ETH's drop predates that headline."
+      },
+      "levels": {
+        "vah": 1590.87,
+        "poc": 1578.26,
+        "val": 1565.65,
+        "pdh": 1594.13,
+        "pdl": 1552.07,
+        "dayOpen": 1579.51,
+        "vwap": 1591.07,
+        "pwh": 1589.97,
+        "pwl": 1304.55
+      },
+      "zones": [
+        {
+          "range": [
+            1565.65,
+            1577.25
+          ],
+          "dir": "LONG",
+          "type": "bounce_val",
+          "confluence": 7,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "against",
+          "why": {
+            "es": "Contra la caida 24h (SHORT -0.29%, +2); VAL de ayer 1,565.65 dentro (+1 perfil); bolsillo dorado largo propio 1,566.18-1,577.25 (+1); FVG alcista (iFVG) de 15m 1,565.90-1,567.91 solapado (+1, peso 2 por ser TF de sesion o mayor, +1 extra); sesion favorece fade de extremos (+1). Confluencia cruda 7: por la 8e seria A+ del metodo (reversion contra las 24h, bounce_val), pero baja a B por los priores de siempre: ETHUSDT 25.0% (n=148), fondeo neutral 28.6% (n=147), miedo extremo 25.6% (n=262), titular de ETF 21.3% (n=47), todos n>=8 y muy por debajo del 40% asumido.",
+            "en": "Against the 24h drop (SHORT -0.29%, +2); yesterday's VAL 1,565.65 inside (+1 profile); its own long golden pocket 1,566.18-1,577.25 (+1); 15m bullish iFVG 1,565.90-1,567.91 overlapping (+1, weight 2 for session TF or greater, +1 extra); session favors fading extremes (+1). Raw confluence 7: by rule 8e this would be A+ of the method (reversal against the 24h move, bounce_val), but it is downgraded to B by the usual priors: ETHUSDT 25.0% (n=148), neutral funding 28.6% (n=147), extreme fear 25.6% (n=262), ETF headline 21.3% (n=47), all n>=8 and well below the assumed 40%."
+          },
+          "fvg": [
+            {
+              "tf": "15m",
+              "dir": "ibull",
+              "range": [
+                1565.9,
+                1567.91
+              ],
+              "weight": 2,
+              "role": {
+                "es": "gatillo",
+                "en": "trigger"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Barrida de 1,565-1,566 (VAL de ayer + bolsillo dorado largo) y cierre 5m de vuelta sobre 1,566.50 tras reclamar el FVG alcista (iFVG) de 15m en 1,565.90-1,567.91.",
+              "en": "Sweep of 1,565-1,566 (yesterday's VAL + long golden pocket) and a 5m close back above 1,566.50 after reclaiming the 15m bullish iFVG at 1,565.90-1,567.91."
+            },
+            "structStop": {
+              "es": "Bajo 1,562.00, bajo el bolsillo dorado largo y el FVG alcista de 15m.",
+              "en": "Below 1,562.00, below the long golden pocket and the 15m bullish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 1,578.26 (tambien EMA20 de hoy 1,579.52) y mueve a BE; resto al VAH de ayer 1,590.87.",
+              "en": "1/2 at yesterday's POC 1,578.26 (also today's EMA20 1,579.52) and move to BE; rest to yesterday's VAH 1,590.87."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m bajo 1,562.00, fuera. Lento: solo mechas sin cierre, aguanta hasta el PDL de ayer 1,552.07.",
+              "en": "Fast: 5m close below 1,562.00, out. Slow: only wicks with no close, hold until yesterday's PDL 1,552.07."
+            },
+            "window": {
+              "es": "Ventana de Asia ya vencida (hasta ~02:00 CT): la zona se rompio sin reclamo dentro de esa misma ventana (cierre bajo 1,562.00 desde las 01:50 UTC). Ya no aplica.",
+              "en": "Asia window already expired (until ~02:00 CT): the zone broke with no reclaim inside that same window (close below 1,562.00 from 01:50 UTC). No longer applies."
+            },
+            "stop": 1562.0,
+            "tp1": 1578.26,
+            "tp2": 1590.87,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/4.50 ≈ 11.11 ETH, notional ≈ $17,404.",
+              "en": "Risk $50 (default): 50/4.50 ≈ 11.11 ETH, notional ≈ $17,404."
+            }
+          },
+          "broken": true
+        },
+        {
+          "range": [
+            1592.81,
+            1603.88
+          ],
+          "dir": "SHORT",
+          "type": "golden_zone",
+          "confluence": 2,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "with",
+          "why": {
+            "es": "PDH de ayer 1,594.13 dentro (+1 pivote); bolsillo dorado corto propio 1,592.81-1,603.88 (+1); FVG bajista de 1h 1,595.89-1,606.85 solapado (+1, peso 2 por TF de sesion o mayor, +1 extra); yendo CON la caida de 24h (SHORT -0.29%, -2). Confluencia cruda 2. Reversion yendo con las 24h: tope B siempre por la 8e (ademas golden_zone, nunca A+).",
+            "en": "Yesterday's PDH 1,594.13 inside (+1 pivot); its own short golden pocket 1,592.81-1,603.88 (+1); 1h bearish FVG 1,595.89-1,606.85 overlapping (+1, weight 2 for session TF or greater, +1 extra); going WITH the 24h drop (SHORT -0.29%, -2). Raw confluence 2. Reversal going with the 24h move: always capped B by rule 8e (also golden_zone, never A+)."
+          },
+          "fvg": [
+            {
+              "tf": "1h",
+              "dir": "bear",
+              "range": [
+                1595.89,
+                1606.85
+              ],
+              "weight": 2,
+              "role": {
+                "es": "gatillo",
+                "en": "trigger"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Mecha hacia el PDH de ayer 1,594.13 (dentro del bolsillo dorado corto 1,592.81-1,603.88, con el FVG bajista de 1h 1,595.89-1,606.85 encima) y cierre 5m de vuelta bajo 1,592.00.",
+              "en": "Wick toward yesterday's PDH 1,594.13 (inside the short golden pocket 1,592.81-1,603.88, with the 1h bearish FVG above) and a 5m close back below 1,592.00."
+            },
+            "structStop": {
+              "es": "Sobre 1,604.50, sobre el bolsillo dorado corto y el FVG bajista de 1h.",
+              "en": "Above 1,604.50, above the short golden pocket and the 1h bearish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 1,578.26 y mueve a BE; resto al VAL de ayer 1,565.65.",
+              "en": "1/2 at yesterday's POC 1,578.26 and move to BE; rest to yesterday's VAL 1,565.65."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m sobre 1,604.50, fuera. Lento: solo mechas sin cierre, aguanta hasta el maximo de ayer 1,617.99.",
+              "en": "Fast: 5m close above 1,604.50, out. Slow: only wicks with no close, hold until yesterday's high 1,617.99."
+            },
+            "window": {
+              "es": "Ventana de Asia vencida sin que el precio se acercara: sigue de referencia, pero a 1,536.66 el precio esta ~3.7% por debajo, fuera de tiro para esta sesion.",
+              "en": "Asia window expired without price getting close: still a reference, but at 1,536.66 price is ~3.7% below it, out of reach for this session."
+            },
+            "stop": 1604.5,
+            "tp1": 1578.26,
+            "tp2": 1565.65,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/12.50 ≈ 4.00 ETH, notional ≈ $6,368.",
+              "en": "Risk $50 (default): 50/12.50 ≈ 4.00 ETH, notional ≈ $6,368."
+            }
+          }
+        }
+      ],
+      "verdict": {
+        "signal": "AVOID",
+        "reason": {
+          "es": "La unica zona con historia a favor (bounce_val, B) se rompio en Asia sin reclamo, invalidada. La zona corta (golden_zone, B, nunca A+) quedo lejos, fuera de tiro. Sin zona viva en ninguna direccion: tierra de nadie operativa hasta la proxima crypto-close. Riesgo MEDIO. Sin GO.",
+          "en": "The only zone with a favorable track (bounce_val, B) broke in Asia with no reclaim, invalidated. The short zone (golden_zone, B, never A+) stayed far away, out of reach. No live zone in either direction: operational no-man's land until the next crypto-close. Risk MEDIO. No GO."
+        }
+      },
+      "counterCase": {
+        "es": "Alcista pese al cierre plano: el checklist de tendencia diario/4h de orb lee alcista en contra del sesgo corto (conflicto de marco), el fondeo esta neutral (lejos de extremos) y las liquidaciones siguen con mayoria de largos limpiandose (66%), no cortos. Si ETH acepta sobre el POC de ayer (1,578.26) con cierres de 1h, el sesgo corto se debilita.",
+        "en": "Bullish despite the flat close: orb's daily/4h trend read is bullish against the short lean (frame conflict), funding is neutral (far from extremes) and liquidations keep showing mostly longs cleaning up (66%), not shorts. If ETH accepts above yesterday's POC (1,578.26) with 1h closes, the short lean weakens."
+      },
+      "predictions": [
+        {
+          "id": "ETH-1",
+          "kind": "level",
+          "text": {
+            "es": "ETH no cierra una vela de 5m por encima de 1,604.50 (stop del lado SHORT del bolsillo dorado corto) antes de las 14:45 UTC del 28.",
+            "en": "ETH does not close a 5m candle above 1,604.50 (the short golden pocket's SHORT-side stop) before 14:45 UTC on the 28th."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        },
+        {
+          "id": "ETH-2",
+          "kind": "range",
+          "text": {
+            "es": "El dia cripto de ETH (00:00-24:00 UTC del 28) se mantiene dentro de 1,552.07-1,594.13 (PDL-PDH de ayer).",
+            "en": "ETH's crypto day (00:00-24:00 UTC on the 28th) stays within 1,552.07-1,594.13 (yesterday's PDL-PDH)."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        }
+      ]
+    },
+    "BTCUSDT": {
+      "price": 48428.88,
+      "biasDay": "SHORT",
+      "biasSession": "SHORT",
+      "conviction": "baja",
+      "move24h": {
+        "dir": "SHORT",
+        "pct": -2.77
+      },
+      "regime": "BEAR",
+      "tcl": null,
+      "context": {
+        "es": "Precio 48,428.88, misma historia que ETH: la zona de compra del close (48,688.00-48,872.60, VAL + PDL de ayer) se rompio con cierre de 5m bajo 48,600 desde temprano en Asia (antes de las 02:45 UTC) y nunca se recupero (zona rota, sin reclamo), hasta el minimo del dia 47,676.34 en Londres. Desde ahi rebotó hacia NY a 48,400-48,650, rozando otra vez la linea de invalidacion (barrida reciente bajo el PDL en vivo hace ~45 min) sin cerrar de vuelta dentro de la zona. La zona de venta dorada (49,757.94-50,048.79) quedo lejos, sin tocarse. NQ/ES tambien con aceptacion a la baja esta mañana tras el titular de Cuba de las 11:13 UTC, aunque el grueso de la caida de BTC fue anterior a ese titular.",
+        "en": "Price 48,428.88, same story as ETH: the close's buy zone (48,688.00-48,872.60, VAL + yesterday's PDL) broke with a 5m close below 48,600 early in Asia (before 02:45 UTC) and never recovered (zone broken, no reclaim), down to the day's low 47,676.34 in London. From there it bounced into NY to 48,400-48,650, brushing the invalidation line again (a fresh sweep below the live PDL about 45 min ago) without closing back inside the zone. The golden-pocket sell zone (49,757.94-50,048.79) stayed far away, untouched. NQ/ES also show acceptance to the downside this morning after the 11:13 UTC Cuba headline, though most of BTC's drop predates that headline."
+      },
+      "levels": {
+        "vah": 49496.99,
+        "poc": 49411.85,
+        "val": 48872.6,
+        "pdh": 50143.45,
+        "pdl": 48688.0,
+        "dayOpen": 49346.4,
+        "vwap": 49692.05,
+        "pwh": 48031.87,
+        "pwl": 42507.0
+      },
+      "zones": [
+        {
+          "range": [
+            48688.0,
+            48872.6
+          ],
+          "dir": "LONG",
+          "type": "bounce_val",
+          "confluence": 7,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "against",
+          "why": {
+            "es": "Contra la caida 24h (SHORT -0.60%, +2); VAL de ayer 48,872.60 dentro (+1 perfil); PDL de ayer 48,688.00 dentro (+1 pivote); FVG alcista de 1h 48,622.82-48,688.00 solapado (+1, peso 2 por TF de sesion o mayor, +1 extra); sesion favorece fade de extremos (+1). Confluencia cruda 7: por la 8e seria A+ del metodo (reversion contra las 24h, bounce_val), pero baja a B por los priores de siempre: BTCUSDT 24.2% (n=128), fondeo neutral 28.6% (n=147), miedo extremo 25.6% (n=262), titular de ETF 21.3% (n=47), todos n>=8 y muy por debajo del 40% asumido.",
+            "en": "Against the 24h drop (SHORT -0.60%, +2); yesterday's VAL 48,872.60 inside (+1 profile); yesterday's PDL 48,688.00 inside (+1 pivot); 1h bullish FVG 48,622.82-48,688.00 overlapping (+1, weight 2 for session TF or greater, +1 extra); session favors fading extremes (+1). Raw confluence 7: by rule 8e this would be A+ of the method (reversal against the 24h move, bounce_val), but it is downgraded to B by the usual priors: BTCUSDT 24.2% (n=128), neutral funding 28.6% (n=147), extreme fear 25.6% (n=262), ETF headline 21.3% (n=47), all n>=8 and well below the assumed 40%."
+          },
+          "fvg": [
+            {
+              "tf": "1h",
+              "dir": "bull",
+              "range": [
+                48622.82,
+                48688.0
+              ],
+              "weight": 2,
+              "role": {
+                "es": "gatillo",
+                "en": "trigger"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Barrida bajo 48,688.00 (PDL de ayer, con el FVG alcista de 1h 48,622.82-48,688.00 debajo) y cierre 5m de vuelta sobre 48,750.00.",
+              "en": "Sweep below 48,688.00 (yesterday's PDL, with the 1h bullish FVG 48,622.82-48,688.00 below) and a 5m close back above 48,750.00."
+            },
+            "structStop": {
+              "es": "Bajo 48,600, bajo el PDL de ayer y el FVG alcista de 1h.",
+              "en": "Below 48,600, below yesterday's PDL and the 1h bullish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 49,411.85 y mueve a BE; resto al VAH de ayer 49,496.99.",
+              "en": "1/2 at yesterday's POC 49,411.85 and move to BE; rest to yesterday's VAH 49,496.99."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m bajo 48,600, fuera. Lento: solo mechas sin cierre, aguanta hasta la extension de ayer 48,324.14 (-25% bajo el PDL).",
+              "en": "Fast: 5m close below 48,600, out. Slow: only wicks with no close, hold until yesterday's extension 48,324.14 (-25% below the PDL)."
+            },
+            "window": {
+              "es": "Ventana de Asia ya vencida (hasta ~02:00 CT): la zona se rompio sin reclamo dentro de esa misma ventana (cierre bajo 48,600 desde antes de las 02:45 UTC). Ya no aplica.",
+              "en": "Asia window already expired (until ~02:00 CT): the zone broke with no reclaim inside that same window (close below 48,600 from before 02:45 UTC). No longer applies."
+            },
+            "stop": 48600.0,
+            "tp1": 49411.85,
+            "tp2": 49496.99,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/150 ≈ 0.333 BTC, notional ≈ $16,238.",
+              "en": "Risk $50 (default): 50/150 ≈ 0.333 BTC, notional ≈ $16,238."
+            }
+          },
+          "broken": true
+        },
+        {
+          "range": [
+            49757.94,
+            50048.79
+          ],
+          "dir": "SHORT",
+          "type": "golden_zone",
+          "confluence": 1,
+          "grade": "B",
+          "tcl": null,
+          "vs24h": "with",
+          "why": {
+            "es": "Bolsillo dorado corto propio 49,757.94-50,048.79 (+1); FVG bajista de 1h 49,932.75-50,128.24 solapado (+1, peso 2 por TF de sesion o mayor, +1 extra); yendo CON la caida de 24h (SHORT -0.60%, -2). Confluencia cruda 1. Reversion yendo con las 24h: tope B siempre por la 8e (tambien golden_zone, nunca A+).",
+            "en": "Its own short golden pocket 49,757.94-50,048.79 (+1); 1h bearish FVG 49,932.75-50,128.24 overlapping (+1, weight 2 for session TF or greater, +1 extra); going WITH the 24h drop (SHORT -0.60%, -2). Raw confluence 1. Reversal going with the 24h move: always capped B by rule 8e (also golden_zone, never A+)."
+          },
+          "fvg": [
+            {
+              "tf": "1h",
+              "dir": "bear",
+              "range": [
+                49932.75,
+                50128.24
+              ],
+              "weight": 2,
+              "role": {
+                "es": "gatillo",
+                "en": "trigger"
+              }
+            }
+          ],
+          "play": {
+            "trigger": {
+              "es": "Mecha hacia el techo del bolsillo dorado corto (con el FVG bajista de 1h 49,932.75-50,128.24 encima) y cierre 5m de vuelta bajo 49,900.00.",
+              "en": "Wick toward the top of the short golden pocket (with the 1h bearish FVG 49,932.75-50,128.24 above) and a 5m close back below 49,900.00."
+            },
+            "structStop": {
+              "es": "Sobre 50,150, sobre el bolsillo dorado corto y el FVG bajista de 1h.",
+              "en": "Above 50,150, above the short golden pocket and the 1h bearish FVG."
+            },
+            "scale": {
+              "es": "1/2 en el POC de ayer 49,411.85 y mueve a BE; resto al VAL de ayer 48,872.60.",
+              "en": "1/2 at yesterday's POC 49,411.85 and move to BE; rest to yesterday's VAL 48,872.60."
+            },
+            "ifWrong": {
+              "es": "Rapido: cierre 5m sobre 50,150, fuera. Lento: solo mechas sin cierre, aguanta hasta la extension de ayer 50,507.31 (+25% sobre el PDH).",
+              "en": "Fast: 5m close above 50,150, out. Slow: only wicks with no close, hold until yesterday's extension 50,507.31 (+25% above the PDH)."
+            },
+            "window": {
+              "es": "Ventana de Asia vencida sin que el precio se acercara: sigue de referencia, pero a 48,428.88 el precio esta ~2.7% por debajo, fuera de tiro para esta sesion.",
+              "en": "Asia window expired without price getting close: still a reference, but at 48,428.88 price is ~2.7% below it, out of reach for this session."
+            },
+            "stop": 50150.0,
+            "tp1": 49411.85,
+            "tp2": 48872.6,
+            "maxNotionalUsd": 50000,
+            "qtyNote": {
+              "es": "Arriesgar $50 (default): 50/250 ≈ 0.20 BTC, notional ≈ $9,980.",
+              "en": "Risk $50 (default): 50/250 ≈ 0.20 BTC, notional ≈ $9,980."
+            }
+          }
+        }
+      ],
+      "verdict": {
+        "signal": "AVOID",
+        "reason": {
+          "es": "La unica zona con historia a favor (bounce_val, B) se rompio en Asia sin reclamo, invalidada. La zona corta (golden_zone, B, nunca A+) quedo lejos, fuera de tiro. Sin zona viva en ninguna direccion: tierra de nadie operativa hasta la proxima crypto-close. Riesgo MEDIO. Sin GO.",
+          "en": "The only zone with a favorable track (bounce_val, B) broke in Asia with no reclaim, invalidated. The short zone (golden_zone, B, never A+) stayed far away, out of reach. No live zone in either direction: operational no-man's land until the next crypto-close. Risk MEDIO. No GO."
+        }
+      },
+      "counterCase": {
+        "es": "Alcista pese al cierre plano: el fondeo de BTC sigue neutral (lejos de extremos) y las salidas de ETF se revirtieron (+$282M, racha de 2 dias); las liquidaciones de las ultimas horas tambien marcan mayoria de largos (62%), no cortos. Si BTC acepta sobre el POC de ayer (49,411.85) con cierres de 1h, el sesgo corto muere.",
+        "en": "Bullish despite the flat close: BTC funding stays neutral (far from extremes) and ETF outflows reversed (+$282M, 2-day streak); recent liquidations also show mostly longs (62%), not shorts. If BTC accepts above yesterday's POC (49,411.85) with 1h closes, the short lean dies."
+      },
+      "predictions": [
+        {
+          "id": "BTC-1",
+          "kind": "level",
+          "text": {
+            "es": "BTC no cierra una vela de 5m por encima de 50,150 (stop del lado SHORT del bolsillo dorado corto) antes de las 14:45 UTC del 28.",
+            "en": "BTC does not close a 5m candle above 50,150 (the short golden pocket's SHORT-side stop) before 14:45 UTC on the 28th."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        },
+        {
+          "id": "BTC-2",
+          "kind": "range",
+          "text": {
+            "es": "El dia cripto de BTC (00:00-24:00 UTC del 28) se mantiene dentro de 48,688.00-50,143.45 (PDL-PDH de ayer).",
+            "en": "BTC's crypto day (00:00-24:00 UTC on the 28th) stays within 48,688.00-50,143.45 (yesterday's PDL-PDH)."
+          },
+          "resolveAt": "2026-12-28T14:45:00Z"
+        }
+      ]
+    }
+  },
+  "graded": {
+    "plan": "2026-12-27",
+    "line": {
+      "es": "Ayer (27 dic) calificado: ETH y BTC rompieron al alza fuera de sus rangos del dia anterior horas despues del close (ETH stop 1,594.50 y BTC stop 49,855 superados con fuerza antes de las 14:45 UTC). Zonas 1/4 decididas en el close: la compra B de BTC en VAL funciono 0.31R; las otras 3 (2 ventas doradas + la compra de ETH) no funcionaron. Predicciones 1/4 (contadas por cada aparicion en close y ny, 2/8): solo el rango de BTC aguanto, los dos toques de nivel y el rango de ETH fallaron.",
+      "en": "Yesterday (Dec 27) graded: ETH and BTC broke above their prior-day ranges hours after the close (ETH's 1,594.50 stop and BTC's 49,855 stop were taken out hard before 14:45 UTC). Zones 1/4 decided in the close: BTC's B buy at VAL worked 0.31R; the other 3 (2 golden-pocket sells + ETH's buy) didn't. Predictions 1/4 (counted per appearance in close and ny, 2/8): only BTC's range held, the two level touches and ETH's range both failed."
+    }
+  },
+  "updated": {
+    "es": "Lo que aguanto: nada de lo operable. Lo que cambio: las dos zonas de compra contra la caida de 24h (ETH y BTC) se rompieron en Asia/Londres con cierre bajo su invalidacion desde antes de las 02:00-03:00 UTC y no se recuperaron; ambas pasan a AVOID (eran WAIT en el close). El fondeo de ETH giro a shorts-crowded (contrario); BTC sigue neutral. NQ/ES acompañan la debilidad cripto esta mañana (aceptacion a la baja en las dos), reforzado por el titular de Cuba de las 11:13 UTC, pero esto llego DESPUES del grueso de la caida cripto (que fue en Asia): no hay dato de las 07:30 CT que calificar hoy. La conviccion se queda en baja en las dos: el acompañamiento de NQ/ES suma, pero el giro a shorts-crowded de ETH (contrario, historico de rebote) lo compensa, no hay base para subir un escalon.",
+    "en": "What held: nothing tradeable. What changed: both buy zones against the 24h drop (ETH and BTC) broke in Asia/London with a close below their invalidation before 02:00-03:00 UTC and never recovered; both move to AVOID (were WAIT at the close). ETH funding flipped to shorts-crowded (contrarian); BTC stays neutral. NQ/ES accompany crypto's weakness this morning (acceptance to the downside on both), reinforced by the 11:13 UTC Cuba headline, but that arrived AFTER most of the crypto drop (which happened in Asia): there is no 07:30 CT data point to grade today. Conviction stays at baja on both: NQ/ES's accompaniment adds to it, but ETH's flip to shorts-crowded (contrarian, bounce history) offsets it, so there is no basis to move up a notch."
+  }
+}
