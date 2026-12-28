@@ -9776,7 +9776,7 @@
    "why": null,
    "registeredAt": 1798055700,
    "registeredIso": "2026-12-23T19:55+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 89,
     "days": 17,
@@ -9826,7 +9826,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-28",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: largo 2R en YM en el mínimo del día contra PO3 4H bajista, solo por posición en el rango"
+    }
+   ]
   },
   {
    "id": "D-54bf36d809",
@@ -10277,7 +10284,7 @@
    "why": "agotamiento: ES en la parte alta del día, estirado y con PO3 4H ya en expansión; el tramo final se queda sin combustible y devuelve hacia el valor",
    "registeredAt": 1798148400,
    "registeredIso": "2026-12-24T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 42,
     "days": 15,
@@ -10315,7 +10322,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-28",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-639c68adff (agotamiento: máximo del día con precio estirado que devuelve); ES ya está dentro de IDX"
+    }
+   ]
   },
   {
    "id": "D-9d30e27b41",
@@ -10389,7 +10403,7 @@
    "why": "pullback en tendencia: vela roja en la parte alta del día con EMAs alcistas; la toma de ganancias corta se compra y sigue la subida",
    "registeredAt": 1798148400,
    "registeredIso": "2026-12-24T21:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 586,
     "days": 25,
@@ -10427,7 +10441,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-28",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-7b6e598bf3 (comprar la vela roja de retroceso en cripto con sesgo alcista); ya se retiró D-d2564c9580 por lo mismo"
+    }
+   ]
   },
   {
    "id": "D-69b1bcbdc9",
@@ -10512,7 +10533,7 @@
    "why": null,
    "registeredAt": 1798227300,
    "registeredIso": "2026-12-25T19:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 51,
     "days": 17,
@@ -10562,7 +10583,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-28",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en NQ justo en un CISD alcista con precio sobre VWAP; vende contra el cambio de entrega sin gatillo"
+    }
+   ]
   },
   {
    "id": "D-50d2a2ecb9",
@@ -10579,7 +10607,7 @@
    "why": null,
    "registeredAt": 1798227300,
    "registeredIso": "2026-12-25T19:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 69,
     "days": 19,
@@ -10629,7 +10657,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-28",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en ES en la parte alta del día con PO3 4H esperando subida, sin gatillo de giro"
+    }
+   ]
   },
   {
    "id": "D-640e0ce3b2",
@@ -10781,6 +10816,104 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": []
+  },
+  {
+   "id": "D-00e227c958",
+   "rule": {
+    "scope": "IDX",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "fvg=ifvgNewUp",
+     "vwap=above",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "iFVG alcista nuevo en NY AM con precio sobre VWAP: el hueco bajista se invierte a favor del lado comprador del día y continúa",
+   "registeredAt": 1798493700,
+   "registeredIso": "2026-12-28T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 9,
+    "days": 7,
+    "win": 22.2,
+    "expR": -0.602,
+    "se": 0.3,
+    "lb": -0.903,
+    "pf": 0.27,
+    "ctrlExpR": -0.012,
+    "edgeVsCtrl": -0.59,
+    "tEdge": -2.05,
+    "p": 0.9571
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-bdeb1b712a",
+   "rule": {
+    "scope": "IDX",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "fvg=ifvgNewDn",
+     "vwap=below",
+     "sess=nyam"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: iFVG bajista nuevo en NY AM con precio bajo VWAP: el hueco alcista se invierte a favor del lado vendedor del día y continúa",
+   "registeredAt": 1798493700,
+   "registeredIso": "2026-12-28T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 6,
+    "days": 6,
+    "win": 33.3,
+    "expR": -0.371,
+    "se": 0.431,
+    "lb": -0.802,
+    "pf": 0.47,
+    "ctrlExpR": -0.14,
+    "edgeVsCtrl": -0.231,
+    "tEdge": -0.54,
+    "p": 0.6924
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-1fe2e2aea4",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "cisd=dn",
+     "e200=below"
+    ]
+   },
+   "source": "agente",
+   "why": "CISD bajista a favor de la tendencia de fondo (bajo la EMA200): el cambio de entrega retoma la bajada (topInSample: BTC cisd=dn & vwap=below, n 69, E[R] 0.42 in-sample)",
+   "registeredAt": 1798493700,
+   "registeredIso": "2026-12-28T21:35+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 273,
+    "days": 27,
+    "win": 52.4,
+    "expR": 0.049,
+    "se": 0.062,
+    "lb": -0.013,
+    "pf": 1.1,
+    "ctrlExpR": -0.036,
+    "edgeVsCtrl": 0.085,
+    "tEdge": 1.37,
+    "p": 0.0904
+   },
+   "forward": null,
    "history": []
   }
  ],
