@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-28",
-  "asOf": "2026-12-28T08:30:49.739Z",
+  "asOf": "2026-12-28T08:45:40.681Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 7,
+  "todayViolations": 9,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 5,
+    "used": 7,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": 601.26,
-    "pnlR": 12.03,
+    "pnl": 1004.96,
+    "pnlR": 20.1,
     "maxLossStreak": 2
   },
   "offZone": {
-    "count": 2,
-    "pnl": 189.65,
-    "ofTrades": 5
+    "count": 4,
+    "pnl": 593.35,
+    "ofTrades": 7
   },
   "cortexCtx": {
     "n": 7,
@@ -59,18 +59,6 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
-      "at": 1798434056637,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "stop",
-      "at": 1798443227390,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
       "rule": "zona",
       "at": 1798422851878,
       "sym": "NQ",
@@ -81,6 +69,18 @@
       "at": 1798423071457,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (112 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798434056637,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (121 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798443227390,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (247 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -205,9 +205,7 @@
         "smt": 1,
         "read": "DOWN PWL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh7dps5bkkmsrjpn5pv6r84snn8mwr2e",
       "name": "Elite 3% DLL 25K Challenge",
@@ -215,9 +213,13 @@
       "side": "short",
       "size": 16.9134,
       "entry": 27740.38556294,
+      "exit": 27696.30837087,
+      "pnl": 715.35,
+      "r": 14.31,
       "openedAt": 1798434056637,
-      "hadStop": false,
+      "closedAt": 1798447229248,
       "flags": [
+        "OVER_MAX_TRADES",
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -237,9 +239,13 @@
       "side": "short",
       "size": 4.2003,
       "entry": 27613.55778397,
+      "exit": 27686.2,
+      "pnl": -311.65,
+      "r": -6.23,
       "openedAt": 1798443227390,
-      "hadStop": false,
+      "closedAt": 1798447091163,
       "flags": [
+        "OVER_MAX_TRADES",
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -253,6 +259,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-26",
