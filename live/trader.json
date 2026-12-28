@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-28",
-  "asOf": "2026-12-28T17:15:51.503Z",
-  "state": "TILT",
+  "asOf": "2026-12-28T17:30:51.698Z",
+  "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 22,
+  "todayViolations": 26,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 12,
+    "used": 14,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -262.84,
-    "pnlR": -5.26,
+    "pnl": -589.87,
+    "pnlR": -11.8,
     "maxLossStreak": 4
   },
   "offZone": {
-    "count": 9,
-    "pnl": -674.45,
-    "ofTrades": 12
+    "count": 10,
+    "pnl": -781.33,
+    "ofTrades": 14
   },
   "cortexCtx": {
     "n": 15,
@@ -78,21 +78,21 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
+      "rule": "R1",
+      "at": 1798473786783,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
+      "rule": "R1",
+      "at": 1798474335887,
+      "sym": "BTC",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
       "at": 1798475755140,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "stop",
-      "at": 1798473786783,
-      "sym": "NQ",
-      "note": "posicion abierta sin stop"
-    },
-    {
-      "rule": "stop",
-      "at": 1798474335887,
-      "sym": "BTC",
       "note": "posicion abierta sin stop"
     },
     {
@@ -148,6 +148,12 @@
       "at": 1798472365727,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (110 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798473786783,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (139 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -456,6 +462,60 @@
         "smt": 0,
         "read": "RANGE"
       }
+    },
+    {
+      "acct": "jh746rqxa2c2se84vkfak0czh98my0j4",
+      "name": "Select 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 1.4998,
+      "entry": 27722.3,
+      "exit": 27792,
+      "pnl": -106.88,
+      "r": -2.14,
+      "openedAt": 1798473786783,
+      "closedAt": 1798478595339,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 139,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "TREND_DOWN",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN LNL"
+      }
+    },
+    {
+      "acct": "jh746rqxa2c2se84vkfak0czh98my0j4",
+      "name": "Select 10K Challenge",
+      "sym": "BTC",
+      "side": "short",
+      "size": 1,
+      "entry": 48484.3,
+      "exit": 48674.7,
+      "pnl": -220.15,
+      "r": -4.4,
+      "openedAt": 1798474335887,
+      "closedAt": 1798478595636,
+      "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
+        "NO_STOP",
+        "DAY_STOP_HIT"
+      ],
+      "distZone": 0,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "FVG 15m▲",
+        "smt": 0,
+        "read": "DOWN NYO"
+      }
     }
   ],
   "openPositions": [
@@ -479,49 +539,6 @@
         "loc": "",
         "smt": 0,
         "read": "DOWN LNL"
-      }
-    },
-    {
-      "acct": "jh746rqxa2c2se84vkfak0czh98my0j4",
-      "name": "Select 10K Challenge",
-      "sym": "NQ",
-      "side": "short",
-      "size": 1.4998,
-      "entry": 27722.3,
-      "openedAt": 1798473786783,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP",
-        "NO_ZONE"
-      ],
-      "distZone": 139,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "TREND_DOWN",
-        "loc": "",
-        "smt": 0,
-        "read": "DOWN LNL"
-      }
-    },
-    {
-      "acct": "jh746rqxa2c2se84vkfak0czh98my0j4",
-      "name": "Select 10K Challenge",
-      "sym": "BTC",
-      "side": "short",
-      "size": 1,
-      "entry": 48484.3,
-      "openedAt": 1798474335887,
-      "hadStop": false,
-      "flags": [
-        "NO_STOP"
-      ],
-      "distZone": 0,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "FVG 15m▲",
-        "smt": 0,
-        "read": "DOWN NYO"
       }
     }
   ],
