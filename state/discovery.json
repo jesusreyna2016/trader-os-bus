@@ -11008,7 +11008,7 @@
    "why": "CISD bajista a favor de la tendencia de fondo (bajo la EMA200): el cambio de entrega retoma la bajada (topInSample: BTC cisd=dn & vwap=below, n 69, E[R] 0.42 in-sample)",
    "registeredAt": 1798493700,
    "registeredIso": "2026-12-28T21:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 273,
     "days": 27,
@@ -11037,7 +11037,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-29",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "misma idea que D-c435aa416f (CISD bajista en cripto con aceptación abajo); se deja la versión con VWAP"
+    }
+   ]
   },
   {
    "id": "D-b9216064c7",
@@ -11055,7 +11062,7 @@
    "why": null,
    "registeredAt": 1798500900,
    "registeredIso": "2026-12-28T23:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 48,
     "days": 23,
@@ -11096,7 +11103,14 @@
     "ambPct": null,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-29",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en BTC justo en una señal de retest largo de Scalp CC dentro del rango de Londres"
+    }
+   ]
   },
   {
    "id": "D-07f0692b80",
@@ -11114,7 +11128,7 @@
    "why": null,
    "registeredAt": 1798500900,
    "registeredIso": "2026-12-28T23:35+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 45,
     "days": 16,
@@ -11164,7 +11178,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-29",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: corto en YM con vela roja pero momentum alcista en acumulación PO3; mezcla señales sin nivel"
+    }
+   ]
   },
   {
    "id": "D-9a8c8a8e59",
@@ -11306,7 +11327,7 @@
    "why": null,
    "registeredAt": 1798573200,
    "registeredIso": "2026-12-29T19:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 71,
     "days": 20,
@@ -11356,7 +11377,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-29",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: largo en índices con TDL KL alineado al alza pero PO3 4H esperando bajada; señales opuestas sin gatillo"
+    }
+   ]
   },
   {
    "id": "D-8ed63f4ae6",
@@ -11373,7 +11401,7 @@
    "why": null,
    "registeredAt": 1798573200,
    "registeredIso": "2026-12-29T19:40+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 48,
     "days": 26,
@@ -11414,6 +11442,111 @@
     "ambPct": null,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-12-29",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: largo en cripto en la sesión mid contra PO3 4H bajista, solo por horario"
+    }
+   ]
+  },
+  {
+   "id": "D-ab849b83bf",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "klEv=reject",
+     "stretch=mid",
+     "ema=bull"
+    ]
+   },
+   "source": "agente",
+   "why": "rechazo de nivel TDL KL a favor de las EMAs sin precio estirado: el retroceso se agota en el nivel y sigue la subida (familia MAP del Lab, rej|mecha en edge con stretch mid)",
+   "registeredAt": 1798580400,
+   "registeredIso": "2026-12-29T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 23,
+    "days": 17,
+    "win": 56.5,
+    "expR": 0.127,
+    "se": 0.211,
+    "lb": -0.085,
+    "pf": 1.29,
+    "ctrlExpR": 0.009,
+    "edgeVsCtrl": 0.118,
+    "tEdge": 0.56,
+    "p": 0.292
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-bbf4652c97",
+   "rule": {
+    "scope": "CRYPTO",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klEv=reject",
+     "stretch=mid",
+     "ema=bear"
+    ]
+   },
+   "source": "agente",
+   "why": "espejo: rechazo de nivel TDL KL a favor de EMAs bajistas sin estiramiento, el rebote se agota y sigue la caída; si la lógica MAP es real aguanta en los dos lados",
+   "registeredAt": 1798580400,
+   "registeredIso": "2026-12-29T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 19,
+    "days": 12,
+    "win": 57.9,
+    "expR": 0.155,
+    "se": 0.233,
+    "lb": -0.077,
+    "pf": 1.37,
+    "ctrlExpR": -0.035,
+    "edgeVsCtrl": 0.19,
+    "tEdge": 0.82,
+    "p": 0.2159
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-7a6f2f0d8c",
+   "rule": {
+    "scope": "GC",
+    "dir": "long",
+    "exit": "1R",
+    "conds": [
+     "ib=above",
+     "klEv=retest"
+    ]
+   },
+   "source": "agente",
+   "why": "oro aceptando sobre el IB con retest de nivel TDL KL: continuación de la ruptura del rango inicial (familia IBB del Lab, IB|retest|edge lb 0.235)",
+   "registeredAt": 1798580400,
+   "registeredIso": "2026-12-29T21:40+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 25,
+    "days": 11,
+    "win": 44.0,
+    "expR": -0.111,
+    "se": 0.197,
+    "lb": -0.308,
+    "pf": 0.79,
+    "ctrlExpR": -0.063,
+    "edgeVsCtrl": -0.048,
+    "tEdge": -0.25,
+    "p": 0.5947
+   },
+   "forward": null,
    "history": []
   }
  ],
