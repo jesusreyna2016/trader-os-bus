@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-29",
-  "asOf": "2026-12-29T19:45:51.480Z",
+  "asOf": "2026-12-29T20:00:55.023Z",
   "state": "LOCKOUT",
   "disciplineStreak": 0,
-  "todayViolations": 54,
+  "todayViolations": 56,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,17 +16,17 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 28,
+    "used": 29,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -2359.45,
-    "pnlR": -47.19,
+    "pnl": -2350.34,
+    "pnlR": -47.01,
     "maxLossStreak": 9
   },
   "offZone": {
-    "count": 26,
-    "pnl": -2751.87,
-    "ofTrades": 28
+    "count": 27,
+    "pnl": -2742.76,
+    "ofTrades": 29
   },
   "cortexCtx": {
     "n": 29,
@@ -168,10 +168,10 @@
       "note": "entrada dentro de la pausa tras un SL"
     },
     {
-      "rule": "stop",
+      "rule": "R1",
       "at": 1798572170888,
       "sym": "NQ",
-      "note": "posicion abierta sin stop"
+      "note": "entrada dentro de la pausa tras un SL"
     },
     {
       "rule": "zona",
@@ -328,6 +328,12 @@
       "at": 1798571579875,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (149 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798572170888,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (151 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -1077,9 +1083,7 @@
         "smt": 0,
         "read": "DOWN PDL"
       }
-    }
-  ],
-  "openPositions": [
+    },
     {
       "acct": "jh76tbrncbejea1ptcrf6f664n8n0585",
       "name": "Ascent 5K Challenge",
@@ -1087,10 +1091,16 @@
       "side": "long",
       "size": 6.3214,
       "entry": 27709.8,
+      "exit": 27712.8,
+      "pnl": 9.11,
+      "r": 0.18,
       "openedAt": 1798572170888,
-      "hadStop": false,
+      "closedAt": 1798573978151,
       "flags": [
+        "R1_REVENGE",
+        "OVER_MAX_TRADES",
         "NO_STOP",
+        "DAY_STOP_HIT",
         "NO_ZONE"
       ],
       "distZone": 151,
@@ -1103,6 +1113,7 @@
       }
     }
   ],
+  "openPositions": [],
   "captures": [],
   "lastReview": {
     "date": "2026-12-28",
