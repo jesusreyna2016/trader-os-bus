@@ -2,10 +2,10 @@
   "_writer": "coach",
   "_schema": 1,
   "_day": "2026-12-30",
-  "asOf": "2026-12-29T23:45:34.113Z",
+  "asOf": "2026-12-30T00:00:52.613Z",
   "state": "TILT",
   "disciplineStreak": 0,
-  "todayViolations": 1,
+  "todayViolations": 3,
   "rulesActive": [
     "R1 pausa post-SL",
     "R2 se-me-escapa = STOP",
@@ -16,24 +16,24 @@
   ],
   "sessionBudget": {
     "maxTrades": 5,
-    "used": 1,
+    "used": 2,
     "riskPerTrade": 50,
     "dayStop": 500,
-    "pnl": -101.33,
-    "pnlR": -2.03,
-    "maxLossStreak": 1
+    "pnl": -349.8,
+    "pnlR": -7,
+    "maxLossStreak": 2
   },
   "offZone": {
-    "count": 1,
-    "pnl": -101.33,
-    "ofTrades": 1
+    "count": 2,
+    "pnl": -349.8,
+    "ofTrades": 2
   },
   "cortexCtx": {
-    "n": 2,
-    "atLevel": 2,
-    "noMansLand": 0,
+    "n": 3,
+    "atLevel": 1,
+    "noMansLand": 2,
     "byPhase": {
-      "MANIPULATION": 2
+      "MANIPULATION": 3
     },
     "smtAgainst": 0
   },
@@ -46,8 +46,14 @@
   },
   "openFlags": [
     {
+      "rule": "R1",
+      "at": 1798587786218,
+      "sym": "NQ",
+      "note": "entrada dentro de la pausa tras un SL"
+    },
+    {
       "rule": "stop",
-      "at": 1798587149410,
+      "at": 1798587786218,
       "sym": "NQ",
       "note": "posicion abierta sin stop"
     },
@@ -56,6 +62,12 @@
       "at": 1798587149410,
       "sym": "NQ",
       "note": "entrada en tierra de nadie (253 pts al nivel mas cercano)"
+    },
+    {
+      "rule": "zona",
+      "at": 1798587786218,
+      "sym": "NQ",
+      "note": "entrada en tierra de nadie (263 pts al nivel mas cercano)"
     }
   ],
   "todayTrades": [
@@ -72,29 +84,6 @@
       "openedAt": 1798587149410,
       "closedAt": 1798587786218,
       "flags": [
-        "NO_ZONE"
-      ],
-      "distZone": 253,
-      "cortex": {
-        "phase": "MANIPULATION",
-        "regime": "MIXED",
-        "loc": "FVG▲",
-        "smt": 0,
-        "read": "RANGE"
-      }
-    }
-  ],
-  "openPositions": [
-    {
-      "acct": "jh7a3b8be7f69k5jxm4rr1dkrn8n0313",
-      "name": "Expedition 10K Challenge",
-      "sym": "NQ",
-      "side": "long",
-      "size": 10.2322,
-      "entry": 27709.45424053,
-      "openedAt": 1798587149410,
-      "hadStop": false,
-      "flags": [
         "NO_STOP",
         "NO_ZONE"
       ],
@@ -105,6 +94,55 @@
         "loc": "FVG▲",
         "smt": 0,
         "read": "RANGE"
+      }
+    },
+    {
+      "acct": "jh7a3b8be7f69k5jxm4rr1dkrn8n0313",
+      "name": "Expedition 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 13.9598,
+      "entry": 27700.21764281,
+      "exit": 27716.631446,
+      "pnl": -248.47,
+      "r": -4.97,
+      "openedAt": 1798587786218,
+      "closedAt": 1798588754957,
+      "flags": [
+        "R1_REVENGE",
+        "NO_ZONE"
+      ],
+      "distZone": 263,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PDL"
+      }
+    }
+  ],
+  "openPositions": [
+    {
+      "acct": "jh7a3b8be7f69k5jxm4rr1dkrn8n0313",
+      "name": "Expedition 10K Challenge",
+      "sym": "NQ",
+      "side": "short",
+      "size": 13.9598,
+      "entry": 27700.21764281,
+      "openedAt": 1798587786218,
+      "hadStop": false,
+      "flags": [
+        "NO_STOP",
+        "NO_ZONE"
+      ],
+      "distZone": 263,
+      "cortex": {
+        "phase": "MANIPULATION",
+        "regime": "MIXED",
+        "loc": "",
+        "smt": 0,
+        "read": "DOWN PDL"
       }
     }
   ],
