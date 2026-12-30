@@ -4651,7 +4651,7 @@
    "why": null,
    "registeredAt": 1796426400,
    "registeredIso": "2026-12-04T23:20+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 61,
     "days": 8,
@@ -4702,7 +4702,14 @@
     "need1m": false,
     "q": 0.337
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: comprar una vela roja en BTC con TDL KL alineado a la baja y precio estirado; es un fade sin señal de giro"
+    }
+   ]
   },
   {
    "id": "D-4435cc026b",
@@ -10546,7 +10553,7 @@
    "why": null,
    "registeredAt": 1798153500,
    "registeredIso": "2026-12-24T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 40,
     "days": 9,
@@ -10596,7 +10603,14 @@
     "ambPct": 0.0,
     "need1m": false
    },
-   "history": []
+   "history": [
+    {
+     "date": "2026-12-30",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin lógica: corto en CL justo en una señal de swing largo de TDL REV; mezcla señales opuestas"
+    }
+   ]
   },
   {
    "id": "D-aa44c2c77f",
@@ -11709,7 +11723,7 @@
    "why": null,
    "registeredAt": 1798585500,
    "registeredIso": "2026-12-29T23:05+00:00",
-   "status": "candidato",
+   "status": "retirada",
    "inSample": {
     "n": 92,
     "days": 14,
@@ -11759,6 +11773,111 @@
     "ambPct": 0.0,
     "need1m": false
    },
+   "history": [
+    {
+     "date": "2026-12-30",
+     "from": "candidato",
+     "to": "retirada",
+     "why": "sin gatillo: largo en índices con todo en contra (bajo el IB, CISD bajista de TDL KL y momentum bajista)"
+    }
+   ]
+  },
+  {
+   "id": "D-f37b3d711d",
+   "rule": {
+    "scope": "GC",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klAlign=CISD_DOWN",
+     "po3=expansion"
+    ]
+   },
+   "source": "agente",
+   "why": "CISD bajista de TDL KL con el PO3 4H ya en expansión: el cambio de carácter coincide con la fase que suele correr, continuación bajista en oro",
+   "registeredAt": 1798607100,
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 40,
+    "days": 19,
+    "win": 77.5,
+    "expR": 0.505,
+    "se": 0.134,
+    "lb": 0.372,
+    "pf": 3.15,
+    "ctrlExpR": -0.039,
+    "edgeVsCtrl": 0.545,
+    "tEdge": 4.07,
+    "p": 0.0004
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-ed1ae1072d",
+   "rule": {
+    "scope": "NQ",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "ib=below",
+     "po3Dir=down",
+     "e200=below"
+    ]
+   },
+   "source": "agente",
+   "why": "aceptación bajo el IB con PO3 4H bajista y bajo la EMA200: el marco mayor y la estructura del día apuntan al mismo lado, continuación",
+   "registeredAt": 1798607100,
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 33,
+    "days": 15,
+    "win": 60.6,
+    "expR": 0.207,
+    "se": 0.171,
+    "lb": 0.036,
+    "pf": 1.53,
+    "ctrlExpR": -0.022,
+    "edgeVsCtrl": 0.229,
+    "tEdge": 1.36,
+    "p": 0.0973
+   },
+   "forward": null,
+   "history": []
+  },
+  {
+   "id": "D-007c2b862e",
+   "rule": {
+    "scope": "CL",
+    "dir": "short",
+    "exit": "1R",
+    "conds": [
+     "klReg=TREND_DOWN",
+     "bar=bear",
+     "ema=bear"
+    ]
+   },
+   "source": "agente",
+   "why": "continuación en CL: régimen TDL KL bajista con EMAs bajistas, la vela roja confirma que el rebote se acabó",
+   "registeredAt": 1798607100,
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 173,
+    "days": 20,
+    "win": 57.2,
+    "expR": -0.002,
+    "se": 0.083,
+    "lb": -0.086,
+    "pf": 1.0,
+    "ctrlExpR": -0.167,
+    "edgeVsCtrl": 0.165,
+    "tEdge": 1.99,
+    "p": 0.0308
+   },
+   "forward": null,
    "history": []
   }
  ],
