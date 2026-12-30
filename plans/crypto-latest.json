@@ -1,38 +1,37 @@
 {
   "schema": "crypto-plan-1",
-  "runType": "crypto-close",
-  "builtAt": "2026-12-30T00:50:00Z",
+  "runType": "crypto-ny",
+  "builtAt": "2026-12-30T14:50:00Z",
   "date": "2026-12-30",
-  "slot": "close",
-  "validUntil": "2026-12-30T14:45:00Z",
+  "slot": "ny",
+  "validUntil": "2026-12-31T00:00:00Z",
   "dataHealth": {
-    "snapshotAgeMin": 49,
-    "stale": [
-      "regime@ETHUSDT ~75min",
-      "regime@BTCUSDT ~75min",
-      "news/macro.crypto ~80min (builtAt 2026-12-29T23:30:51Z)"
-    ],
+    "snapshotAgeMin": 575,
+    "stale": [],
     "missing": [
-      "macro.crypto.dvol (deribit 400)",
-      "macro.crypto.etfFlows (etfs.llama.fi 404)"
+      "feed@ETHUSDT muerta ~575min (bus sin actualizar desde 2026-12-30T05:15:33Z)",
+      "feed@BTCUSDT muerta ~575min (idem)",
+      "orb@ETHUSDT / orb@BTCUSDT muertas, mismo corte",
+      "regime@ETHUSDT / regime@BTCUSDT muertas, mismo corte",
+      "news/macro.crypto muertas ~590min (builtAt 2026-12-30T05:00:51Z)"
     ],
     "notes": [
-      "Bug recurrente de corte de dia justo despues de las 00:00 UTC (visto antes el 24 dic): feed.raw.do/pdh/pdl y orb.levels.dayOpen/pdh/pdl seguian anclados al dia anterior (ETH pdh 1,583.89/pdl 1,521.80/do 1,574.69; BTC pdh 49,442.39/pdl 47,676.34/do 49,024.36, los mismos numeros ya usados como 'ayer' en el plan del 29). Sustitui pdh/pdl/pdc/do con los valores reales de bars/2026-12-29.json (ETH pdh 1,584.88/pdl 1,522.53/pdc 1,536.34; BTC pdh 49,240.00/pdl 47,685.06/pdc 48,106.36) y vah/poc/val con dvah/dpoc/dval del feed (que si traian el perfil correcto de ayer), igual que la correccion del 24 de diciembre.",
-      "macro.crypto.dvol fallo (deribit 400) y etfFlows fallo (etfs.llama.fi 404): sin chg24h de DVOL cruzado ni flujo de ETF medible hoy; uso feed.raw.dvol/dvolRank por simbolo (ETH 67.84/25, BTC 60.39/26) para el contexto en su lugar.",
-      "cmeGap no aplica hoy: macro.crypto.cmeGap.cmeCloseDate es 2026-12-29 (martes), no viernes.",
-      "live/shock.json no existe en el bus: no aplica ventana de shock.",
-      "Sin eventos de calendario USD de alto impacto dentro de esta ventana (FOMC Meeting Minutes hoy a las 19:00 UTC, fuera de rango, validUntil 14:45 UTC): sin riskWindow por calendario; lo recoge la crypto-ny."
+      "APAGON TOTAL DEL BUS: live/feeds.json, live/market.json, live/news.json y bars/2026-12-30.json no se han movido desde 2026-12-30T05:09-05:15 UTC (23:09-23:15 CT de ayer); llevan ~9h35 sin un solo mirror nuevo (el cron corre cada 15 min). No hay ningun dato de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT: esta corrida no puede cumplir su proposito principal.",
+      "Por la regla dura de la seccion 2 (instructions.md via contexto-plan.md): feed muerta en los dos simbolos tapa conviction en 'baja' y bloquea GO; ya estaban asi en el close, sin cambio.",
+      "move24h.py corrio igual (solo lee bars/ locales) pero su ventana de 24h quedo corta (<240 velas de 288) por el mismo apagon, no por cierre de mercado: marca 'acrossClosure' de forma espuria y su 'to' es el precio del ultimo dato real (05:09 UTC), no el actual.",
+      "Ultimo precio real antes del apagon (snapshot 05:09-05:15 UTC): ETH 1,559.11 y BTC 48,412.55, los dos ya ARRIBA del techo de su golden zone de compra del close (ETH 1,547.03, BTC 48,350.97), camino al TP1 teorico sin tocar todavia el golden zone de venta. Sin ningun dato de precio, touchlog ni sweep desde entonces: no se sabe si aguanto, si llego a TP1/TP2 o si revirtio.",
+      "Lint OK (0 errores) y check_plan.py OK antes del commit."
     ]
   },
   "summary": {
-    "es": "ETH y BTC siguen bajando en 24h (ETH -2.07%, BTC -1.67%) tras el dia de ayer, que apenas rompio 0.99 pts sobre el PDH previsto (ETH hasta 1,584.88) antes de caer al minimo real (ETH 1,522.53, BTC 47,685.06) y cerrar mas abajo (ETH 1,536.34, BTC 48,106.36). El dia nuevo abrio en ese cierre y las dos ya estan sentadas dentro de su propio golden zone de hoy junto al EMA20/50 (ETH 1,535.93-1,547.03; BTC 48,054.27-48,350.97), tras barrer el IBL/LOL de la sesion y reclamar hace solo 5-16 minutos. Confluencia cruda alta en las dos (ETH 7, BTC 7, contra la caida de 24h) pero el tipo golden_zone siempre tope B por la 8e, nunca A+; ademas los priores de siempre las mantienen bajas (ETHUSDT 25.6% n=156, BTCUSDT 22.8% n=136, fondeo neutral 27.7% n=155, miedo extremo 25.2% n=278, sin hueco de CME 26.0% n=231, titular de ETF 22.0% n=59). Tambien hay una zona de venta en el golden zone corto de cada una (ETH 1,562.62-1,573.72 con FVG bajista de 1h solapado; BTC 48,767.76-49,064.46 con FVG bajista de 15m solapado), yendo CON la caida de 24h, confluencia cruda 1, tambien tope B. Sin GO en ninguna de las dos, sin gatillo todavia. Riesgo MEDIO: sin hackeo nuevo (el articulo de Coinbase de hoy es analisis forense de un breach ya conocido, no un hecho nuevo; el exploit de Save en Solana es un protocolo DeFi menor), fondeo neutral en las dos, miedo extremo sin salto (12/100, prev 13), DVOL bajo-medio por simbolo (ETH 67.84, BTC 60.39), liquidaciones de las ultimas ~13-15h con mayoria de LARGOS en las dos (71% ETH, 70% BTC: la caida sigue limpiando apalancamiento largo, no cortos). 21Shares cerrara 9 ETFs cripto en enero (de fondo, sin flujo medible hoy por la caida de la API de etfs.llama.fi) y Bitmine termino su racha de 76 semanas comprando ETH. FOMC Meeting Minutes hoy 19:00 UTC, alto impacto USD, fuera de la ventana de esta corrida: lo recoge la crypto-ny.",
-    "en": "ETH and BTC keep falling in 24h (ETH -2.07%, BTC -1.67%) after yesterday, which barely broke 0.99 pts above the expected PDH (ETH up to 1,584.88) before dropping to the day's real low (ETH 1,522.53, BTC 47,685.06) and closing lower (ETH 1,536.34, BTC 48,106.36). The new day opened at that close and both are already sitting inside today's own golden zone next to the EMA20/50 (ETH 1,535.93-1,547.03; BTC 48,054.27-48,350.97), after sweeping the session's IBL/LOL and reclaiming just 5-16 minutes ago. Raw confluence is high on both (ETH 7, BTC 7, against the 24h drop) but the golden_zone type is always capped B by rule 8e, never A+; the usual priors also keep them down (ETHUSDT 25.6% n=156, BTCUSDT 22.8% n=136, neutral funding 27.7% n=155, extreme fear 25.2% n=278, no CME gap 26.0% n=231, ETF headline 22.0% n=59). There is also a sell zone in each one's short golden zone (ETH 1,562.62-1,573.72 with a 1h bearish FVG overlapping; BTC 48,767.76-49,064.46 with a 15m bearish FVG overlapping), going WITH the 24h drop, raw confluence 1, also capped B. No GO on either, no trigger yet. Risk MEDIO: no fresh hack (today's Coinbase article is forensic analysis of an already-known breach, not a new event; Solana's Save exploit is a minor DeFi protocol), neutral funding on both, extreme fear with no jump (12/100, prev 13), low-mid DVOL per symbol (ETH 67.84, BTC 60.39), liquidations over the last ~13-15h mostly LONGS on both (71% ETH, 70% BTC: the drop keeps cleaning out long leverage, not shorts). 21Shares will shut 9 crypto ETFs in January (background, no measurable flow today since etfs.llama.fi's API is down) and Bitmine ended its 76-week ETH buying streak. FOMC Meeting Minutes today at 19:00 UTC, high USD impact, outside this run's window: the crypto-ny will pick it up."
+    "es": "APAGON DE DATOS: el bus no se ha movido desde las 05:15 UTC (23:15 CT de ayer), ~9h35 sin mirror nuevo; esta corrida no tiene NINGUN dato de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT, su proposito principal. Ultimo precio real antes del apagon: ETH 1,559.11, BTC 48,412.55 (hacia las 05:09-05:15 UTC), los dos ya arriba del techo de su golden zone de compra del close (ETH hasta 1,547.03, BTC hasta 48,350.97) camino al primer objetivo sin llegar a tocar la zona de venta; desde ahi no hay un solo dato nuevo, ni touchlog ni sweep. El plan se deja igual que el close: sesgo, zonas, confluencia y graficos intactos, sin re-derivar nada (no hay con que). Verdict sigue WAIT en las dos, sin GO, porque la feed muerta tapa la conviction en 'baja' y bloquea cualquier GO aunque algo se hubiera confirmado. Riesgo de contexto sin cambio (MEDIO): nada nuevo que revisar porque tampoco hay noticias ni macro desde el apagon.",
+    "en": "DATA BLACKOUT: the bus has not moved since 05:15 UTC (23:15 CT last night), ~9h35 with no new mirror; this run has ZERO data from the NY open (08:30 CT) or the 07:30 CT release, its main purpose. Last real price before the blackout: ETH 1,559.11, BTC 48,412.55 (around 05:09-05:15 UTC), both already above the top of their close-plan buy golden zone (ETH up to 1,547.03, BTC up to 48,350.97) heading toward the first target without reaching the sell zone; nothing since, no touchlog, no sweep. The plan is left as the close had it: bias, zones, confluence and levels untouched, nothing re-derived (there's nothing to derive it from). Verdict stays WAIT on both, no GO, since the dead feed caps conviction at 'baja' and blocks any GO even if something had confirmed. Context risk unchanged (MEDIO): nothing new to review since there's no news or macro since the blackout either."
   },
   "focus": {
     "sym": "ETHUSDT",
     "setup": {
-      "es": "B en golden_zone de ETH 1,535.93-1,547.03 (tope B siempre, nunca A+); precio ya dentro tras la barrida del IBL, sin gatillo de reclamo confirmado todavia.",
-      "en": "B in ETH's golden_zone 1,535.93-1,547.03 (always capped B, never A+); price is already inside after sweeping the IBL, no confirmed reclaim trigger yet."
+      "es": "Sin cambio de foco: B en golden_zone de ETH 1,535.93-1,547.03 (tope B siempre, nunca A+). Ultimo precio visto (1,559.11, 05:09 UTC) ya arriba de la zona camino al POC de ayer 1,549.32; sin dato desde entonces para confirmar si aguanto o revirtio.",
+      "en": "No change of focus: B in ETH's golden_zone 1,535.93-1,547.03 (always capped B, never A+). Last price seen (1,559.11, 05:09 UTC) was already above the zone heading toward yesterday's POC 1,549.32; no data since to confirm whether it held or reversed."
     }
   },
   "riskWindow": null,
@@ -86,13 +85,13 @@
   },
   "instruments": {
     "ETHUSDT": {
-      "price": 1537.75,
+      "price": 1559.11,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
       "move24h": {
         "dir": "SHORT",
-        "pct": -2.07
+        "pct": -1.03
       },
       "regime": "CHOP",
       "tcl": {
@@ -100,8 +99,8 @@
         "flip": 1545.74
       },
       "context": {
-        "es": "Precio 1,537.75, dentro de su propio golden zone de hoy (1,535.93-1,547.03) junto al EMA20/50 (1,538.08/1,537.62); dia nuevo recien abierto en el cierre de ayer (1,536.34). Ayer rompio el PDH previo (1,583.89) hasta 1,584.88 (apenas 0.99 pts) antes de revertir con fuerza al minimo real 1,522.53 y cerrar en 1,536.34. Regimen 5m CHOP confirmado (score 4/3). Checklist de tendencia 1h y 4h bajistas (h1=-1, h4=-1), diario sin veredicto (d=0): sin conflicto de marco claro, todo apunta corto salvo el rebote reciente. Trend checklist en contra de la zona de compra (v=-1, solo registro, no decide).",
-        "en": "Price 1,537.75, inside today's own golden zone (1,535.93-1,547.03) next to the EMA20/50 (1,538.08/1,537.62); the new day opened at yesterday's close (1,536.34). Yesterday it broke the prior PDH (1,583.89) up to 1,584.88 (just 0.99 pts) before reversing hard to the real low 1,522.53 and closing at 1,536.34. 5m regime confirmed CHOP (score 4/3). 1h and 4h trend checklist bearish (h1=-1, h4=-1), daily with no verdict (d=0): no clear frame conflict, everything points short except the recent bounce. Trend checklist against the buy zone (v=-1, record only, does not decide)."
+        "es": "Ultimo precio real 1,559.11 (snapshot 05:09-05:15 UTC, antes del apagon): subio y salio por arriba de su golden zone de compra del close (1,535.93-1,547.03) camino al POC de ayer 1,549.32, sin llegar a tocar el golden zone de venta (1,562.62-1,573.72). Bus sin un solo dato nuevo desde entonces: no hay lectura de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT, ni touchlog, ni sweep, ni NQ/ES. move24h recalculado con bars locales pero su ventana quedo corta por el mismo apagon (no por cierre de mercado): -1.03% SHORT usando el ultimo precio real como 'cierre', no el actual.",
+        "en": "Last real price 1,559.11 (05:09-05:15 UTC snapshot, before the blackout): it rose out above its close-plan buy golden zone (1,535.93-1,547.03) heading toward yesterday's POC 1,549.32, without reaching the sell golden zone (1,562.62-1,573.72). The bus has not produced a single new data point since: no NY-open read (08:30 CT), no 07:30 CT release, no touchlog, no sweep, no NQ/ES. move24h was recomputed from local bars but its window came up short from the same blackout (not a market close): -1.03% SHORT using the last real price as the 'close', not the current one."
       },
       "levels": {
         "vah": 1566.06,
@@ -257,13 +256,13 @@
       ]
     },
     "BTCUSDT": {
-      "price": 48074.98,
+      "price": 48412.55,
       "biasDay": "SHORT",
       "biasSession": "SHORT",
       "conviction": "baja",
       "move24h": {
         "dir": "SHORT",
-        "pct": -1.67
+        "pct": -1.19
       },
       "regime": "CHOP",
       "tcl": {
@@ -271,8 +270,8 @@
         "flip": 48268.79
       },
       "context": {
-        "es": "Precio 48,074.98, dentro de su propio golden zone de hoy (48,054.27-48,350.97) junto al EMA20/50 (48,105.73/48,079.68); dia nuevo recien abierto en el cierre de ayer (48,106.36). Ayer el rango real fue 47,685.06-49,240.00, cerrando en 48,106.36 tras una reversion fuerte desde el maximo. Regimen 5m CHOP sin confirmar (score 2/3). Checklist de tendencia 1h y 4h bajistas (h1=-1, h4=-1), diario sin veredicto (d=0). Trend checklist en contra de la zona de compra (v=-1, solo registro, no decide).",
-        "en": "Price 48,074.98, inside today's own golden zone (48,054.27-48,350.97) next to the EMA20/50 (48,105.73/48,079.68); the new day opened at yesterday's close (48,106.36). Yesterday's real range was 47,685.06-49,240.00, closing at 48,106.36 after a hard reversal from the high. 5m regime unconfirmed CHOP (score 2/3). 1h and 4h trend checklist bearish (h1=-1, h4=-1), daily with no verdict (d=0). Trend checklist against the buy zone (v=-1, record only, does not decide)."
+        "es": "Ultimo precio real 48,412.55 (snapshot 05:09-05:15 UTC, antes del apagon): subio y salio por arriba de su golden zone de compra del close (48,054.27-48,350.97) camino al VWAP de hoy 48,494.47, sin llegar a tocar el golden zone de venta (48,767.76-49,064.46). Bus sin un solo dato nuevo desde entonces: no hay lectura de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT, ni touchlog, ni sweep. move24h recalculado con bars locales pero su ventana quedo corta por el mismo apagon (no por cierre de mercado): -1.19% SHORT usando el ultimo precio real como 'cierre', no el actual.",
+        "en": "Last real price 48,412.55 (05:09-05:15 UTC snapshot, before the blackout): it rose out above its close-plan buy golden zone (48,054.27-48,350.97) heading toward today's VWAP 48,494.47, without reaching the sell golden zone (48,767.76-49,064.46). The bus has not produced a single new data point since: no NY-open read (08:30 CT), no 07:30 CT release, no touchlog, no sweep. move24h was recomputed from local bars but its window came up short from the same blackout (not a market close): -1.19% SHORT using the last real price as the 'close', not the current one."
       },
       "levels": {
         "vah": 48911.26,
@@ -435,5 +434,8 @@
       "en": "Yesterday (29th): the short bias hit in both runs (ETH -24.61/-11.20 pts, BTC -729.78/-108.24 pts). Zones 2/4 decided (ETH's buy bounce_vah and sell sweep_pdh both worked in the close; BTC's buy failed and its sell never touched; in the ny all 4 stayed intact without being touched again). Predictions 6/8 (both level touches and BTC's range close held; ETH's range close missed by just 0.99 pts above the expected PDH)."
     }
   },
-  "updated": null
+  "updated": {
+    "es": "Sin cambios materiales de metodo: mismo sesgo, mismas zonas, misma confluencia, mismo WAIT/WAIT que el close. Lo unico que cambio es el precio visto antes del apagon (ETH 1,537.75 a 1,559.11, BTC 48,074.98 a 48,412.55, ambos subiendo y saliendo de su golden zone de compra), pero el bus murio a las 05:15 UTC y no hay ningun dato de la apertura de NY (08:30 CT) ni del dato de las 07:30 CT: no se puede decir si esa subida aguanto, si llego a TP1/TP2 o si revirtio. biasSession no se toca (regla del 2026-12-06).",
+    "en": "No material method changes: same bias, same zones, same confluence, same WAIT/WAIT as the close. The only thing that changed is the price seen before the blackout (ETH 1,537.75 to 1,559.11, BTC 48,074.98 to 48,412.55, both rising out of their buy golden zone), but the bus died at 05:15 UTC and there is zero data from the NY open (08:30 CT) or the 07:30 CT release: there's no way to tell whether that rise held, reached TP1/TP2, or reversed. biasSession is left untouched (2026-12-06 rule)."
+  }
 }
