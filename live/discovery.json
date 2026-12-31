@@ -1,6 +1,6 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2026-12-31T06:51:18+00:00",
+ "asOf": "2026-12-31T15:29:33+00:00",
  "lastBar": "2026-12-30T05:05+00:00",
  "data": {
   "BTC": 33,
@@ -65,18 +65,18 @@
  "counts": {
   "muerta": 33,
   "retirada": 85,
-  "candidato": 57
+  "candidato": 56,
+  "edge": 1
  },
  "newThisRun": [],
- "edge": [],
- "candidatos": [
+ "edge": [
   {
    "id": "D-cc9d33daa1",
    "regla": "CRYPTO long 1R si e200=above & rev=buy",
    "source": "agente",
    "why": "espejo: señal de compra de TDL REV sobre la EMA200, el retroceso se agota y sigue la subida; si la lógica es real debe aguantar en los dos lados",
    "registeredIso": "2026-12-16T21:40+00:00",
-   "status": "candidato",
+   "status": "edge",
    "inSample": {
     "n": 68,
     "days": 16,
@@ -113,10 +113,167 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.1089
+    "q": 0.0933
    },
-   "stops": null
-  },
+   "stops": {
+    "variants": {
+     "0.5atr": {
+      "n": 65,
+      "days": 13,
+      "win": 41.5,
+      "expR": -0.179,
+      "se": 0.132,
+      "lb": -0.311,
+      "pf": 0.7,
+      "ctrlExpR": 0.012,
+      "edgeVsCtrl": -0.191,
+      "tEdge": -1.4,
+      "p": 0.9072,
+      "skipped": 0,
+      "maeWin": {
+       "p50": 0.29,
+       "p75": 0.47,
+       "p90": 0.79
+      },
+      "mfe": {
+       "p50": 0.89,
+       "p75": 1.75
+      },
+      "ambPct": 6.2,
+      "need1m": false
+     },
+     "1atr": {
+      "n": 65,
+      "days": 13,
+      "win": 63.1,
+      "expR": 0.257,
+      "se": 0.121,
+      "lb": 0.136,
+      "pf": 1.69,
+      "ctrlExpR": 0.006,
+      "edgeVsCtrl": 0.251,
+      "tEdge": 2.08,
+      "p": 0.0299,
+      "skipped": 0,
+      "maeWin": {
+       "p50": 0.24,
+       "p75": 0.69,
+       "p90": 0.91
+      },
+      "mfe": {
+       "p50": 1.11,
+       "p75": 1.5
+      },
+      "ambPct": 0.0,
+      "need1m": false
+     },
+     "1.5atr": {
+      "n": 65,
+      "days": 13,
+      "win": 50.8,
+      "expR": 0.06,
+      "se": 0.116,
+      "lb": -0.056,
+      "pf": 1.15,
+      "ctrlExpR": 0.004,
+      "edgeVsCtrl": 0.056,
+      "tEdge": 0.49,
+      "p": 0.3174,
+      "skipped": 0,
+      "maeWin": {
+       "p50": 0.26,
+       "p75": 0.53,
+       "p90": 0.67
+      },
+      "mfe": {
+       "p50": 0.98,
+       "p75": 1.22
+      },
+      "ambPct": 0.0,
+      "need1m": false
+     },
+     "swing3": {
+      "n": 55,
+      "days": 13,
+      "win": 52.7,
+      "expR": 0.106,
+      "se": 0.156,
+      "lb": -0.049,
+      "pf": 1.26,
+      "ctrlExpR": 0.01,
+      "edgeVsCtrl": 0.096,
+      "tEdge": 0.63,
+      "p": 0.2717,
+      "skipped": 10,
+      "maeWin": {
+       "p50": 0.32,
+       "p75": 0.65,
+       "p90": 0.91
+      },
+      "mfe": {
+       "p50": 1.07,
+       "p75": 1.58
+      },
+      "ambPct": 0.0,
+      "need1m": false
+     },
+     "swing5": {
+      "n": 47,
+      "days": 12,
+      "win": 53.2,
+      "expR": 0.1,
+      "se": 0.132,
+      "lb": -0.032,
+      "pf": 1.28,
+      "ctrlExpR": 0.005,
+      "edgeVsCtrl": 0.094,
+      "tEdge": 0.73,
+      "p": 0.2416,
+      "skipped": 18,
+      "maeWin": {
+       "p50": 0.23,
+       "p75": 0.42,
+       "p90": 0.64
+      },
+      "mfe": {
+       "p50": 0.89,
+       "p75": 1.4
+      },
+      "ambPct": 0.0,
+      "need1m": false
+     },
+     "nivel": {
+      "n": 32,
+      "days": 11,
+      "win": 56.2,
+      "expR": 0.079,
+      "se": 0.229,
+      "lb": -0.15,
+      "pf": 1.19,
+      "ctrlExpR": 0.011,
+      "edgeVsCtrl": 0.068,
+      "tEdge": 0.29,
+      "p": 0.3881,
+      "skipped": 33,
+      "maeWin": {
+       "p50": 0.17,
+       "p75": 0.4,
+       "p90": 0.79
+      },
+      "mfe": {
+       "p50": 1.12,
+       "p75": 1.51
+      },
+      "ambPct": 6.2,
+      "need1m": false
+     }
+    },
+    "pick": "1atr",
+    "nota": "elegir por lb con n >= minN; si el pick cambia de una semana a otra, quedarse con el stop de la búsqueda (1atr)"
+   }
+  }
+ ],
+ "candidatos": [
   {
    "id": "D-3f4c631e4c",
    "regla": "IDX short 2R si zona=long",
@@ -172,7 +329,7 @@
     },
     "ambPct": 1.1,
     "need1m": false,
-    "q": 0.1089
+    "q": 0.0933
    },
    "stops": {
     "variants": {
@@ -365,7 +522,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.2128
+    "q": 0.1824
    },
    "stops": null
   },
@@ -574,7 +731,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.2947
+    "q": 0.2526
    },
    "stops": null
   },
@@ -762,7 +919,7 @@
     },
     "ambPct": 0.0,
     "need1m": false,
-    "q": 0.2947
+    "q": 0.2526
    },
    "stops": null
   },
@@ -2034,6 +2191,43 @@
     "need1m": false
    },
    "stops": null
+  },
+  {
+   "id": "D-007c2b862e",
+   "regla": "CL short 1R si klReg=TREND_DOWN & bar=bear & ema=bear",
+   "source": "agente",
+   "why": "continuación en CL: régimen TDL KL bajista con EMAs bajistas, la vela roja confirma que el rebote se acabó",
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 173,
+    "days": 20,
+    "win": 57.2,
+    "expR": -0.002,
+    "se": 0.083,
+    "lb": -0.086,
+    "pf": 1.0,
+    "ctrlExpR": -0.167,
+    "edgeVsCtrl": 0.165,
+    "tEdge": 1.99,
+    "p": 0.0308
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
   }
  ],
  "cambios7d": [
@@ -2233,6 +2427,20 @@
     "expR": -0.079,
     "lb": -0.216,
     "q": 0.6546
+   }
+  },
+  {
+   "id": "D-cc9d33daa1",
+   "regla": "CRYPTO long 1R si e200=above & rev=buy",
+   "date": "2026-12-31",
+   "from": "candidato",
+   "to": "edge",
+   "fwd": {
+    "n": 65,
+    "days": 13,
+    "expR": 0.257,
+    "lb": 0.136,
+    "q": 0.0933
    }
   },
   {
