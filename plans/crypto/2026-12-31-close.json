@@ -1,0 +1,90 @@
+{
+ "schema": "crypto-plan-1",
+ "runType": "crypto-close",
+ "builtAt": "2026-12-31T00:20:00Z",
+ "date": "2026-12-31",
+ "slot": "close",
+ "validUntil": "2026-12-31T14:45:00Z",
+ "dataHealth": {
+  "snapshotAgeMin": 1145,
+  "stale": [],
+  "missing": [
+   "feed:ETH y feed:BTC (muertas: live/feeds.json quedo congelado en 2026-12-30T05:15:33Z, unos 1145 min, ~19h05, antes de esta corrida; live/health.json del bus no se ha vuelto a escribir desde antes del apagon)",
+   "orb:ETH y orb:BTC, trendcl:ETH y trendcl:BTC, regime:ETH y regime:BTC (muertas, mismo corte de las 05:15 UTC del 30)",
+   "live/edge.json y live/market.json (mismo apagon, asOf 2026-12-30T05:15:38Z)",
+   "live/news.json y macro.crypto (congelado en builtAt 2026-12-30T05:00:51Z, ~19h20 antes de esta corrida)",
+   "bars/2026-12-31.json (no existe: tos-bus-bars tampoco escribio nada nuevo desde las 2026-12-30T05:09:07Z; ni siquiera el respaldo de velas de Yahoo esta disponible esta vez)",
+   "live/shock.json (no existe en el bus, no se puede aplicar la ventana de shock)"
+  ],
+  "notes": [
+   "Regla de la seccion 1 de crypto.md: ETH y BTC llegan sin feed y sin rango de apertura frescos (los dos, ~19h, muy por encima del corte de muerta de 90 min), asi que el plan sale sin instrumentos (sin niveles, sin zonas, sin sesgo, sin GO). No se recalculan niveles a mano desde las velas porque esta vez tampoco hay velas nuevas de ningun tipo.",
+   "Ultimo precio real antes del apagon (2026-12-30T05:15 UTC, feed): ETH 1,559.11 (PDH 1,587.85 / PDL 1,524.30 / POC 1,547.73 / VAH 1,566.61 / VAL 1,528.84 del dia 30), BTC 48,412.55 (PDH 49,299.99 / PDL 47,735.60 / POC 48,264.28 / VAH 48,911.26 / VAL 47,824.34). Las dos ya habian salido por arriba de su zona dorada de compra del close del 30 (ETH hasta 1,547.03, BTC hasta 48,350.97) camino al primer objetivo, sin llegar a tocar la zona de venta. Dato historico, no niveles del plan de hoy.",
+   "Calificacion del dia cripto que cerro (2026-12-30), con lo unico real disponible (velas de 5m de bars/2026-12-30.json, que solo cubren 00:00-05:09 UTC, el resto del dia sin velas por el mismo apagon): BTC-2 (el dia se mantiene dentro de 47,685.06-49,240.00) ya fallo con datos confirmados, minimo real 47,649.73 a las 04:05-04:10 UTC, por debajo del PDL previsto; el resto de las predicciones de texto (ETH-1, ETH-2, BTC-1) queda sin resolver, la ventana pedia hasta las 14:45 UTC y los datos se cortan a las 05:09. Zonas: la compra B de ETH y de BTC (golden_zone) se tocaron y rompieron sin reclamo en esa misma manana (contadas como fallo); las dos ventas B (golden_zone) nunca se tocaron en esa ventana parcial (untouched). La corrida de la ny del 30 no tiene ni una sola vela (su ventana entera cae despues de las 05:09 UTC): sus 4 zonas y sus 4 apariciones de prediccion quedan sin resolver, no se puede saber si se tocaron. Detalle en grades/crypto/2026-12-30.json. Mergeado a state/crypto-state.json.",
+   "Puesta al dia: 26, 27, 28 y 29 de diciembre ya estaban calificados; nada pendiente de los ultimos 5 dias ademas de hoy (30, recien calificado arriba).",
+   "No es lunes UTC (jueves): sin revision semanal hoy.",
+   "Contexto de macro.crypto (congelado, builtAt 2026-12-30T05:00:51Z, ~19h20 antes de esta corrida, antes del apagon): fondeo neutral en las dos (ETH +0.0026%/8h, BTC +0.0059%/8h, lejos del tope de OKX), interes abierto bajando en las dos (ETH -1.83%, BTC -1.84% en 24h, cierres, no cortos nuevos), cuentas largo/corto sin sobrecarga (ETH 2.99, cerca del corte de 3; BTC 2.06), miedo extremo 10/100 (bajando desde 12), DVOL 67.26 (+0.3 en 24h), gap del CME de ETH del martes 29 (+0.29%, bajo el umbral de iman de 1.5%, no aplica). Va solo como lectura vieja, no decide nada hoy.",
+   "Titulares cripto del bus (congelados en el mismo corte): el unico de tipo hackeo que sigue dentro de la ventana de 24h es 'Coinbase confirms $87.5M loss from Christmas Day exploit' (Cointelegraph, ~2026-12-30T03:58 UTC, ~20.4h antes de esta corrida): es la misma brecha de Coinbase ya conocida y ya absorbida por el precio en el close y la ny del 30 (ahora con el monto confirmado), no un hecho nuevo; ya por salir de la ventana de 24h. 'etf' (21Shares cierra 9 ETFs) sigue de racionalizacion de producto, no una senal de flujo. Sin hackeo nuevo de un exchange grande ni de un protocolo de ETH visible en lo que el bus alcanzo a guardar antes de las 05:00 UTC; el apagon de 19h impide ver cualquier titular mas nuevo que eso, asi que esto es ciego, no 'sin novedad' confirmada.",
+   "live/crypto-heartbeat.json: la corrida de ayer (crypto-ny, 14:50 UTC del 30) ya marcaba el mismo apagon desde las 05:09-05:15 UTC, con WAIT/WAIT sin GO. Esta corrida (crypto-close de hoy, 00:15 UTC del 31) es la primera desde entonces; el apagon sigue exactamente igual, ahora ~19h mas largo, y esta vez ni siquiera hay velas de respaldo para estimar el precio actual.",
+   "Lint: sin instrumentos, sin zonas, nada que avisar."
+  ]
+ },
+ "summary": {
+  "es": "Sin feed cripto: el TDL Feed, el rango de apertura, el checklist de tendencia, el regimen y las noticias de ETH y BTC siguen muertos desde las 05:09-05:15 UTC de ayer (~19 h), y esta vez tampoco hay velas de respaldo (bars/) para estimar el precio de hoy: este close no publica zonas ni GO. Ultimo precio real conocido (05:15 UTC del 30): ETH 1,559.11, BTC 48,412.55, los dos ya arriba del techo de su zona dorada de compra del close de ayer sin llegar a tocar la de venta. Calificacion del dia 30 con lo poco de velas reales que hay (00:00-05:09 UTC): la prediccion de rango de BTC ya fallo (minimo 47,649.73, bajo el PDL previsto); el resto queda sin resolver por falta de datos, incluida toda la ventana de la ny del 30 (cero velas). Sin plan con niveles, no hay operacion del plan hoy.",
+  "en": "No crypto feed: ETH and BTC's TDL Feed, opening range, trend checklist, regime and news have been dead since 05:09-05:15 UTC yesterday (~19h), and this time there is no candle backup (bars/) to estimate today's price either: this close publishes no zones and no GO. Last known real price (05:15 UTC on the 30th): ETH $1,559.11, BTC $48,412.55, both already above the top of yesterday's close buy golden zone without reaching the sell zone. Grading of the 30th with what little real candle data exists (00:00-05:09 UTC): BTC's range prediction already missed (low $47,649.73, below the forecast PDL); the rest is unresolved for lack of data, including the entire 30th's ny window (zero candles). With no plan levels, there is no plan trade today."
+ },
+ "focus": {
+  "sym": "ETHUSDT",
+  "setup": {
+   "es": "Sin setup: no hay plan con niveles (feed y velas muertos ~19 h). Ultimo dato real (05:15 UTC del 30): ETH 1,559.11, ya arriba del techo de su zona dorada de compra del close (1,547.03) sin tocar la de venta (1,562.62-1,573.72); BTC 48,412.55, mismo patron. No persigas ningun movimiento de hoy sin nivel ni stop: no hay con que ponerlos. Espera el proximo close o ny con feed vivo.",
+   "en": "No setup: there is no plan with levels (feed and candles dead ~19h). Last real data point (05:15 UTC on the 30th): ETH $1,559.11, already above the top of the close's buy golden zone ($1,547.03) without reaching the sell zone ($1,562.62-$1,573.72); BTC $48,412.55, same pattern. Don't chase any of today's move without a level or a stop: there is nothing to set them against. Wait for the next close or ny with a live feed."
+  }
+ },
+ "riskWindow": null,
+ "cryptoContext": {
+  "risk": "MEDIO",
+  "deriv": {
+   "es": "Dato congelado de las 05:00 UTC del 30 (~19h20 antes de esta corrida): fondeo neutral en las dos (ETH +0.0026%/8h, BTC +0.0059%/8h), interes abierto bajando en las dos (ETH -1.83%, BTC -1.84% en 24h, cierres, no cortos nuevos). Cuentas largo/corto sin sobrecarga (ETH 2.99, cerca del corte de 3; BTC 2.06). Dato viejo, va solo como lectura.",
+   "en": "Frozen data from 05:00 UTC on the 30th (~19h20 before this run): funding neutral on both (ETH +0.0026%/8h, BTC +0.0059%/8h), open interest falling on both (ETH -1.83%, BTC -1.84% in 24h, closes, not fresh shorts). No account overcrowding (ETH 2.99, close to the 3 cutoff; BTC 2.06). Stale data, read-only."
+  },
+  "dvol": 67.26,
+  "fearGreed": 10,
+  "cmeGap": null,
+  "ethBtc24hPct": 0.27,
+  "drivers": [
+   {
+    "theme": "hack",
+    "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+    "source": "Cointelegraph",
+    "ageH": 20.4,
+    "note": {
+     "es": "Mismo exploit de Coinbase ya conocido y ya absorbido por el precio en las corridas del 30, ahora con el monto confirmado ($87.5M); por salir de la ventana de 24h. No es un hecho nuevo.",
+     "en": "Same Coinbase exploit already known and already priced in during the 30th's runs, now with the confirmed amount ($87.5M); about to roll off the 24h window. Not a new fact."
+    }
+   }
+  ],
+  "note": {
+   "es": "Contexto de hace ~19h20, anterior al apagon: miedo extremo 10/100 (contrario), DVOL 67.26 (medio-caro), fondeo neutral en las dos. El apagon de ~19h impide ver cualquier hecho mas nuevo: esto es ciego, no 'sin novedad' confirmada, dilo asi, no como riesgo bajo.",
+   "en": "Context from ~19h20 ago, before the blackout: extreme fear 10/100 (contrarian), DVOL 67.26 (mid-pricey), funding neutral on both. The ~19h blackout blocks seeing anything newer: this is blind, not confirmed 'nothing new', call it that way, not as low risk."
+  }
+ },
+ "personal": {
+  "patternId": "se-me-escapa",
+  "note": {
+   "es": "Sin plan con niveles por el apagon: si ves a ETH o BTC moverse fuerte en otra pantalla y sientes que 'se te escapa', es senal de STOP, no de perseguir sin nivel ni stop puesto.",
+   "en": "No leveled plan because of the blackout: if you see ETH or BTC move hard on another screen and it feels like it's 'getting away from you', that's a STOP signal, not a cue to chase without a level or a resting stop."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamano definido por el riesgo antes de entrar · no anadir a una posicion perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "instruments": {},
+ "graded": {
+  "plan": "2026-12-30",
+  "line": {
+   "es": "2026-12-30: calificado con velas reales solo hasta las 05:09 UTC (el resto del dia sin velas por el mismo apagon). BTC-2 (rango del dia) ya fallo, minimo real bajo el PDL previsto; el resto de predicciones y las 4 zonas del close quedan sin resolver o se rompieron sin reclamo esa manana; la ny entera (cero velas) queda sin resolver. Detalle en grades/crypto/2026-12-30.json, mergeado a state/crypto-state.json.",
+   "en": "2026-12-30: graded with real candles only through 05:09 UTC (the rest of the day has no candles, same blackout). BTC-2 (day range) already missed, real low below the forecast PDL; the rest of the predictions and the close's 4 zones are unresolved or broke without a reclaim that morning; the entire ny run (zero candles) is unresolved. Detail in grades/crypto/2026-12-30.json, merged into state/crypto-state.json."
+  }
+ },
+ "updated": null
+}
