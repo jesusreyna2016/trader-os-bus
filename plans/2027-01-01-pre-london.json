@@ -1,0 +1,1723 @@
+{
+ "date": "2027-01-01",
+ "session": "london",
+ "runType": "pre-london",
+ "generatedAt": "2027-01-01T01:31:00-06:00",
+ "schema": "sa-plan-2",
+ "cleanest": "CL",
+ "alarm": "!! apagon de datos critico, ya mas de 50h15: el bus sigue exactamente igual desde 2026-12-30T05:15Z. Van 7 corridas seguidas sin un solo dato nuevo, y ahora tambien la sesion de Asia de hoy 1-ene paso entera a ciegas (17:00-02:00 CT), sin una sola vela real. Londres entra igual de ciego. Verifica el grafico real antes de operar cualquier cosa de este plan.",
+ "summary": {
+  "es": [
+   "!! apagon de datos critico, ya mas de 50h15: el bus (feed/orb/regime/trendcl/edge/noticias/bars/journal) sigue exactamente igual desde 2026-12-30T05:15Z. Van 7 corridas seguidas (pre-london, pre-ny, pre-asia, pre-london, pre-ny, pre-asia y esta pre-london) sin un solo dato nuevo, y de por medio ya pasaron DOS cierres de futuros (16:00 CT del 30 y del 31-dic) con sus reaperturas de las 17:00 CT, MAS la sesion de Asia de hoy 1-ene entera (17:00-02:00 CT): no sabemos como se comporto ni un solo minuto de Asia. bars/2026-12-31.json y bars/2027-01-01.json no existen. Los niveles de este plan son LOS MISMOS desde antes del apagon. Freno del metodo sigue activo (A+ ultimas 20 = -0.12R, ningun GO en nadie). Hoy 1-ene es Año Nuevo (feriado). Londres entra igual de ciego que Asia. Verifica el grafico real antes de operar cualquier cosa de este plan.",
+   "NQ: ultimo dato pegado al nivel de invalidacion 28140.35 (POC); Asia paso entera sin confirmar el giro. WAIT",
+   "ES: a 3pts de su invalidacion 7470.31 (VAH); mismo apagon, Asia tampoco confirmo nada. WAIT",
+   "GC: a 2pts de su invalidacion 3576.81 (VAL); ojo, risk.maxContracts sale 0 con el stop de esta zona (intocable en full). WAIT",
+   "YM: el unico con una posible ruptura real de su banda de 5 sesiones (ultimo precio 50854 fuera de 50751-50837), pero sigue sin una sola vela nueva para confirmarla, y sin ventaja de fade (move24h FLAT). WAIT",
+   "CL: el que mejor encaja con el fade de Asia por defecto (squeeze LONG ya alineado desde antes del apagon); cuatro catalizadores (API, EIA, FOMC Minutes, Natural Gas Storage) pasaron con el feed muerto. WAIT",
+   "limite $1000/cuenta, K=3 stops: si vigilas un reclamo hazlo con 1 contrato salvo YM (hasta 5) y GC (intocable en full, solo con micro MGC o pasar); pasar el limite es cuenta quemada, no un mal dia",
+   "mas limpio: CL (el unico donde el fade de Asia por defecto ya coincidia con el plan de antes del apagon; los otros 4 siguen probando su invalidacion sin poder confirmarla en mas de dos dias enteros y ahora tambien Asia)"
+  ],
+  "en": [
+   "!! critical data outage, now over 50h15: the bus (feed/orb/regime/trendcl/edge/news/bars/journal) is exactly the same since 2026-12-30T05:15Z. 7 runs in a row now (pre-london, pre-ny, pre-asia, pre-london, pre-ny, pre-asia and this pre-london) with not one new data point, and in between TWO futures closes already happened (16:00 CT on both Dec 30 and 31) with their 17:00 CT reopens, PLUS today's entire Jan 1 Asia session (17:00-02:00 CT): we don't know how a single minute of Asia behaved. bars/2026-12-31.json and bars/2027-01-01.json don't exist. This plan's levels are the SAME ones from before the outage. Method brake still active (A+ last 20 = -0.12R, no GO anywhere). Today Jan 1 is New Year's Day (holiday). London enters just as blind as Asia. Check the real chart before trading anything in this plan.",
+   "NQ: last data glued to the 28140.35 invalidation level (POC); Asia went by entirely without confirming the flip. WAIT",
+   "ES: 3pts from its 7470.31 invalidation (VAH); same outage, Asia didn't confirm anything either. WAIT",
+   "GC: 2pts from its 3576.81 invalidation (VAL); heads up, risk.maxContracts comes out 0 with this zone's stop (untouchable in full). WAIT",
+   "YM: the only one with a possible real breakout of its 5-session band (last price 50854 outside 50751-50837), but still not a single new candle to confirm it, and no fade edge (move24h FLAT). WAIT",
+   "CL: the best fit for Asia's default fade (LONG squeeze already aligned from before the outage); four catalysts (API, EIA, FOMC Minutes, Natural Gas Storage) went by with the feed dead. WAIT",
+   "$1000/account limit, K=3 stops: if you watch a reclaim do it with 1 contract except YM (up to 5) and GC (untouchable in full, only with a micro MGC or pass); passing the limit is a burned account, not a bad day",
+   "cleanest: CL (the only one where Asia's default fade already matched the plan from before the outage; the other 4 are still testing their invalidation unable to confirm it in over two full days, and now Asia too)"
+  ]
+ },
+ "dataHealth": {
+  "snapshot": "VIEJO",
+  "builtAtAgeMin": 3015,
+  "stale": [
+   "regime y trendcl de los 5 instrumentos (~3015min, congelados en el mismo corte que feed/orb/bars)"
+  ],
+  "missing": [
+   "feed:NQ/ES/GC/YM/CL ~3015min (>90min, muertas: sin niveles ni precio en vivo, se usa el ultimo valor conocido con nota)",
+   "live/shock.json (no existe, se trata como sin shock activo)",
+   "bars/2026-12-31.json y bars/2027-01-01.json no existen: cero velas registradas desde el apagon",
+   "live/journal.json sin entradas nuevas desde 2026-12-30T04:40Z (ultimo byDay real: 2026-12-29)"
+  ],
+  "notes": {
+   "es": "el bus de datos (feed/orb/regime/trendcl/edge/noticias/bars/journal) sigue exactamente igual desde 2026-12-30T05:15:33Z: 50h15 sin una sola vela o campo nuevo. Van 7 corridas seguidas (pre-london, pre-ny, pre-asia, pre-london, pre-ny, pre-asia y esta pre-london) sin un solo dato nuevo, atravesando ya DOS cierres de futuros completos (30 y 31-dic, con sus reaperturas de 17:00 CT) y la sesion de Asia de hoy 1-ene entera (17:00-02:00 CT), que termino sin una sola vela real. No se puede clasificar el `prevDay` de ninguno de los 5 ni calificar como se comporto Asia: se entra a Londres igual de ciego. move24h.py SI corrio sobre una ventana real de 24h de barras (acrossClosure, misma barra final congelada en 2026-12-30T05:09Z): los numeros de 24h se reusan tal cual porque no hay vela mas nueva que calcular. `gap` sigue sin dato (null) en los 5 porque no existe un dayOpen real de ninguna sesion desde el apagon. grade_plans.py para 2026-12-31 sigue devolviendo 'no bars' en los 5 instrumentos: sin calificacion automatica de ayer. expectedMove de esta corrida usa el reparto de Londres (33pct indices, 30pct CL) sobre el mismo presupuesto diario (ATR) calibrado antes del apagon; el winRate de ES se recalculo con el pooling de Londres (symType, ver zona) porque la hoja de Londres no llega a n=8.",
+   "en": "the data bus (feed/orb/regime/trendcl/edge/news/bars/journal) is exactly the same since 2026-12-30T05:15:33Z: 50h15 with not one new candle or field. 7 runs in a row now (pre-london, pre-ny, pre-asia, pre-london, pre-ny, pre-asia and this pre-london) with not one new data point, now spanning TWO complete futures closes (Dec 30 and 31, with their 17:00 CT reopens) plus today's entire Jan 1 Asia session (17:00-02:00 CT), which ended without a single real candle. None of the 5 symbols' `prevDay` can be classified, nor can Asia's behaviour be graded: London starts just as blind. move24h.py DID run on a real 24h bar window (acrossClosure, same frozen final bar at 2026-12-30T05:09Z): the 24h numbers are reused as-is since there's no newer bar to compute from. `gap` is still null on all 5 because no session has had a real dayOpen since the outage. grade_plans.py for Dec 31 still returns 'no bars' on all 5 instruments: no automatic grading for yesterday. This run's expectedMove uses the London split (33pct indices, 30pct CL) over the same daily ATR budget calibrated before the outage; ES's winRate was recomputed with London's pooling (symType, see its zone) because London's own leaf doesn't reach n=8."
+  }
+ },
+ "calendarContext": {
+  "tags": [
+   "holiday"
+  ],
+  "note": {
+   "es": "hoy 1-ene es Año Nuevo en EEUU, feriado -- se esperaba poco volumen si el bus se recuperaba a tiempo; la sesion de Asia de hoy ya paso entera sin una sola vela real, asi que no se pudo ni comprobar el volumen. El calendario conocido sigue congelado desde antes del apagon y no trae ningun evento para hoy ni para la ventana de Londres; no se puede verificar si el NFP u otro dato se recorrio por el feriado.",
+   "en": "today Jan 1 is New Year's Day in the US, a holiday -- thin volume was expected if the bus recovered in time, but today's entire Asia session went by without a single real candle, so even that couldn't be checked. The known calendar is still frozen from before the outage and carries no event for today or the London window; it's unverifiable whether NFP or another print got rescheduled for the holiday."
+  }
+ },
+ "newsRisk": {
+  "level": "NINGUNA",
+  "session": "london",
+  "events": [],
+  "note": {
+   "es": "segun el calendario conocido (congelado desde antes del apagon) no hay ningun evento USD dentro de la ventana de Londres 01:30-07:15 CT; el ultimo evento real listado (Natural Gas Storage, hace 2 dias) ya quedo muy atras. El propio calendario es parte del apagon: puede no reflejar cambios de ultima hora por el feriado de hoy.",
+   "en": "per the known calendar (frozen from before the outage) there is no USD event inside the London 01:30-07:15 CT window; the last real event listed (Natural Gas Storage, 2 days ago) is long behind us. The calendar itself is part of the outage: it may not reflect last-minute changes for today's holiday."
+  }
+ },
+ "macroContext": {
+  "risk": "MEDIO",
+  "drivers": [
+   {
+    "theme": "geo",
+    "headline": "Trump dice que la paciencia con Cuba 'no es ilimitada'",
+    "source": "headlines feed",
+    "ageH": 27.3,
+    "affects": [
+     "NQ",
+     "ES",
+     "YM",
+     "GC"
+    ],
+    "dir": "risk-off",
+    "note": {
+     "es": "misma escalada de hace mas de un dia, ya sin empujar mas (indices y oro rebotaron pese a ella); titular cada vez mas viejo, sin forma de saber si sigue vigente",
+     "en": "the same escalation from over a day ago, no longer pushing further (indices and gold bounced despite it); an increasingly stale headline, no way to know if it still holds"
+    }
+   },
+   {
+    "theme": "fed",
+    "headline": "Futuros de indice se recuperan durante la noche de cara a la minuta de la Fed",
+    "source": "headlines feed",
+    "ageH": 27.4,
+    "affects": [
+     "NQ",
+     "ES",
+     "YM",
+     "GC"
+    ],
+    "dir": "risk-on",
+    "note": {
+     "es": "titular que coincidia con el rebote real visto en el feed antes del apagon; ya tiene mas de un dia, su vigencia es incierta",
+     "en": "a headline that matched the real bounce seen in the feed before the outage; it's now over a day old, its relevance is uncertain"
+    }
+   },
+   {
+    "theme": "oil",
+    "headline": "Bolsas rebotan con fuerza mientras el petroleo se abarata",
+    "source": "headlines feed",
+    "ageH": 26.7,
+    "affects": [
+     "NQ",
+     "ES",
+     "YM"
+    ],
+    "dir": "risk-on",
+    "note": {
+     "es": "el crudo cayendo mas era justo lo que ayudaba al apetito de riesgo en indices antes del apagon; por eso CL no participaba del rebote. Sin dato fresco desde entonces",
+     "en": "crude falling further was exactly what was helping risk appetite in equities before the outage; that's why CL wasn't joining the bounce. No fresh data since then"
+    }
+   }
+  ],
+  "earnings": [],
+  "crossAsset": {
+   "tone": "mixto",
+   "notes": {
+    "es": "mismo tono mixto de la ultima lectura real (hace 42h15): rebote de riesgo en indices/oro coincidiendo con crudo cayendo mas. Sin un solo dato fresco de VIX/bonos/dolar/titulares desde el apagon: no se sabe si esto sigue vigente dos dias despues.",
+    "en": "same mixed tone from the last real read (42h15 ago): a risk bounce in indices/gold coinciding with crude falling further. Not a single fresh VIX/bond/dollar/headline data point since the outage: unknown if this still holds two days later."
+   },
+   "bySym": {
+    "NQ": "with",
+    "ES": "with",
+    "GC": "with",
+    "YM": "with",
+    "CL": "against"
+   }
+  },
+  "flows": [],
+  "cot": {
+   "CL": "crowded-short (percentil 1 en 3 anos)",
+   "GC": "crowded-long (percentil 45.8% OI)"
+  },
+  "note": {
+   "es": "mismos drivers de hace mas de un dia (geopolitica Cuba, rebote pre-FOMC Minutes, crudo barato); con el bus muerto no hay forma de saber si siguen vigentes ahora en Londres",
+   "en": "same drivers from over a day ago (Cuba geopolitics, pre-FOMC-Minutes bounce, cheap oil); with the bus dead there's no way to know if they still hold now in London"
+  }
+ },
+ "instruments": {
+  "NQ": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -0.54,
+    "bars": 288,
+    "acrossClosure": true
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) no se observo",
+     "en": "unknown: yesterday's real close (16:00 CT Dec 31) was not observed"
+    },
+    "closedAt": {
+     "es": "desconocido, sin dato",
+     "en": "unknown, no data"
+    },
+    "prior": {
+     "es": "sin prior fiable hoy",
+     "en": "no reliable prior today"
+    },
+    "note": {
+     "es": "el apagon ya cubre dos dias de futuros completos (30 y 31-dic) MAS la sesion de Asia de hoy 1-ene entera (17:00-02:00 CT), sin una sola vela real en ninguna de las tres. El ultimo dato real (28139, pegado al POC/invalidacion 28140.35) sigue siendo de ANTES de todo eso.",
+     "en": "the outage now covers two complete futures days (Dec 30 and 31) PLUS all of today's Jan 1 Asia session (17:00-02:00 CT), without a single real candle in any of the three. The last real data point (28139, glued to the 28140.35 POC/invalidation) is still from BEFORE all of that."
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "sin dato: el feed sigue congelado desde antes de la reapertura de hoy (17:00 CT); no hay dayOpen real de la sesion de Asia que entra, no se inventa un gap",
+     "en": "no data: the feed is still frozen from before today's 17:00 CT reopen; there is no real dayOpen for the entering Asia session, a gap is not invented"
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "sin lectura propia de divergencia desde el apagon",
+     "en": "no divergence read of its own since the outage"
+    }
+   },
+   "frameConflict": {
+    "on": true,
+    "note": {
+     "es": "mismo conflicto sin resolver de hace 2 dias (giro bajista 1h vs rebote de Asia casi completo, 4h nunca confirmo); 50h15 despues, con dos cierres/reaperturas y ahora tambien la sesion de Asia de hoy enteras de por medio, sigue sin poder saberse si se resolvio",
+     "en": "same unresolved conflict from 2 days ago (1h bearish flip vs the near-complete Asia bounce, 4h never confirmed); 50h15 later, with two close/reopens and now also today's entire Asia session in between, there's still no way to know if it resolved"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.7,
+    "note": {
+     "es": "conflicto de marcos sin resolver + precio pegado al nivel que decide el dia + apagon de 50h15 que ya cubre dos dias de futuros completos MAS la sesion de Asia de hoy entera: imposible leer esto con ninguna confianza al entrar a Londres",
+     "en": "unresolved frame conflict + price glued to the level that decides the day + a 50h15 outage now spanning two complete futures days PLUS today's entire Asia session: impossible to read this with any confidence going into London"
+    },
+    "tag": null
+   },
+   "thesisAlign": {
+    "state": "CONFLICT",
+    "daysHeld": 1,
+    "note": {
+     "es": "la tesis bajista de hace 2 dias tenia su invalidacion exactamente en el ultimo nivel conocido (28140.35); 42h15 despues, con dos dias de futuros completos a ciegas, sigue sin saberse si giro o no",
+     "en": "the 2-days-ago bearish thesis had its invalidation exactly at the last known level (28140.35); 42h15 later, with two complete blind futures days, it's still unknown whether it broke or not"
+    }
+   },
+   "counterCase": {
+    "es": "alcista ya: el rebote de hace 2 dias llego al nivel de invalidacion con fuerza, y el sesgo por defecto de Asia era fadear las 24h previas (bajistas) -- justo a favor de ese giro. 50h15 despues, con Asia entera tambien a ciegas, sigue sin poder mantenerse ni descartarse: solo el grafico real lo resuelve.",
+    "en": "already bullish: the bounce from 2 days ago reached the invalidation level with force, and Asia's default bias was to fade the prior 24h (bearish) -- exactly in that flip's favor. 50h15 later, with Asia now also blind, it still can neither be kept nor dismissed: only the real chart settles it."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "freno del metodo activo (sin GO en nadie hoy) + apagon de 50h15 que ya se trago la sesion de Asia entera sobre un nivel que decide el dia: no se opera a ciegas + sesgo de Asia por defecto (fade de las 24h bajistas) apuntaba a largo, pero sin un solo cierre confirmado y Londres entra igual de ciego",
+     "en": "method brake active (no GO anywhere today) + a 50h15 outage that has now swallowed all of Asia over a level that decides the day: don't trade blind + Asia's default bias (fading the bearish 24h) pointed long, but without a single confirmed close, and London enters just as blind"
+    }
+   },
+   "context": {
+    "es": "Ultimo precio conocido de NQ: 28139 (hace 50h15), a 2.25pts del POC (28136.75) y 2.5pts bajo el maximo de la noche (28141.50) = invalidacion de la tesis bajista (28140.35) = techo de la no-trade. move24h sobre barras reales confirma SHORT -0.54% (misma ventana congelada, sin vela mas nueva). La sesion de Asia de hoy termino sin un solo dato: no hay forma de saber si el 1h cerro sobre el nivel o si la continuacion bajista siguio su curso. Regla 8e: el sesgo de sesion medido solo aplica en Asia; en Londres no hay sesgo propio medido, biasSession sale de estructura -- pero sin estructura nueva que leer, se deja igual (LONG) como referencia del ultimo calculo valido, con conviccion baja.",
+    "en": "NQ's last known price: 28139 (50h15 ago), 2.25pts from the POC (28136.75) and 2.5pts below the overnight high (28141.50) = the bearish thesis's invalidation (28140.35) = the no-trade ceiling. move24h on real bars confirms SHORT -0.54% (same frozen window, no newer bar). Today's Asia session ended without a single data point: there's no way to know whether the 1h closed above the level or the bearish continuation kept going. Rule 8e: the measured session bias only applies in Asia; London has no measured bias of its own, biasSession comes from structure -- but with no new structure to read, it's left unchanged (LONG) as a reference from the last valid calculation, with low conviction."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "fade de Asia (sesgo por defecto): reclamo/ruptura confirmada del cumulo POC/invalidacion 28136-28141 y extension hacia el IBH 28212",
+     "en": "Asia's default fade: a confirmed reclaim/breakout of the POC/invalidation cluster 28136-28141 extending toward the IBH 28212"
+    },
+    "trigger": {
+     "es": "cierre 1h sobre 28140.35 con el 4h sosteniendo, visto en vivo (no en este plan)",
+     "en": "1h close above 28140.35 with the 4h holding, seen live (not in this plan)"
+    },
+    "target": 28212.0,
+    "entryZone": [
+     28140.35,
+     28155.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "continua con las 24h: rechazo en el cumulo POC/invalidacion y vuelta a probar el EMA50 28060.5 / hueco cerrado",
+     "en": "continues with the 24h: a rejection at the POC/invalidation cluster and a move back to retest the EMA50 28060.5 / filled gap"
+    },
+    "trigger": {
+     "es": "cierre 5m de vuelta bajo 28136 tras el toque, visto en vivo",
+     "en": "5m close back below 28136 after the tag, seen live"
+    },
+    "zone": [
+     28060.5,
+     28136.75
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 5m de vuelta bajo 28130 invalida el intento de ruptura/rebote de Asia y revive la continuacion bajista de las 24h; con 42h15 sin dato, verifica en vivo antes de asumir nada",
+     "en": "a 5m close back below 28130 invalidates Asia's breakout/bounce attempt and revives the bearish 24h continuation; with 42h15 of no data, verify live before assuming anything"
+    },
+    "level": 28130.0
+   },
+   "predictions": [
+    {
+     "id": "NQ-L1",
+     "kind": "range",
+     "resolveAt": "cierre de Londres (~07:15 CT)",
+     "text": {
+      "es": "rango de Londres entre 181.5 y 289.9 pts (base ~216.9pts, calibrado n=30, reparto Londres 33% del ATR, calibrado antes del apagon y sin cambio desde entonces)",
+      "en": "London range between 181.5 and 289.9 pts (base ~216.9pts, calibrated n=30, London split 33% of ATR, calibrated before the outage and unchanged since)"
+     }
+    },
+    {
+     "id": "NQ-L2",
+     "kind": "direction",
+     "resolveAt": "cierre de Londres",
+     "indeciso": true,
+     "prob": null,
+     "text": {
+      "es": "direccion neta de Londres INDECISA: 50h15 de apagon sobre un conflicto de marcos real, sin forma de leerlo, y Asia ya paso entera sin confirmarlo",
+      "en": "London net direction UNDECIDED: 50h15 of outage over a real frame conflict, no way to read it, and Asia already went by entirely without confirming it"
+     }
+    },
+    {
+     "id": "NQ-L3",
+     "kind": "level_first",
+     "resolveAt": "cierre de Londres",
+     "prob": 0.5,
+     "text": {
+      "es": "toca primero un cierre 1h sobre 28140 (ruptura) que un cierre 5m bajo 28130 (fallo); sin dato fresco esta prob sigue siendo una moneda al aire",
+      "en": "a 1h close above 28140 (breakout) gets tagged before a 5m close below 28130 (failure); without fresh data this prob is still a coin flip"
+     }
+    },
+    {
+     "id": "NQ-L4",
+     "kind": "conditional",
+     "resolveAt": "cuando vuelva el dato",
+     "text": {
+      "es": "si el grafico en vivo muestra cierre 1h sobre 28140 en cualquier momento de las ultimas 50h15, trata el rebote como en marcha y no lo persigas sin retest",
+      "en": "if the live chart shows a 1h close above 28140 at any point in the last 50h15, treat the bounce as underway and don't chase it without a retest"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      28140.35,
+      28212.0
+     ],
+     "dir": "LONG",
+     "type": "poc_breakout",
+     "vs24h": "against",
+     "confluence": 5,
+     "distPts": 1.35,
+     "distTicks": 5,
+     "winRate": 0.32,
+     "winSource": "type",
+     "winN": 1.0,
+     "n": 0,
+     "tcl": null,
+     "role": "watch",
+     "reach": {
+      "distPts": 1.35,
+      "budgetPts": 714.25,
+      "ratio": 0.0019,
+      "class": "TACTICAL"
+     },
+     "fvg": [
+      {
+       "tf": "1h",
+       "dir": "bear",
+       "range": [
+        28199.25,
+        28203.0
+       ],
+       "weight": 2,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 14.0,
+      "stopTk": 56,
+      "stopUsd": 280.0,
+      "tgtPts": 72.0,
+      "tgtTk": 288,
+      "tgtUsd": 1440.0,
+      "rr": 5.14,
+      "flag": "OK",
+      "maxContracts": 1
+     },
+     "play": null
+    }
+   ],
+   "noTradeZone": [
+    28039.83,
+    28140.35
+   ],
+   "expectedMove": {
+    "low": 181.49,
+    "base": 216.85,
+    "high": 289.91,
+    "lowTk": 726,
+    "baseTk": 867,
+    "highTk": 1160,
+    "dayBudget": 714.25,
+    "dayUsed": 0.0,
+    "dayUsedPct": 0,
+    "dayRemaining": 714.25,
+    "flag": "EXPANSIÓN",
+    "mult": 0.92,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "POC (dato congelado)",
+      "en": "POC (frozen data)"
+     },
+     "price": 28136.75,
+     "distPts": 2.25,
+     "distTicks": 9
+    },
+    {
+     "name": {
+      "es": "maximo de la noche (congelado)",
+      "en": "overnight high (frozen)"
+     },
+     "price": 28141.5,
+     "distPts": 2.5,
+     "distTicks": 10
+    },
+    {
+     "name": {
+      "es": "IBL (ultima sesion conocida, congelado)",
+      "en": "IBL (last known session, frozen)"
+     },
+     "price": 28087.75,
+     "distPts": 51.25,
+     "distTicks": 205
+    },
+    {
+     "name": {
+      "es": "EMA20",
+      "en": "EMA20"
+     },
+     "price": 28070.5,
+     "distPts": 68.5,
+     "distTicks": 274
+    },
+    {
+     "name": {
+      "es": "IBH (ultima sesion conocida, congelado)",
+      "en": "IBH (last known session, frozen)"
+     },
+     "price": 28212.0,
+     "distPts": 73.0,
+     "distTicks": 292
+    }
+   ],
+   "news": []
+  },
+  "ES": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -0.29,
+    "bars": 288,
+    "acrossClosure": true
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) no se observo",
+     "en": "unknown: yesterday's real close (16:00 CT Dec 31) was not observed"
+    },
+    "closedAt": {
+     "es": "desconocido, sin dato",
+     "en": "unknown, no data"
+    },
+    "prior": {
+     "es": "sin prior fiable hoy",
+     "en": "no reliable prior today"
+    },
+    "note": {
+     "es": "el cumulo de 9 toques de hace 2 dias en la VAH quedo sin resolver con dato real; desde entonces pasaron dos dias de futuros completos (30 y 31-dic) MAS la sesion de Asia de hoy entera, los tres a ciegas",
+     "en": "the 9-touch VAH cluster from 2 days ago was left unresolved with real data; since then two complete futures days (Dec 30 and 31) PLUS today's entire Asia session went by blind, all three of them"
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "sin dato: feed congelado desde antes de la reapertura de hoy; no hay dayOpen real de la sesion de Asia que entra",
+     "en": "no data: feed frozen from before today's reopen; no real dayOpen for the entering Asia session"
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "sin lectura propia desde el apagon",
+     "en": "no read of its own since the outage"
+    }
+   },
+   "frameConflict": {
+    "on": true,
+    "note": {
+     "es": "mismo CHoCH bajista de 1h casi borrado por el rebote hasta la VAH de hace 2 dias; 50h15 despues y dos dias de futuros completos MAS la sesion de Asia de hoy de por medio (incluida la FOMC Minutes de hace 2 dias), sigue sin saberse",
+     "en": "same 1h bearish CHoCH nearly erased by the bounce to the VAH from 2 days ago; 50h15 later with two complete futures days PLUS today's entire Asia session in between (including the FOMC Minutes from 2 days ago), still unknown"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.65,
+    "note": {
+     "es": "conflicto de marcos + FOMC Minutes de hace 2 dias ya pasada con el feed muerto + apagon de 50h15 que ya cubre dos dias completos MAS la sesion de Asia de hoy entera, justo sobre el nivel que decide el ALIGN: no forzar ningun lado al entrar a Londres",
+     "en": "frame conflict + the FOMC Minutes from 2 days ago already past with the feed dead + a 50h15 outage spanning two complete days PLUS today's entire Asia session, right over the level that decides the ALIGN: don't force either side going into London"
+    },
+    "tag": null
+   },
+   "thesisAlign": {
+    "state": "CONFLICT",
+    "daysHeld": 4,
+    "note": {
+     "es": "el rebote de hace 2 dias llego a 3pts de la VAH (7470.31), invalidacion del ALIGN bajista; 42h15 despues con dos dias completos a ciegas, sigue sin confirmacion",
+     "en": "the bounce from 2 days ago got within 3pts of the VAH (7470.31), the bearish ALIGN's invalidation; 42h15 later with two complete blind days, still unconfirmed"
+    }
+   },
+   "counterCase": {
+    "es": "alcista por reclamo casi completo visto hace 2 dias, y el sesgo por defecto de Asia era fadear las 24h bajistas (a favor de ese reclamo). 50h15 despues, con Asia entera tambien sin ver (y la FOMC Minutes de hace 2 dias), no se puede mantener ni descartar: solo el grafico real lo resuelve.",
+    "en": "bullish on the near-complete reclaim seen 2 days ago, and Asia's default bias was to fade the bearish 24h (in that reclaim's favor). 50h15 later, with Asia now also unseen (and the FOMC Minutes from 2 days ago), it can neither be kept nor dismissed: only the real chart settles it."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "freno del metodo activo + apagon de 50h15 que ya se trago Asia entera sobre el nivel que decide el ALIGN + ya pasaron FOMC Minutes, dos dias completos y ahora Asia con el feed muerto: no se opera a ciegas + sesgo de Asia por defecto apuntaba a largo, sin confirmacion y Londres entra igual de ciego",
+     "en": "method brake active + a 50h15 outage that has now swallowed all of Asia over the level that decides the ALIGN + the FOMC Minutes, two complete days and now Asia all passed with the feed dead: don't trade blind + Asia's default bias pointed long, unconfirmed, and London enters just as blind"
+    }
+   },
+   "context": {
+    "es": "Ultimo precio conocido de ES: 7467.25 (hace 50h15), a 0.5pts del maximo de la noche (7467.75) y 3pts de la VAH (7470.31), nivel que revive el ALIGN alcista. move24h sigue dando SHORT -0.29% (misma ventana congelada). La sesion de Asia de hoy termino sin un solo cierre 1h confirmado sobre 7470.31. En Londres no hay sesgo de sesion propio medido (regla 8e); sin estructura nueva que leer, se deja LONG como referencia del ultimo calculo, conviccion baja.",
+    "en": "ES's last known price: 7467.25 (50h15 ago), 0.5pts from the overnight high (7467.75) and 3pts from the VAH (7470.31), the level that revives the bullish ALIGN. move24h still shows SHORT -0.29% (same frozen window). Today's Asia session ended without a single live-confirmed 1h close above 7470.31. London has no measured session bias of its own (rule 8e); with no new structure to read, it's left LONG as a reference from the last calculation, low conviction."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "fade de Asia (sesgo por defecto): ruptura confirmada sobre la VAH 7470.31, revive el ALIGN alcista",
+     "en": "Asia's default fade: a confirmed breakout above the 7470.31 VAH, reviving the bullish ALIGN"
+    },
+    "trigger": {
+     "es": "cierre 1h sobre 7470.31 con el 4h sosteniendo, visto en vivo",
+     "en": "1h close above 7470.31 with the 4h holding, seen live"
+    },
+    "target": 7479.5,
+    "entryZone": [
+     7470.31,
+     7474.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "continua con las 24h: rechazo en la VAH y vuelta hacia el EMA20/50 7458-7460",
+     "en": "continues with the 24h: a rejection at the VAH and a move back toward the EMA20/50 7458-7460"
+    },
+    "trigger": {
+     "es": "cierre 5m de vuelta bajo 7467.75 tras el toque, visto en vivo",
+     "en": "5m close back below 7467.75 after the tag, seen live"
+    },
+    "zone": [
+     7458.5,
+     7467.75
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 5m de vuelta bajo 7465 invalida el intento de ruptura de Asia y revive la continuacion bajista; con 42h15 sin dato, verifica en vivo",
+     "en": "a 5m close back below 7465 invalidates Asia's breakout attempt and revives the bearish continuation; with 42h15 of no data, verify live"
+    },
+    "level": 7465.0
+   },
+   "predictions": [
+    {
+     "id": "ES-L1",
+     "kind": "range",
+     "resolveAt": "cierre de Londres (~07:15 CT)",
+     "text": {
+      "es": "rango de Londres entre 32.0 y 65.3 pts (base ~40.5pts, calibrado n=30, reparto Londres 33% del ATR, calibrado antes del apagon)",
+      "en": "London range between 32.0 and 65.3 pts (base ~40.5pts, calibrated n=30, London split 33% of ATR, calibrated before the outage)"
+     }
+    },
+    {
+     "id": "ES-L2",
+     "kind": "direction",
+     "resolveAt": "cierre de Londres",
+     "indeciso": true,
+     "prob": null,
+     "text": {
+      "es": "direccion neta de Londres INDECISA: nivel que decide el ALIGN sin confirmar, 50h15 de apagon y Asia entera sin verse",
+      "en": "London net direction UNDECIDED: the level that decides the ALIGN unconfirmed, 50h15 of outage and all of Asia unseen"
+     }
+    },
+    {
+     "id": "ES-L3",
+     "kind": "level_first",
+     "resolveAt": "cierre de Londres",
+     "prob": 0.5,
+     "text": {
+      "es": "toca primero un cierre 1h sobre 7470.31 (ruptura) que un cierre 5m bajo 7465 (fallo); prob de moneda al aire sin dato fresco",
+      "en": "a 1h close above 7470.31 (breakout) gets tagged before a 5m close below 7465 (failure); a coin-flip prob without fresh data"
+     }
+    },
+    {
+     "id": "ES-L4",
+     "kind": "conditional",
+     "resolveAt": "cuando vuelva el dato",
+     "text": {
+      "es": "si el grafico en vivo muestra cierre 1h sobre 7470.31 en cualquier momento de las ultimas 50h15, trata el ALIGN bajista como roto",
+      "en": "if the live chart shows a 1h close above 7470.31 at any point in the last 50h15, treat the bearish ALIGN as broken"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      7470.31,
+      7479.5
+     ],
+     "dir": "LONG",
+     "type": "retest_break",
+     "vs24h": "against",
+     "confluence": 3,
+     "distPts": 3.06,
+     "distTicks": 12,
+     "winRate": 0.5414,
+     "winSource": "symType",
+     "winN": 45.5,
+     "n": 3,
+     "tcl": null,
+     "role": "watch",
+     "reach": {
+      "distPts": 3.06,
+      "budgetPts": 127.75,
+      "ratio": 0.024,
+      "class": "TACTICAL"
+     },
+     "fvg": [],
+     "risk": {
+      "stopPts": 5.25,
+      "stopTk": 21,
+      "stopUsd": 262.5,
+      "tgtPts": 9.25,
+      "tgtTk": 37,
+      "tgtUsd": 462.5,
+      "rr": 1.76,
+      "flag": "AJUSTADO",
+      "maxContracts": 1
+     },
+     "play": null
+    }
+   ],
+   "noTradeZone": [
+    7460.0,
+    7467.75
+   ],
+   "expectedMove": {
+    "low": 32.04,
+    "base": 40.47,
+    "high": 65.34,
+    "lowTk": 128,
+    "baseTk": 162,
+    "highTk": 261,
+    "dayBudget": 127.75,
+    "dayUsed": 0.0,
+    "dayUsedPct": 0,
+    "dayRemaining": 127.75,
+    "flag": "EXPANSIÓN",
+    "mult": 0.96,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "maximo de la noche (congelado)",
+      "en": "overnight high (frozen)"
+     },
+     "price": 7467.75,
+     "distPts": 0.5,
+     "distTicks": 2
+    },
+    {
+     "name": {
+      "es": "VAH (dato congelado)",
+      "en": "VAH (frozen data)"
+     },
+     "price": 7472.25,
+     "distPts": 5.0,
+     "distTicks": 20
+    },
+    {
+     "name": {
+      "es": "EMA20",
+      "en": "EMA20"
+     },
+     "price": 7460.0,
+     "distPts": 7.25,
+     "distTicks": 29
+    },
+    {
+     "name": {
+      "es": "IBL (congelado)",
+      "en": "IBL (frozen)"
+     },
+     "price": 7459.0,
+     "distPts": 8.25,
+     "distTicks": 33
+    },
+    {
+     "name": {
+      "es": "EMA50",
+      "en": "EMA50"
+     },
+     "price": 7458.5,
+     "distPts": 8.75,
+     "distTicks": 35
+    }
+   ],
+   "news": []
+  },
+  "GC": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -1.47,
+    "bars": 288,
+    "acrossClosure": true
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) no se observo",
+     "en": "unknown: yesterday's real close (16:00 CT Dec 31) was not observed"
+    },
+    "closedAt": {
+     "es": "desconocido, sin dato",
+     "en": "unknown, no data"
+    },
+    "prior": {
+     "es": "sin prior fiable hoy",
+     "en": "no reliable prior today"
+    },
+    "note": {
+     "es": "el oro estaba a 2pts de su VAL/invalidacion con el conflicto de marcos recien reabierto hace 2 dias; desde entonces dos dias de futuros completos MAS la sesion de Asia de hoy entera pasaron a ciegas",
+     "en": "gold was 2pts from its VAL/invalidation with the frame conflict freshly reopened 2 days ago; since then two complete futures days PLUS today's entire Asia session went by blind"
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "sin dato: feed congelado desde antes de la reapertura de hoy; no hay dayOpen real de la sesion de Asia que entra",
+     "en": "no data: feed frozen from before today's reopen; no real dayOpen for the entering Asia session"
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "no participa en la divergencia NQ/ES",
+     "en": "doesn't take part in the NQ/ES divergence"
+    }
+   },
+   "frameConflict": {
+    "on": true,
+    "note": {
+     "es": "mismo conflicto de marcos recien reabierto hace 2 dias (1h/4h vs semanal); sin dato de dos dias de futuros completos MAS la sesion de Asia de hoy entera, sigue abierto",
+     "en": "same freshly reopened frame conflict from 2 days ago (1h/4h vs weekly); with no data for two complete futures days PLUS today's entire Asia session, it's still open"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.65,
+    "note": {
+     "es": "conflicto de marcos + apagon de 50h15 que ya cubre dos dias de futuros completos MAS la sesion de Asia de hoy entera, justo sobre el nivel de invalidacion: no se puede leer con confianza al entrar a Londres",
+     "en": "frame conflict + a 50h15 outage now spanning two complete futures days PLUS today's entire Asia session, right over the invalidation level: can't be read with confidence going into London"
+    },
+    "tag": null
+   },
+   "thesisAlign": {
+    "state": "CONFLICT",
+    "daysHeld": 1,
+    "note": {
+     "es": "precio a 2pts de la VAL (3576.81), invalidacion de la tesis bajista reabierta; 42h15 despues sigue sin confirmacion",
+     "en": "price 2pts from the VAL (3576.81), the reopened bearish thesis's invalidation; 42h15 later still unconfirmed"
+    }
+   },
+   "counterCase": {
+    "es": "el oro no reacciono como refugio al titular geopolitico de hace 2 dias (cayo con el complejo de riesgo en vez de subir); con el sesgo de Asia por defecto fadeando las 24h bajistas, un reclamo de la VAL seria el giro logico. 50h15 sin dato nuevo y Asia entera sin verse, no se sabe si eso se sostuvo o se revirtio.",
+    "en": "gold didn't react as a safe haven to the 2-days-ago geopolitical headline (it fell with the risk complex instead of rising); with Asia's default bias fading the bearish 24h, a VAL reclaim would be the logical flip. 50h15 with no new data and all of Asia unseen, unknown if that held or reversed."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "freno del metodo activo + conflicto de marcos + apagon de 50h15 que ya se trago Asia entera sobre el nivel de invalidacion: no se opera a ciegas + sesgo de Asia por defecto apuntaba a largo, sin confirmacion y Londres entra igual de ciego",
+     "en": "method brake active + frame conflict + a 50h15 outage that has now swallowed all of Asia over the invalidation level: don't trade blind + Asia's default bias pointed long, unconfirmed, and London enters just as blind"
+    }
+   },
+   "context": {
+    "es": "Ultimo precio conocido de GC: 3574.6 (hace 50h15), a 0.9pts del maximo de la noche (3575.5) y 2pts de la VAL (3576.81), invalidacion de la tesis bajista. move24h sigue dando SHORT -1.47% (misma ventana congelada). La sesion de Asia de hoy termino sin un solo cierre 1h confirmado. En Londres no hay sesgo de sesion propio medido (regla 8e); sin estructura nueva, se deja LONG como referencia del ultimo calculo, conviccion baja.",
+    "en": "GC's last known price: 3574.6 (50h15 ago), 0.9pts from the overnight high (3575.5) and 2pts from the VAL (3576.81), the bearish thesis's invalidation. move24h still shows SHORT -1.47% (same frozen window). Today's Asia session ended without a single confirmed 1h close. London has no measured session bias of its own (rule 8e); with no new structure, it's left LONG as a reference from the last calculation, low conviction."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "fade de Asia (sesgo por defecto): reclamo de la VAL 3576.81 con el COT en corto extremo detonando cobertura hacia el POC 3603.1",
+     "en": "Asia's default fade: a VAL 3576.81 reclaim with the extreme-short COT triggering a cover toward the POC 3603.1"
+    },
+    "trigger": {
+     "es": "cierre 1h sobre 3576.81 con el 4h sosteniendo, visto en vivo",
+     "en": "1h close above 3576.81 with the 4h holding, seen live"
+    },
+    "target": 3603.1,
+    "entryZone": [
+     3576.81,
+     3582.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "continua con las 24h: rechazo en la VAL y vuelta hacia el EMA20/50 3561-3564",
+     "en": "continues with the 24h: a rejection at the VAL and a move back toward the EMA20/50 3561-3564"
+    },
+    "trigger": {
+     "es": "cierre 5m de vuelta bajo 3574.5 tras el toque, visto en vivo",
+     "en": "5m close back below 3574.5 after the tag, seen live"
+    },
+    "zone": [
+     3561.2,
+     3574.5
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 5m de vuelta bajo 3572 invalida el intento de reclamo de Asia y revive la continuacion bajista; con 42h15 sin dato, verifica en vivo",
+     "en": "a 5m close back below 3572 invalidates Asia's reclaim attempt and revives the bearish continuation; with 42h15 of no data, verify live"
+    },
+    "level": 3572.0
+   },
+   "predictions": [
+    {
+     "id": "GC-L1",
+     "kind": "range",
+     "resolveAt": "cierre de Londres (~07:15 CT)",
+     "text": {
+      "es": "rango de Londres entre 25.3 y 57.2 pts (base ~38.4pts, calibrado n=30, reparto Londres 33% del ATR, calibrado antes del apagon)",
+      "en": "London range between 25.3 and 57.2 pts (base ~38.4pts, calibrated n=30, London split 33% of ATR, calibrated before the outage)"
+     }
+    },
+    {
+     "id": "GC-L2",
+     "kind": "direction",
+     "resolveAt": "cierre de Londres",
+     "indeciso": true,
+     "prob": null,
+     "text": {
+      "es": "direccion neta de Londres INDECISA: conflicto de marcos recien reabierto, 50h15 de apagon y Asia entera sin verse",
+      "en": "London net direction UNDECIDED: freshly reopened frame conflict, 50h15 of outage and all of Asia unseen"
+     }
+    },
+    {
+     "id": "GC-L3",
+     "kind": "level_first",
+     "resolveAt": "cierre de Londres",
+     "prob": 0.5,
+     "text": {
+      "es": "toca primero un cierre 1h sobre 3576.81 (reclamo) que un cierre 5m bajo 3572 (fallo); prob de moneda al aire sin dato fresco",
+      "en": "a 1h close above 3576.81 (reclaim) gets tagged before a 5m close below 3572 (failure); a coin-flip prob without fresh data"
+     }
+    },
+    {
+     "id": "GC-L4",
+     "kind": "conditional",
+     "resolveAt": "cuando vuelva el dato",
+     "text": {
+      "es": "si el grafico en vivo muestra cierre 1h sobre 3576.81 en cualquier momento de las ultimas 50h15, trata el conflicto como resuelto al alza",
+      "en": "if the live chart shows a 1h close above 3576.81 at any point in the last 50h15, treat the conflict as resolved bullish"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      3576.81,
+      3604.5
+     ],
+     "dir": "LONG",
+     "type": "bounce_val",
+     "vs24h": "against",
+     "confluence": 5,
+     "distPts": 2.21,
+     "distTicks": 22,
+     "winRate": 0.3477,
+     "winSource": "symType",
+     "winN": 9.0,
+     "n": 2,
+     "tcl": null,
+     "role": "watch",
+     "reach": {
+      "distPts": 2.21,
+      "budgetPts": 94.7,
+      "ratio": 0.0233,
+      "class": "TACTICAL"
+     },
+     "fvg": [
+      {
+       "tf": "15m",
+       "dir": "bear",
+       "range": [
+        3580.2,
+        3584.4
+       ],
+       "weight": 1,
+       "role": {
+        "es": "confluencia",
+        "en": "confluence"
+       }
+      }
+     ],
+     "risk": {
+      "stopPts": 4.8,
+      "stopTk": 48,
+      "stopUsd": 480.0,
+      "tgtPts": 26.29,
+      "tgtTk": 263,
+      "tgtUsd": 2630.0,
+      "rr": 5.48,
+      "flag": "OK",
+      "maxContracts": 0
+     },
+     "play": null
+    }
+   ],
+   "noTradeZone": [
+    3576.81,
+    3604.5
+   ],
+   "expectedMove": {
+    "low": 25.31,
+    "base": 38.44,
+    "high": 57.19,
+    "lowTk": 253,
+    "baseTk": 384,
+    "highTk": 572,
+    "dayBudget": 94.7,
+    "dayUsed": 0.0,
+    "dayUsedPct": 0,
+    "dayRemaining": 94.7,
+    "flag": "EXPANSIÓN",
+    "mult": 1.23,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "maximo de la noche (congelado)",
+      "en": "overnight high (frozen)"
+     },
+     "price": 3575.5,
+     "distPts": 0.9,
+     "distTicks": 9
+    },
+    {
+     "name": {
+      "es": "IBL (congelado)",
+      "en": "IBL (frozen)"
+     },
+     "price": 3572.4,
+     "distPts": 2.2,
+     "distTicks": 22
+    },
+    {
+     "name": {
+      "es": "VAL (dato congelado)",
+      "en": "VAL (frozen data)"
+     },
+     "price": 3577.4,
+     "distPts": 2.8,
+     "distTicks": 28
+    },
+    {
+     "name": {
+      "es": "EMA20",
+      "en": "EMA20"
+     },
+     "price": 3563.7,
+     "distPts": 10.9,
+     "distTicks": 109
+    },
+    {
+     "name": {
+      "es": "EMA50",
+      "en": "EMA50"
+     },
+     "price": 3561.2,
+     "distPts": 13.4,
+     "distTicks": 134
+    }
+   ],
+   "news": []
+  },
+  "YM": {
+   "biasDay": "NEUTRAL",
+   "biasSession": "NEUTRAL",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "FLAT",
+    "pct": 0.09,
+    "bars": 288,
+    "acrossClosure": true
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) no se observo",
+     "en": "unknown: yesterday's real close (16:00 CT Dec 31) was not observed"
+    },
+    "closedAt": {
+     "es": "desconocido, sin dato",
+     "en": "unknown, no data"
+    },
+    "prior": {
+     "es": "sin prior fiable hoy",
+     "en": "no reliable prior today"
+    },
+    "note": {
+     "es": "el ultimo dato real ya mostraba una posible ruptura de la banda de 5 sesiones sin confirmar hace 2 dias; desde entonces dos dias de futuros completos MAS la sesion de Asia de hoy entera pasaron a ciegas, no se sabe si se confirmo, fallo o algo distinto paso",
+     "en": "the last real data point already showed a possible unconfirmed 5-session band breakout 2 days ago; since then two complete futures days PLUS today's entire Asia session went by blind, unknown whether it confirmed, failed or something else happened"
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "sin dato: feed congelado desde antes de la reapertura de hoy; no hay dayOpen real de la sesion de Asia que entra",
+     "en": "no data: feed frozen from before today's reopen; no real dayOpen for the entering Asia session"
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "sin lectura propia esta corrida",
+     "en": "no read of its own this run"
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "semanal, 1h y 4h seguian alineados alcistas en el ultimo dato real; 50h15 sin confirmar si eso se sostuvo durante dos dias de futuros completos MAS la sesion de Asia de hoy entera",
+     "en": "weekly, 1h and 4h were still bullish aligned in the last real data; 50h15 with no confirmation whether that held through two complete futures days PLUS today's entire Asia session"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.55,
+    "note": {
+     "es": "posible ruptura de banda de 5 sesiones sin confirmar, y ahora con dos dias de futuros completos MAS la sesion de Asia de hoy entera a ciegas de por medio: si fue real, perseguirla a estas alturas sin dato es la fuga de anticipar",
+     "en": "a possible 5-session band breakout unconfirmed, now with two complete futures days PLUS today's entire Asia session blind in between: if real, chasing it this late with no data is the anticipate leak"
+    },
+    "tag": "extreme_range_unresolved"
+   },
+   "thesisAlign": {
+    "state": "EVOLVING",
+    "daysHeld": 1,
+    "note": {
+     "es": "el ultimo precio conocido (50854) estaba sobre el gatillo de ruptura (50836.86, VAH de hace 2 dias); 42h15 despues, con dos dias de futuros completos a ciegas, sigue sin cierre 1h confirmado que se haya podido ver",
+     "en": "the last known price (50854) was above the breakout trigger (50836.86, the VAH from 2 days ago); 42h15 later, with two complete blind futures days, there's still no confirmed 1h close that could be seen"
+    }
+   },
+   "counterCase": {
+    "es": "bajista si fue solo otra mecha de la banda (5 sesiones seguidas sin resolver). 50h15 despues y Asia entera tambien sin verse, no se puede confirmar ni descartar: solo el grafico real lo resuelve.",
+    "en": "bearish if this was just another wick of the band (5 straight sessions without resolving). 50h15 later and all of Asia also unseen, it can't be confirmed or dismissed: only the real chart settles it."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "freno del metodo activo + posible ruptura de banda sin poder confirmarla con dos dias de futuros completos MAS la sesion de Asia de hoy entera de apagon de por medio: si es real, perseguirla a ciegas es la fuga de anticipar/perseguir + sin biasSession propio (move24h FLAT, sin ventaja de fade) y Londres entra igual de ciego",
+     "en": "method brake active + a possible breakout that can't be confirmed with two complete futures days PLUS today's entire Asia session in outage: if real, chasing it blind is the anticipate/chase leak + no biasSession of its own (move24h FLAT, no fade edge) and London enters just as blind"
+    }
+   },
+   "context": {
+    "es": "Ultimo precio conocido de YM: 50854 (hace 50h15), ya por encima de la banda de 4-5 sesiones (50751-50837) y de la VAH (50853). move24h sigue dando FLAT +0.09% (misma ventana congelada): sin ventaja de fade de Asia (regla 8e solo aplica con move24h direccional), el sesgo de sesion se queda NEUTRAL tambien en Londres, sin estructura nueva que lo mueva.",
+    "en": "YM's last known price: 50854 (50h15 ago), already above the 4-5 session band (50751-50837) and the VAH (50853). move24h still shows FLAT +0.09% (same frozen window): with no Asia fade edge (rule 8e only applies with a directional move24h), the session bias stays NEUTRAL in London too, with no new structure to move it."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "ruptura confirmada: continuacion sobre la VAH 50853 hacia el maximo de la noche 50875 y el PDH 50943",
+     "en": "a confirmed breakout: continuation above the 50853 VAH toward the overnight high 50875 and the PDH 50943"
+    },
+    "trigger": {
+     "es": "cierre 1h sobre 50836.86 ya visto hace 2 dias; retest y aguante sobre 50853, visto en vivo",
+     "en": "a 1h close above 50836.86 already seen 2 days ago; a retest holding above 50853, seen live"
+    },
+    "target": 50875.0,
+    "target2": 50943.0,
+    "entryZone": [
+     50836.86,
+     50854.0
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "ruptura fallida: vuelta adentro de la banda de 5 sesiones, 6a vez sin resolver",
+     "en": "a failed breakout: a move back inside the 5-session band, the 6th time without resolving"
+    },
+    "trigger": {
+     "es": "cierre 5m de vuelta bajo 50836.86, visto en vivo",
+     "en": "5m close back below 50836.86, seen live"
+    },
+    "zone": [
+     50759.08,
+     50836.86
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 1h bajo 50807.41 devuelve la banda a su rango; con 42h15 sin dato, verifica en vivo si la ruptura sigue en pie",
+     "en": "a 1h close below 50807.41 puts the band back in range; with 42h15 of no data, verify live whether the breakout still stands"
+    },
+    "level": 50807.41
+   },
+   "predictions": [
+    {
+     "id": "YM-L1",
+     "kind": "range",
+     "resolveAt": "cierre de Londres (~07:15 CT)",
+     "text": {
+      "es": "rango de Londres entre 173.5 y 390.3 pts (base ~221.6pts, calibrado n=30, reparto Londres 33% del ATR, calibrado antes del apagon)",
+      "en": "London range between 173.5 and 390.3 pts (base ~221.6pts, calibrated n=30, London split 33% of ATR, calibrated before the outage)"
+     }
+    },
+    {
+     "id": "YM-L2",
+     "kind": "direction",
+     "resolveAt": "cierre de Londres",
+     "indeciso": true,
+     "prob": null,
+     "text": {
+      "es": "direccion neta de Londres INDECISA: posible ruptura sin confirmar tras dos dias de futuros completos MAS Asia de hoy entera de apagon",
+      "en": "London net direction UNDECIDED: a possible breakout unconfirmed after two complete futures days PLUS all of today's Asia in outage"
+     }
+    },
+    {
+     "id": "YM-L3",
+     "kind": "level_first",
+     "resolveAt": "cierre de Londres",
+     "prob": 0.5,
+     "text": {
+      "es": "toca primero el maximo de la noche 50875 (congelado) que una vuelta bajo 50807.41; prob de moneda al aire sin dato fresco",
+      "en": "the (frozen) overnight high 50875 gets tagged before a move back below 50807.41; a coin-flip prob without fresh data"
+     }
+    },
+    {
+     "id": "YM-L4",
+     "kind": "conditional",
+     "resolveAt": "cuando vuelva el dato",
+     "text": {
+      "es": "si el grafico en vivo confirma la ruptura con cierre 1h sostenido en cualquier momento de las ultimas 50h15, trata la banda de 5 sesiones como resuelta al alza",
+      "en": "if the live chart confirms the breakout with a sustained 1h close at any point in the last 50h15, treat the 5-session band as resolved higher"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      50836.86,
+      50854.0
+     ],
+     "dir": "LONG",
+     "type": "retest_break",
+     "vs24h": "flat",
+     "confluence": 4,
+     "distPts": 0.0,
+     "distTicks": 0,
+     "winRate": 0.3096,
+     "winSource": "symType",
+     "winN": 32.5,
+     "n": 4,
+     "tcl": null,
+     "role": "watch",
+     "reach": {
+      "distPts": 0.0,
+      "budgetPts": 730.0,
+      "ratio": 0.0,
+      "class": "TACTICAL"
+     },
+     "fvg": [],
+     "risk": {
+      "stopPts": 12.0,
+      "stopTk": 12,
+      "stopUsd": 60.0,
+      "tgtPts": 84.0,
+      "tgtTk": 84,
+      "tgtUsd": 420.0,
+      "rr": 7.0,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 5
+     },
+     "play": null
+    }
+   ],
+   "noTradeZone": [
+    50807.41,
+    50836.86
+   ],
+   "expectedMove": {
+    "low": 173.45,
+    "base": 221.63,
+    "high": 390.26,
+    "lowTk": 173,
+    "baseTk": 222,
+    "highTk": 390,
+    "dayBudget": 730.0,
+    "dayUsed": 0.0,
+    "dayUsedPct": 0,
+    "dayRemaining": 730.0,
+    "flag": "EXPANSIÓN",
+    "mult": 0.92,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "VAH (dato congelado)",
+      "en": "VAH (frozen data)"
+     },
+     "price": 50853,
+     "distPts": 1,
+     "distTicks": 1
+    },
+    {
+     "name": {
+      "es": "EMA20",
+      "en": "EMA20"
+     },
+     "price": 50847,
+     "distPts": 7,
+     "distTicks": 7
+    },
+    {
+     "name": {
+      "es": "EMA50",
+      "en": "EMA50"
+     },
+     "price": 50840,
+     "distPts": 14,
+     "distTicks": 14
+    },
+    {
+     "name": {
+      "es": "maximo de la noche (congelado)",
+      "en": "overnight high (frozen)"
+     },
+     "price": 50875,
+     "distPts": 21,
+     "distTicks": 21
+    },
+    {
+     "name": {
+      "es": "VWAP",
+      "en": "VWAP"
+     },
+     "price": 50833,
+     "distPts": 21,
+     "distTicks": 21
+    }
+   ],
+   "news": []
+  },
+  "CL": {
+   "biasDay": "SHORT",
+   "biasSession": "LONG",
+   "conviction": "baja",
+   "move24h": {
+    "dir": "SHORT",
+    "pct": -3.55,
+    "bars": 288,
+    "acrossClosure": true
+   },
+   "prevDay": {
+    "type": {
+     "es": "desconocido: el cierre real de ayer (16:00 CT del 31-dic) no se observo",
+     "en": "unknown: yesterday's real close (16:00 CT Dec 31) was not observed"
+    },
+    "closedAt": {
+     "es": "desconocido, sin dato",
+     "en": "unknown, no data"
+    },
+    "prior": {
+     "es": "sin prior fiable hoy",
+     "en": "no reliable prior today"
+    },
+    "note": {
+     "es": "el ultimo dato real mostraba segundo dia alineado a la baja, reforzado por la sorpresa de inventario del API hace 2 dias; desde entonces dos dias de futuros completos MAS la sesion de Asia de hoy entera pasaron a ciegas (incluidos el EIA oficial y la FOMC Minutes de hace 2 dias, y el Natural Gas Storage de ayer)",
+     "en": "the last real data point showed a second day aligned lower, reinforced by the API inventory surprise 2 days ago; since then two complete futures days PLUS today's entire Asia session went by blind (including the official EIA and FOMC Minutes from 2 days ago, and yesterday's Natural Gas Storage)"
+    }
+   },
+   "gap": {
+    "pts": null,
+    "ticks": null,
+    "filled": null,
+    "size": {
+     "es": "desconocido",
+     "en": "unknown"
+    },
+    "note": {
+     "es": "sin dato: feed congelado desde antes de la reapertura de hoy; no hay dayOpen real de la sesion de Asia que entra",
+     "en": "no data: feed frozen from before today's reopen; no real dayOpen for the entering Asia session"
+    }
+   },
+   "weekendGap": null,
+   "smt": {
+    "state": "ninguna",
+    "note": {
+     "es": "no aplica, mercado distinto a los indices",
+     "en": "not applicable, a different market from the indices"
+    }
+   },
+   "frameConflict": {
+    "on": false,
+    "note": {
+     "es": "semanal, 1h y 4h seguian alineados bajista en el ultimo dato real; el EIA oficial y la FOMC Minutes de hace 2 dias, el Natural Gas Storage de ayer, y ahora la sesion de Asia de hoy entera pasaron con el feed muerto, reaccion real desconocida",
+     "en": "weekly, 1h and 4h were still bearish aligned in the last real data; the official EIA and FOMC Minutes from 2 days ago, yesterday's Natural Gas Storage, and now today's entire Asia session went by with the feed dead, real reaction unknown"
+    }
+   },
+   "whipsawRisk": {
+    "score": 0.5,
+    "note": {
+     "es": "marcos alineados bajan el riesgo de vaiven, pero el patron de la semana (4 reversiones completas) mas dos ventanas de catalizador vistas a ciegas, mas ahora dos dias de futuros completos MAS la sesion de Asia de hoy entera, mantienen el riesgo moderado-alto al entrar a Londres",
+     "en": "aligned frames lower the whipsaw risk, but this week's pattern (4 full reversals) plus two catalyst windows seen blind, plus now two complete futures days PLUS today's entire Asia session, keep the risk moderate-high going into London"
+    },
+    "tag": null
+   },
+   "thesisAlign": {
+    "state": "ALIGN",
+    "daysHeld": 3,
+    "note": {
+     "es": "tercer dia con los marcos de fondo y la estructura de sesion coincidiendo a la baja en el ultimo dato real; el EIA oficial de hace 2 dias y el Natural Gas Storage de ayer pasaron con el feed muerto, reaccion real desconocida",
+     "en": "third day with the background frames and session structure agreeing lower in the last real data; the official EIA from 2 days ago and yesterday's Natural Gas Storage went by with the feed dead, real reaction unknown"
+    }
+   },
+   "counterCase": {
+    "es": "alcista por squeeze: COT en corto extremo (percentil 1 en 3 anos) y 4 reversiones completas esta semana; el rebote de 77.87 a 78.29 visto hace 2 dias pudo ser el inicio, y el sesgo de Asia por defecto (fade de las 24h bajistas) apuntaba justo ahi. 50h15 despues y Asia entera tambien sin verse, no se sabe si el squeeze detono o la caida se reforzo.",
+    "en": "bullish on a squeeze: COT at an extreme short (1st percentile in 3 years) and 4 full reversals this week; the bounce from 77.87 to 78.29 seen 2 days ago could have been the start, and Asia's default bias (fading the bearish 24h) pointed right there. 50h15 later and all of Asia also unseen, unknown whether the squeeze triggered or the drop reinforced."
+   },
+   "verdict": {
+    "signal": "WAIT",
+    "reason": {
+     "es": "freno del metodo activo + sin reclamo confirmado del PDL + dos ventanas de catalizador (EIA/FOMC Minutes hace 2 dias, Natural Gas Storage ayer) y ahora Asia entera de hoy vistas a ciegas: el patron de 4 reversiones esta semana enseña a no operar sin confirmacion + sesgo de Asia por defecto apuntaba a largo, sin verificar y Londres entra igual de ciego",
+     "en": "method brake active + no confirmed PDL reclaim + two catalyst windows (EIA/FOMC Minutes 2 days ago, yesterday's Natural Gas Storage) and now today's entire Asia seen blind: this week's 4-reversal pattern teaches not to trade without confirmation + Asia's default bias pointed long, unverified, and London enters just as blind"
+    }
+   },
+   "context": {
+    "es": "Ultimo precio conocido de CL: 78.29 (hace 50h15), bajo el PDL (78.66), tras barrer hasta 77.87 y rebotar parcialmente. move24h sigue dando SHORT -3.55% (misma ventana congelada). La sesion de Asia de hoy termino sin un solo dato: la zona de reclamo del PDL sigue exactamente donde estaba antes del apagon, sin confirmar. En Londres no hay sesgo de sesion propio medido (regla 8e); se deja LONG como referencia, conviccion baja.",
+    "en": "CL's last known price: 78.29 (50h15 ago), below the PDL (78.66), after sweeping to 77.87 and partially bouncing. move24h still shows SHORT -3.55% (same frozen window). Today's Asia session ended without a single data point: the PDL reclaim zone is exactly where it was before the outage, unconfirmed. London has no measured session bias of its own (rule 8e); it's left LONG as a reference, low conviction."
+   },
+   "scenarioA": {
+    "text": {
+     "es": "fade de Asia (sesgo por defecto): rebote por squeeze, reclamo de 78.66 (PDL) con el COT corto extremo detonando cobertura hacia el POC 80.07",
+     "en": "Asia's default fade: a squeeze bounce, a 78.66 (PDL) reclaim with the extreme-short COT triggering a cover toward the POC 80.07"
+    },
+    "trigger": {
+     "es": "cierre 5m sobre 78.85 tras reclamar 78.66, visto en vivo",
+     "en": "5m close above 78.85 after reclaiming 78.66, seen live"
+    },
+    "target": 80.07,
+    "entryZone": [
+     78.03,
+     78.66
+    ]
+   },
+   "scenarioB": {
+    "text": {
+     "es": "continua con las 24h: pierde 77.87 (minimo ya hecho) y extiende hacia la extension -50% de hace 2 dias",
+     "en": "continues with the 24h: loses 77.87 (the low already made) and extends toward the 2-days-ago -50% extension"
+    },
+    "trigger": {
+     "es": "cierre 5m bajo 77.87 sin reclamo, visto en vivo",
+     "en": "5m close below 77.87 without a reclaim, seen live"
+    },
+    "zone": [
+     76.85,
+     77.87
+    ]
+   },
+   "invalidation": {
+    "text": {
+     "es": "cierre 5m bajo 77.87 sin reclamo rompe el intento de squeeze y extiende la baja; con 42h15 sin dato, verifica en vivo",
+     "en": "a 5m close below 77.87 without a reclaim breaks the squeeze attempt and extends the drop; with 42h15 of no data, verify live"
+    },
+    "level": 77.87
+   },
+   "predictions": [
+    {
+     "id": "CL-L1",
+     "kind": "range",
+     "resolveAt": "cierre de Londres (~07:15 CT)",
+     "text": {
+      "es": "rango de Londres entre $0.96 y $1.78 (base ~$1.37, calibrado n=30, reparto Londres 30% del ATR, calibrado antes del apagon)",
+      "en": "London range between $0.96 and $1.78 (base ~$1.37, calibrated n=30, London split 30% of ATR, calibrated before the outage)"
+     }
+    },
+    {
+     "id": "CL-L2",
+     "kind": "direction",
+     "resolveAt": "cierre de Londres",
+     "indeciso": true,
+     "prob": null,
+     "text": {
+      "es": "direccion neta de Londres INDECISA: dos ventanas de catalizador y Asia entera de hoy pasaron a ciegas, reaccion real desconocida",
+      "en": "London net direction UNDECIDED: two catalyst windows and all of today's Asia went by blind, real reaction unknown"
+     }
+    },
+    {
+     "id": "CL-L3",
+     "kind": "level_first",
+     "resolveAt": "cierre de Londres",
+     "prob": 0.5,
+     "text": {
+      "es": "toca primero un reclamo sostenido de 78.66 que una extension bajo 77.87; prob de moneda al aire sin dato fresco",
+      "en": "a sustained 78.66 reclaim gets tagged before an extension below 77.87; a coin-flip prob without fresh data"
+     }
+    },
+    {
+     "id": "CL-L4",
+     "kind": "conditional",
+     "resolveAt": "cuando vuelva el dato",
+     "text": {
+      "es": "si el grafico en vivo muestra reclamo sostenido de 78.66 con el COT corto extremo detonando, trata el squeeze como en marcha",
+      "en": "if the live chart shows a sustained 78.66 reclaim with the extreme-short COT triggering, treat the squeeze as underway"
+     }
+    }
+   ],
+   "zones": [
+    {
+     "range": [
+      78.03,
+      78.66
+     ],
+     "dir": "LONG",
+     "type": "sweep_pdl",
+     "vs24h": "against",
+     "confluence": 3,
+     "distPts": 0.0,
+     "distTicks": 0,
+     "winRate": 0.2689,
+     "winSource": "type",
+     "winN": 19.5,
+     "n": 2,
+     "tcl": null,
+     "role": "watch",
+     "reach": {
+      "distPts": 0.0,
+      "budgetPts": 3.02,
+      "ratio": 0.0,
+      "class": "TACTICAL"
+     },
+     "fvg": [],
+     "risk": {
+      "stopPts": 0.23,
+      "stopTk": 23,
+      "stopUsd": 230.0,
+      "tgtPts": 0.82,
+      "tgtTk": 82,
+      "tgtUsd": 820.0,
+      "rr": 3.57,
+      "flag": "RR_SOSPECHOSO",
+      "maxContracts": 1
+     },
+     "play": null
+    }
+   ],
+   "noTradeZone": [
+    79.83,
+    80.36
+   ],
+   "expectedMove": {
+    "low": 0.96,
+    "base": 1.368,
+    "high": 1.776,
+    "lowTk": 96,
+    "baseTk": 137,
+    "highTk": 178,
+    "dayBudget": 3.02,
+    "dayUsed": 0.0,
+    "dayUsedPct": 0,
+    "dayRemaining": 3.02,
+    "flag": "EXPANSIÓN",
+    "mult": 1.51,
+    "underCal": null
+   },
+   "keyLevels": [
+    {
+     "name": {
+      "es": "EMA50",
+      "en": "EMA50"
+     },
+     "price": 78.28,
+     "distPts": 0.01,
+     "distTicks": 1
+    },
+    {
+     "name": {
+      "es": "VWAP",
+      "en": "VWAP"
+     },
+     "price": 78.37,
+     "distPts": 0.08,
+     "distTicks": 8
+    },
+    {
+     "name": {
+      "es": "EMA20",
+      "en": "EMA20"
+     },
+     "price": 78.13,
+     "distPts": 0.16,
+     "distTicks": 16
+    },
+    {
+     "name": {
+      "es": "PDL",
+      "en": "PDL"
+     },
+     "price": 78.66,
+     "distPts": 0.37,
+     "distTicks": 37
+    },
+    {
+     "name": {
+      "es": "minimo de la noche (congelado)",
+      "en": "overnight low (frozen)"
+     },
+     "price": 77.87,
+     "distPts": 0.42,
+     "distTicks": 42
+    }
+   ],
+   "news": []
+  }
+ },
+ "alertLevels": [
+  {
+   "sym": "NQ",
+   "price": 28140.35,
+   "band": [
+    28140.35,
+    28212.0
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B fade/ruptura POC-invalidacion (vigilancia, dato de 50h15)",
+    "en": "B POC/invalidation fade-breakout (watch only, 50h15-old data)"
+   }
+  },
+  {
+   "sym": "NQ",
+   "price": 28130.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "rompe el intento de rebote de Asia (verificar en vivo (50h15 sin dato))",
+    "en": "breaks Asia's bounce attempt (verify live (50h15 of no data))"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7470.31,
+   "band": [
+    7470.31,
+    7479.5
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B ruptura/retest VAH (vigilancia, dato de 50h15)",
+    "en": "B VAH breakout/retest (watch only, 50h15-old data)"
+   }
+  },
+  {
+   "sym": "ES",
+   "price": 7465.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "rompe el intento de ruptura de Asia (verificar en vivo (50h15 sin dato))",
+    "en": "breaks Asia's breakout attempt (verify live (50h15 of no data))"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3576.81,
+   "band": [
+    3576.81,
+    3604.5
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B rebote VAL hacia POC (vigilancia, dato de 50h15; maxContracts 0 en full)",
+    "en": "B VAL bounce toward POC (watch only, 50h15-old data; maxContracts 0 in full)"
+   }
+  },
+  {
+   "sym": "GC",
+   "price": 3572.0,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "rompe el intento de reclamo de Asia (verificar en vivo (50h15 sin dato))",
+    "en": "breaks Asia's reclaim attempt (verify live (50h15 of no data))"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50845.0,
+   "band": [
+    50836.86,
+    50854.0
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B retest de ruptura (vigilancia, dato de 50h15)",
+    "en": "B breakout retest (watch only, 50h15-old data)"
+   }
+  },
+  {
+   "sym": "YM",
+   "price": 50807.41,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "devuelve la banda a su rango de 5 sesiones (verificar en vivo (50h15 sin dato))",
+    "en": "puts the band back in its 5-session range (verify live (50h15 of no data))"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 78.35,
+   "band": [
+    78.03,
+    78.66
+   ],
+   "dir": "LONG",
+   "kind": "zoneA",
+   "verdict": "WAIT",
+   "label": {
+    "es": "B sweep PDL / squeeze (vigilancia, dato de 50h15)",
+    "en": "B PDL sweep / squeeze (watch only, 50h15-old data)"
+   }
+  },
+  {
+   "sym": "CL",
+   "price": 77.87,
+   "band": null,
+   "dir": null,
+   "kind": "invalidation",
+   "verdict": null,
+   "label": {
+    "es": "rompe el intento de squeeze y extiende la baja (verificar en vivo (50h15 sin dato))",
+    "en": "breaks the squeeze attempt and extends the drop (verify live (50h15 of no data))"
+   }
+  }
+ ],
+ "dayThesis": {
+  "NQ": {
+   "es": "Pre-asia 2027-01-01 (gen. 31-dic 17:30 CT): el apagon de datos lleva 42h15, ya dos dias de futuros completos sin un solo dato nuevo. Plan de Asia: sin GO (freno del metodo + datos muertos); sesgo de Asia por defecto (regla 8e) fadea las 24h bajistas, o sea LONG, apuntando al cumulo POC/invalidacion 28136-28141 como gatillo hacia el IBH 28212 -- pero sin un solo cierre 1h confirmado en vivo. Verifica el grafico real antes de operar cualquier nivel.\n\nUpdate london 01:31 CT: la sesion de Asia de hoy termino entera sin un solo dato nuevo (ya 50h15 de apagon total). Nada que calificar: ni se confirmo ni se descarto el rebote sobre 28140.35. Plan de Londres = el mismo de Asia (freno del metodo, sin GO, niveles 28140.35/28212 LONG por el fade de las 24h, invalidacion 28130). Rango restante del dia: el ATR completo, nada gastado en la practica porque no hay rangeToday real.",
+   "en": "Pre-asia Jan 1 2027 (gen. Dec 31 17:30 CT): the data outage is now 42h15, two complete futures days with not one new data point. Asia plan: no GO (method brake + dead data); Asia's default bias (rule 8e) fades the bearish 24h, i.e. LONG, pointing at the POC/invalidation cluster 28136-28141 as the trigger toward the IBH 28212 -- but without a single live-confirmed 1h close. Check the real chart before trading any level.\n\nUpdate london 01:31 CT: today's entire Asia session ended without a single new data point (now 50h15 of total outage). Nothing to grade: the bounce above 28140.35 was neither confirmed nor dismissed. London's plan = the same as Asia's (method brake, no GO, levels 28140.35/28212 LONG on the 24h fade, invalidation 28130). Remaining day range: the full ATR, practically nothing spent since there's no real rangeToday."
+  },
+  "ES": {
+   "es": "Pre-asia 2027-01-01 (gen. 31-dic 17:30 CT): mismo apagon de 42h15. Sesgo de Asia por defecto fadea las 24h bajistas (LONG), apuntando a la ruptura/retest de la VAH 7470.31 hacia 7479.5 -- sin confirmacion en vivo. La FOMC Minutes de hace 2 dias y dos dias de futuros completos pasaron a ciegas. Sin GO (freno del metodo). Verifica en vivo antes de operar.\n\nUpdate london 01:31 CT: Asia de hoy paso entera sin dato (50h15 de apagon). Sin calificacion posible: el reclamo de la VAH 7470.31 sigue exactamente donde estaba. Plan de Londres = el mismo (freno del metodo, sin GO, LONG 7470.31-7479.5, invalidacion 7465).",
+   "en": "Pre-asia Jan 1 2027 (gen. Dec 31 17:30 CT): same 42h15 outage. Asia's default bias fades the bearish 24h (LONG), pointing at a VAH 7470.31 breakout/retest toward 7479.5 -- unconfirmed live. The FOMC Minutes from 2 days ago and two complete futures days went by blind. No GO (method brake). Check live before trading.\n\nUpdate london 01:31 CT: today's Asia went by entirely without data (50h15 of outage). No grading possible: the 7470.31 VAH reclaim is exactly where it was. London's plan = the same (method brake, no GO, LONG 7470.31-7479.5, invalidation 7465)."
+  },
+  "GC": {
+   "es": "Pre-asia 2027-01-01 (gen. 31-dic 17:30 CT): mismo apagon de 42h15. Sesgo de Asia por defecto fadea las 24h bajistas (LONG), apuntando a un reclamo de la VAL 3576.81 hacia el POC 3603.1 -- sin confirmacion en vivo, y con risk.maxContracts en 0 para esa zona con el stop de este plan (intocable en full). Sin GO. Verifica en vivo.\n\nUpdate london 01:31 CT: Asia de hoy paso entera sin dato (50h15 de apagon). Sin calificacion posible: el reclamo de la VAL 3576.81 sigue igual. Plan de Londres = el mismo (freno del metodo, sin GO, LONG 3576.81-3604.5, invalidacion 3572, maxContracts 0 en full).",
+   "en": "Pre-asia Jan 1 2027 (gen. Dec 31 17:30 CT): same 42h15 outage. Asia's default bias fades the bearish 24h (LONG), pointing at a VAL 3576.81 reclaim toward the POC 3603.1 -- unconfirmed live, and with risk.maxContracts at 0 for that zone with this plan's stop (untouchable in full). No GO. Check live.\n\nUpdate london 01:31 CT: today's Asia went by entirely without data (50h15 of outage). No grading possible: the 3576.81 VAL reclaim is unchanged. London's plan = the same (method brake, no GO, LONG 3576.81-3604.5, invalidation 3572, maxContracts 0 in full)."
+  },
+  "YM": {
+   "es": "Pre-asia 2027-01-01 (gen. 31-dic 17:30 CT): mismo apagon de 42h15, sobre la posible ruptura de banda de 5 sesiones sin confirmar. move24h FLAT: sin ventaja de fade de Asia, biasSession queda NEUTRAL. Sin GO. Verifica en vivo.\n\nUpdate london 01:31 CT: Asia de hoy paso entera sin dato (50h15 de apagon). La posible ruptura de banda sigue sin confirmar. move24h FLAT: biasSession NEUTRAL tambien en Londres. Plan = el mismo (sin GO, referencia 50836.86-50854, invalidacion 50807.41).",
+   "en": "Pre-asia Jan 1 2027 (gen. Dec 31 17:30 CT): same 42h15 outage, over the possible unconfirmed 5-session band breakout. move24h FLAT: no Asia fade edge, biasSession stays NEUTRAL. No GO. Check live.\n\nUpdate london 01:31 CT: today's Asia went by entirely without data (50h15 of outage). The possible band breakout remains unconfirmed. move24h FLAT: biasSession stays NEUTRAL in London too. Plan = the same (no GO, reference 50836.86-50854, invalidation 50807.41)."
+  },
+  "CL": {
+   "es": "Pre-asia 2027-01-01 (gen. 31-dic 17:30 CT): mismo apagon de 42h15; el EIA oficial y la FOMC Minutes de hace 2 dias, mas el Natural Gas Storage de ayer, pasaron a ciegas. El sesgo de Asia por defecto (fade de las 24h) ya coincidia con el squeeze LONG que este plan vigilaba desde antes del apagon (reclamo de 78.66 hacia 80.07). Sin GO, el patron de 4 reversiones esta semana pide confirmacion. Verifica en vivo.\n\nUpdate london 01:31 CT: Asia de hoy paso entera sin dato (50h15 de apagon), con cuatro catalizadores (API, EIA, FOMC Minutes, Natural Gas Storage) pasados a ciegas. El reclamo del PDL 78.66 sigue igual. Plan de Londres = el mismo (freno del metodo, sin GO, LONG 78.03-78.66, invalidacion 77.87).",
+   "en": "Pre-asia Jan 1 2027 (gen. Dec 31 17:30 CT): same 42h15 outage; the official EIA and FOMC Minutes from 2 days ago, plus yesterday's Natural Gas Storage, went by blind. Asia's default fade bias already matched the LONG squeeze this plan was watching from before the outage (a 78.66 reclaim toward 80.07). No GO, this week's 4-reversal pattern needs confirmation. Check live.\n\nUpdate london 01:31 CT: today's Asia went by entirely without data (50h15 of outage), with four catalysts (API, EIA, FOMC Minutes, Natural Gas Storage) passed blind. The 78.66 PDL reclaim is unchanged. London's plan = the same (method brake, no GO, LONG 78.03-78.66, invalidation 77.87)."
+  }
+ },
+ "reviewYesterday": "2026-12-31",
+ "personal": {
+  "patternId": "overtrade-chop",
+  "note": {
+   "es": "el ultimo dia real del journal (29-dic) tuvo 15 trades, overtrade y revenge marcados, racha de 7 perdidas seguidas. Con el bus muerto 50h15 (ya la sesion de Asia entera sin una vela) no hay nada que operar en Londres tampoco: la tentacion es forzar trades por aburrimiento sobre un grafico que no se mueve en este plan. No hay setup, no hay plan, espera la vela en vivo.",
+   "en": "the journal's last real day (Dec 29) had 15 trades, overtrade and revenge flagged, a 7-loss streak. With the bus dead for 50h15 (already all of Asia without a candle) there's nothing to trade in London either: the temptation is to force trades out of boredom over a chart that isn't moving in this plan. No setup, no plan, wait for the live candle."
+  },
+  "capLine": {
+   "es": "Stop puesto en el libro al entrar · tamaño definido por el riesgo antes de entrar · no añadir a una posición perdedora",
+   "en": "Resting stop in the book at entry · size set by risk before entry · no adding to a losing position"
+  }
+ },
+ "focus": {
+  "sym": "CL",
+  "verdict": "WAIT",
+  "window": "01:30-07:15 CT",
+  "setup": {
+   "es": "vigilancia del reclamo del PDL 78.66 tras barrer hasta 77.87 y rebotar a 78.29 (ultimo dato real, hace 50h15); sin GO por el freno del metodo y por un apagon que ya se trago dos dias de futuros completos MAS la sesion de Asia de hoy entera",
+   "en": "watching the 78.66 PDL reclaim after sweeping to 77.87 and bouncing to 78.29 (last real data, 50h15 ago); no GO given the method brake and an outage that has now swallowed two complete futures days PLUS today's entire Asia session"
+  },
+  "trigger": {
+   "es": "cierre 5m sobre 78.85 tras reclamar 78.66, visto en el grafico REAL, no en este plan; de todos modos no hay GO hoy por el freno del metodo",
+   "en": "5m close above 78.85 after reclaiming 78.66, seen on the REAL chart, not in this plan; there is no GO today either way given the method brake"
+  },
+  "invalid": {
+   "es": "cierre 5m bajo 77.87 sin reclamo extiende la baja sin rebote (verificar en vivo, el dato de este plan tiene 50h15)",
+   "en": "a 5m close below 77.87 without a reclaim extends the drop with no bounce (verify live, this plan's data is 50h15 old)"
+  },
+  "note": {
+   "es": "datos congelados 50h15: el bus no se ha movido ni una sola vela en mas de dos dias de futuros completos MAS la sesion de Asia de hoy entera. El sesgo de Asia por defecto (fade de las 24h) ya coincidia con este squeeze, pero freno del metodo activo: ningun GO en ningun instrumento aunque el grafico real confirme algo. Antes de leer cualquier nivel de este plan, abre el grafico real: estos precios tienen 50h15.",
+   "en": "data frozen for 50h15: the bus hasn't moved a single candle in over two complete futures days PLUS today's entire Asia session. Asia's default fade bias already matched this squeeze, but method brake active: no GO anywhere even if the real chart confirms something. Before reading any level in this plan, open the real chart: these prices are 50h15 old."
+  }
+ }
+}
