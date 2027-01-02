@@ -1,6 +1,6 @@
 {
  "_writer": "lab-discovery",
- "asOf": "2027-01-02T01:20:36+00:00",
+ "asOf": "2027-01-02T07:53:24+00:00",
  "lastBar": "2026-12-30T05:05+00:00",
  "data": {
   "BTC": 33,
@@ -63,9 +63,9 @@
  "lastMine": "2027-01-01T20:06:44+00:00",
  "testsThisRun": 168048,
  "counts": {
-  "muerta": 37,
+  "muerta": 40,
   "retirada": 85,
-  "candidato": 59,
+  "candidato": 56,
   "edge": 1
  },
  "newThisRun": [],
@@ -577,52 +577,6 @@
    "stops": null
   },
   {
-   "id": "D-5a1ed1e321",
-   "regla": "IDX long 1R si vwap=band- & klEv=reject & sess=nyam",
-   "source": "agente",
-   "why": "rechazo de nivel TDL KL con precio en la banda inferior del VWAP en NY AM: reversión a la media, espejo de D-cb348f931c en índices",
-   "registeredIso": "2026-12-03T21:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 2,
-    "days": 2,
-    "win": 100.0,
-    "expR": 0.957,
-    "se": 0.015,
-    "lb": 0.941,
-    "pf": null,
-    "ctrlExpR": 0.007,
-    "edgeVsCtrl": 0.95,
-    "tEdge": 61.96,
-    "p": 0.0051
-   },
-   "forward": {
-    "n": 8,
-    "days": 6,
-    "win": 62.5,
-    "expR": 0.268,
-    "se": 0.347,
-    "lb": -0.079,
-    "pf": 1.79,
-    "ctrlExpR": -0.018,
-    "edgeVsCtrl": 0.287,
-    "tEdge": 0.84,
-    "p": 0.2193,
-    "maeWin": {
-     "p50": 0.16,
-     "p75": 0.31,
-     "p90": 0.68
-    },
-    "mfe": {
-     "p50": 1.1,
-     "p75": 1.28
-    },
-    "ambPct": 0.0,
-    "need1m": false
-   },
-   "stops": null
-  },
-  {
    "id": "D-1cdf011645",
    "regla": "CRYPTO long 2R si asia=inside & pd=inside & po3=expansion",
    "source": "minero",
@@ -771,52 +725,6 @@
     "ambPct": 0.0,
     "need1m": false,
     "q": 0.3011
-   },
-   "stops": null
-  },
-  {
-   "id": "D-62d7b328eb",
-   "regla": "YM short t12 si pd=above & stretch=high & sess=london",
-   "source": "agente",
-   "why": "hipótesis H-2026-09-21-ym-giveback-post-reclamo: tras romper fuerte y hacer máximo nuevo, la sesión siguiente devuelve parte del movimiento",
-   "registeredIso": "2026-12-03T21:40+00:00",
-   "status": "candidato",
-   "inSample": {
-    "n": 4,
-    "days": 2,
-    "win": 50.0,
-    "expR": 0.635,
-    "se": 1.335,
-    "lb": -0.7,
-    "pf": 2.17,
-    "ctrlExpR": -0.108,
-    "edgeVsCtrl": 0.743,
-    "tEdge": 0.56,
-    "p": 0.3383
-   },
-   "forward": {
-    "n": 10,
-    "days": 4,
-    "win": 50.0,
-    "expR": 0.127,
-    "se": 0.652,
-    "lb": -0.525,
-    "pf": 1.3,
-    "ctrlExpR": -0.185,
-    "edgeVsCtrl": 0.312,
-    "tEdge": 0.48,
-    "p": 0.3324,
-    "maeWin": {
-     "p50": 0.67,
-     "p75": 0.69,
-     "p90": 0.69
-    },
-    "mfe": {
-     "p50": 1.79,
-     "p75": 2.75
-    },
-    "ambPct": 0.0,
-    "need1m": false
    },
    "stops": null
   },
@@ -2105,6 +2013,104 @@
     "need1m": false
    },
    "stops": null
+  },
+  {
+   "id": "D-fbf86a65f6",
+   "regla": "YM short 1R si dpos=high & mom=up & stretch=low",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 46,
+    "days": 14,
+    "win": 73.9,
+    "expR": 0.361,
+    "se": 0.13,
+    "lb": 0.231,
+    "pf": 2.29,
+    "ctrlExpR": -0.119,
+    "edgeVsCtrl": 0.48,
+    "tEdge": 3.75,
+    "p": 0.0012,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.2,
+     "p75": 0.56,
+     "p90": 0.8
+    },
+    "mfe": {
+     "p50": 1.14,
+     "p75": 1.3
+    },
+    "ambPct": 0.0,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
+  },
+  {
+   "id": "D-695ca1cebb",
+   "regla": "CRYPTO short 1R si klAlign=CISD_UP & zona=long",
+   "source": "minero",
+   "why": null,
+   "registeredIso": "2026-12-30T05:05+00:00",
+   "status": "candidato",
+   "inSample": {
+    "n": 62,
+    "days": 26,
+    "win": 71.0,
+    "expR": 0.419,
+    "se": 0.129,
+    "lb": 0.29,
+    "pf": 2.51,
+    "ctrlExpR": -0.034,
+    "edgeVsCtrl": 0.453,
+    "tEdge": 3.5,
+    "p": 0.0009,
+    "tier": "normal",
+    "maeWin": {
+     "p50": 0.33,
+     "p75": 0.55,
+     "p90": 0.71
+    },
+    "mfe": {
+     "p50": 1.18,
+     "p75": 1.37
+    },
+    "ambPct": 1.6,
+    "need1m": false
+   },
+   "forward": {
+    "n": 0,
+    "days": 0,
+    "maeWin": {
+     "p50": null,
+     "p75": null,
+     "p90": null
+    },
+    "mfe": {
+     "p50": null,
+     "p75": null
+    },
+    "ambPct": null,
+    "need1m": false
+   },
+   "stops": null
   }
  ],
  "cambios7d": [
@@ -2235,20 +2241,54 @@
    }
   },
   {
+   "id": "D-5a1ed1e321",
+   "regla": "IDX long 1R si vwap=band- & klEv=reject & sess=nyam",
+   "date": "2027-01-02",
+   "from": "candidato",
+   "to": "muerta",
+   "fwd": {
+    "n": 8,
+    "days": 6,
+    "expR": 0.268,
+    "lb": -0.079,
+    "q": null
+   }
+  },
+  {
+   "id": "D-62d7b328eb",
+   "regla": "YM short t12 si pd=above & stretch=high & sess=london",
+   "date": "2027-01-02",
+   "from": "candidato",
+   "to": "muerta",
+   "fwd": {
+    "n": 10,
+    "days": 4,
+    "expR": 0.127,
+    "lb": -0.525,
+    "q": null
+   }
+  },
+  {
+   "id": "D-7ebd6b0e46",
+   "regla": "CL short 1R si klReg=TREND_DOWN & klEv=reject & pd=below",
+   "date": "2027-01-02",
+   "from": "candidato",
+   "to": "muerta",
+   "fwd": {
+    "n": 4,
+    "days": 4,
+    "expR": -1.115,
+    "lb": -1.125,
+    "q": null
+   }
+  },
+  {
    "id": "D-af68ff8f14",
    "regla": "BTC long 1R si bar=bear & klAlign=ALIGNED_DOWN & stretch=high",
    "date": "2026-12-30",
    "from": "candidato",
    "to": "retirada",
    "why": "sin gatillo: comprar una vela roja en BTC con TDL KL alineado a la baja y precio estirado; es un fade sin señal de giro"
-  },
-  {
-   "id": "D-a5c1a581ba",
-   "regla": "CRYPTO long 1R si ldn=inside & smt=bull & zona=short",
-   "date": "2026-12-25",
-   "from": "candidato",
-   "to": "retirada",
-   "why": "sin lógica de mercado: largo en cripto justo en una zona short de Mi Mesa, dentro del rango de Londres y con SMT alcista; mezcla señales opuestas sin gatillo"
   },
   {
    "id": "D-d46adc9f51",
@@ -2332,20 +2372,6 @@
     "expR": -0.096,
     "lb": -0.185,
     "q": 0.8581
-   }
-  },
-  {
-   "id": "D-8c87837f76",
-   "regla": "ETH short 1R si e200=below & zona=long",
-   "date": "2026-12-25",
-   "from": "candidato",
-   "to": "muerta",
-   "fwd": {
-    "n": 54,
-    "days": 10,
-    "expR": -0.079,
-    "lb": -0.216,
-    "q": 0.6546
    }
   },
   {
