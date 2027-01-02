@@ -1,7 +1,7 @@
 {
   "schema": "trader-profile-1",
   "note": "Shared profile of the trader, read by every agent (Session Analyst, Scalp CC, Plan Coach, Watchdog). Behavioral and rule data only: no balances, no P&L, no personal life, and no broker, firm or account details. Humans own `core`; the weekly run may only rewrite `observed`.",
-  "updatedAt": "2026-12-26T16:13:00Z",
+  "updatedAt": "2027-01-02T16:14:45Z",
   "core": {
     "instruments": [
       "NQ / NDX (Nasdaq 100)",
@@ -94,15 +94,19 @@
     }
   },
   "observed": {
-    "updatedBy": "weekly 2026-12-26",
-    "window": "2026-12-21..2026-12-25 (5 dias calendario, 4 con dato real en live/journal.json: falta 2026-12-24, hueco del journal; el 25-dic fue Navidad, sin sesion de mercado)",
+    "updatedBy": "weekly 2027-01-02",
+    "window": "2026-12-28..2027-01-01 (5 dias calendario, 1 con dato real en live/journal.json: solo 2026-12-29; falta 2026-12-28 por hueco de journal y 2026-12-30/31 y 2027-01-01 por el apagon de infraestructura del bus, ademas 2027-01-01 fue feriado de Año Nuevo)",
     "disciplinedPct": 0,
     "againstBiasRate": null,
     "outsideEdgeRate": null,
     "trend": {
-      "es": "4 de 5 dias con dato real (falta 2026-12-24). Disciplinado 0% (0/4 dias), 3 de 4 con overtrade y 4 de 4 con revenge marcados (empeora vs 4/5 la semana pasada en revenge), racha de perdidas de hasta 6 seguidas (lunes y martes). fullStopRate de la semana 64% (29/45 posiciones), peor que el 53% de la semana pasada y por encima del acumulado de 45 dias (~47%); scratchRate 0% (0/45); sin dato de parciales (partials null los 4 dias). Contra-sesgo y fuera de zona siguen en null: el journal no clasifica sesgo/zona (graded=0), misma guarda de datos activa desde el 2026-11-06.",
-      "en": "4 of 5 days with real data (missing 2026-12-24). Disciplined 0% (0/4 days), 3 of 4 flagged with overtrade and 4 of 4 with revenge (worse than last week's 4/5 on revenge), a losing streak of up to 6 in a row (Monday and Tuesday). Week full-stop rate 64% (29/45 positions), worse than last week's 53% and above the 45-day accumulated average (~47%); scratch rate 0% (0/45); no partials data (partials null all 4 days). Against-bias and outside-edge stay null: the journal does not classify bias/zone (graded=0), same data guard active since 2026-11-06."
+      "es": "1 de 5 dias con dato real (solo 2026-12-29; 2026-12-28 con hueco de journal pese a ser dia normal de mercado, 2026-12-30/31 y 2027-01-01 sin journal ni mercado calificable por el apagon). Disciplinado 0% (0/1 dia), overtrade si, revenge si, racha de perdidas de 7 seguidas (peor que las 6 de la semana pasada). fullStopRate de la semana 60% (9/15 posiciones), mejor que el 64% de la semana pasada pero sobre muestra minima; scratchRate 0% (0/15); sin dato de parciales. Contra-sesgo y fuera de zona siguen en null: el journal no clasifica sesgo/zona (graded=0), misma guarda de datos activa desde el 2026-11-06.",
+      "en": "1 of 5 days with real data (only 2026-12-29; 2026-12-28 has a journal gap despite being a normal market day, 2026-12-30/31 and 2027-01-01 have no journal or gradable market due to the data outage). Disciplined 0% (0/1 day), overtrade yes, revenge yes, a losing streak of 7 in a row (worse than last week's 6). Week full-stop rate 60% (9/15 positions), better than last week's 64% but on a minimal sample; scratch rate 0% (0/15); no partials data. Against-bias and outside-edge stay null: the journal does not classify bias/zone (graded=0), same data guard active since 2026-11-06."
     },
-    "exitQuality": { "partialRate": null, "scratchRate": 0.0, "fullStopRate": 0.644 }
+    "exitQuality": {
+      "partialRate": null,
+      "scratchRate": 0.0,
+      "fullStopRate": 0.6
+    }
   }
 }
