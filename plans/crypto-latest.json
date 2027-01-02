@@ -1,52 +1,52 @@
 {
  "schema": "crypto-plan-1",
- "runType": "crypto-ny",
- "builtAt": "2027-01-01T14:47:00Z",
- "date": "2027-01-01",
- "slot": "ny",
- "validUntil": "2027-01-02T00:00:00Z",
+ "runType": "crypto-close",
+ "builtAt": "2027-01-02T00:20:00Z",
+ "date": "2027-01-02",
+ "slot": "close",
+ "validUntil": "2027-01-02T14:45:00Z",
  "dataHealth": {
-  "snapshotAgeMin": 3451,
+  "snapshotAgeMin": 4024,
   "stale": [],
   "missing": [
-   "feed:ETH y feed:BTC (muertas: live/feeds.json sigue exactamente en 2026-12-30T05:15:33Z, ahora ~57h31, sin un solo campo nuevo desde el close del 30)",
+   "feed:ETH y feed:BTC (muertas: live/feeds.json sigue exactamente en 2026-12-30T05:15:33Z, ahora ~67h04, sin un solo campo nuevo desde el close del 30)",
    "orb:ETH y orb:BTC, trendcl:ETH y trendcl:BTC, regime:ETH y regime:BTC (muertas, mismo corte de las 05:15 UTC del 30)",
    "live/edge.json y live/market.json (mismo apagon, asOf 2026-12-30T05:15:38Z)",
-   "live/news.json y macro.crypto (congelado en builtAt 2026-12-30T05:00:51Z, ~57h46 antes de esta corrida)",
+   "live/news.json y macro.crypto (congelado en builtAt 2026-12-30T05:00:51Z, ~67h19 antes de esta corrida)",
    "bars/2026-12-31.json y bars/2027-01-01.json (siguen sin existir: ni una vela de ninguno de los dos dias, ni siquiera el respaldo de Yahoo)",
    "live/shock.json (sigue sin existir en el bus, no se puede aplicar la ventana de shock)",
-   "live/health.json (checkedAt 2026-12-30T04:30:41Z, el propio chequeo del bus tampoco se ha vuelto a escribir, ~58h16)"
+   "live/health.json (checkedAt 2026-12-30T04:30:41Z, el propio chequeo del bus tampoco se ha vuelto a escribir, ~67h49)"
   ],
   "notes": [
-   "Regla de la seccion 1 de crypto.md: ETH y BTC siguen sin feed y sin rango de apertura frescos (~57h31, muy por encima del corte de muerta de 90 min), asi que el plan sigue sin instrumentos (sin niveles, sin zonas, sin sesgo, sin GO), igual que el close de esta madrugada. Sigue sin haber velas nuevas de ningun tipo.",
-   "Apagon total del bus continua sin un solo campo o vela nueva desde 2026-12-30T05:15 UTC: ahora ~57h31 (feed/market/edge), ~57h46 (noticias/macro) y ~58h16 (chequeo de salud propio del bus); 14h27 mas que el close de hoy (00:20 UTC), que ya habia salido identico por el mismo apagon. Confirmado tambien por la pre-ny de futuros de hoy (07:58 CT), que ve el mismo corte (56h42 a esa hora).",
-   "Seccion 7 (update ligero): parte del crypto-close de HOY (mismo date UTC, confirmado), asi que no se arma plan nuevo completo. No hay instrumentos que actualizar (price/context/move24h/play) porque el close ya salio con instruments: {} por el mismo apagon; no hay nada que re-puntuar ni calificar (no se toco state/crypto-state.json).",
-   "Apertura de NY: hoy es feriado de Ano Nuevo, el RTH de NQ/ES (cash) esta cerrado (confirmado en live/plan-heartbeat.json, corrida pre-ny de futuros de las 14:06 UTC), asi que no hay apertura que leer aunque el bus estuviera vivo. El dato de las 07:30 CT tampoco aplica (feriado, sin release). Ningun cambio de conviccion por este punto.",
-   "Ultimo precio real conocido (05:15 UTC del 30, sin cambio desde el close): ETH 1,559.11 (PDH 1,587.85 / PDL 1,524.30 / POC 1,547.73 / VAH 1,566.61 / VAL 1,528.84 del dia 30), BTC 48,412.55 (PDH 49,299.99 / PDL 47,735.60 / POC 48,264.28 / VAH 48,911.26 / VAL 47,824.34). Dato historico, no niveles del plan de hoy.",
-   "Calificacion del dia cripto que cerro (2026-12-31): sin cambios desde el close de hoy, nada que calificar (detalle en grades/crypto/2026-12-31.json, ya mergeado a state/crypto-state.json). Esta corrida no toca state/crypto-state.json (regla de la seccion 7).",
-   "Contexto de macro.crypto (congelado, builtAt 2026-12-30T05:00:51Z, ~57h46 antes de esta corrida): sin cambio desde el close, mismos numeros viejos (fondeo neutral en las dos, OI bajando en las dos, sin sobrecarga de cuentas, miedo extremo 10/100, DVOL 67.26, gap de ETH del martes 29 bajo el umbral). Va solo como lectura vieja, no decide nada.",
-   "Titulares cripto del bus: siguen congelados en el mismo corte de antes de las 05:00 UTC del 30 (ultimo hackeo visible, Coinbase $87.5M de Navidad, ya fuera de cualquier ventana de 24h util). El apagon impide ver cualquier hecho mas nuevo, incluido el fin de semana de Ano Nuevo completo: esto sigue siendo ciego, no 'sin novedad' confirmada.",
-   "live/shock.json sigue sin existir: no se puede aplicar ventana de shock.",
+   "Regla de la seccion 1 de crypto.md: ETH y BTC llegan sin feed y sin rango de apertura frescos (los dos, ~67h, muy por encima del corte de muerta de 90 min), asi que el plan sale sin instrumentos (sin niveles, sin zonas, sin sesgo, sin GO). Sigue sin haber velas nuevas de ningun tipo para recalcular niveles a mano.",
+   "Apagon total del bus (feed, orb, regimen, trendcl, edge, market, noticias, velas, chequeo de salud) sin un solo campo o vela nueva desde 2026-12-30T05:15 UTC: ahora ~67h04 (feed/market/edge), ~67h19 (noticias/macro) y ~67h49 (chequeo de salud propio del bus). Confirmado tambien por el plan de futuros de hoy (pre-asia), que ve el mismo corte.",
+   "Ultimo precio real antes del apagon (2026-12-30T05:15 UTC, feed): ETH 1,559.11 (PDH 1,587.85 / PDL 1,524.30 / POC 1,547.73 / VAH 1,566.61 / VAL 1,528.84 del dia 30), BTC 48,412.55 (PDH 49,299.99 / PDL 47,735.60 / POC 48,264.28 / VAH 48,911.26 / VAL 47,824.34). Las dos ya habian salido por arriba de su zona dorada de compra del close del 30 camino al primer objetivo, sin llegar a tocar la zona de venta. Dato historico, no niveles del plan de hoy.",
+   "Calificacion del dia cripto que cerro (2027-01-01): nada que calificar, las dos corridas de ese dia (close y ny) ya habian salido con instruments: {} por el mismo apagon (sin feed cripto desde antes de que empezara el dia), asi que no hay zonas ni predicciones de texto que resolver. Detalle en grades/crypto/2027-01-01.json (2 corridas, 'nothing gradable'). Mergeado a state/crypto-state.json con el registro en cero.",
+   "Puesta al dia: 28, 29, 30 y 31 de diciembre ya estaban calificados; nada pendiente de los ultimos 5 dias ademas de hoy (1 de enero, recien calificado arriba con cero zonas/predicciones).",
+   "No es lunes UTC (sabado): sin revision semanal hoy.",
+   "Contexto de macro.crypto (congelado, builtAt 2026-12-30T05:00:51Z, ~67h19 antes de esta corrida, antes del apagon): fondeo neutral en las dos (ETH +0.0026%/8h, BTC +0.0059%/8h, lejos del tope de OKX), interes abierto bajando en las dos (ETH -1.83%, BTC -1.84% en 24h, cierres, no cortos nuevos), cuentas largo/corto sin sobrecarga (ETH 2.99, cerca del corte de 3; BTC 2.06), miedo extremo 10/100, DVOL 67.26 (+0.3 en 24h), gap del CME de ETH del martes 29 (+0.29%, bajo el umbral de iman de 1.5%, no aplica). Va solo como lectura vieja, no decide nada hoy.",
+   "Titulares cripto del bus: siguen congelados en el mismo corte de antes de las 05:00 UTC del 30 (ultimo hackeo visible, Coinbase $87.5M de Navidad, ya fuera de cualquier ventana de 24h util a estas alturas). El apagon de ~67h impide ver cualquier hecho mas nuevo, incluido lo que haya pasado en Ano Nuevo: esto es ciego, no 'sin novedad' confirmada.",
+   "live/crypto-heartbeat.json: la corrida anterior (crypto-ny, 14:47 UTC del 1 de enero) ya marcaba el mismo apagon desde las 05:09-05:15 UTC del 30, con WAIT/WAIT sin GO y sin instrumentos. Esta corrida (crypto-close de hoy, 00:15-00:20 UTC del 2 de enero) es la siguiente desde entonces; el apagon sigue exactamente igual, ahora ~9h33 mas largo que el ultimo reporte.",
    "Lint: sin instrumentos, sin zonas, nada que avisar."
   ]
  },
  "summary": {
-  "es": "Sin feed cripto, sin cambios desde el close de esta madrugada: el TDL Feed, el rango de apertura, el checklist de tendencia, el regimen y las noticias de ETH y BTC siguen muertos desde las 05:09-05:15 UTC del 30 de diciembre (~57h31), sin velas de respaldo para ninguno de los dos dias siguientes. Hoy ademas es feriado de Ano Nuevo con el RTH de NQ/ES cerrado, asi que tampoco hay apertura de NY que leer. Esta ny no publica zonas ni GO, igual que el close. Ultimo precio real conocido (05:15 UTC del 30): ETH 1,559.11, BTC 48,412.55. Sin plan con niveles, no hay operacion del plan hoy.",
-  "en": "No crypto feed, no change since this morning's close: ETH and BTC's TDL Feed, opening range, trend checklist, regime and news have been dead since 05:09-05:15 UTC on December 30th (~57h31), with no candle backup for either of the following two days. Today is also New Year's Day holiday with NQ/ES cash RTH closed, so there is no NY open to read either. This ny publishes no zones and no GO, same as the close. Last known real price (05:15 UTC on the 30th): ETH $1,559.11, BTC $48,412.55. With no plan levels, there is no plan trade today."
+  "es": "Sin feed cripto: el TDL Feed, el rango de apertura, el checklist de tendencia, el regimen y las noticias de ETH y BTC siguen muertos desde las 05:09-05:15 UTC del 30 de diciembre (~67 h), y sigue sin haber velas de respaldo (bars/) para ninguno de los dos dias siguientes: este close no publica zonas ni GO. Ultimo precio real conocido (05:15 UTC del 30): ETH 1,559.11, BTC 48,412.55, los dos ya arriba del techo de su zona dorada de compra del close de ese dia sin llegar a tocar la de venta. Calificacion del dia 1 de enero: nada que calificar, las dos corridas de ese dia ya habian salido sin instrumentos por el mismo apagon. Sin plan con niveles, no hay operacion del plan hoy.",
+  "en": "No crypto feed: ETH and BTC's TDL Feed, opening range, trend checklist, regime and news have been dead since 05:09-05:15 UTC on December 30th (~67h), and there is still no candle backup (bars/) for either of the following two days: this close publishes no zones and no GO. Last known real price (05:15 UTC on the 30th): ETH $1,559.11, BTC $48,412.55, both already above the top of that day's close buy golden zone without reaching the sell zone. Grading of January 1st: nothing to grade, both of that day's runs already came out with no instruments because of the same blackout. With no plan levels, there is no plan trade today."
  },
  "focus": {
   "sym": "ETHUSDT",
   "setup": {
-   "es": "Sin setup, sin cambio desde el close: no hay plan con niveles (feed y velas muertos ~57h31). Ultimo dato real (05:15 UTC del 30): ETH 1,559.11, ya arriba del techo de su zona dorada de compra del close (1,547.03) sin tocar la de venta (1,562.62-1,573.72); BTC 48,412.55, mismo patron. No persigas ningun movimiento de hoy sin nivel ni stop: no hay con que ponerlos. Espera el proximo close o ny con feed vivo.",
-   "en": "No setup, unchanged since the close: there is no plan with levels (feed and candles dead ~57h31). Last real data point (05:15 UTC on the 30th): ETH $1,559.11, already above the top of the close's buy golden zone ($1,547.03) without reaching the sell zone ($1,562.62-$1,573.72); BTC $48,412.55, same pattern. Don't chase any of today's move without a level or a stop: there is nothing to set them against. Wait for the next close or ny with a live feed."
+   "es": "Sin setup: no hay plan con niveles (feed y velas muertos ~67 h, desde antes de que empezara el 31 de diciembre). Ultimo dato real (05:15 UTC del 30): ETH 1,559.11, ya arriba del techo de su zona dorada de compra del close (1,547.03) sin tocar la de venta (1,562.62-1,573.72); BTC 48,412.55, mismo patron. No persigas ningun movimiento de hoy sin nivel ni stop: no hay con que ponerlos. Espera el proximo close o ny con feed vivo.",
+   "en": "No setup: there is no plan with levels (feed and candles dead ~67h, since before December 31st started). Last real data point (05:15 UTC on the 30th): ETH $1,559.11, already above the top of the close's buy golden zone ($1,547.03) without reaching the sell zone ($1,562.62-$1,573.72); BTC $48,412.55, same pattern. Don't chase any of today's move without a level or a stop: there is nothing to set them against. Wait for the next close or ny with a live feed."
   }
  },
  "riskWindow": null,
  "cryptoContext": {
   "risk": "MEDIO",
   "deriv": {
-   "es": "Dato congelado de las 05:00 UTC del 30 (~57h46 antes de esta corrida), sin cambio desde el close: fondeo neutral en las dos (ETH +0.0026%/8h, BTC +0.0059%/8h), interes abierto bajando en las dos (ETH -1.83%, BTC -1.84% en 24h, cierres, no cortos nuevos). Cuentas largo/corto sin sobrecarga (ETH 2.99, cerca del corte de 3; BTC 2.06). Dato viejo, va solo como lectura.",
-   "en": "Frozen data from 05:00 UTC on the 30th (~57h46 before this run), unchanged since the close: funding neutral on both (ETH +0.0026%/8h, BTC +0.0059%/8h), open interest falling on both (ETH -1.83%, BTC -1.84% in 24h, closes, not fresh shorts). No account overcrowding (ETH 2.99, close to the 3 cutoff; BTC 2.06). Stale data, read-only."
+   "es": "Dato congelado de las 05:00 UTC del 30 (~67h19 antes de esta corrida): fondeo neutral en las dos (ETH +0.0026%/8h, BTC +0.0059%/8h), interes abierto bajando en las dos (ETH -1.83%, BTC -1.84% en 24h, cierres, no cortos nuevos). Cuentas largo/corto sin sobrecarga (ETH 2.99, cerca del corte de 3; BTC 2.06). Dato viejo, va solo como lectura.",
+   "en": "Frozen data from 05:00 UTC on the 30th (~67h19 before this run): funding neutral on both (ETH +0.0026%/8h, BTC +0.0059%/8h), open interest falling on both (ETH -1.83%, BTC -1.84% in 24h, closes, not fresh shorts). No account overcrowding (ETH 2.99, close to the 3 cutoff; BTC 2.06). Stale data, read-only."
   },
   "dvol": 67.26,
   "fearGreed": 10,
@@ -57,16 +57,16 @@
     "theme": "hack",
     "headline": "Coinbase confirms $87.5M loss from Christmas Day exploit",
     "source": "Cointelegraph",
-    "ageH": 57.8,
+    "ageH": 67.4,
     "note": {
-     "es": "Mismo exploit de Coinbase ya conocido y ya absorbido por el precio antes del apagon; a estas alturas muy fuera de cualquier ventana de 24h util. No es un hecho nuevo, y no se puede confirmar si hay algo mas reciente por el apagon.",
-     "en": "Same Coinbase exploit already known and already priced in before the blackout; by now well outside any useful 24h window. Not a new fact, and whether anything newer exists cannot be confirmed because of the blackout."
+     "es": "Mismo exploit de Coinbase ya conocido y ya absorbido por el precio en las corridas de alrededor del 30; a estas alturas ya fuera de cualquier ventana de 24h util. No es un hecho nuevo, y no se puede confirmar si hay algo mas reciente por el apagon.",
+     "en": "Same Coinbase exploit already known and already priced in around the 30th's runs; by now outside any useful 24h window. Not a new fact, and whether anything newer exists cannot be confirmed because of the blackout."
     }
    }
   ],
   "note": {
-   "es": "Contexto de hace ~57h46, anterior al apagon, sin cambio desde el close: miedo extremo 10/100 (contrario), DVOL 67.26 (medio-caro), fondeo neutral en las dos. El apagon impide ver cualquier hecho mas nuevo, incluido el fin de semana de Ano Nuevo completo: esto es ciego, no 'sin novedad' confirmada, dilo asi, no como riesgo bajo.",
-   "en": "Context from ~57h46 ago, before the blackout, unchanged since the close: extreme fear 10/100 (contrarian), DVOL 67.26 (mid-pricey), funding neutral on both. The blackout blocks seeing anything newer, the whole New Year's weekend included: this is blind, not confirmed 'nothing new', call it that way, not as low risk."
+   "es": "Contexto de hace ~67h19, anterior al apagon: miedo extremo 10/100 (contrario), DVOL 67.26 (medio-caro), fondeo neutral en las dos. El apagon de ~67h impide ver cualquier hecho mas nuevo, incluido lo de Ano Nuevo: esto es ciego, no 'sin novedad' confirmada, dilo asi, no como riesgo bajo.",
+   "en": "Context from ~67h19 ago, before the blackout: extreme fear 10/100 (contrarian), DVOL 67.26 (mid-pricey), funding neutral on both. The ~67h blackout blocks seeing anything newer, New Year's included: this is blind, not confirmed 'nothing new', call it that way, not as low risk."
   }
  },
  "personal": {
@@ -82,14 +82,11 @@
  },
  "instruments": {},
  "graded": {
-  "plan": "2026-12-31",
+  "plan": "2027-01-01",
   "line": {
-   "es": "2026-12-31: nada que calificar, las dos corridas (close y ny) ya habian salido sin instrumentos (sin feed cripto) desde antes de que empezara el dia; sin zonas ni predicciones de texto, sin velas en bars/2026-12-31.json (no existe). Detalle en grades/crypto/2026-12-31.json, mergeado a state/crypto-state.json. Esta corrida no toca state/crypto-state.json.",
-   "en": "2026-12-31: nothing to grade, both runs (close and ny) already came out with no instruments (no crypto feed) from before the day started; no zones or text predictions, no candles in bars/2026-12-31.json (does not exist). Detail in grades/crypto/2026-12-31.json, merged into state/crypto-state.json. This run does not touch state/crypto-state.json."
+   "es": "2027-01-01: nada que calificar, las dos corridas (close y ny) ya habian salido sin instrumentos (sin feed cripto) desde antes de que empezara el dia; sin zonas ni predicciones de texto, sin velas en bars/2027-01-01.json (no existe). Detalle en grades/crypto/2027-01-01.json, mergeado a state/crypto-state.json.",
+   "en": "2027-01-01: nothing to grade, both runs (close and ny) already came out with no instruments (no crypto feed) from before the day started; no zones or text predictions, no candles in bars/2027-01-01.json (does not exist). Detail in grades/crypto/2027-01-01.json, merged into state/crypto-state.json."
   }
  },
- "updated": {
-  "es": "Sin cambios materiales desde el close de hoy (00:20 UTC): el apagon del bus sigue exactamente igual, ahora 14h27 mas largo (~57h31 feed/market/edge). Sin instrumentos que actualizar (price, context, move24h, play) porque el close ya salio con instruments: {}. Apertura de NY: no aplica hoy, feriado de Ano Nuevo con el RTH de NQ/ES cerrado (y el bus tampoco tiene dato aunque abriera). focus, counterCase, predictions y graded quedan intactos.",
-  "en": "No material change since today's close (00:20 UTC): the bus blackout is exactly the same, now 14h27 longer (~57h31 on feed/market/edge). No instruments to update (price, context, move24h, play) because the close already came out with instruments: {}. NY open: does not apply today, New Year's Day holiday with NQ/ES cash RTH closed (and the bus has no data either way). focus, counterCase, predictions and graded are left untouched."
- }
+ "updated": null
 }
